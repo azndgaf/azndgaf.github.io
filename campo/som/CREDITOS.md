@@ -1103,7 +1103,9 @@ Cortadas, filtradas e emendadas.
 - [Some fireworks during the night in the countryside of Brazil by felix.blume](https://freesound.org/s/410431/), CC0: cama-noite, rojao-longe
 - [Favela Vidigal: End of the afternoon in Rio de Janeiro by felix.blume](https://freesound.org/s/410430/), CC0: cama-fim-de-tarde
 - [Old dog barking #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2352.html), CC0: cachorro
-- [IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew](https://freesound.org/s/816877/), CC0: bola-campo, cachorro, radio-longe
+- [IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew](https://freesound.org/s/816877/), CC0: bola-campo, cachorro, panela, radio-longe
 - [Barking dog #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0916.html), CC0: cachorro
 - [Barking Dogs, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0288.html), CC0: cachorro
 - [Ball kicked, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1044.html), CC0: bola-campo
+- [PotsandPans44.wav by ahill86](https://freesound.org/s/206163/), CC0: panela
+- [Hissing.m4a by TheScarlettWitch89](https://freesound.org/s/415287/), CC BY: panela-de-pressao

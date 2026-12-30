@@ -2398,6 +2398,110 @@
    "nota": "conversa sem palavra e sem musica em caixinha, com eco de predio",
    "estado": "esperando",
    "titulo": "Rádio longe"
+  },
+  {
+   "arquivo": "conjunto/panela-1.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 4.6,
+   "canais": 2,
+   "ganho": -19,
+   "dist_perto_m": 4,
+   "dist_longe_m": 50,
+   "rms": -33.8,
+   "centro_hz": 1005,
+   "fontes": [
+    {
+     "nome": "PotsandPans44.wav by ahill86",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/206163/"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "nota": "janela da vizinha",
+   "estado": "esperando",
+   "titulo": "Panela na vizinha"
+  },
+  {
+   "arquivo": "conjunto/panela-2.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 4.6,
+   "canais": 2,
+   "ganho": -19,
+   "dist_perto_m": 4,
+   "dist_longe_m": 50,
+   "rms": -28.4,
+   "centro_hz": 816,
+   "fontes": [
+    {
+     "nome": "PotsandPans44.wav by ahill86",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/206163/"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "nota": "janela da vizinha",
+   "estado": "esperando",
+   "titulo": "Panela na vizinha"
+  },
+  {
+   "arquivo": "conjunto/panela-3.flac",
+   "grupo": "conjunto",
+   "laco": false,
+   "dur": 4.6,
+   "canais": 2,
+   "ganho": -19,
+   "dist_perto_m": 4,
+   "dist_longe_m": 50,
+   "rms": -30.3,
+   "centro_hz": 801,
+   "fontes": [
+    {
+     "nome": "PotsandPans44.wav by ahill86",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/206163/"
+    },
+    {
+     "nome": "IR_Residential Area.5-Storey Residential Buildings 2_EM by newlocknew",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/816877/"
+    }
+   ],
+   "nota": "janela da vizinha",
+   "estado": "esperando",
+   "titulo": "Panela na vizinha"
+  },
+  {
+   "arquivo": "conjunto/panela-de-pressao.flac",
+   "grupo": "conjunto",
+   "laco": true,
+   "dur": 5.01,
+   "canais": 2,
+   "ganho": -24,
+   "dist_perto_m": 2,
+   "dist_longe_m": 25,
+   "rms": -23.0,
+   "centro_hz": 9771,
+   "emenda": 0.15,
+   "onda_db": 1.4,
+   "fontes": [
+    {
+     "nome": "Hissing.m4a by TheScarlettWitch89",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/415287/"
+    }
+   ],
+   "estado": "esperando",
+   "titulo": "Panela de pressão"
   }
  ]
 }

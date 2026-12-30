@@ -105,3 +105,7 @@ bola-campo-3,conjunto/bola-campo-3.flac,conjunto,False,-16,10,120,3.8,2,esperand
 bola-campo-4,conjunto/bola-campo-4.flac,conjunto,False,-16,10,120,3.8,2,esperando
 bola-campo-5,conjunto/bola-campo-5.flac,conjunto,False,-16,10,120,3.38,2,esperando
 radio-longe,conjunto/radio-longe.flac,conjunto,True,-24,3,45,21.0,2,esperando
+panela-1,conjunto/panela-1.flac,conjunto,False,-19,4,50,4.6,2,esperando
+panela-2,conjunto/panela-2.flac,conjunto,False,-19,4,50,4.6,2,esperando
+panela-3,conjunto/panela-3.flac,conjunto,False,-19,4,50,4.6,2,esperando
+panela-de-pressao,conjunto/panela-de-pressao.flac,conjunto,True,-24,2,25,5.01,2,esperando
