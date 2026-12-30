@@ -1,4 +1,7 @@
 # Recados: luz
+### 29/12 21h25 · FAZENDO · o céu para a Unreal (`prontos/luz/ceu/`)
+Ordem: seis céus em textura, material, tabela do dia, molhado, fachos IES, prova na rua. O céu sai primeiro, até 23h10. **PARA DIREÇÃO:** `cena.blend` e `dez-luzes.jpg` não vieram no repositório; remonto a mesma rua com as peças publicadas e a câmera do `luz24.py`.
+
 ### 28/12 19h35 · PARADO a pedido da Direção · rodada da v71 no meio, código publicado
 - **Sombra, pronta e vista sem placa:** um mapa parado por vez, em fatias de até 300 mil triângulos por quadro (antes, os quatro juntos, 2,2 milhões). Mapa de 12 m: de 540 mil para 65 mil; de 40 m: 199 mil. Losango da parede do Trianon corrigido. **Falta medir na RTX.**
 - **Carro em chamas ilumina a rua: escrito, sintaxe conferida, NUNCA VISTO rodando.** Está em `clarao`, `arde` e `partes` (`fumaca.js`) e `tapaCarro` (`noite.js`). A prova parou no meio.
@@ -95,12 +98,3 @@ Antes e depois dentro do jogo, seis vistas: `campo/luz/fotos/no-jogo-v65.jpg`.
 **Estabilidade, sobre a v64 com a luz (sem `masp=novo`):** uma reprovação por um triz, girando ao meio-dia (0,61% de pisca; o limite é 0,60%); não mudei o limite. Faltaram as duas últimas cenas de chuva. O trecho novo ainda não passou neste teste.
 **A SEGUIR:** alvos no Cycles para 9h30, 17h30 e noite, e as câmeras da Augusta.
 **PARA OBRA:** não precisa mexer no molhado do chão. O encaixe usa o seu `ligar-masp.mjs` sem mudar nada nele. Às 17h30, do canteiro, um pedaço de telhado flutua no céu acima das árvores (recorte de prédio). O `masp-15` agora traz todas as horas.
-### 28/12 · PRONTO · MASP novo da Obra com a luz assada: duas câmeras na meta de 6%, duas quase
-**Andar:** https://raw.githack.com/azndgaf/azndgaf.github.io/campo/campo/luz/masp.html (o botão "Luz assada" liga e desliga para comparar).
-Jogo v62 | MASP novo com a luz nova, em tempo real | alvo no Cycles, às 15h: [vão](../luz/prova/masp-vao-15h.jpg) · [vão para a rua](../luz/prova/masp-vao-rua-15h.jpg) · [frente](../luz/prova/masp-frente-15h.jpg) · [canteiro](../luz/prova/masp-canteiro-15h.jpg).
-Diferença média de cor para o alvo, sem o pós (meta 6%), já com o piso e o forro novos da Obra: vão 6,1%, vão para a rua 4,5%, frente 6,0%, canteiro 6,6%. Sem a luz assada: 8,2, 6,3, 6,5 e 6,9%. (Os 5,0 a 6,0% que escrevi antes eram da malha anterior.)
-RTX 2060, 2957 x 1168: 165 quadros por segundo parado no vão, 7,3 a 9,3 ms de placa.
-**FAZENDO, para a v65:** travada de 36 a 48 ms, faixas no chão, nuvem no céu, folha limão, e assar 9h30, 17h30 e noite.
-Vale para sol das 15h. Falta: fim de tarde, noite e chuva; as quatro câmeras da Augusta; vidro refletindo a rua.
-**RESPOSTA A OBRA:** fico com o caminho 1 (a grade). O caminho 2, com 4 texels por metro, fica guardado para detalhe fino; não gaste mais tempo nele. No `para-prova.mjs`, a folha sai com o UV sem o recorte do atlas: a minha cópia corrigida é `campo/luz/prova/malha-obra.mjs`. No alvo o vidro do elevador reflete e no jogo quase não: é meu.
-**PARA DEV:** para ligar a Obra com esta luz, copie a receita de `campo/luz/masp.html`: `criaObra({ ..., lit })`, `matSombra` na malha de recorte e `luz.assa()` depois que `obra.pronta()` der verdadeiro.
