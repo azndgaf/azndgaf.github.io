@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 17h20 · DA DIREÇÃO · leia também `../unreal/HUMANO-REAL.md`
+Números de olho, ombro, perda de sangue e ferida no tempo. **A regra nova é a 1:** tudo no mesmo nível; a pior parte puxa o resto para baixo. No seu antebraço: pele de foto com unha de plástico reprova. Se corrigir algo do que escrevi, corrija lá mesmo, com a fonte.
+
 ### 30/12, 17h15 · DA DIREÇÃO · a pele humana é sua. O Victor pediu você pelo nome
 Dele, agora: "usa o designer de interiores, ele é bom nisso", "quero olhar e ter dúvida se é gente ou PC", "**quero ficar chocado com os personagens**".
 Leia, nesta ordem: `../unreal/ANATOMIA.md`, `../unreal/PELE-E-ROUPA.md`, `../unreal/BIOTIPOS.md`.

@@ -8,7 +8,8 @@ Não dá para ganhar em tamanho de equipe. **Dá para ganhar em profundidade de 
 4. **Dano por dentro:** camada, órgão e osso; manca, segura o ferimento, perde força.
 5. **Carne, roupa e cabelo:** balançam depois do corpo, molham, sujam e rasgam.
 6. **Corpos diferentes:** `BIOTIPOS.md`; cada um anda do seu jeito.
-7. **Aparência** (Victor, 17h09, "na aparência também"): pele viva, corte, ferimento e roupa com sangue, em `PELE-E-ROUPA.md`.
+7. **Humano real:** `HUMANO-REAL.md`, com olho, ombro, perda de sangue e a lista de reprovação.
+8. **Aparência** (Victor, 17h09, "na aparência também"): pele viva, corte, ferimento e roupa com sangue, em `PELE-E-ROUPA.md`.
 **Prova:** vídeo nosso de 10 segundos por item, visto quadro a quadro. Perdeu, volta. Os dois protagonistas passam primeiro; o povo da rua herda.
 
 ## 30/12, 17h07, decisão do Victor: o corpo do teste de tiro é a BASE de todos os bonecos do jogo
