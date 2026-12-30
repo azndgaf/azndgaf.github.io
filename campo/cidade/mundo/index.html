@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Cr1me Hed1ondo</title>
+<meta name="claude:search" content="Mapa interativo do mundo do jogo Cr1me Hed1ondo: uma ilha com bairros de São Paulo, duas serras, represa, praia e mar em volta. A pessoa arrasta, aproxima, toca num bairro e filtra os comércios por tipo. Visual noturno, como mapa de jogo de mundo aberto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--mar:#081a2b;--fundo:#0c2236;--linha:#24435c;--tinta:#eef3f5;--fraca:#a9bfcc;--areia:#ecd9a4;--barro:#e07a50}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--mar);color:var(--tinta);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--areia);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.tela{display:grid;grid-template-columns:minmax(0,1fr) 392px;height:100%}
+.mapa{position:relative;overflow:hidden;background:var(--mar)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.zoom{position:absolute;right:14px;bottom:14px;display:grid;gap:8px}.zoom button{width:46px;height:46px;border:0;border-radius:10px;background:#0c2236ee;font-size:24px;line-height:1}
+.dica{position:absolute;left:14px;bottom:14px;font-size:14px;color:var(--fraca);background:#081a2bcc;padding:4px 10px;border-radius:8px;max-width:60%}
+aside{overflow-y:auto;background:var(--fundo);padding:22px 20px 40px}
+h1{font-size:38px;font-weight:700}aside>p{margin:8px 0 0;color:var(--fraca)}
+.sec{margin-top:26px}h2{font-size:23px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:22px;border:1.5px solid var(--linha);background:none;font-size:15px}
+.chips i{width:12px;height:12px;border-radius:50%;background:var(--c)}.chips b{font-weight:500;color:var(--fraca)}
+#fam [aria-pressed=false]{opacity:.5}#lista [aria-pressed=true]{background:var(--areia);border-color:var(--areia);color:#10202c;font-weight:600}.chips [aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.so{margin-top:10px;display:flex;gap:16px}.so button{background:none;border:0;padding:10px 0;color:var(--areia);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+</style>
+<main class="tela">
+<div class="mapa"><canvas id="mapa" role="img" aria-label="Mapa da ilha com os bairros e os comércios"></canvas><div class="dica" id="dica">Toque num bairro. Arraste e aproxime.</div>
+<div class="zoom"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="tudo" aria-label="Ver a ilha inteira" style="font-size:19px">⤢</button></div></div>
+<aside>
+<h1>O mundo de Cr1me Hed1ondo</h1>
+<p id="resumo"></p>
+<div class="sec" id="bairro" aria-live="polite"></div>
+<div class="sec"><h2>Mostrar no mapa</h2><div class="chips" id="fam"></div><div class="so"><button id="todos">Todos</button><button id="nenhum">Nenhum</button></div></div>
+<div class="sec"><h2>Ir para um bairro</h2><div class="chips" id="lista"></div></div>
+<div class="sec"><h2>De onde saiu a conta</h2>
+<p class="nota">Contei no mapa aberto (OpenStreetMap, dezembro de 2026) os comércios de um pedaço real de cada bairro e usei a mesma quantidade por quilômetro quadrado. Fora do miolo da cidade o mapa aberto registra muito pouco: no Grajaú de verdade ele não mostra quase nenhum boteco. Nesses bairros, boteco, salão, mercadinho, adega e outros têm um piso estimado por nós, e a ficha diz quanto. O desenho é nosso e esquemático: as distâncias são de jogo.</p>
+<p class="nota">© colaboradores do OpenStreetMap, licença ODbL.</p></div>
+</aside></main>
+<style>
+#bairro{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:20px 0}
+#bairro h2{font-size:32px;font-weight:700;color:var(--areia)}#bairro .agora{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:var(--barro);color:#1c0b04;font-weight:600;font-size:14px}
+#bairro p{margin:10px 0 0}.nums{display:flex;gap:26px;margin-top:14px}.nums div{font-size:14px;color:var(--fraca)}.nums strong{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--tinta);font-variant-numeric:tabular-nums}
+.barras{margin-top:16px;display:grid;gap:6px}.barras div{display:grid;grid-template-columns:142px 1fr 34px;gap:10px;align-items:center;font-size:15px}.barras span:nth-child(2) i{display:block;height:11px;border-radius:0 4px 4px 0;background:var(--c);min-width:3px}.barras span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+h3{font-size:19px;font-weight:600;margin-top:20px}#bairro ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;columns:2;column-gap:16px}#bairro li{break-inside:avoid;padding:2px 0}.nota{font-size:14.5px;color:var(--fraca);margin:10px 0 0}
+@media(max-width:900px){html,body{height:auto}.tela{display:block;height:auto}.mapa{height:74vh;height:74svh}aside{padding-inline:16px;overflow:visible}h1{font-size:34px}}
+</style>
+<script>
+{
+const FAM={comer:['Comer','#ffb347'],noite:['Bar e noite','#ff5fa2'],compra:['Compras','#6fe08b'],saude:['Saúde','#ff6b5e'],estilo:['Roupa e beleza','#c79bff'],carro:['Carro','#a9c3d9'],dinheiro:['Banco e dinheiro','#ffe866'],dormir:['Dormir','#5fc3ff'],cultura:['Cultura e fé','#ffffff']};
+const JEITO={santana:'Comércio de avenida, sobrado, clube e a serra no fim da rua.',centro:'Galeria, calçadão, prédio antigo e gente o dia inteiro. À noite muda de dono.',liberdade:'Lámen, karaokê, mercado oriental e a Casa das Trezentas, a loja de cartas que fecha cedo.',paulista_augusta:'Torre, museu e metrô em cima; bar, porão e neon descendo a Augusta.',jardins:'Vitrine cara, casa com muro verde e a tabacaria que parece primeira classe de avião.',pinheiros:'Bar em toda esquina, restaurante, oficina e a baldeação do trem com o metrô.',ibirapuera:'O parque no meio e mansão em volta. Pouca loja, muita árvore.',morumbi:'Ladeira, muro alto, torre e heliponto. O comércio quase todo fica no shopping.',paraisopolis:'Morro cheio, viela, laje e comércio em toda porta. Do outro lado do muro, a mansão.',heliopolis:'Tijolo à vista, viela, rádio comunitária e oficina.',capao:'Bairro grande de trabalhador, ladeira, sobrado e laje.',ipiranga:'Bairro antigo, galpão, padaria e igreja.',mooca_tatuape:'Cantina, oficina, ferro-velho e prédio novo. A região do Tor Quintal.',santo_amaro_interlagos:'Largo cheio, autódromo e a avenida que desce para o Grajaú.',diadema:'A cidade de onde ela veio.',grajau:'Onde a história começa. Conjunto Palmeiral, a Rua do Conjunto, a estação e a Teotônio.',baixada:'O outro lado da serra: praia, calçadão, porto, morro e balsa para a ilha.'};
+const AGORA=['grajau','paulista_augusta'];
+// nome, x, y, tipo (h história, m marco, p polícia), prioridade 1 aparece sempre
+const L=[['Conjunto Palmeiral',4.86,5.5,'h',1],['Estação Palmeiral',4.62,5.38,'m',2],['Campo, favelinha e biqueira',5.12,5.62,'h',2],['Quitanda do Nélson e hotel',5.02,10.34,'h',1],['MASP',5.38,10.12,'m',2],['Galeria Zodíaco',4.9,10.04,'m',2],['Parque Ibirapuera',5.72,8.06,'m',1],['Autódromo',3.95,7.0,'m',1],['Estádio dos Cortinas',9.75,11.4,'m',2],['Estádio dos Coqueiros',3.55,11.35,'m',2],['Shopping',3.4,8.5,'m',1],['Galpão da Rio',8.3,12.4,'h',2],['Ferro-Velho Três Pontes',9.7,10.15,'h',2],['Casa da família dela',7.9,6.95,'h',2],['Mansões e heliponto',1.15,9.55,'m',2],['Mirante da Cantareira',7.35,14.1,'m',1],['Estrada da serra',4.95,3.62,'m',1],['Píer da represa',7.25,4.95,'m',2],['Porto',8.35,2.85,'m',1],['Praia e calçadão',5.75,1.72,'m',1],['Morro do farol',2.95,1.35,'m',2],['Balsa e ilha',5.0,.62,'m',1],['Casa das Trezentas',7.05,10.3,'m',2],['Pronto-Socorro da Consolação',5.2,10.85,'m',2],['Hospital Jardim Europa',4.55,8.75,'m',2],
+['4º DP, Consolação',5.5,10.72,'p',2],['78º DP, Jardins',4.2,9.25,'p',2],['1º DP, Sé',6.55,10.95,'p',2],['5º DP, Aclimação',7.1,9.95,'p',2],['36º DP, Vila Mariana',6.35,8.7,'p',2],['34º DP, Vila Sônia',2.0,9.25,'p',2],['89º DP, Portal do Morumbi',1.35,8.25,'p',2],['95º DP, Heliópolis',8.3,8.55,'p',2],['Companhia da PM, centro',5.85,11.15,'p',2],['Base móvel da PM',5.85,9.98,'p',2],
+...[[6,12.85,'Santana'],[3.45,10.15,'Pinheiros'],[8.35,10.7,'Mooca'],[4.55,7.45,'Santo Amaro'],[1.75,6.35,'Capão'],[5.35,5.3,'Grajaú'],[7.6,7.25,'Diadema'],[4.55,2.2,'Baixada'],[7.75,8.75,'Ipiranga']].map(a=>['Delegacia, '+a[2],a[0],a[1],'p',2])];
+const $=i=>document.getElementById(i),cv=$('mapa'),cx=cv.getContext('2d'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let G,C,img=new Image(),on=new Set(Object.keys(FAM)),sel='grajau',W,H,dp,k=1,ox=0,oy=0,ped=0,base=1;
+const sx=x=>ox+(x-G.extent[0])*k,sy=y=>oy+(G.extent[3]-y)*k,ux=x=>(x-ox)/k+G.extent[0],uy=y=>G.extent[3]-(y-oy)/k;
+function pede(){if(!ped)ped=requestAnimationFrame(desenha)}
+function cabe(){const w=G.extent[1]-G.extent[0],h=G.extent[3]-G.extent[2];base=Math.min(W/(w-2.0),H/(h-.7));k=base;ox=(W-w*k)/2;oy=(H-h*k)/2;pede()}
+function mede(){dp=Math.min(2,devicePixelRatio||1);const a=W;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dp;cv.height=H*dp;if(G&&a!==W)cabe();else if(G)pede()}
+function linha(p,c,w,tr){cx.beginPath();p.forEach((q,i)=>cx[i?'lineTo':'moveTo'](sx(q[0]),sy(q[1])));cx.setLineDash(tr||[]);cx.strokeStyle='#0a1118cc';cx.lineWidth=w+3;cx.stroke();cx.strokeStyle=c;cx.lineWidth=w;cx.stroke();cx.setLineDash([])}
+function texto(s,x,y,f,c,al='center'){cx.font=f;cx.textAlign=al;cx.textBaseline='middle';cx.lineJoin='round';cx.strokeStyle='#07121ce6';cx.lineWidth=5;cx.strokeText(s,x,y);cx.fillStyle=c;cx.fillText(s,x,y)}
+function contorno(b){cx.beginPath();b.contorno.forEach((q,i)=>cx[i?'lineTo':'moveTo'](sx(q[0]),sy(q[1])));cx.closePath()}
+function desenha(){ped=0;cx.setTransform(dp,0,0,dp,0,0);cx.fillStyle='#081a2b';cx.fillRect(0,0,W,H);const z=k/base,w=(G.extent[1]-G.extent[0])*k,h=(G.extent[3]-G.extent[2])*k;
+if(img.complete)cx.drawImage(img,ox,oy,w,h);
+if(sel){contorno(G.bairros[sel]);cx.fillStyle='#ecd9a41f';cx.fill();cx.strokeStyle='#ecd9a4';cx.lineWidth=2.5;cx.stroke()}
+const r=Math.max(1.25,Math.min(5.5,1.35*Math.pow(z,.75)));C.pontos.forEach(p=>{const f=C.ramos[p[2]][2];if(!on.has(f))return;const x=sx(p[0]),y=sy(p[1]);if(x<-9||y<-9||x>W+9||y>H+9)return;cx.fillStyle=FAM[f][1];cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()});
+linha(G.trem,'#3fd9bd',3.2);linha(G.metro,'#ffd35a',3.2);[G.trem[0],G.metro[0],G.metro.at(-1)].forEach(q=>{cx.fillStyle='#fff';cx.beginPath();cx.arc(sx(q[0]),sy(q[1]),4.5,0,7);cx.fill()});
+const ocup=[],livre=(x,y,a,b)=>{const q=[x-a/2,y-b/2,x+a/2,y+b/2];if(ocup.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]))return 0;ocup.push(q);return 1};
+const fs=Math.max(14,Math.min(26,k*.27));Object.entries(G.bairros).sort((a,b)=>AGORA.includes(b[0])-AGORA.includes(a[0])||b[1].km2-a[1].km2).forEach(([id,b])=>{const x=sx(b.centro[0]),y=sy(b.centro[1]),ls=b.nome.length>13?b.nome.replace(/ e /,'\n e ').split('\n').map(s=>s.trim()):[b.nome];const f=`700 ${fs}px "Barlow Condensed",sans-serif`;cx.font=f;const wd=Math.max(...ls.map(s=>cx.measureText(s).width));if(!livre(x,y,wd*.9,fs*ls.length*.95)&&id!==sel)return;ls.forEach((s,i)=>texto(s,x,y+(i-(ls.length-1)/2)*fs*.95,f,AGORA.includes(id)?'#ffb18f':'#fff'))});
+L.forEach(l=>{const x=sx(l[1]),y=sy(l[2]);if(x<-150||y<-20||x>W+20||y>H+20)return;const c={h:'#e07a50',m:'#ecd9a4',p:'#6fb2ff'}[l[3]];if(l[4]>1&&z<1.35||l[3]==='m'&&k<45)return;cx.fillStyle=c;cx.strokeStyle='#07121c';cx.lineWidth=2;cx.beginPath();l[3]=='p'?cx.rect(x-5,y-5,10,10):cx.arc(x,y,l[4]>1?5:6,0,7);cx.fill();cx.stroke();if(l[4]>1&&z<2)return;const f='600 14px Barlow,sans-serif';cx.font=f;const wd=cx.measureText(l[0]).width;if(livre(x+10+wd/2,y,wd,15))texto(l[0],x+11,y,f,c,'left');else if(livre(x-10-wd/2,y,wd,15))texto(l[0],x-11,y,f,c,'right')});
+[['Serra da Cantareira',5.0,14.05],['Serra do Mar',8.5,3.75],['Represa',8.05,5.35]].forEach(a=>texto(a[0],sx(a[1]),sy(a[2]),`600 ${fs*.8}px "Barlow Condensed",sans-serif`,'#d6efe0'));[['mar',11.2,5.9],['mar',-.55,3.4],['mar',.3,13.4]].forEach(a=>texto(a[0],sx(a[1]),sy(a[2]),`500 ${fs*1.3}px "Barlow Condensed",sans-serif`,'#7fb8c9'));
+if(z>1.35){texto('Linha 9',sx(3.2),sy(7.9),'600 14px Barlow,sans-serif','#3fd9bd','left');texto('Metrô',sx(3.9),sy(10.68),'600 14px Barlow,sans-serif','#ffd35a')}}
+function dentro(p,x,y){let c=0;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c^=1}return c}
+function ficha(){const b=G.bairros[sel],c=C.bairros[sel],t=C.ramos.map(r=>[r[1],c.cont[r[0]],r[2]]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]),m=t[0][1],mil=n=>n.toLocaleString('pt-BR');
+$('bairro').innerHTML=`<h2>${esc(b.nome)}</h2>${AGORA.includes(sel)?'<span class="agora">em construção agora</span>':''}<p>${JEITO[sel]}</p><div class="nums"><div><strong>${mil(c.total)}</strong>comércios</div><div><strong>${mil(c.por_km2)}</strong>por km²</div><div><strong>${b.km2.toLocaleString('pt-BR',{maximumFractionDigits:1})}</strong>km² no jogo</div></div>
+<div class="barras">${t.slice(0,14).map(r=>`<div style="--c:${FAM[r[2]][1]}"><span>${esc(r[0])}</span><span><i style="width:${r[1]/m*100}%"></i></span><span>${r[1]}</span></div>`).join('')}</div>${t.length>14?`<p class="nota">E mais: ${t.slice(14).map(r=>esc(r[0].toLowerCase())+' '+r[1]).join(', ')}.</p>`:''}
+${c.estimado>.02?`<p class="nota">Aqui ${Math.round(c.estimado*100)}% dos pontos são estimativa nossa.</p>`:''}${c.lojas.length?`<h3>Lojas que já têm nome e dono</h3><ul>${c.lojas.map(l=>`<li>${esc(l[0])}</li>`).join('')}</ul>`:''}`;document.querySelectorAll('#lista button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.b===sel))}
+function vai(id,anda){sel=id;ficha();if(anda){const b=G.bairros[id];k=base*3;ox=W/2-(b.centro[0]-G.extent[0])*k;oy=H/2-(G.extent[3]-b.centro[1])*k}pede()}
+function zoom(f,x=W/2,y=H/2){const n=Math.max(base*.85,Math.min(base*14,k*f));ox=x-(x-ox)*n/k;oy=y-(y-oy)*n/k;k=n;pede()}
+function fams(){const n={};C.pontos.forEach(p=>{const f=C.ramos[p[2]][2];n[f]=(n[f]||0)+1});$('fam').innerHTML=Object.entries(FAM).map(([i,f])=>`<button data-f="${i}" aria-pressed="${on.has(i)}" style="--c:${f[1]}"><i></i>${f[0]} <b>${n[i].toLocaleString('pt-BR')}</b></button>`).join('')}
+const dedos=new Map();let mov=0,dist=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);dedos.set(e.pointerId,[e.offsetX,e.offsetY]);mov=0;if(dedos.size>1){const[a,b]=[...dedos.values()];dist=Math.hypot(a[0]-b[0],a[1]-b[1])}};
+cv.onpointermove=e=>{const a=dedos.get(e.pointerId);if(!a)return;const n=[e.offsetX,e.offsetY];if(dedos.size===1){ox+=n[0]-a[0];oy+=n[1]-a[1];mov+=Math.hypot(n[0]-a[0],n[1]-a[1])}dedos.set(e.pointerId,n);if(dedos.size>1){mov=99;const[p,q]=[...dedos.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);zoom(d/dist,(p[0]+q[0])/2,(p[1]+q[1])/2);dist=d}pede()};
+cv.onpointerup=e=>{dedos.delete(e.pointerId);if(mov<6){const x=ux(e.offsetX),y=uy(e.offsetY),f=Object.entries(G.bairros).find(([,b])=>dentro(b.contorno,x,y));if(f){vai(f[0]);$('dica').textContent=f[1].nome+': '+C.bairros[f[0]].total.toLocaleString('pt-BR')+' comércios'}}};cv.onpointercancel=e=>dedos.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)},{passive:false});
+$('mais').onclick=()=>zoom(1.5);$('menos').onclick=()=>zoom(1/1.5);$('tudo').onclick=cabe;$('todos').onclick=()=>{on=new Set(Object.keys(FAM));fams();pede()};$('nenhum').onclick=()=>{on.clear();fams();pede()};
+$('fam').onclick=e=>{const b=e.target.closest('button');if(!b)return;on.has(b.dataset.f)?on.delete(b.dataset.f):on.add(b.dataset.f);b.setAttribute('aria-pressed',on.has(b.dataset.f));pede()};
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)vai(b.dataset.b,1)};
+Promise.all(['geo.json','comercio.json'].map(u=>fetch(u).then(r=>r.json()))).then(([g,c])=>{G=g;C=c;$('resumo').textContent=`Uma ilha de ${G.area_km2} km², com ${Object.keys(G.bairros).length} bairros e ${C.pontos.length.toLocaleString('pt-BR')} comércios. O mar fecha o mapa; a serra separa a cidade da praia.`;
+$('lista').innerHTML=Object.entries(G.bairros).map(([i,b])=>`<button data-b="${i}">${esc(b.nome)}</button>`).join('');fams();ficha();img.onload=pede;img.src='base.jpg';mede();cabe();const ro=new ResizeObserver(mede);ro.observe(cv);document.fonts?.ready.then(pede);document.fonts?.load('700 20px "Barlow Condensed"').then(pede)}).catch(e=>{$('resumo').textContent='O mapa não carregou. Recarregue a página.'});
+}
+</script></body></html>

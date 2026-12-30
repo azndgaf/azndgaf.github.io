@@ -63,7 +63,7 @@ db=edt(rep); img=np.where(rep[...,None],C('#1f6a83')+(n*2)[...,None],img); img=n
 f=plt.figure(figsize=(W/200,H/200),dpi=200); ax=f.add_axes([0,0,1,1]); ax.set_xlim(EX[:2]); ax.set_ylim(EX[2:]); ax.axis('off'); ax.imshow(np.clip(img,0,255).astype(np.uint8),extent=EX,aspect='auto')
 def ln(p,c,w,z,n=300): t=liso(p,n,False); ax.plot(*t.T,color='#14161b',lw=w+1.1,zorder=z,solid_capstyle='round',alpha=.75); ax.plot(*t.T,color=c,lw=w,zorder=z+.1,solid_capstyle='round'); return t
 def rio(p,w): t=liso(p,300,False); ax.plot(*t.T,color='#9cc9d2',lw=w+.9,zorder=3); ax.plot(*t.T,color='#1f6a83',lw=w,zorder=3.1)
-rio([(10.85,11.75),(9.6,12.05),(8.0,11.95),(6.4,12.2),(4.6,12.05),(3.0,12.0),(1.8,11.6),(.75,11.9)],3.6); rio([(2.55,11.85),(2.45,10.8),(2.6,9.7),(2.45,8.7),(2.85,7.8),(2.65,6.9),(2.85,6.2),(2.5,5.5)],3.0)
+rio([(10.85,11.75),(9.6,12.05),(8.0,11.95),(6.4,12.2),(4.6,12.05),(3.0,12.0),(1.8,11.6),(.75,11.9)],3.6); rio([(2.55,11.85),(2.45,10.8),(2.6,9.7),(2.45,8.7),(2.85,7.8),(2.65,6.9),(2.85,6.25),(2.6,5.75)],3.0)
 ruas={'Marginais':[(10.4,11.55),(9.4,11.85),(8.0,11.75),(6.4,12.0),(4.6,11.86),(3.0,11.78),(2.72,10.8),(2.86,9.7),(2.72,8.75),(3.1,7.8),(2.95,7.0)],'Rebouças e Consolação':[(5.75,11.3),(5.0,10.75),(4.3,10.35),(3.5,9.85),(2.8,9.5),(1.6,8.9)],'Avenida Paulista':[(4.35,10.5),(5.3,10.15),(6.35,9.8)],
  'Rua Augusta':[(5.55,11.1),(5.05,10.4),(4.75,9.75),(4.5,9.0)],'Corredor norte e sul':[(6.0,13.4),(6.1,12.1),(6.3,11.0),(6.45,9.7),(6.05,8.6),(5.3,7.5),(4.7,6.9)],'Avenida Teotônio':[(4.7,6.9),(4.35,6.3),(4.3,5.6),(4.45,4.9)],
  'Radial':[(6.4,11.2),(7.6,10.95),(8.8,10.75),(10.2,10.9)],'Saída para Diadema':[(6.2,8.8),(6.9,8.0),(7.3,7.2),(8.8,7.0)],'Anel leste':[(8.8,10.75),(8.9,9.6),(8.5,8.3),(7.6,7.5)],'Estrada da serra':[(4.45,4.9),(4.95,4.5),(4.2,4.15),(5.05,3.8),(4.3,3.45),(5.1,3.15),(4.75,2.8),(4.9,2.4)],'Avenida da praia':[(3.2,1.95),(4.2,1.85),(5.2,2.25),(6.1,1.8),(7.2,2.0),(8.1,2.85),(9.2,2.6)]}
@@ -73,6 +73,8 @@ G={}
 for i,k in enumerate(ids):
     z=(gf(((lab==i)&urb&grande).astype(float),3)); cs=plt.contour(X[0],Y[:,0],z,[.5]); seg=max((s for s in cs.allsegs[0]),key=lambda s:Polygon(s).area if len(s)>3 else 0); g=Polygon(seg).buffer(0); g=max(getattr(g,'geoms',[g]),key=lambda q:q.area); plt.close()
     c=g.buffer(-math.sqrt(g.area)*.18); c=(max(getattr(c,'geoms',[c]),key=lambda q:q.area) if not c.is_empty else g).representative_point(); G[k]={'nome':S[k][0],'tipo':S[k][1],'contorno':[[round(a,3),round(b,3)] for a,b in list(g.simplify(.02).exterior.coords)[:-1]],'centro':[round(c.x,2),round(c.y,2)],'km2':round(((lab==i)&urb).sum()/PX**2*K*K,2)}
+RO={'grajau':(3.75,5.45),'paulista_augusta':(5.45,9.72),'ibirapuera':(5.95,8.5),'ipiranga':(9.25,8.55),'heliopolis':(8.4,8.3),'baixada':(4.0,2.3)}
+for k,c in RO.items(): G[k]['centro']=list(c)
 trem=liso([(4.62,5.4),(4.05,6.1),(3.6,6.9),(3.25,7.7),(2.95,8.7),(3.05,9.6),(3.0,10.4)],80,False); metro=liso([(3.0,10.4),(3.8,10.55),(4.6,10.42),(5.25,10.18)],50,False)
 json.dump({'extent':EX,'km_por_u':round(K,4),'area_km2':60,'bairros':G,'ruas':RU,'trem':trem.round(3).tolist(),'metro':metro.round(3).tolist()},open(AQ+'/geo.json','w'),ensure_ascii=False)
 print('km/u',round(K,3),{k:g['km2'] for k,g in G.items()},'mata',round(mata.sum()/PX**2*K*K,1))

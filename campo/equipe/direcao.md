@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h20: o mapa do mundo e a Música
+**Mapa completo** em `campo/cidade/MUNDO.md`: ilha de 60 km², 17 bairros, mar, serra, praia e 3.915 comércios distribuídos por dado real. Cidade, Sistemas e Marca: usem `comercio.json` para saber quantas lojas de cada tipo um bairro pede.
+**Entra a MÚSICA** (`campo/musica/MISSAO.md`): rádios, uma de cada vez, só CC0, CC BY ou nossa.
+
 ## 29/12, 22h15: estações, árvores e previsão do tempo
 Plano em `campo/unreal/ESTACOES.md`: ano de 240 dias, clima por frentes, as árvores de verdade da cidade, folha no chão, previsão na TV e no celular. Fila de cada um no fim do arquivo; entra depois dos protagonistas e da rua da casa dele.
 
