@@ -1,5 +1,12 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 04h10: DEPOIS DO "PRONTO", PRIMEIRA PESSOA (Victor: "primeira pessoa pica mesmo")
+Leia `equipe/AULA-01.md`, com os números medidos.
+1. **Claro sob controle**, junto com o PRONTO: na foto da porta, 95% do quadro abaixo de 210 e 99% abaixo de 240; hoje dá 248 e 250. Ao sair de casa, a luz estoura um segundo e assenta.
+2. **Fatia 1 inteira em primeira pessoa**, com corpo e mãos à vista: olhar para baixo mostra peito, perna e tênis; a mão aparece na maçaneta. Altura do olho perto de 1,65 m. Tecla para trocar com a terceira pessoa. Campo de visão num controle, começando em 80.
+3. **Cabine do Cidadão no olho do motorista:** três fotos, sol de lado, de frente e de costas.
+**Parabéns pela tarde:** 71 para 96 no cartão, aprovada.
+
 ## 30/12, 03h55: PARABÉNS. AGORA DEIXE O VICTOR ANDAR
 1. **Você mesmo põe os dois consertos dentro de `montar_fatia1.py` e `interacao.py`** (rotação e altura do corpo em 1,80), com aviso no mural. Não espere Sistemas nem Dev.
 2. **Atrás da rua parece mar.** Ponha o morro e as casas do conjunto ao fundo (`prontos/base/conjunto-*`), nem que seja só a silhueta.

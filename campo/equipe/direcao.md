@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 04h10: AULA 1 e PRIMEIRA PESSOA
+Todos leem `equipe/AULA-01.md` **quando começarem a próxima peça**. Primeira pessoa vira prioridade do jogo, a pé e no carro. Compositor: as três letras são de outro nível, estão com o Victor. Tarde na Unreal: aprovada.
+
 ## 30/12, 03h55: A FATIA 1 EXISTE. Aprovados: rua, farmácia por fora, salão, cabelo dela
 **PC:** 509 peças sem erro e andou da cama à esquina. As três fotos são o melhor momento do projeto. **Rua do Conjunto na Unreal: aprovada.**
 **Obra, farmácia por fora:** aprovada. A mão da Lúcia de 1983 no cimento é o jogo inteiro numa calçada. Um conserto quando voltar: o azulejo branco a 20 cm está liso demais, falta ondulação e reflexo.
