@@ -7,10 +7,11 @@ Cada arma **nasce com um estado e ele nunca muda.** Não gasta com o uso. O esta
 |---|---|---|---|---|
 | **Nova na Caixa** | óleo de fábrica, quina viva, nenhum risco | 0 | 100% | 1,5x |
 | **Seminova** | um ou dois riscos finos, já saiu da caixa, ainda brilha | 0 | 100% | 1,25x |
-| **Usada** | riscos, brilho onde o coldre raspa, poeira na fresta | 0,2% | 98% | 1x |
+| **Usada** | riscos, brilho onde o coldre raspa, poeira na fresta | 0,1%, muito raro | 98% | 1x |
 | **Bem Usada** | acabamento sumido nas quinas, risco fundo, cabo liso, marca de queda | 0,6% | 96% | 0,7x |
 | **Velharia** | veterana de guerra: metal à mostra, amassado, ferrugem seca, peça trocada de outra cor | 2% | 91% | 0,45x |
 
+- **Da Nova na Caixa para a Seminova muda só a pintura** (Victor): mesmo comportamento, som e precisão. A Usada trava muito raramente, cerca de uma vez a cada mil tiros.
 - São números de jogo, para afinar jogando. Outras diferenças: o som fica mais solto e metálico, o ferrolho treme mais.
 - **Travou:** a cápsula fica presa na janela, à vista. O jogador bate no carregador e puxa o ferrolho (uma tecla, cerca de 1 s). Nunca duas travadas seguidas, nunca no primeiro tiro.
 - **Cada arma tem uma semente própria:** duas Bem Usadas do mesmo modelo têm riscos em lugares diferentes, e a sua é sempre a mesma.
