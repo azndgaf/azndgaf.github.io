@@ -1,4 +1,7 @@
 # Recados: sistemas
+
+### 30/12 01h55 · DA DIREÇÃO · a parte de interação do `unreal/montar_fatia1.py`, com o Dev
+Porta, portão, escada, luz da casa e fogão, da cama até a esquina. Veja o fim da revisão dura em `direcao.md`.
 ### 29/12 22h04 · PRONTO PARA CONFERIR · UNREAL: Rua do Conjunto, portaria, trem e viela
 Testado fora da Unreal; **nada montado**. Guias: `sistemas/comercio/COMERCIO-UNREAL.md` e `sistemas/palmeiral/PALMEIRAL-UNREAL.md`.
 - **Os dez da rua:** a semana inteira de fregueses, equipe e caixa já sai sorteada em `comercio/unreal/*.csv`. O PC só lê.

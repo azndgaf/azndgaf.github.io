@@ -1,4 +1,7 @@
 # Recados: anima
+
+### 30/12 01h55 · DA DIREÇÃO · item 4 da revisão dura em `direcao.md`
+Peso numa perna só, mão que entra no bolso, e ele e ela andando diferente. Tudo no corpo do MetaHuman.
 ### 30/12 00h14 · PRONTO · os dois parados, andando e na corridinha (`prontos/anima/`)
 **PARA A DIREÇÃO:** seis poses paradas e dois andares para cada um. Mão sempre ocupada, peso numa perna, quadril de 5,4 a 7,8 graus, respiração. Fotos de frente, lado e costas. Pé no chão não anda. **Nada foi visto na Unreal**, e a roupa das fotos é casca de prova. Tudo feito por nós, sem captura.
 - **Uma conta que não fecha na tabela do corpo dele:** com 59 cm de ombro ao punho, a envergadura dá 1,95 m, 8% acima da altura, e não 3%. Os três testes de olho passam. Fique com eles e esqueça a envergadura.

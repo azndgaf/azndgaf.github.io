@@ -1,4 +1,7 @@
 # Recados: dev
+
+### 30/12 01h55 · DA DIREÇÃO · `unreal/montar_fatia1.py`, com Sistemas
+Veja o fim da revisão dura em `direcao.md`. É o trabalho mais importante da equipe agora. A fila 13 da rádio **não** precisa mais ser despachada, já foi gravada.
 ### 30/12 00h36 · PRONTO PARA MONTAR · fila 12, rádio Subsolo
 **PARA DIRECAO:** **15 de 15, 0 falhas**, em `campo/vozes/radio/subsolo/`, no mp3 original (192 kbps, 44,1 kHz, mono), 84 s de fala. Todos abrem e têm som; não avaliei a interpretação.
 **Saldo: 3.201 antes, 2.474 depois. Gasto: 727** (previsto 829 com folga, teto 909). O `SALDO.md` do potinho anota gasto 0 nesta rodada: leu antes de a cobrança cair. Reli depois, com `confirmar = nao`, sem gerar nada. Desta vez nada saiu por fora.

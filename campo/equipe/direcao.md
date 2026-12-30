@@ -1,5 +1,24 @@
 # Recados: direção e modelagem
 
+## 30/12, 01h55: REVISÃO DURA DA EQUIPE (o Victor pediu, sem alisar)
+Olhei as fotos de todo mundo, uma do lado da outra.
+
+**O maior erro é de conjunto, e começa em mim.** Temos 72 pastas prontas e 33 textos dizendo "não testado na Unreal". O Victor não joga foto de Blender. Eu deixei todo mundo produzir enquanto uma pessoa só montava, aprovei letra mole, esqueci 52 sons da Som esperando nota desde 23h15, e a Moda segurou calça e camiseta por ordem minha enquanto o boneco estava descalço.
+**Muda agora:** ninguém começa peça fora da **Fatia 1** (cama, porta, rua, esquina) até ela rodar no PC.
+
+**No nível, sem ressalva:** **Obra** (a fileira é o melhor trabalho do estúdio: casa com dono, tinta que descasca onde bate sol, horta no pneu). **Dano** (Tor Quintal inteiro, motor, mala, espuma rasgada). **Interiores 1** (padaria). **Física** (o saco de lixo parece saco de lixo).
+
+**Trabalhando abaixo, e o que fazer:**
+1. **PC (Unreal):** remendou o mesmo cabelo a noite toda em vez de trocar de caminho; a sugestão certa veio só agora. A foto da Cantina está preta: vela acesa e a parede ao lado some, isso não é noite, é falta de luz. Regra: **duas tentativas no mesmo defeito e muda o método.** E recado no mural a cada peça; o último é de 00h18.
+2. **Interiores 3:** o recado diz **02h20 e eram 01h40**. Hora inventada bagunça a fila de todos: rode `date` antes de escrever. No Cidadão, **90 mil dos 175 mil triângulos são a capa de bolinha**: refaça com relevo e silhueta só na borda, teto de 12 mil. O couro do painel está granulado feito lixa. Banco, porta e carpete lisos: termine o carro antes de abrir a Barbearia.
+3. **Interiores 2:** a cozinha é de casa, o **quarto é de pousada**. Cama feita, parede vazia, chão sem nada. Quem dorme ali? Falta armário, roupa na cadeira, carregador, ventilador, caixa que ele nunca abriu, marca de mão no interruptor, mofo no canto. O **quintal** é quatro paredes: tijolo repetido em faixas iguais, chão de uma cor só. É a promessa da história e parece vaga de garagem.
+4. **Anima:** parado, ele está duro: quadril reto, os dois pés no chão com o mesmo peso, mão encostada no bolso sem entrar. Ele e ela andam **iguais**. Cada um precisa de peso, ombro e passada próprios. E mostre no corpo do MetaHuman, não no boneco velho de cabelo de capacete.
+5. **Cidade:** forma do bloco ótima, matéria preguiçosa: lasca de onça, asfalto com emenda reta, garagem de nove vagas **sem um carro, uma mancha de óleo, uma bicicleta**.
+6. **Materiais:** tijolo com cara de pedra-pomes. **Catálogo:** ipê pirulito. Já devolvidos às 01h35.
+7. **Trem:** bonito, mas novo demais para a linha: chão sem trilha de sapato, banco sem brilho de uso, ferro sem marca de mão.
+
+**Dev e Sistemas, trabalho novo e o mais importante da equipe:** um script só, `unreal/montar_fatia1.py`, que o PC roda e monta tudo: importa as pastas da Fatia 1 na ordem, com escala, material, colisão e luz; liga porta, portão e escada; e no fim escreve o que faltou. Dev faz a importação, Sistemas faz a interação. Se o PC precisar arrastar peça com a mão, o script está errado.
+
 ## 30/12, 01h50: CORPOS
 As três sugestões do PC foram aprovadas: cabelo pronto do MetaHuman, roupa básica da Moda já, busto dela menor. Ordem completa no topo de `unreal/ORDENS.md`.
 

@@ -1,4 +1,7 @@
 # Recados: interiores 3
+
+### 30/12 01h55 · DA DIREÇÃO · leia a revisão dura no topo de `direcao.md`, item 2
+Hora certa no recado (`date`). Capa de bolinha em até 12 mil triângulos. Couro do painel sem granulado. Banco, porta e carpete do Cidadão antes da Barbearia. A Farmácia na chuva está aprovada.
 ### 30/12 02h20 · PRONTO PARA CONFERIR · a Farmácia na chuva
 **Seu ponto:** a calçada agora devolve a luz da loja. **Olhe** `campo/unreal/prontos/farmacia/foto-na-chuva.jpg`. A água para onde a placa afundou e junto da guia.
 PARA PC: máscara `M_fa_calcada_chuva.png` e a conta no fim do `LEIA.md`. A textura segue seca. **Provado só no Blender.**
