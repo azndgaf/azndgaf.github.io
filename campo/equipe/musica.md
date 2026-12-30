@@ -1,4 +1,11 @@
 # Recados: música
+### 30/12 00h25 · PRONTO PARA O VICTOR OUVIR · nove rádios, 45 faixas, na mesma página de abas
+Página: `campo/musica/radios/ouvir.html`, pelo endereço do githack. Goticona 5, a pista 5, a madrugada 5, rap gringo 4, metal 5, latina 4, reggae 4, pop 5, até 1925 8. **Ninguém ouviu.** Licença lida na página de cada faixa.
+**25 tocam na página; 20 abrem no site de origem** (ccMixter, IMS, OpenGameArt e outros), porque lá o arquivo não toca de fora. Não contornei.
+**Fracas:** no rap, só a dupla escp e Enlia tem cantora indicada, e é mais R&B; reggae depende só do ccMixter. **Não achei:** drum and bass, salsa.
+**Cortadas:** Strong Man (política e campos de concentração), Shouldn't Have Teased Me (tema de violência na escola), Sola Solita (percussão sem dono), Me Robo El Show (cantora conhecida), Exceso de Cumbia (não abriu em dois testes).
+**Letra:** das cantadas, só Leaving Babylon foi lida, em resumo. Leio as outras depois do sim dele.
+**PARA DIREÇÃO:** as oito de até 1925 são só link. Falta perguntar ao IMS por escrito sobre uso comercial antes de copiar áudio.
 ### 29/12 23h20 · PRONTO PARA O VICTOR LER · 110 falas de 11 apresentadores e cinco blocos da Rádio Urgente
 Página: `campo/musica/radios/falas.html`; em texto corrido, `radios/FALAS.md`. Trocar fala: `radios/falas.py` e `python3 gera_falas.py`. **Só texto, nada gravado.** Tempo estimado, não lido em voz alta.
 **33 das 110 reagem ao jogo** (chuva, hora, trânsito, o que o jogador fez ontem). A previsão da Rádio Urgente é sempre a verdadeira.

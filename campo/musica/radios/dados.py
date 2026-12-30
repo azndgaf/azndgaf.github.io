@@ -35,6 +35,9 @@ ANTIGAS=[ # primeira leva, já votada em 29/12
 ('eyesplit','Eyesplit','Shane Ivers',153,'https://www.silvermansound.com/free-music/eyesplit','https://www.silvermansound.com/wp-content/uploads/eyesplit.mp3','Thrash instrumental, dois solos.','baixo','Sem voz. A página não diz nada sobre IA. O autor pede o crédito com o endereço silvermansound.com.')])]
 
 APROVADAS={'rap-cold','rap-suave-girls','metal-eyesplit'}
+# mp3 vazio: a faixa abre na página de origem, sem tocador
+I='https://discografiabrasileira.com.br/fonograma/';DP='Domínio público'
+IMS='O IMS marca como domínio público. Gravação de até 1925, livre também nos Estados Unidos. Os termos do site não falam de uso comercial: perguntar antes de copiar o áudio. '
 NOVAS=[
 ('goticona','Goticona','Baixo na frente, bateria seca e voz longe. Quatro têm voz em inglês; a última é instrumental.',[
 ('through-the-night','Through The Night','The Victory Park',201,'https://archive.org/details/Rh014-TheVictoryPark-FalseSilence',A+'Rh014-TheVictoryPark-FalseSilence/TheVictoryPark-ThroughTheNight.mp3','Banda russa de subúrbio, post-punk de 2010. É a mais perto do clima que você descreveu.','médio',SEMLETRA+'Saiu pelo selo Radio Hand. Falta confirmar com a banda.','CC BY 3.0'),
@@ -42,17 +45,53 @@ NOVAS=[
 ('haunting-bells','Haunting Bells','Cold Colours',178,'https://archive.org/details/laconia002_coldcolours',A+'laconia002_coldcolours/laconia002_coldcolours_03_HauntingBells_256.mp3','Rock gótico da Finlândia, de 2005, música própria da banda.','baixo',SEMLETRA+'Publicada pela conta do próprio selo, Laconia Records.','CC BY 2.5'),
 ('still','Still','Cold Colours',404,'https://archive.org/details/laconia002_coldcolours',A+'laconia002_coldcolours/laconia002_coldcolours_01_Still_256.mp3','Do mesmo disco, longa, para a madrugada.','baixo',SEMLETRA+'Publicada pela conta do próprio selo, Laconia Records.','CC BY 2.5'),
 ('dweller','The Dweller on the Threshold','Nihilore',288,'https://archive.org/details/nihilore-broken-parts',A+'nihilore-broken-parts/Nihilore%20-%20Broken%20Parts%20-%2008%20The%20Dweller%20on%20the%20Threshold.mp3','Synth escuro, do disco Broken Parts.','baixo','O autor diz que não usa IA. Não se pode mudar o nome da faixa.')]),
-('pista','Eletrônica: a pista','House, techno e trance para a festa cheia. Tudo instrumental.',[
+('pista','A pista','Eletrônica de festa cheia: house, techno e afro house. Tudo instrumental.',[
 ('string-theory','String Theory II','Andre Jetson',257,M+'Andre_Jetson/single/Andre_Jetson_-_String_Theory_II/',F+'music/none_given/Andre_Jetson/Andre_Jetson_-_Singles/Andre_Jetson_-_Andre_Jetson_-_String_Theory_II.mp3','Techno de pista, para abrir o programa.','baixo',''),
 ('walkyra','Walkyra','Keith Jars',316,M+'Keith_Jars/Huesca_ep2/4Keith_Jars-Walkyra/',F+'music/no_curator/Keith_Jars/Huesca_ep2/Keith_Jars_-_04_-_Walkyra.mp3','A mais longa da lista, para o meio da noite.','baixo','','CC0 1.0'),
 ('underground','Underground Techno Party','Splashkabona',184,M+'splashkabona/single/underground-techno-party/',T+'9831Pb7y3nqVdEjkYWnBS2MUPbRfXbSIEpRTVh3G.mp3','Techno de porão, curta e direta.','baixo',''),
 ('baryon','Baryon','Grumplefunk',209,M+'grumplefunk/single/baryon/',T+'LL50I2PUTRNZla7cKVs3YNBJOCvjFs5P4LbjkN5G.mp3','House, mais leve que as duas de techno.','baixo',''),
 ('la-nuit','La Nuit','Play House',228,M+'play-house/single/la-nuit/',T+'HMkMlrDL744ugBS7PecyB6hYaxtMbMtqSK6ni5hM.mp3','Deep house com percussão africana.','médio','O autor usa melodias de outros em algumas faixas. Falta perguntar sobre esta.','CC0 1.0')]),
-('madrugada','Eletrônica: a madrugada','Synthwave e eletrônica escura para dirigir de noite. Falta drum and bass: não achei nenhum bom com licença limpa.',[
+('madrugada','A madrugada','Synthwave e eletrônica escura para dirigir de noite. Falta drum and bass: não achei nenhum bom com licença limpa.',[
 ('pulsecode','Pulsecode Wave','Mach-Man Mini',207,'https://archive.org/details/mach-man-mini',A+'mach-man-mini/06-Pulsecode%20Wave.mp3','Synthwave, o retrato da avenida vazia.','baixo','Publicada na coleção do próprio selo.'),
 ('whisper','Whisper','Mach-Man Mini',246,'https://archive.org/details/mach-man-mini',A+'mach-man-mini/04-Whisper.mp3','Do mesmo disco.','baixo','Publicada na coleção do próprio selo.'),
 ('other-side','The Other Side','Nihilore',245,'https://archive.org/details/nihilore-broken-parts',A+'nihilore-broken-parts/Nihilore%20-%20Broken%20Parts%20-%2005%20The%20Other%20Side.mp3','Synth escuro, do mesmo disco que está na Goticona.','baixo','O autor diz que não usa IA. Não se pode mudar o nome da faixa.'),
 ('starblaze','Starblaze','Drake Stafford',260,M+'Drake_Stafford/single/starblaze/',T+'AnK0GgC1XV8a01PuXBI7sCVDFKO73CdDnZCJwDsG.mp3','Anos 80, para a estrada.','baixo',''),
 ('pvc','pvc','voide',207,M+'voide/soft-retaliation/pvc/',T+'QRtcJgadsPEhV4pBr0TwifXk4buHm7sfmvX4zmI9.mp3','Instrumental, a mais atual das cinco.','baixo','')]),
+('rap','Rap gringo','Atrás de voz feminina e melodia, como cold e Suave Girls, que já estão guardadas. As duas primeiras são do mesmo autor de Suave Girls.',[
+('holding-back','Holding Back','Def Manic',214,M+'Def_Manic/Retrospect/10_Holding_Back/',C+'Def_Manic/Retrospect/Def_Manic_-_11_-_Holding_Back.mp3','Do disco Retrospect, cantada.','baixo',SEMLETRA+'A página não diz quem canta: não sei se há mulher no refrão.'),
+('secret-garden','Secret Garden','Def Manic',163,M+'Def_Manic/Retrospect/03_Secret_Garden/',C+'Def_Manic/Retrospect/Def_Manic_-_04_-_Secret_Garden.mp3','Do mesmo disco, mais curta.','baixo',SEMLETRA+'A página não diz quem canta: não sei se há mulher no refrão.'),
+('to-the-moon','Take Me to the Moon','escp e Enlia',213,'https://www.free-stock-music.com/fsm-team-escp-enlia-take-me-to-the-moon.html','','R&B suave com a cantora Enlia e guitarra na abertura. É mais canto do que rap.','médio',SEMLETRA+'A página não fala de IA.'),
+('dreaming','Dreaming','escp e Enlia',228,'https://www.free-stock-music.com/fsm-team-escp-enlia-dreaming.html','','Hip hop calmo, noturno, da mesma dupla.','médio',SEMLETRA+'A página fala em letra, mas não confirma quem canta. Não fala de IA.')]),
+('metal','Metal','Rápido, palhetada seca e solo, na linha de Eyesplit, que já está guardada. Tudo instrumental.',[
+('the-wreck','The Wreck','Zander Noriega',0,'https://opengameart.org/content/the-wreck','','Abre em thrash, solo torto no meio e final hardcore. É a mais perto do pedido.','baixo','Feita para jogos. O site só entrega o arquivo zipado, por isso toca lá.','CC BY 3.0'),
+('fight-them','Fight Them Until We Can\'t','Zander Noriega',0,'https://opengameart.org/content/fight-them-until-we-cant','','Metal moderno, palhetada abafada, frio e violento.','baixo','Feita para jogos. O site só entrega o arquivo zipado, por isso toca lá.','CC BY 3.0'),
+('dark-wrath','Dark Wrath','David J. Barrios',147,M+'david-j-barrios/single/groovy-progressive-instrumental-metal-dark-wrath/',T+'LdvbmxpRFpyD9O1OHFurOB1OqXjw9Y76zmBQHYbi.mp3','Metal progressivo de guitarra grave e quebrada.','baixo',''),
+('ultra-metal','ULTRA METAL','Loyalty Freak Music',157,M+'Loyalty_Freak_Music/HYPER_METAL_/Loyalty_Freak_Music_-_HYPER_METAL__-_04_ULTRA_METAL/',F+'music/Music_for_Video/Loyalty_Freak_Music/HYPER_METAL_/Loyalty_Freak_Music_-_04_-_ULTRA_METAL.mp3','Do disco HYPER METAL, curta e exagerada.','baixo','','CC0 1.0'),
+('hard-sell','Hard Sell Hotel','Shane Ivers',203,'https://www.silvermansound.com/free-music/hard-sell-hotel','','Do mesmo autor de Eyesplit. É rock pesado com solo, menos rápida.','baixo','O autor usa IA só para separar as pistas da versão paga; a música é dele.')]),
+('latina','Latina','Cumbia escura da Argentina e reggaeton. Falta salsa: não achei nenhuma boa com licença limpa.',[
+('resiste','Resiste!','el zombi flash',240,M+'El_Zombie_Flash/Invasin_Gorila_vol2_Resiste/El_Zombie_Flash_-_El_Zombie_Flash_-_Invasin_Gorila_vol2_Resiste_-_01_resiste/',F+'music/Pakapi_Records/el_zombi_flash/Invasin_Gorila_vol2_Resiste/el_zombi_flash_-_01_-_Resiste.mp3','Cumbia eletrônica com bateria de 808.','médio',SEMLETRA+'Falta perguntar se há trecho de outra música.'),
+('receta','La receta del diablo','el zombi flash',275,M+'El_Zombie_Flash/Invasin_Gorila_vol2_Resiste/El_Zombie_Flash_-_El_Zombie_Flash_-_Invasin_Gorila_vol2_Resiste_-_06_la_receta_del_diablo/',F+'music/Pakapi_Records/el_zombi_flash/Invasin_Gorila_vol2_Resiste/el_zombi_flash_-_06_-_La_receta_del_diablo.mp3','Do mesmo disco, para a madrugada.','médio',SEMLETRA+'Falta perguntar se há trecho de outra música.'),
+('escapada','Escapada','Beat Mekanik',181,M+'beat-mekanik/single/escapada/',T+'e9XxUl5gCqTzMRIREXHtMtc0aiIovSbftnvKUUUu.mp3','Reggaeton moderno de praia, instrumental.','baixo',''),
+('wayo-wayo','Wayo Wayo, Summer Edition','wellman com Jhonblack',238,'https://ccmixter.org/files/wellman/22358','','Reggaeton cantado em espanhol.','médio',SEMLETRA+'Usa voz publicada por Andres Franco e synth de cdk, os dois também CC BY: entram no crédito.','CC BY 3.0')]),
+('reggae','Reggae','A mais difícil de achar. As quatro são do ccMixter, onde cada voz usada também tem licença própria. Todas tocam no site.',[
+('leaving-babylon','Leaving Babylon','Zep Hurme com i_rebel',213,'https://ccmixter.org/files/zep_hurme/60052','','Reggae clássico, limpo, com voz masculina. A mais certa das quatro.','baixo','Li um resumo da letra: largar a vida de consumo, sem ofensa. Crédito também para i_rebel, dono da voz.','CC BY 3.0'),
+('unbury','Unbury Your Heart','Siobhan Dakay com Madam Snowflake',272,'https://ccmixter.org/files/SiobhanD/57378','','Voz feminina, baixo de reggae e instrumentos orientais.','baixo',SEMLETRA+'Crédito também para Madam Snowflake.','CC BY 3.0'),
+('start-to-grow','Start To Grow','cdk com Jeris',248,'https://ccmixter.org/files/cdk/43815','','Dub eletrônico, instrumental.','baixo','Crédito também para Jeris.','CC BY 3.0'),
+('blind-love','Blind Love Dub','Jeris com Kara Square',281,'https://ccmixter.org/files/VJ_Memes/55416','','Dub com ukulele e violino, a mais estranha.','baixo',SEMLETRA+'Crédito também para Kara Square.','CC BY 3.0')]),
+('pop','Pop','Pop eletrônico em inglês. Três são do mesmo autor, o máximo por rádio.',[
+('dance-away','Dance Away','Amarent',226,M+'amarent/free-soft-pop/dance-away-1/',T+'4Rfe4nQn42TQjC4BeOdUJrVn8fhFOSzhYxym4Gqt.mp3','Pop de sintetizador, cantada.','baixo',SEMLETRA),
+('caught','Caught in the Middle','Amarent',147,M+'amarent/free-soft-pop/caught-in-the-middle/',T+'d8gRCTCIgh0Am1OdUo72i3DkPnWSTpCbRbx9ttxR.mp3','Pop com R&B, curta.','baixo',SEMLETRA),
+('never-let-go','Never Let Go','Amarent',157,M+'amarent/free-soft-pop/never-let-go/',T+'okUK2kndgeduNQExAcuXGcF8Egs3nmh0Zr4aoDQL.mp3','Pop com batida de hip hop.','baixo',SEMLETRA),
+('love-trip','Love Trip','Sascha Ende',111,'https://ende.app/en/song/2969-love-trip','','Voz feminina sussurrada, de 2017.','baixo',SEMLETRA+'O autor diz que fez sozinho e sem IA.'),
+('where-you-are','Where You Are Now','Benjamin Orth com Wolf Fly',194,'https://ccmixter.org/files/Benjamin_Orth/33036','','Voz feminina com guitarra e sintetizador, quase pop rock.','baixo',SEMLETRA+'Crédito também para Ascension, que publicou a voz.','CC BY 3.0')]),
+('brasil','Até 1925','Oito gravações brasileiras de 1902 a 1916, no acervo do IMS. Tocam só lá: nenhum áudio foi copiado. O chiado é de época.',[
+('bolimbalacho','Bolimbalacho','Bahiano, 1902',0,I+'10/bolimbalacho','','Das primeiras gravações feitas no Brasil, cantada.','médio',IMS+'O autor não é conhecido. '+SEMLETRA,DP),
+('brejeiro','Brejeiro','Banda do Corpo de Bombeiros, 1906',0,I+'5292/brejeiro','','Tango de Ernesto Nazareth, com banda.','baixo',IMS,DP),
+('escovado','Escovado','Artur Camilo ao piano, 1906',0,I+'7981/escovado','','Nazareth ao piano, para o boteco.','baixo',IMS,DP),
+('corta-jaca-voz','Corta-jaca','Pepa Delgado e Mário Pinheiro, 1906',0,I+'2164/corta-jaca','','Chiquinha Gonzaga em dueto, com malícia.','baixo',IMS+SEMLETRA,DP),
+('atraente','Atraente','Grupo Chiquinha Gonzaga, 1910',0,I+'22217/atraente','','A própria compositora dá nome ao grupo.','baixo',IMS,DP),
+('corta-jaca-grupo','Corta-jaca, instrumental','Grupo Chiquinha Gonzaga, 1910',0,I+'22234/corta-jaca-o-gaucho','','A mesma música sem voz: escolha uma das duas.','baixo',IMS,DP),
+('flor-amorosa','Flor Amorosa','Grupo do Nicanor, 1910',0,I+'22085/flor-amorosa','','Choro de Joaquim Callado, com flauta, cavaquinho e violões.','baixo',IMS,DP),
+('apanhei-te','Apanhei-te, Cavaquinho','Grupo O Passos no Choro, 1916',0,I+'2921/apanhei-te-cavaquinho','','Nazareth em choro rápido, a mais animada.','baixo',IMS,DP)]),
 ]
 RADIOS=NOVAS
