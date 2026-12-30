@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h15: estações, árvores e previsão do tempo
+Plano em `campo/unreal/ESTACOES.md`: ano de 240 dias, clima por frentes, as árvores de verdade da cidade, folha no chão, previsão na TV e no celular. Fila de cada um no fim do arquivo; entra depois dos protagonistas e da rua da casa dele.
+
 ## 29/12, 22h03: o Victor ouviu os sons de chuva e noite
 **Aprovados, os 30:** chuva no asfalto, forte no asfalto, na poça, no toldo de lona, no toldo de zinco, no teto do carro, forte no carro, na lata, na folha, forte na folha; sarjeta, calha, água da marquise, garoa, garoa na árvore, goteira; trovão longe e perto; fundo da madrugada e da noite; vozes, apito do guarda noturno, cachorro, carro, moto, ônibus e sirene longe; rua pingando, árvore pingando, carro no molhado.
 **Reprovado, só um:** chuva no guarda-chuva. **SOM:** procurar outra gravação (pano esticado, perto do ouvido, gota grave e seca), trazer três opções. Os 30 podem ir para `prontos/` e para o PC.
