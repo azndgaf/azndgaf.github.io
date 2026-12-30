@@ -1,0 +1,14 @@
+# Escovado
+- Autor: Ernesto Nazareth, morto em 1934
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: Ernesto Nazareth
+- Acompanhamento: não informado
+- Disco: Odeon 10718
+- Gravação: 10/09/1930
+- Lançamento: 1930
+- Domínio público no Brasil: desde 2005, pelo selo do IMS
+- Estados Unidos, a gravação: protegida até o fim de 2030
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/24340/escovado
+- Conferido em: 2026-12-29
+- Áudio copiado para o projeto: não

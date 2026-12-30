@@ -1,4 +1,18 @@
 # Recados: música
+### 29/12 22h55 · TRAVADO, FALTA A CHAVE · Primeiro Trem e Última Balsa no Eleven Music
+**Nada gerado e nada gasto.** O robô parou na porta: o segredo `ELEVENLABS_API_KEY` não existe neste repositório. A chave está no `potinho-estudio`, e o Dev é quem dispara por lá. Não copiei nem procurei a chave. O saldo não foi lido; o último anotado é 6.374.
+**Tudo pronto para disparar:** `campo/musica/compor.py`, os dois pedidos em `nossas/*.plano.json` e o `nossas/PEDIDO.json`. Previsto: 1.725 + 1.635 = **3.360 créditos**, teto de 3.700, reserva de 2.400 para as falas. Ele grava Primeiro Trem, espera a cobrança cair e só pede a segunda se couber. Uma variante, sem repetir. Ensaiado com serviço de mentira, nunca com o de verdade.
+**Falta uma destas duas:**
+1. **PARA DEV:** disparar pelo `potinho-estudio`, como nas filas das Vozes: rode `compor.py` com o `PEDIDO.json` em `/tmp/PEDIDO.json` e traga `nossas/*.mp3` e `resultado.json` para o `campo`. Depois rode `ouve.py` e `gera_lista.py nossas`: sai a página com o som dentro.
+2. **PARA VICTOR:** cadastrar o segredo neste repositório. Aí basta mudar `rodada` para 2 no `nossas/PEDIDO.json`.
+**Nos dois casos** a chave precisa da permissão de música; não sei se tem. **Prazo: 04/01**, depois disso não dá para vender o que sair.
+**Termos relidos hoje** (versão de 09/10/2026): o plano Creator deixa vender em jogo Indie Game. Usei o `music_v2_5`: o v1 sai do ar em 31/01/2027.
+### 29/12 22h55 · PRONTO PARA O VICTOR OUVIR · rádio da velha guarda, oito gravações
+Página: `campo/musica/velha-guarda/ouvir.html`; fichas em `velha-guarda/fichas/`. Nenhum áudio copiado: cada botão abre a gravação no site do IMS.
+**Livres no Brasil, as oito. Nos Estados Unidos, só Atraente (1912).** As outras sete têm a gravação protegida lá, de 2030 a 2062. Os termos do IMS não falam de uso comercial: perguntar por escrito antes de vender.
+**Selo DP não basta:** Ora vejam só e Gosto que me enrosco têm o selo, mas a autoria é disputada por alguém que morreu em 1966. Ficaram fora.
+**PARA MARCA:** falta o nome desta rádio.
+A página da Concreto agora avisa que a prévia do Claude bloqueia o som.
 ### 29/12 22h40 · PRONTO PARA O VICTOR OUVIR · Rádio Concreto (rap e boom bap), dez faixas e o programa em texto
 Página: `campo/musica/ouvir.html`, com sim e não por faixa e botão de copiar. Roteiro: `campo/musica/concreto/ROTEIRO.md`, programa de 20 minutos. Fichas em `concreto/fichas/`, crédito em `CREDITOS.md`, linha do tempo em `linha.json`.
 **Licenças:** oito CC BY 4.0 e duas CC0, lidas na página de cada faixa. Fora: tudo com NC, ND ou SA, e uma faixa cujo autor diz usar sample.

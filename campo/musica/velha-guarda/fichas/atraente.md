@@ -1,0 +1,14 @@
+# Atraente
+- Autor: Chiquinha Gonzaga, morto em 1935
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: Grupo Chiquinha Gonzaga, com a própria na ficha
+- Acompanhamento: não informado
+- Disco: Columbia R B-721
+- Gravação: não informada
+- Lançamento: 1912
+- Domínio público no Brasil: desde 2006, pelo selo do IMS
+- Estados Unidos, a gravação: livre desde 2022
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/185110/atraente
+- Conferido em: 2026-12-29
+- Áudio copiado para o projeto: não

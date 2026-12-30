@@ -32,4 +32,5 @@ jobs:
         run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q faster-whisper
           python3 campo/musica/ouve.py
+          python3 campo/musica/gera_lista.py nossas
           bash campo/musica/salva.sh "musica: conferência da letra"

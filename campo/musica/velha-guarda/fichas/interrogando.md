@@ -1,0 +1,14 @@
+# Interrogando
+- Autor: João Pernambuco, morto em 1947
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: João Pernambuco
+- Acompanhamento: Zezinho, violão
+- Disco: Columbia 5177-B
+- Gravação: 27/01/1930
+- Lançamento: 1930
+- Domínio público no Brasil: desde 2018, pelo selo do IMS
+- Estados Unidos, a gravação: protegida até o fim de 2030
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/53287/interrogando
+- Conferido em: 2026-12-29
+- Áudio copiado para o projeto: não

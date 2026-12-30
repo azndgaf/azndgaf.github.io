@@ -1,0 +1,15 @@
+# Fita amarela
+- Autor: Noel Rosa, morto em 1937
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: Francisco Alves e Mário Reis
+- Acompanhamento: Orquestra Odeon
+- Disco: Odeon 10961
+- Gravação: 29/12/1932
+- Lançamento: 1933
+- Domínio público no Brasil: desde 2008, pelo selo do IMS
+- Estados Unidos, a gravação: protegida até o fim de 2033
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/177452/fita-amarela
+- Conferido em: 2026-12-29
+- Atenção: Letra de época: conferir palavra por palavra se há termo que hoje ofende.
+- Áudio copiado para o projeto: não

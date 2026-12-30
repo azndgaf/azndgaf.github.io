@@ -1,0 +1,15 @@
+# Com que roupa
+- Autor: Noel Rosa, morto em 1937
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: Noel Rosa
+- Acompanhamento: Bando Regional
+- Disco: Parlophon 13245
+- Gravação: 30/09/1930
+- Lançamento: 1930
+- Domínio público no Brasil: desde 2008, pelo selo do IMS
+- Estados Unidos, a gravação: protegida até o fim de 2030
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/49971/com-que-roupa
+- Conferido em: 2026-12-29
+- Atenção: Um verso fala em tratar alguém "com a força bruta". Ler a letra inteira antes do sim final.
+- Áudio copiado para o projeto: não

@@ -1,0 +1,15 @@
+# Palpite infeliz
+- Autor: Noel Rosa, morto em 1937
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: Aracy de Almeida
+- Acompanhamento: Conjunto Regional RCA Victor
+- Disco: Victor 34007
+- Gravação: 17/12/1935
+- Lançamento: 1936
+- Domínio público no Brasil: desde 2008, pelo selo do IMS
+- Estados Unidos, a gravação: protegida até o fim de 2036
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/43873/palpite-infeliz
+- Conferido em: 2026-12-29
+- Atenção: É resposta a outro sambista da época. Ler a letra inteira.
+- Áudio copiado para o projeto: não

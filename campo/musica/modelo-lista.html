@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>/*TITULO*/: ouvir e aprovar</title>
+<style>/*CSS*/
+html{scroll-padding-top:120px}.g{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));background:var(--placa)}.s{align-content:start;box-shadow:0 0 0 1px var(--linha);padding:14px}.s input[type=text],.larg{grid-column:1/4}a.toca{color:inherit}audio{width:100%;height:40px}
+details{grid-column:1/4;font-size:13px;color:var(--fraco)}summary{cursor:pointer;padding:4px 0}dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:4px 0 8px}dd{margin:0;color:var(--texto);overflow-wrap:anywhere}.at{color:var(--faixa)}pre{white-space:pre-wrap;font:inherit;color:var(--texto);margin:4px 0}main a:not(.toca){color:var(--faixa)}
+main ul{margin:0;padding-left:20px;max-width:72ch;line-height:1.55}main li{margin:0 0 8px}
+</style></head><body>
+<header><div class="topo"><h1>/*TITULO*/</h1><div class="linha"><span id="conta" class="d" role="status"></span><button class="bt" id="copia">Copiar respostas</button></div></div></header>
+<main id="m"></main><div id="aviso" role="status"></div>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script>
+const D=JSON.parse(document.getElementById('dados').textContent),$=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+let R={};try{R=JSON.parse(localStorage.getItem(D.chave)||'{}')||{}}catch(_){}
+const conta=()=>{const q=k=>D.faixas.filter(f=>(R[f.id]?.v||'')===k).length;$('#conta').textContent=`${q('sim')} sim, ${q('nao')} não, ${q('')} sem resposta`},guarda=()=>{try{localStorage.setItem(D.chave,JSON.stringify(R))}catch(_){}conta()};
+const avisa=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(avisa.r);avisa.r=setTimeout(()=>a.classList.remove('on'),3200)};
+const sec=(t,d)=>{const s=el('section');s.append(el('h2','',t));if(d)s.append(el('p','',d));$('#m').append(s);return s};
+const g=el('div','g');sec('Faixas',D.intro).append(g);
+for(const f of D.faixas){const cx=el('div','s'),d=el('div'),v=el('div','v'),n=el('input');d.append(el('div','n',f.titulo),el('div','d',f.linha));
+ if(f.pagina){const a=el('a','toca');a.href=f.pagina;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Ouvir '+f.titulo+' no site do IMS, em outra aba');a.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg>';cx.append(a)}else d.style.gridColumn='1/3';
+ for(const [k,s,l] of [['sim','✓','Sim'],['nao','✕','Não']]){const b=el('button',k,s);b.setAttribute('aria-label',l+': '+f.titulo);b.title=l;b.setAttribute('aria-pressed',R[f.id]?.v===k);b.onclick=()=>{const r=R[f.id]||={};r.v=r.v===k?'':k;v.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.classList.contains(r.v||'-')));guarda()};v.append(b)}
+ cx.append(d,v);if(f.som){const w=el('div','larg'),a=el('audio');a.controls=true;a.src=f.som;a.onplay=()=>document.querySelectorAll('audio').forEach(x=>x!==a&&x.pause());w.append(a);cx.append(w)}
+ if(f.diz)cx.append(el('div','d larg',f.diz));if(f.atencao)cx.append(el('div','d larg at',f.atencao));
+ if(f.letra){const e=el('details');e.append(el('summary','','Letra'),el('pre','',f.letra));cx.append(e)}
+ const e=el('details'),dl=el('dl');for(const [a,b] of f.ficha)dl.append(el('dt','',a),el('dd','',b));e.append(el('summary','','Ficha'),dl);cx.append(e);
+ n.type='text';n.placeholder='Comentário (opcional)';n.setAttribute('aria-label','Comentário sobre '+f.titulo);n.value=R[f.id]?.n||'';n.oninput=()=>{(R[f.id]||={}).n=n.value;guarda()};cx.append(n);g.append(cx)}
+const lista=(t,l)=>{if(!l.length)return;const u=el('ul');for(const x of l){const i=el('li');Array.isArray(x)?i.append(el('strong','',x[0]+': '),x[1]):i.append(x);u.append(i)}sec(t).append(u)};
+lista('O que pode e o que não pode',D.termos);lista('Ficaram de fora',D.fora);
+$('#copia').onclick=async()=>{const q=k=>D.faixas.filter(f=>(R[f.id]?.v||'')===k).map(f=>`- ${f.titulo}${R[f.id]?.n?.trim()?': '+R[f.id].n.trim():''}`).join('\n')||'nenhum',t=`Respostas: ${D.titulo}\nSim:\n${q('sim')}\nNão:\n${q('nao')}\nSem resposta:\n${q('')}`;try{await navigator.clipboard.writeText(t);avisa('Copiado. Cole na conversa com o Claude da música.')}catch(_){prompt('Copie o texto:',t)}};
+conta();
+</script></body></html>

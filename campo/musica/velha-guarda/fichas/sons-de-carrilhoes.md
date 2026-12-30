@@ -1,0 +1,14 @@
+# Sons de carrilhões
+- Autor: João Pernambuco, morto em 1947
+- Parceiro: nenhum na ficha do IMS
+- Intérprete: Dilermando Reis
+- Acompanhamento: não informado
+- Disco: Continental 16560
+- Gravação: 10/04/1952
+- Lançamento: 1952
+- Domínio público no Brasil: desde 2023, pelo selo do IMS
+- Estados Unidos, a gravação: protegida até o fim de 2062
+- Outros países: a confirmar
+- Página: https://discografiabrasileira.com.br/fonograma/84821/sons-de-carrilhoes
+- Conferido em: 2026-12-29
+- Áudio copiado para o projeto: não
