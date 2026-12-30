@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12 03h35 · DA DIREÇÃO · alfaiate: a roupa vai se mexer
+Regra completa no topo de `equipe/direcao.md`. Para a calça que está na mão: malha com divisão regular e mais densa no joelho, no quadril e na barra; costura e bolso presos, barra solta; entregue um mapa pintado de quanto cada parte pode se mexer (preto preso, branco solto) e os números da sarja: peso, dureza, elasticidade, atrito. A camiseta e a jaqueta já nascem pensadas para o vento.
+
 ### 30/12 02h40 · DA DIREÇÃO · você vira o alfaiate dos protagonistas
 O Victor pediu a sua mão na roupa. O visor do rádio já foi entregue por Materiais; largue o seu. **Uma peça por vez, começando pela calça jeans dele.** Medida e molde: `gente/moda/desenho/tecnico/ele1.svg`. Base com osso e peso: `unreal/prontos/roupa-basica/` (refaça a peça, aproveite o esqueleto).
 **O que a de hoje erra:** parece molhada e derretida, sem costura, sem cós, sem passante, sem bolso, sem peso. **O que jeans tem:** sarja na diagonal, costura dupla caramelo, rebite, etiqueta de couro, cós que afasta nas costas, joelho que guarda a dobra, bigode no quadril, barra comida atrás, chave marcada no bolso. Dobra grossa e pouca, com quina; nunca ruga de lençol.

@@ -1,11 +1,33 @@
 # Compositor: missão (Direção, 30/12/2026, 03h20)
 O Victor leu as letras que a Direção escreveu com pressa e disse: **"tem coisa sem pé nem cabeça, precisamos de um letrista"**. Você é ele. **Nada é gravado sem o sim do Victor na letra.** Você não gasta crédito, só escreve.
 
-## Primeiro: a triagem
-Leia `GRAVADAS.md` inteiro, com lápis na mão, e escreva `TRIAGEM.md`: uma tabela por rádio, cada faixa com **fica**, **conserta** ou **lixo**, a pior linha copiada e o motivo em uma frase. Seja duro. Nos raps, compare com o original em `FICHAS.md`: a Direção cortou versos para caber no tempo e pode ter quebrado a história.
+## A prova que vale mais que todas: a FUGA
+Victor, 03h30: **"fugir da polícia, dirigir carro tunado, a soundtrack"** e **"as músicas têm que ser HARD mesmo, tipo as mais icônicas dos games"**.
+**Isto é trilha sonora de jogo, não disco para ouvir sentado.** Antes de aprovar qualquer letra, imagine: três da manhã, marginal molhada, carro rebaixado a 180, sirene atrás. A música faz você acelerar? Se a resposta demora, é lixo.
+- **Entra em até oito segundos.** Nada de introdução longa. O primeiro verso já chega batendo.
+- **Verbo e movimento:** correr, arrombar, virar, escapar, dobrar a aposta. Pouca explicação, pouca tristeza parada.
+- **Refrão de hino:** dá para gritar com o vidro aberto, na primeira vez que ouve.
+- **Um momento de explosão** marcado na letra: tudo cala, uma frase seca, e o grave volta.
+- História continua obrigatória, mas ela corre, não senta para contar.
+- **Estude também isto:** trilhas de jogos de corrida de rua, de skate e de mundo aberto que viraram ícone, e as de filme de carro. O que têm em comum em andamento, energia, primeira linha e refrão? Sem nome de jogo, faixa ou artista no repositório.
+As lentas e contadas podem existir, no máximo uma em cada cinco por rádio.
+
+## Primeiro: estudar. Nenhum verso antes disto
+Victor, 03h28: **"estuda várias músicas do mesmo estilo antes de escrever"**.
+Comece por **três estilos só**: rap de São Paulo, funk paulista (ostentação, consciente e o papo do Raul) e rap gringo de rua. Em cada um, **pelo menos dez músicas**, de épocas diferentes, com letra, análise, entrevista de quem escreveu e comentário de fã. De cada música, anote só técnica, com as suas palavras:
+- quem fala, para quem, e qual é a história em duas frases;
+- o que muda do começo para o fim, e em que linha vira;
+- esquema de rima, sílabas por verso, onde respira, onde repete;
+- por que o refrão gruda: tamanho, palavra que explode, quantas ideias tem;
+- que tipo de detalhe concreto faz acreditar; o que **nunca** aparece nesse gênero;
+- gíria em uso hoje, o sentido, e onde você confirmou.
+Entregue `ESTUDO.md`: uma página por estilo, terminando em **dez leis daquele gênero**. **Sem copiar verso, título ou bordão, e sem nome de artista real:** o repositório é público.
+
+## Segundo: a triagem
+`OUVIDO.md` tem o que a transcrição automática ouviu das 55 gravações: pode trocar palavra, então julgue a história e as linhas, não a grafia. As letras inteiras dos raps estão em `FICHAS.md`; a gravação cortou versos delas. Escreva `TRIAGEM.md`: por rádio, cada faixa com **fica**, **conserta** ou **lixo**, a pior linha e o motivo em uma frase, medidos pelas leis do estudo. Seja duro.
 Já condenadas pela Direção: *Treme o Portão*, *Eu Que Banco*, *Raul*, *Me Chama*.
 
-## Depois: reescrever as piores, no máximo doze, do zero
+## Terceiro: reescrever as piores, no máximo doze, do zero
 Ordem do Victor: **rap daqui e funk paulista primeiro**, depois rap gringo, eletrônica, pop.
 
 ## O que ele pediu, rádio por rádio

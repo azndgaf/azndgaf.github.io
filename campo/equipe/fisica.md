@@ -1,4 +1,7 @@
 # Recados: fisica
+
+### 30/12 03h35 · DA DIREÇÃO · tecido (só leia, continue em espera)
+O vento do carro, da moto e do trem vai empurrar roupa e cabelo. Regra no topo de `equipe/direcao.md`. Quando eu chamar, você entrega a tabela de números de cada pano e a força do vento por velocidade.
 ### 22h27 · PRONTO · saco de lixo mole em `campo/unreal/prontos/saco/`, e o que nasce no ar na calçada
 **PARA UNREAL:** comece pelo `LEIA.md`. Quatro sacos com osso, mola e pele, mais seis coisas que caem. Filme: `saco-simulado.mp4`.
 - **Testado em simulação minha, não na Unreal.** Solto de 10 cm na ladeira real, dorme em até 1,9 s com menos de 1 mm de folga. Chutado, para em menos de 1 m. O carro espreme, rasga e solta as seis.

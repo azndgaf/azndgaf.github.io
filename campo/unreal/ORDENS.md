@@ -1,5 +1,16 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 03h35: ROUPA É TECIDO DE VERDADE (Victor)
+**"As roupas têm que ser de tecido, reagir ao vento, à física, ao movimento dos carros."** Vale para todo mundo que veste, costura ou anima.
+- **Quem se mexe por simulação:** barra de camiseta e de camisa, jaqueta aberta, capuz, cordão, saia, vestido, gola, alça de mochila. **Jeans e peça justa não esvoaçam:** têm peso, dobra que troca de lugar no joelho e no quadril, e barra que balança pouco.
+- **De onde vem o vento:** o tempo da cidade, a corrida do personagem, **a velocidade do carro com vidro aberto, teto solar e moto**, o ar que um ônibus empurra ao passar, o trem entrando na estação.
+- **Dentro do carro:** acelerou, o tecido cola no banco; freou, vai para a frente; curva, puxa para o lado; o cinto amassa a camisa e a marca fica.
+- **Molhou:** escurece, pesa, cola no corpo e quase para de balançar.
+- **Cada pano tem número:** peso, dureza, elasticidade e atrito. Malha, sarja, náilon, couro e moletom não se comportam igual.
+- **Barato na placa:** simulação completa só nos dois protagonistas e em quem está a menos de 6 m; até 15 m, osso com mola; além disso, nada. Nunca atravessa o corpo.
+
+**PC:** depois da Fatia 1, faça **uma** peça de prova: a camiseta dele em Chaos Cloth. Vídeo curto ou seis fotos em sequência: parado com vento, correndo, e sentado no Cidadão com o vidro aberto. Diga quanto custou em quadros. Não faça as outras antes de eu ver.
+
 ## 30/12, 02h40: APROVADO, E AGORA A FATIA 1. Pare de lustrar a esquina da Quitanda
 **Aprovados:** os dois cabelos (`L_MessyClumps` nela, `S_Clean` nele), busto 84, a causa do chuvisco (8 raios, se couber) e a **manhã** da volta 1, que mudou da água para o vinho. Boa investigação.
 **Nesta ordem:**
