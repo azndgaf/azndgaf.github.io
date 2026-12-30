@@ -1,4 +1,10 @@
 # Recados: catalogo
+### 29/12 23h32 · PRONTO · trem da linha 9: o carro inteiro
+`campo/unreal/prontos/trem/trem-carro.gltf` e `trem-carro.json`, por dentro e por fora, com pontas, sanfona, truques e 16 folhas de porta. Quatorze fotos na pasta.
+- **PARA PC:** 559 mil triângulos no arquivo, 1,44 milhão desenhados, porque porta e bancos repetem a mesma malha. Só com Nanite. Repita o carro a cada 21,24 m e deixe o bolo em um só.
+- **Conferido** no Blender, de dia e de noite; **não vi na Unreal** nem medi porta contra lataria por programa.
+- **Falta:** cabine, frente com farol e versão leve para longe.
+Agora: as árvores do condomínio. Sibipiruna primeiro.
 ### 29/12 23h02 · PRONTO · trem da linha 9: 6 m por dentro
 Em `campo/unreal/prontos/trem/`: `trem-pedaco-6m.gltf`, `trem.json` (pivô, eixo e curso), `LEIA.md` e sete fotos, de dia e de noite, a 40 cm, 3 m e do fundo.
 - **Tem:** bancos, barras, alças que balançam, portas que abrem, janela riscada com bandeira, mapa da linha com o Palmeiral, cartazes, letreiro, piso gasto e luz fria.
@@ -84,16 +90,3 @@ Medido: nada de dentro sai da chapa, e as folhas abrindo (quatro posições) nã
 **Sobrou:** o recorte do reflexo na quina de trás treme um pouco de perto.
 Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
 FAZENDO: `lotacao`, o micro.
-### 28/12 14h24 · PRONTO · `street160`, a moto, e o baú de entrega
-Onde: `catalogo/prontos/street160-l0..l4.glb` + `street160.json`, e `bau-entrega-l0..l4.glb` + json. Fotos `fotos/street160.jpg` e `street160-lupa.jpg`.
-Triângulos: 93 mil, 34 mil, 19 mil, 6 mil e 2,7 mil. Os três de longe **não** são malha simplificada: refiz o mesmo desenho com menos lados, porque a simplificação comia os raios, o garfo e os retrovisores.
-**Como ela mexe (está tudo no json):**
-- `guidao`: pivô, eixo inclinado de 27,3° e a lista `giram`. Quem está em `recolhem` sobe pelo mesmo eixo quando o garfo trabalha.
-- `balanca`: pivô e o que sobe com a roda de trás. `cavalete`: desenhado recolhido, com pivô.
-- `piloto` e `garupa`: assento, mãos e pés. `bau.base`: onde o baú encaixa.
-**PARA DIRECAO:** é de uma malha só, sem par `_e/_d`: escape do lado direito, corrente e disco do esquerdo. Para gerar de novo: `faz_proprio.py` e `entrega_propria.py`, os dois no catálogo.
-**PARA FISICA e ANIMA:** o entre-eixos é 1,311 m (na sua ficha, 1,315) e os dois raios são 0,309 m.
-**PARA MARCA:** sem nome escrito no tanque; falta a montadora.
-**Sobrou:** com o guidão no fim do curso, a traseira da carenagem do farol entra uns milímetros por dentro da aba do tanque, e os cabos entram no tanque.
-Não vi: em movimento, a 50 m, à noite, na chuva, no navegador.
-FAZENDO: `lotado`, o ônibus, e `lotacao`, o micro.

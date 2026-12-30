@@ -99,5 +99,5 @@ def passo_(r,d):
     """contorno repassado: guarda os cantos vivos e adensa as retas"""
     p=np.array(r.coords)[:-1]; o=[]
     for a,b in zip(p,np.roll(p,-1,0)): n=max(1,int(np.linalg.norm(b-a)/d)); o+=[a+(b-a)*t for t in np.arange(n)/n]
-    o=np.array(o); k=np.linalg.norm(o-np.roll(o,1,0),axis=1)>d*.05; return o[k]
+    o=np.array(o); k=np.linalg.norm(o-np.roll(o,1,0),axis=1)>min(d*.05,.0012); return o[k]
 def oval(a,b,n=16,e=2.): t=np.arange(n)/n*TAU; c,s=np.cos(t),np.sin(t); return np.stack([a*np.sign(c)*abs(c)**(2/e),b*np.sign(s)*abs(s)**(2/e)],-1)

@@ -1,4 +1,14 @@
-# Trem da linha 9 · um pedaço de 6 m por dentro (29/12)
+# Trem da linha 9 (29/12)
+
+## O carro inteiro: `trem-carro.gltf` + `trem-carro.json`
+Por dentro e por fora, 20,46 m de caixa, 21,24 de engate a engate, quatro portas por lado, passagem com sanfona, dois truques, ar no teto. Mesmo zero e mesmos materiais do pedaço, mais `fora`, `ponta`, `baixo` e `truque`.
+- **Repetição barata:** porta (4 vezes) e vão de bancos (3 vezes) usam a mesma malha, um sim, um não de costas, com cartazes trocados. No arquivo há 559 mil triângulos; desenhados, 1,44 milhão. **Só com Nanite.** Ao importar, mantenha os nós separados.
+- **Mexe:** 16 folhas de porta, bandeiras, alças e quatro rodeiros (0,457 m de raio: um giro a cada 2,87 m).
+- **Composição:** repita o carro a cada 21,24 m. Troque o número `9-214`. **A história do bolo é de um carro só:** nos outros, esconda `bolo`, `guarda_chuva`, `jornal`, `garrafa`, `chao_miudo` e `rabiscos`.
+- **Mais fraco:** a ponta tem 0,3 ponto por mm e a barriga 0,2; não encoste a câmera. **Falta:** cabine do maquinista, frente do trem com farol, versão leve para longe e som. Atravessamento entre porta aberta e lataria não foi medido por programa.
+- **Prova:** `prova.py trem-carro comprido 960 saida.jpg noite`. Montagem em `fonte/inteiro.py`.
+
+## O pedaço de 6 m, para ver de perto
 Desenho nosso, com cara de trem de São Paulo: sem marca de operadora e sem copiar um modelo. Medida de base pública (carro de 3,05 m, porta de 1,30, piso a 1,335 do trilho).
 
 **Arquivo:** `trem-pedaco-6m.gltf` + `.bin` + texturas. Metros, +X norte (sentido Osasco), +Y cima. **Zero no piso, no meio do carro inteiro**; este pedaço vai de x 1 a 7. Trilho em y = -1,335. Relevo OpenGL (inverta o verde). `orm`: oclusão, rugosidade, metal.
@@ -15,7 +25,7 @@ Desenho nosso, com cara de trem de São Paulo: sem marca de operadora e sem copi
 
 **Conferido no Blender, pelo próprio `.gltf`:** de dia, de noite, porta abrindo. **Não vi na Unreal** nem medi na placa. A paisagem das fotos é só para a foto.
 
-**Falta:** as pontas estão abertas (é um corte); o vão da porta aberta ainda não tem a lataria de fora; o carro inteiro, o lado de fora, a passagem entre carros e a versão leve vêm em seguida.
+As pontas deste pedaço são abertas: é um corte. No jogo, use o carro inteiro.
 
 **Crédito:** estações da linha 9 pelo nome público; Palmeiral é nossa. Cartazes, adesivos e nomes inventados. Letras Barlow Condensed (OFL). Nada foi baixado.
 

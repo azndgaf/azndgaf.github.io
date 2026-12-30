@@ -131,14 +131,14 @@ def teto(o):
         [parafuso(o,Quadro((x,y,f(x,y)[2]),(0,0,-1),cima=(0,1,0)),.0045) for x in (x0+.04,x1-.04) if LIM[0]<x<LIM[1] for y in (-.30,.30,0)]
     for x in (4.62,-.5,-5.6):                                # câmera e alto-falante
         if dentro(x-.1,x+.1): Q=Quadro((x+.42,0,2.198),(0,0,-1),cima=(0,1,0)); o.torno(Q,[(.058,-.001),(.058,.006),(.054,.010),(.047,.011),(.0455,.009)],'grp',n=36); o.torno(Q,[(.0455,.009),(.0445,.016),(.040,.027),(.031,.036),(.018,.042),(1e-5,.044)],'piano',n=32)
-def bancos(o,s,x0,x1):
+def bancos(o,s,x0,x1,n=7):
     """bancada de sete conchas em balanço, caixa por baixo, almofada lisa por cima; duas amarelas na ponta"""
-    lado='e' if s>0 else 'd'; o.no='bancos_'+lado; pf=suave([(.902,.408),(.905,.428),(.935,.441),(1.00,.434),(1.10,.421),(1.19,.418),(1.245,.436),(1.275,.485),(1.292,.58),(1.308,.70),(1.322,.80),(1.330,.862),(1.342,.878)],8); ps=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pf,axis=0),axis=1))]; W=.465; n=7; xs=(x0+x1)/2-n*W/2
+    lado='e' if s>0 else 'd'; o.no='bancos_'+lado; pf=suave([(.902,.408),(.905,.428),(.935,.441),(1.00,.434),(1.10,.421),(1.19,.418),(1.245,.436),(1.275,.485),(1.292,.58),(1.308,.70),(1.322,.80),(1.330,.862),(1.342,.878)],8); ps=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pf,axis=0),axis=1))]; W=.465; xs=(x0+x1)/2-n*W/2
     for i in range(n):
         if not dentro(xs+i*W,xs+i*W+W): continue
         def B(a,v,h=0.,xc=xs+i*W+W/2):
             a=np.asarray(a,float); v=np.asarray(v,float); y=np.interp(v,ps,pf[:,0]); z=np.interp(v,ps,pf[:,1]); y2=np.interp(v+.004,ps,pf[:,0]); z2=np.interp(v+.004,ps,pf[:,1]); y1=np.interp(v-.004,ps,pf[:,0]); z1=np.interp(v-.004,ps,pf[:,1]); t=np.stack([y2-y1,z2-z1],-1); t/=np.linalg.norm(t,axis=-1,keepdims=True); u=np.abs(a-xc)/(W/2); lev=.020*u**3.2*ss(.0,.10,v)*ss(ps[-1],ps[-1]-.10,v)+h; return np.stack([np.broadcast_to(a,y.shape),s*(y-t[...,1]*lev),z+t[...,0]*lev],-1)
-        am=i<2 if s>0 else i>4; g=quina(rx(xs+i*W+.0015,xs+i*W+W-.0015,.002,ps[-1]-.002),.030,6); m='concha_amarela' if am else 'concha'; o.chapa(B,g,m,dobra=.005,aba=.012,passo=.035,borda=.022,sinal=float(s))
+        am=(i<2 if s>0 else i>4) if n==7 else False; g=quina(rx(xs+i*W+.0015,xs+i*W+W-.0015,.002,ps[-1]-.002),.030,6); m='concha_amarela' if am else 'concha'; o.chapa(B,g,m,dobra=.005,aba=.012,passo=.035,borda=.022,sinal=float(s))
         for v0,v1 in ((.050,.300),(.415,ps[-1]-.050)): p=quina(rx(xs+i*W+.045,xs+i*W+W-.045,v0,v1),.045,6); o.chapa(lambda a,v,B=B:B(a,v,.0012),p,m+'_fosca',dobra=.0012,aba=.002,passo=.04,borda=.025,sinal=float(s))
     a,b=max(xs,LIM[0]),min(xs+n*W,LIM[1]); P=np.array([[(x,s*y,z) for x in np.linspace(a,b,8)] for y,z in ((.930,.424),(.926,.405),(.935,.392),(1.30,.375))]); o.pele(P,'inox',fora=np.broadcast_to(np.array([0,-s*.4,-1.]),P.shape))
     P=np.array([[(x,s*y,z) for x in np.linspace(a,b,10)] for y,z in ((1.36,.372),(1.150,.360),(1.128,.350),(1.120,.330),(1.120,.128),(1.126,.112),(1.140,.104),(1.36,.100))]); o.pele(P,'grp',fora=np.broadcast_to(np.array([0,-s*1.,0]),P.shape)); [o.tampa(P[:,j],'grp',(k,0,0)) for j,k in ((0,-1),(-1,1))]

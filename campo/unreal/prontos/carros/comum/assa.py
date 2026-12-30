@@ -35,21 +35,24 @@ def assa(nome,obs,sai,res=4096,res2=2048,margem=.0010,am=(6,4,10),ao_d=.10):
     for o,p,no,uv0,mi,e,ms in faixa:
         z=uv0.copy(); f=np.repeat(~e,3); c=f.sum(); z[f]=u[k:k+c]; k+=c; R[o.name]=dict(P=p,N=no,UV=z,M=np.array([ms[i] if ms[i].startswith('M_') else 'M_'+nome for i in mi]))
     np.save(f'{sai}{nome}.npy',R,allow_pickle=True); [nt.links.new(b.outputs[0],out.inputs[0]) for nt,out,b,*_ in vol.values()]; bpy.data.objects.remove(ob); return R
-def gltf(R,piv,mats,arq,pai=None,detalhe=.10):
+def gltf(R,piv,mats,arq,pai=None,detalhe=.10,inst=None):
+    """inst: malha -> [(nome do nó, deslocamento em x, meia-volta 0/1)]"""
     """escreve .gltf + .bin: um nó por peça, pivô no zero da malha. Y para cima, metros. mats: nome -> dict do glTF com caminhos de imagem em vez de índice"""
     import json; J=dict(asset=dict(version='2.0',generator='cr1me hed1ondo / catalogo'),scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],accessors=[],bufferViews=[],buffers=[],materials=[],textures=[],images=[],samplers=[dict(magFilter=9729,minFilter=9987,wrapS=10497,wrapT=10497)]); B=bytearray(); usados=[]
     y=lambda a:np.stack([a[:,0],a[:,2],-a[:,1]],-1).astype(np.float32)
     def ac(a,tp,ct,alvo,mm=False):
         while len(B)%4: B.append(0)
         J['bufferViews'].append(dict(buffer=0,byteOffset=len(B),byteLength=a.nbytes,target=alvo)); B.extend(a.tobytes()); d=dict(bufferView=len(J['bufferViews'])-1,componentType=ct,count=len(a),type=tp); mm and d.update(min=a.min(0).tolist(),max=a.max(0).tolist()); J['accessors'].append(d); return len(J['accessors'])-1
-    nt=0
+    nt=nd=0
     for no,d in R.items():
         o=np.array(piv[no]['pivo'] if no in piv else (0,0,0),float); P=y(d['P']-o); N=y(d['N']); N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9); UV=np.stack([d['UV'][:,0],1-d['UV'][:,1]],-1).astype(np.float32); t=d['P'].reshape(-1,3,3); g=np.abs(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])).argmax(1); e=np.array([[1,2],[0,2],[0,1]])[g]; U1=np.take_along_axis(t,np.repeat(e[:,None],3,1),2).reshape(-1,2).astype(np.float32)/detalhe; pr=[]
         for m in sorted(set(d['M'])):
             f=np.repeat(d['M']==m,3); a=np.hstack([P[f],N[f],UV[f],U1[f]]); _,i,v=np.unique(np.round(a,5),axis=0,return_index=True,return_inverse=True); a=a[i]; v=v.ravel().astype(np.uint32); nt+=len(v)//3
             if m not in usados: usados.append(m)
             pr.append(dict(attributes=dict(POSITION=ac(a[:,:3],'VEC3',5126,34962,True),NORMAL=ac(a[:,3:6],'VEC3',5126,34962),TEXCOORD_0=ac(a[:,6:8],'VEC2',5126,34962),TEXCOORD_1=ac(a[:,8:],'VEC2',5126,34962)),indices=ac(v,'SCALAR',5125,34963),material=usados.index(m)))
-        J['meshes'].append(dict(name=no,primitives=pr)); J['nodes'].append(dict(name=no,mesh=len(J['meshes'])-1,translation=y(o[None])[0].astype(float).round(6).tolist())); J['scenes'][0]['nodes'].append(len(J['nodes'])-1)
+        J['meshes'].append(dict(name=no,primitives=pr)); tm=sum(J['accessors'][p['indices']]['count'] for p in pr)//3
+        for nm,dx,g in (inst[no] if inst else [(no,0,0)]):
+            c=o*[-1,-1,1] if g else o; c=c+[dx,0,0]; q=dict(name=nm,mesh=len(J['meshes'])-1,translation=(y(c[None])[0].astype(float).round(6)+0.).tolist()); q.update(rotation=[0,1,0,0]) if g else 0; J['nodes'].append(q); J['scenes'][0]['nodes'].append(len(J['nodes'])-1); nd+=tm
     im={}
     def tex(x):
         if isinstance(x,dict): return {k:(tex(v) if k!='index' else tx(v)) for k,v in x.items()}
@@ -57,4 +60,4 @@ def gltf(R,piv,mats,arq,pai=None,detalhe=.10):
     def tx(p):
         if p not in im: J['images'].append(dict(uri=p)); J['textures'].append(dict(sampler=0,source=len(J['images'])-1)); im[p]=len(J['textures'])-1
         return im[p]
-    J['materials']=[dict(name=m,**tex(mats[m])) for m in usados]; b=os.path.basename(arq)[:-5]; J['buffers']=[dict(uri=b+'.bin',byteLength=len(B))]; open(arq[:-5]+'.bin','wb').write(B); json.dump(J,open(arq,'w'),separators=(',',':')); print(arq,nt,'triângulos',round(len(B)/1e6,1),'MB'); return nt
+    J['materials']=[dict(name=m,**tex(mats[m])) for m in usados]; b=os.path.basename(arq)[:-5]; J['buffers']=[dict(uri=b+'.bin',byteLength=len(B))]; open(arq[:-5]+'.bin','wb').write(B); json.dump(J,open(arq,'w'),separators=(',',':')); print(arq,nt,'triângulos',round(len(B)/1e6,1),'MB'); return (nd,nt) if inst else nt

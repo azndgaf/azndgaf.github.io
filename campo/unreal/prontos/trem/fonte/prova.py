@@ -33,12 +33,14 @@ if __name__=='__main__':
     if mv:
         from mathutils import Quaternion
         G=dict(p.split('=') for p in mv[0].split(','))
-        for p in json.load(open(os.path.join(AQ,'..','trem.json')))['pecas']:
+        for p in json.load(open(os.path.join(AQ,'..','trem.json' if '6m' in arq else 'trem-carro.json')))['pecas']:
             for k,v in G.items():
                 if p['no'].startswith(k):
                     ob=bpy.data.objects[p['no']]; e=Vector((p['eixo'][0],-p['eixo'][2],p['eixo'][1]))
                     if p['unidade']=='metros': ob.location+=e*float(v)
                     else: ob.rotation_mode='QUATERNION'; ob.rotation_quaternion=Quaternion(e,math.radians(float(v)))
-    S=cena(w,int(w*.6),noite,int(os.environ.get('AM','28'))); fundo(noite); fs=[]
+    fr=any(v in ('fora','fora_perto','truque','ponta') for v in vs.split(','))
+    S=cena(w,int(w*.6),noite,int(os.environ.get('AM','28'))); fundo(noite) if not fr else None; fs=[]
+    if fr: me=bpy.data.meshes.new('chao'); me.from_pydata([(-60,-60,-1.56),(60,-60,-1.56),(60,60,-1.56),(-60,60,-1.56)],[],[(0,1,2,3)]); me.materials.append(MT.simples('chao',(.16,.145,.125),.95)); S.collection.objects.link(bpy.data.objects.new('chao',me)); [bpy.data.objects.new('t',None) for _ in ()]
     for v in vs.split(','): MB.foto(S,v,*VI[v],f'{SAI}p_{v}{"_n" if noite else ""}.png'); fs.append(f'{SAI}p_{v}{"_n" if noite else ""}.png')
     MB.junta_fotos(fs,saida,2 if len(fs)>1 else 1)

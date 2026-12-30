@@ -4,7 +4,7 @@ SAI=os.environ.get('TREM_SAIDA','/tmp/trem/'); R=os.path.abspath(__file__).split
 # nome -> (folha, x, y, w, h) em pontos
 W,H=4096,2048
 C={'mapa':(0,0,4096,520),'ad_tabuada':(0,528,1360,420),'ad_acai':(1366,528,1360,420),'ad_curso':(2732,528,1360,420),'ad_farmacia':(0,956,1360,420),'ad_igreja':(1366,956,1360,420),'caixa_lado':(2732,956,1000,420),'bilhete':(3740,956,350,210),'papel_bala':(3740,1172,350,200),'fita':(0,1384,2000,120),'recado':(2010,1384,700,430),'jornal':(2720,1384,900,640),'toalha':(0,1510,700,530),'rotulo':(710,1510,600,300)}
-Dd={'nao_encoste':(0,0,640,420),'vao':(650,0,560,560),'proibido':(1220,0,820,560),'emergencia':(0,430,640,130),'interfone':(0,570,640,220),'preferencial':(650,570,560,760),'caneta1':(1220,570,820,360),'caneta2':(1220,940,820,300),'colado1':(0,800,500,500),'colado2':(0,1310,640,400),'chiclete':(1220,1250,300,300),'passo':(1530,1250,500,790),'rasgado':(650,1340,560,400)}
+Dd={'nao_encoste':(0,0,640,420),'vao':(650,0,560,560),'proibido':(1220,0,820,560),'emergencia':(0,430,640,130),'interfone':(0,570,640,220),'preferencial':(650,570,560,760),'caneta1':(1220,570,820,360),'caneta2':(1220,940,820,300),'colado1':(0,800,500,500),'colado2':(0,1310,640,400),'chiclete':(1220,1250,300,300),'passo':(1530,1250,500,790),'rasgado':(650,1340,560,400),'num':(0,1730,640,150),'linha9':(0,1885,160,160),'gangway':(180,1885,460,160),'extintor':(650,1760,300,280)}
 def casa(n):
     x,y,w,h=C[n] if n in C else Dd[n]; a,b=(W,H) if n in C else (2048,2048); e=1.; return (x+e)/a,1-(y+h-e)/b,(x+w-e)/a,1-(y+e)/b,h/w
 EST='Osasco|Presidente Altino|Ceasa|Villa Lobos|Cidade Universitária|Pinheiros|Hebraica|Cidade Jardim|Vila Olímpia|Berrini|Morumbi|Granja Julieta|João Dias|Santo Amaro|Socorro|Jurubatuba|Autódromo|Interlagos|Grajaú|Palmeiral|Vila Natal|Varginha'.split('|')
@@ -73,6 +73,10 @@ def desenha(n):
         if n=='caneta2': c=(30,30,30,200); T(400,90,'quem me achou no trem das 18h12,',56,c,p='Medium'); T(400,170,'me paga um café?  – Rê',72,c,p='Medium'); li([(180,230),(620,222)],c,5)
         if n=='colado1': ci(250,250,240,(236,120,30,255),PR,8); T(250,170,'FRETE',120,PR); T(250,270,'e mudança',78,PR,p='SemiBold'); T(250,360,'fala com o Tonho',58,PR,p='Medium')
         if n=='colado2': re(3,3,637,397,6,(250,250,246,255)); T(320,70,'ALUGA-SE QUARTO',78,PR); T(320,160,'Vila Natal, 5 min da estação',50,PR,p='Medium'); T(320,230,'moça ou senhora, sem fiador',50,PR,p='Medium'); [li([(20+k*76,290),(20+k*76,397)],PR,2) for k in range(9)]; [d.rectangle([(21+k*76)*s,292*s,(95+k*76)*s,400*s],fill=(0,0,0,0)) for k in (1,2,5)]
+    elif n=='num': T(320,78,'9-214',150,(40,44,48,255))
+    elif n=='linha9': re(2,2,157,157,14,(0,140,114,255)); T(80,78,'9',150,BR)
+    elif n=='gangway': re(2,2,457,157,16,AM,PR,5); T(230,52,'NÃO PARE',62,PR); T(230,114,'na passagem',50,PR,p='SemiBold')
+    elif n=='extintor': re(2,2,297,277,14,VM); T(150,70,'EXTINTOR',58,BR); d.polygon([(150*s,240*s),(90*s,130*s),(210*s,130*s)],fill=BR)
     elif n=='chiclete': 
         g=np.random.default_rng(6); [d.polygon([((x+r*(1+.25*g.normal())*math.cos(a))*s,(y+r*(1+.2*g.normal())*math.sin(a))*s) for a in np.linspace(0,TAU_,14)[:-1]],fill=c) for x,y,r,c in ((90,100,46,(60,56,54,235)),(210,170,34,(44,42,42,240)),(110,230,26,(80,70,72,220)))]
     elif n=='passo':
