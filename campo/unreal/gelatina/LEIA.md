@@ -1,5 +1,9 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+## Versões 9 e 10 (30/12, 18h45): lâminas, batida, ralado e atropelamento
+A regra toda está em `../FERIDAS.md`. Arquivos novos: `src/laminas.js` (facão, faca, estilete, vidro, punhal, na mão), `src/contato.js` (batida e arrasto), carrinho de teste em `src/sala.js`.
+Provado aqui: antebraço decepado com 103 J, sobrando 43; tronco e cabeça seguram o facão; atropelado a 30 por hora voa, rala mão, cotovelo e rosto e deixa rastro. **Não medido:** fluidez na máquina do Victor.
+
 ## Versão 8 (30/12, 18h15): o primeiro soco em primeira pessoa (`src/soco.js`)
 **Sangue da versão 7: o Victor aprovou ("achei o sangue top"). É o padrão do jogo.**
 1. **Golpe:** sai da guarda, recua um tico, acelera, encosta e volta. Jab de esquerda, direto de direita. Clique no lado da cabeça vira cruzado. A outra mão protege o queixo.

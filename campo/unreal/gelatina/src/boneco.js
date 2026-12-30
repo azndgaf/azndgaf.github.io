@@ -43,3 +43,7 @@ export function reparte(p, q, por) { // p fica, q é o pedaço novo
   q.tem = q.B.map(b => !!b); p.tem = p.B.map(b => !!b); q.raizO = meus[0]; if (!p.tem[p.raizO]) p.raizO = p.tem.indexOf(true); q.vivo = false; q.segue(); return true; }
 export function some(p) { if (!p.B) return; for (let i = 0; i < 14; i++) if (p.B[i]) { mundo.removeRigidBody(p.B[i]); p.B[i] = null; } }
 export { musculo };
+// carrinho de teste: 180 kg sobre trilho, para-choque de borracha a 45 cm e capô baixo
+export function carrinho() { const b = mundo.createRigidBody(RAPIER.RigidBodyDesc.kinematicVelocityBased().setTranslation(-30, 0, 0)); const G = 0x0001ffff, c = (x, y, z, px, py, q = 0) => mundo.createCollider(RAPIER.ColliderDesc.cuboid(x, y, z).setTranslation(px, py, 0).setRotation({ x: 0, y: 0, z: Math.sin(q / 2), w: Math.cos(q / 2) }).setFriction(.55).setRestitution(.08).setCollisionGroups(G), b); c(.07, .10, .62, .60, .46); c(.42, .03, .60, .20, .74, -.20); c(.03, .26, .56, -.28, 1.03, .62); return b; }
+// onde o corpo encosta em chão, parede ou para-choque: velocidade antes, escorregão e peso
+export const PONTAS = i => FORMA[i];

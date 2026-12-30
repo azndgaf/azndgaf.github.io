@@ -11,7 +11,7 @@
 **Da ordem das 17h05, diga no próximo recado como ficaram** o térreo oco dos prédios, a grama e a beira da calçada.
 **Noite em 40 a 44:** não corte beleza. Procure a mesma coisa que achou de dia: luz que faz conta sem aparecer.
 **Fila:** camiseta, casa 31, carros e emenda do chão, seu Amaro e as outras cinco pessoas, Pátio. Pode fazer tudo sem esperar por mim.
-**Para depois, já pronto para você ler:** `gelatina/LEIA.md` versão 7 (sangue que escorre fino na parede) e `LUTA.md` 5b (onde o rosto corta e treme).
+**Para depois, já pronto para você ler:** `FERIDAS.md` (uma conta só para corte, batida, ralado e atropelamento), `gelatina/LEIA.md` versões 7 a 10 (sangue que escorre fino na parede) e `LUTA.md` 5b (onde o rosto corta e treme).
 
 ## 30/12, 17h35: a casa 31 do lado direito está pronta para entrar na Rua 4
 `prontos/palmeiral-lado-b-1/LEIA.md`. **Ponha junto com o item das antenas, chão e rua vazia,** e repita a prova de colisão. O quintal é aberto: o jogador entra nele, e a porta da casa responde trancada. **É lá que mora o primeiro das seis pessoas:** seu Amaro sai de manhã, senta na bancada e conserta ventilador, ouvindo rádio.
