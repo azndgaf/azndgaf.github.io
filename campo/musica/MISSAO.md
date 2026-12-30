@@ -1,5 +1,26 @@
 # Música e rádios
 
+## 30/12, 01h35: NOMES DAS RÁDIOS, terceira tentativa (Victor: "tem umas bem genéricas, pesquise referência foda")
+**O que faz nome de rádio de jogo grudar:** uma imagem com duplo sentido, que já conta o som e a piada, e um bordão que completa. Nada de adjetivo com número.
+| Toca | Nome | Bordão |
+|---|---|---|
+| Boom bap | **Subsolo** | Aqui embaixo não pega sinal. Pega grave. |
+| Rap daqui | **Grave 011** | Alô quem é? É a rua. |
+| Rap gringo | **Passaporte Falso** | Nova York, com escala na Mooca. |
+| Phonk | **Zero a Cem** | Seu pneu odeia a gente. |
+| Ethereal | **Última Antena**, com Noa | Se você tá ouvindo, já subiu. |
+| Velha guarda | **Goma-Laca** | O disco risca, a gente insiste. |
+| Latina | **Sudor** | Baila, que o boleto vence. |
+| Reggae | **Sem Pressa** | Já já a gente começa. |
+| Pista | **Teto Baixo** | Cuidado com a mão. |
+| Eletrônica da madrugada | **3h15** | Amanhã você se arrepende. |
+| Pop e k-pop | **Grude** | Boa sorte pra esquecer. |
+| Metal | **Matadouro 666** | Entre inteiro. |
+| Goticona | **Luto Fechado** | Sorria, passa. |
+| Emo e hardcore daqui | **Franja** | Ninguém me entende, mas todo mundo ouve. |
+| Notícia | **Boato FM** | Se ainda não aconteceu, você ouviu aqui. |
+**Marca:** confira se existe rádio de verdade com cada nome antes de qualquer gravação. **Noa aprovada.**
+
 ## 30/12, 01h12: TUDO AUTORAL (Victor: "não vamos usar música de ninguém, você vai fazer tudo, em português, inglês, todos os estilos")
 **As faixas de fora saem todas**, inclusive as 45 e a velha guarda gravada: viram referência de clima, e a nossa velha guarda é composta por nós e gravada com som de disco velho.
 **Quem faz o quê**

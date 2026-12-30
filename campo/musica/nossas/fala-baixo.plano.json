@@ -1,7 +1,7 @@
 {
  "chunks": [
   {
-   "text": "[Intro]\n(spoken, very low) Senta aí. Vou contar uma vez só.\n{beat drops hard}",
+   "text": "[Intro]\n(spoken, very low) Abaixa o vidro. Escuta.\n{beat drops hard}",
    "duration_ms": 9000,
    "positive_styles": [
     "dark 1990s style street boom bap",
@@ -38,7 +38,7 @@
    "context_adherence": "high"
   },
   {
-   "text": "[Verse 1]\nTerça, onze e pouco, a rua finge que não viu\nDois faróis apagados, nem o cachorro latiu\nEu no banco de trás, a mão quieta no joelho\nVendo o medo do Dão passar no espelho\nCresceu comigo, dividiu marmita e cobertor\nDepois dividiu meu nome com um tal de doutor\nTrês anos de parede, contei cada azulejo\nCada visita que não veio eu fecho o olho e vejo",
+   "text": "[Verse 1]\nFerro na cintura, gelado igual meu peito\nTrinta e oito velho, seis motivos de respeito\nA rua me ensinou que promessa é papelão\nMolhou, desmancha, e quem cobra é o oitão\nEntrei no banco de trás, ninguém falou bom dia\nSó o clique do pente era a nossa melodia\nDois carro, quatro homem, a cidade cochilou\nDeu três no painel, o radinho chamou",
    "duration_ms": 31000,
    "positive_styles": [
     "dark 1990s style street boom bap",
@@ -74,7 +74,7 @@
    "context_adherence": "high"
   },
   {
-   "text": "[Chorus]\nFala baixo, que a rua tem ouvido\nQuem me deve sabe onde eu tenho vivido\nNão grito, não corro, não mudo de cor\nEu chego devagar, igual cobrador",
+   "text": "[Chorus]\nFala baixo, que o ferro tem ouvido\nQuem cantou meu nome vai ouvir meu estampido\nNão grito, não corro, não perco a direção\nEu aponto uma vez só, e não é com a mão",
    "duration_ms": 17000,
    "positive_styles": [
     "dark 1990s style street boom bap",
@@ -112,7 +112,7 @@
    "context_adherence": "high"
   },
   {
-   "text": "[Verse 2]\nDesce, Dão. Ele desce. A perna não obedece\nFalou da mãe, falou de Deus, inventou até uma prece\nOuvi tudo calado, deixei ele terminar\nSilêncio é a única coisa que não dá pra subornar\nPerguntei quanto valeu. Ele disse o valor\nMenos que um tênis, irmão. Menos que um cobertor\nTe deixo vivo, Dão. Tua pena é essa, então:\nAcordar todo dia sabendo que eu sei teu portão",
+   "text": "[Verse 2]\nDão abriu a porta, viu minha cara e gelou\nTrês anos de cadeia que o parceiro me comprou\nFalou: eu tenho filha. Falei: eu tinha também\nCresceu me vendo em foto, hoje não sabe quem é quem\nCaiu de joelho no piso, a mão tremendo\nEu conto até seis, e o tambor já tá sabendo\nCinco no chão do lado, só pra ele escutar\nA sexta fica quieta, pra ele nunca mais deitar",
    "duration_ms": 32000,
    "positive_styles": [
     "dark 1990s style street boom bap",
@@ -148,7 +148,7 @@
    "context_adherence": "high"
   },
   {
-   "text": "[Chorus]\nFala baixo, que a rua tem ouvido\nQuem me deve sabe onde eu tenho vivido\nNão grito, não corro, não mudo de cor\nEu chego devagar, igual cobrador",
+   "text": "[Chorus]\nFala baixo, que o ferro tem ouvido\nQuem cantou meu nome vai ouvir meu estampido\nNão grito, não corro, não perco a direção\nEu aponto uma vez só, e não é com a mão",
    "duration_ms": 17000,
    "positive_styles": [
     "dark 1990s style street boom bap",
@@ -186,7 +186,7 @@
    "context_adherence": "high"
   },
   {
-   "text": "[Outro]\n{beat stops, piano alone}\n(spoken, very low) Apaga a luz quando sair.",
+   "text": "[Outro]\n{beat stops, piano alone}\n(spoken, very low) Faltou uma. Essa eu guardo pra você.",
    "duration_ms": 8000,
    "positive_styles": [
     "dark 1990s style street boom bap",

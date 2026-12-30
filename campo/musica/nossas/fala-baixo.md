@@ -1,45 +1,45 @@
-# Fala Baixo (30/12/2026, letra da Direção)
-**Pedido do Victor:** o *Primeiro Trem* saiu manso demais. Ele quer rap "mais bandido", que **conta uma história**, com **voz de mal**. Clima, nunca cópia de ninguém: letra, voz e batida nossas.
-**A história:** três anos preso porque o amigo vendeu o nome dele. Ele volta para cobrar, e cobra sem encostar. O medo é a pena.
-**Som:** 86 bpm, piano grave, cordas, bateria que estala. Voz de uns 40 anos, grossa, que **não grita nunca**. Uns 1min54.
-**Situação:** plano pronto em `fala-baixo.plano.json`. **Não gravar antes do sim do Victor.** Custa cerca de 1.560 créditos.
+# Fala Baixo, segunda letra (30/12/2026, Direção)
+Victor, 01h12: "mude a letra antes, tem que ser um bagulho de criminoso, falar de arma, rimar essas coisas".
+**A história:** o parceiro vendeu o nome dele por três anos de cadeia. Ele volta armado. Atira cinco no chão e guarda a sexta.
+**Som:** 86 bpm, piano grave, cordas, bateria que estala. Voz grossa, fria, que não grita. Uns 1min54.
+**Não gravar antes do sim do Victor.**
 
 [Intro]
-(spoken, very low) Senta aí. Vou contar uma vez só.
+(spoken, very low) Abaixa o vidro. Escuta.
 {beat drops hard}
 
 [Verse 1]
-Terça, onze e pouco, a rua finge que não viu
-Dois faróis apagados, nem o cachorro latiu
-Eu no banco de trás, a mão quieta no joelho
-Vendo o medo do Dão passar no espelho
-Cresceu comigo, dividiu marmita e cobertor
-Depois dividiu meu nome com um tal de doutor
-Três anos de parede, contei cada azulejo
-Cada visita que não veio eu fecho o olho e vejo
+Ferro na cintura, gelado igual meu peito
+Trinta e oito velho, seis motivos de respeito
+A rua me ensinou que promessa é papelão
+Molhou, desmancha, e quem cobra é o oitão
+Entrei no banco de trás, ninguém falou bom dia
+Só o clique do pente era a nossa melodia
+Dois carro, quatro homem, a cidade cochilou
+Deu três no painel, o radinho chamou
 
 [Chorus]
-Fala baixo, que a rua tem ouvido
-Quem me deve sabe onde eu tenho vivido
-Não grito, não corro, não mudo de cor
-Eu chego devagar, igual cobrador
+Fala baixo, que o ferro tem ouvido
+Quem cantou meu nome vai ouvir meu estampido
+Não grito, não corro, não perco a direção
+Eu aponto uma vez só, e não é com a mão
 
 [Verse 2]
-Desce, Dão. Ele desce. A perna não obedece
-Falou da mãe, falou de Deus, inventou até uma prece
-Ouvi tudo calado, deixei ele terminar
-Silêncio é a única coisa que não dá pra subornar
-Perguntei quanto valeu. Ele disse o valor
-Menos que um tênis, irmão. Menos que um cobertor
-Te deixo vivo, Dão. Tua pena é essa, então:
-Acordar todo dia sabendo que eu sei teu portão
+Dão abriu a porta, viu minha cara e gelou
+Três anos de cadeia que o parceiro me comprou
+Falou: eu tenho filha. Falei: eu tinha também
+Cresceu me vendo em foto, hoje não sabe quem é quem
+Caiu de joelho no piso, a mão tremendo
+Eu conto até seis, e o tambor já tá sabendo
+Cinco no chão do lado, só pra ele escutar
+A sexta fica quieta, pra ele nunca mais deitar
 
 [Chorus]
-Fala baixo, que a rua tem ouvido
-Quem me deve sabe onde eu tenho vivido
-Não grito, não corro, não mudo de cor
-Eu chego devagar, igual cobrador
+Fala baixo, que o ferro tem ouvido
+Quem cantou meu nome vai ouvir meu estampido
+Não grito, não corro, não perco a direção
+Eu aponto uma vez só, e não é com a mão
 
 [Outro]
 {beat stops, piano alone}
-(spoken, very low) Apaga a luz quando sair.
+(spoken, very low) Faltou uma. Essa eu guardo pra você.
