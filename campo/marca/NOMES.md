@@ -21,7 +21,7 @@ Nome de gente comum (Nair, Juninho) não precisa de busca; nome e sobrenome junt
 - **Nomes que o Victor criou ou aprovou** (Gecko, Buffalo, Vick Junior, Silva & Wilson, rádios, clubes): só avise a nota e sugira. Ele decide.
 - **O resto, vermelho:** troque você, mantendo o humor e a cara. Atualize o texto e **liste as artes** que precisam ser refeitas.
 - **Só o que o jogador vê muda.** Pasta, código e id técnico (`palmeiral`, por exemplo) ficam, senão quebra a montagem do PC. Anote para uma limpeza futura.
-- Um lugar só para o nome: `marca/nomes.json` (id, nome, ramo, nota, buscado em, observação). Daqui para frente os sistemas e as placas leem dali.
+- Um lugar só para o nome: `marca/fiscal-nomes.json` (id, nome, ramo, nota, buscado em, observação; o `nomes.json` antigo continua como está e serve de lista de partida). Daqui para frente os sistemas e as placas leem dali.
 
 ## 4. Entrega
-`marca/nomes.json` e, no topo deste arquivo, um resumo que se leia em um minuto: quantos vermelhos, amarelos e verdes; os dez piores; as seis opções para o conjunto. **Hoje, nesta ordem:** opções do conjunto, armas e carros, clubes e rádios, lojas da Fatia 1. Suba a cada bloco. Economia: uma busca por nome, duas só nos importantes.
+`marca/fiscal-nomes.json` e, no topo deste arquivo, um resumo que se leia em um minuto: quantos vermelhos, amarelos e verdes; os dez piores; as seis opções para o conjunto. **Hoje, nesta ordem:** opções do conjunto, armas e carros, clubes e rádios, lojas da Fatia 1. Suba a cada bloco. Economia: uma busca por nome, duas só nos importantes.
