@@ -13,6 +13,9 @@ O Victor leu as dezesseis e respondeu: **"quero tudo letra agressiva, pesadão"*
 **Passaporte Falso, a cara:** duas famílias. **Punho** (cinco faixas): raiva política, história de rua sem piedade, rima densa dentro do verso, porão e piano escuro. **Bicho solto** (três faixas): caos, voz rasgada que meio canta e meio berra, piada suja, funk torto, dente faltando.
 **O inglês é o inglês negro americano falado de verdade**, com a gramática dele: ain't, finna, be + verbo para hábito, been com força, plural e verbo sem s, negação dupla. É língua com regra, não erro nem fantasia: use certo e sempre igual na mesma voz. Letra escrita em inglês desde a primeira linha, nunca traduzida.
 
+## O beat (Victor, 30/12, 01h35: "beat pesado mesmo, grave trabalhado, nada estourado")
+Peso vem de espaço e grave firme, não de distorção. No pedido de som escreva: `heavy, deep clean controlled sub bass, articulate bassline with movement, punchy kick, headroom, no distortion, no clipping`. Nunca `distorted bass`, `dirty mix` ou `blown out`. O baixo tem linha que anda e responde à voz, não uma nota só. Toda faixa passa por `nossas/beats/fonte/pesado.py`: iguala as notas do grave, põe a oitava de baixo limpa, tira a lama perto de 280 Hz e segura o pico em -1 dB sem saturar.
+
 ## Limite
 Palavrão pode. **Nada de ofensa por cor, sexo, orientação ou religião, e nada da palavra com N**, nem como gíria. Não mandar atacar grupo nenhum. Sem nome de facção, de político, de artista ou de marca real. Criança nunca é alvo. Nenhum verso, bordão ou levada que lembre música conhecida: as referências do Victor servem para o peso, não para copiar frase.
 
