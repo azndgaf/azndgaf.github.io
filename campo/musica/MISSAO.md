@@ -1,5 +1,9 @@
 # Música e rádios
 
+## 30/12, 01h50: ZERO A CEM MONTADA COM VOZ-GUIA, custo zero
+`radios/no-ar/zero-a-cem.mp3`. Apresentador novo: **Nildo, do Guincho Nildo**, 52 anos, o único que ganha quando você bate. Nunca corre, nunca se altera. Montagem em `nossas/beats/fonte/radio_zac.py`, texto em `falas_zac.py`.
+**Voz-guia:** Kokoro (Apache 2.0), roda aqui de graça, serve para acertar tempo e piada **antes** de gastar crédito. Nunca vai para o jogo. **Daqui para a frente toda rádio nasce assim:** texto, voz-guia, montagem, ouvido do Victor, e só então a voz de verdade.
+
 ## 30/12, 01h45: PESO APROVADO, AGORA VOZES DIFERENTES (Victor: "PORRA FICOU FODA essa pegada, mas variações de vozes, estilos")
 CEP e Buried Receipt gravadas em teste e aprovadas. **Pode escrever as quatorze que faltam** do rap, sem esperar mais sim: quem canta, levada e beat de cada uma em `letras/ELENCO-DE-VOZES.md`. A regra de variar vale para **todas** as rádios. Gravar, só quando houver crédito e com o sim do Victor na letra.
 
