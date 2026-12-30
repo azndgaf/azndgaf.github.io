@@ -1,5 +1,7 @@
 # Ordens da Direção para o Claude da Unreal
 
+**Regra nova (30/12, 15h45):** todo efeito que você fizer obedece à pausa e aguenta o quadro parado, porque vem aí o `MODO-FOTO.md` (não faça agora).
+
 **Antes de tudo, leia `SOZINHO.md`:** o Victor não vai ficar no PC. Não pare para perguntar; travou, anote e vá para o próximo item.
 
 ## 30/12, 15h: O PC VOLTOU. A FILA DE HOJE, NESTA ORDEM
