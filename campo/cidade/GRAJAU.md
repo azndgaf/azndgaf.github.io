@@ -6,14 +6,19 @@ Pedido do Victor, 29/12, 21h37: "melhorar muito mesmo a qualidade, e acho que co
 ## MAIS DO VICTOR, 21h39 (vale por cima do que contradisser)
 "Pega a planta dele na net, faz coisa linda mesmo, mas na nossa escala; já faz a rua que liga ele na Teotônio, e na rua tem farmácia, bar, praticamente um de cada comércio dos legais, e mais pra trás do condomínio tem uma biqueira."
 
-**1. A planta.** A Cidade estuda no mapa público como um conjunto desses se organiza de verdade: fileiras de sobrado, ruas de dentro, vagas, blocos, caixa-d'água, por onde se entra. Daí tira **proporção e lógica**, e desenha o nosso, menor. **O nome, a forma final e a entrada são nossos**, de um jeito que ninguém reconheça um endereço: atrás dele vai existir uma biqueira, e não se põe isso no quintal de morador de verdade.
-**Nossa escala:** uns 24 sobrados em três ruas de dentro, três blocos, um pátio. De ponta a ponta a pé em um minuto e meio.
+**1. A planta está pronta: `campo/palmeiral/planta/conjunto.png` e `conjunto.json`** (metros, gerada por `conjunto.py`). O Victor mostrou como o lugar se organiza e a Direção desenhou o nosso, com metade do tamanho:
+- **Casas** ao norte e a leste, em fileiras geminadas, de costas uma para a outra, rua de dentro na frente. 285 sobrados de 3,70. **Blocos B** no meio, **blocos A** ao sul, dos dois lados da rua. Quatro andares, copa de árvore grande entre eles.
+- **De cima se vê:** telhado de barro laranja nas casas, cobertura escura nos blocos, **muito verde em volta**: mata fechada dos dois lados da linha e um campo. É um lugar cercado de mato, e isso é bonito.
+- **A avenida passa a oeste, na diagonal, e a estação fica entre ela e o conjunto.** Então a Rua do Conjunto sai da portaria, passa pelos comércios, cruza por cima dos trilhos na porta da estação e chega na Teotônio.
+- 285 casas não são 285 modelos: 14 donos feitos à mão, um conjunto de peças trocáveis (portão, grade, varanda, laje, cor, antena, planta) e regra para nenhuma repetir a menos de dez casas. As da rua dele são as de mão.
+- **Nome, ruas, números e estação são nossos: Conjunto Palmeiral e Estação Palmeiral**, na linha 9. Nada no repositório aponta o lugar que serviu de estudo, porque aqui vai existir uma biqueira e lá mora gente de verdade. Cidade: relevo e avenida pelo GeoSampa, sem etiqueta de endereço.
 
-**2. A Rua do Conjunto**, da portaria até a Teotônio. Nome inventado, uns 180 metros em subida leve, dos dois lados. É **a rua mais viva do jogo**: som saindo de porta, mesa na calçada, moto parada, gente que se cumprimenta.
-| | Entra de verdade, na ordem | Fachada funda e porta que abre depois |
+**2. A Rua do Conjunto**, da portaria até a Teotônio, uns 220 metros, com a ponte sobre os trilhos no meio. É **a rua mais viva do jogo**: som saindo de porta, mesa na calçada, moto parada, gente que se cumprimenta.
+| | Entra de verdade, na ordem | Fachada funda, porta que abre depois |
 |---|---|---|
-| **Lado do sol** | **Farmácia Anchieta** (a primeira loja da rede é aqui), **bar de esquina com sinuca**, padaria do bairro | salão, açaí, loja de tudo, assistência de celular |
-| **Lado da sombra** | **mercadinho com caixa eletrônico**, **barbearia**, **tabacaria** | borracharia, adega, lanche na garagem, igreja de garagem, estúdio de tatuagem |
+| **Norte** | **Farmácia Anchieta** (a primeira da rede é aqui), **padaria**, **barbearia**, e o **bar com sinuca** na esquina da avenida | salão e açaí |
+| **Sul** | **mercadinho com caixa eletrônico**, **tabacaria** | tatuagem, loja de tudo, borracharia perto da avenida |
+Na calçada: churrasquinho, banca, ponto de moto, gente esperando ônibus.
 A Teotônio, no fim da rua, é o choque: larga, barulhenta, ônibus, letreiro grande. A esquina das duas é a foto do bairro.
 
 **3. A biqueira, mais para trás do conjunto.** Fora dos muros, depois de um portão de ferro, numa viela que **só existe no nosso mapa**. É lugar de tensão, não vitrine: sofá velho debaixo de um telheiro, lâmpada só, cachorro, rádio, um olheiro que assobia, silêncio quando você entra. O jogador é **notado** antes de chegar: passa reto, conversa, deve favor, arruma encrenca.
@@ -24,8 +29,8 @@ Quem faz: Obra (lugar), Luz (uma lâmpada e o resto escuro), Som (o silêncio), 
 **G1. O Conjunto Palmeiral inteiro.** Portaria com porteiro que conhece todo mundo e cancela que empena; os sobrados geminados (já temos frente, sala e quarto); três blocos de quatro andares, quatro donos por escada; pátio, quadra com tabela torta, parquinho, caixa-d'água, bicicletário, lixeira, varal, horta de pneu, vaga pintada à mão, gato que é de todos. **Dá para andar em tudo e entrar em pelo menos seis casas.**
 **G2. Os arredores.** Ladeira, escadão, viela, casa de bloco com laje e ferro de espera, sobrado com portão e azulejo, muro com pintura nossa, poste carregado de fio. Comércio da `COMERCIOS.md` que é **daqui**: padaria, boteco, borracharia, barbearia, adega, tabacaria, farmácia, igreja de garagem, mercadinho, loja de tudo, campo de várzea. O bairro é de gente que trabalha: 5h da manhã o ponto está cheio, domingo tem churrasco e pipa.
 **G3. Avenida Senador Teotônio Vilela.** Primeiro o pedaço que liga o conjunto à estação, dos dois lados, com corredor e parada de ônibus. Depois ela cresce nos dois sentidos, quadra a quadra.
-**G4. Estação Grajaú, terminal e trem.** Passarela, catraca, plataforma, e **um carro do trem inteiro por dentro, no nível da Quitanda**: banco, barra, janela riscada, mapa da linha, ambulante, celular tocando, gente dormindo em pé. Linha 9 de verdade no nome e no traçado; **marca de empresa operadora não entra**, nem cópia fiel de um modelo de trem: desenho nosso, com cara de trem de São Paulo.
-A viagem: Grajaú, para o norte pela margem do rio, baldeação em Pinheiros e metrô até a Paulista. No começo, uma viagem de uns 90 segundos com paisagem passando, dia e noite; as estações do meio nascem depois.
+**G4. Estação Palmeiral e trem.** Passarela, catraca, plataforma, e **um carro do trem inteiro por dentro, no nível da Quitanda**: banco, barra, janela riscada, mapa da linha, ambulante, celular tocando, gente dormindo em pé. Linha 9 de verdade no nome e no traçado; **marca de empresa operadora não entra**, nem cópia fiel de um modelo de trem: desenho nosso, com cara de trem de São Paulo.
+A viagem: Palmeiral, Grajaú, para o norte pela margem do rio, baldeação em Pinheiros e metrô até a Paulista. No começo, uma viagem de uns 90 segundos com paisagem passando, dia e noite; as estações do meio nascem depois.
 
 ## Verdade e invenção
 - **De verdade:** relevo, ruas, avenida, linha do trem, estação e o nome das ruas (GeoSampa, crédito CC BY-SA 4.0). Rua é o mapa certo, com subida certa.
