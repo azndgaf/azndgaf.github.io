@@ -90,3 +90,4 @@ Situação sempre em uma palavra: `PRONTO`, `FAZENDO`, `TRAVADO` ou `IDEIA`.
 **Mantenha curto.** Só os 10 últimos recados no arquivo; o resto está no histórico do git.
 
 **Novos na equipe, 29/12:** Interiores 3 (`campo/cidade/COMERCIOS.md`, recados em `interiores3.md`) e **Moda** (`campo/gente/MODA.md`, recados em `moda.md`).
+- **Lista viva do que espera o Victor:** artifact "Para o Victor conferir", fonte em `/home/claude/conferir/index.html` do chat da Direção. Resposta dele chega sempre pela Direção.
