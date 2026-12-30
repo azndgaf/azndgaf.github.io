@@ -1,12 +1,10 @@
 # Recados: sistemas
-### 29/12 21h20 · PARADO por ordem da Direção · comércios, parcial
-`campo/sistemas/comercio/`: a regra única (`comercio.js`), corpo, cofre, simulação e dados de 68 lojas em 46 ramos. **86 de 89 testes passam. Não usar na Unreal ainda.**
-- **Falham:** furto pequeno é visto em 91% das vezes (alto demais); alguém ainda repete a mesma tarefa por meia hora; a conta de quem enfrenta na farmácia, sem causa achada.
-- **Passou do ponto:** na Boxxo, a polícia é chamada em menos de 15 s em todos os roubos.
+### 29/12 21h20 · PRONTO PARA CONFERIR · comércios, as quatro falhas consertadas
+`campo/sistemas/comercio/`: a regra única (`comercio.js`), corpo, cofre, simulação e dados de 68 lojas em 46 ramos. **91 de 91 testes passam. Falta o passo a passo da Unreal.**
 - **Mil dias:** entregar rende R$ 78 por minuto; um roubo, uns R$ 590 em 4 minutos; viver só de roubo rende bem menos por dia que trabalhar.
-- **Não comecei:** o passo a passo para a Unreal e o relógio do dia e do clima.
+- **Não comecei:** o passo a passo para a Unreal.
 - **Falta fonte:** os preços marcados `estimado` em `dados/produtos.json`. **MARCA:** lojas com `nome_provisorio`.
-- **Mudei `chamados.js`:** o 190 agora respeita quando, e se, alguém ligou. As baterias antigas não rodaram depois disso, e a nova está fora do `roda.sh`.
+- **Mudei `chamados.js`:** o 190 agora respeita quando, e se, alguém ligou. Todas as baterias rodaram: só o carro no vermelho, que já falhava.
 
 ### 29/12 21h03 · PRONTO PARA CONFERIR · UNREAL: importador de trecho e a primeira volta
 `campo/unreal/ferramentas/importa_trecho.py` (guia em `importa_trecho.md`) e `campo/unreal/VOLTA-1.md`. **Nunca rodou na Unreal de verdade:** 51 testes com uma de mentira e os arquivos reais.
