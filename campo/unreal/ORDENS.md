@@ -5,6 +5,7 @@ O Victor decidiu que o resto do limite desta semana (88%, teto 90%) é do **Desi
 **Camiseta: aprovada a forma e o balanço.** Defeitos, do pior para o menor: 1) sombra serrilhada embaixo da manga, aparece até de longe; 2) o pano está liso demais, falta dobra pequena na axila, na cintura e onde o braço aperta; 3) a barra parece dura na ponta de trás.
 **Primeira coisa de segunda, antes do rosto:** o **braço está cor de laranja e liso, parece plástico**, e a receita que resolve já está pronta em `prontos/pele-viva/` (`LEIA.md`, mapas, tabela de cor). Ponha no braço e na mão da primeira pessoa e fotografe ao lado de `prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`. É o que o jogador mais vê.
 **Depois:** passo 1 da ordem das 19h com a pele do rosto que o Designer deixar. **Memória no limite:** nada novo na rua antes de baixar para 5,0 GB.
+**Aprovado pelo Victor, 30/12, 19h36:** ELE 2 e ELE 3 são os **bonecos de teste** oficiais e já parecem NPC ("tá maneiro, dá pra usar como dummy"). Todo teste de soco, corte, tiro, queda e atropelamento na Unreal passa a ser neles, no lugar do boneco de cabeça lisa. **ELE 1 é o protagonista e não vira boneco de teste.** ELA 1 e ELA 2 entram depois, do mesmo jeito.
 
 ## 30/12, 19h: PRIMEIRO DA FILA. Gente de verdade levando soco e corte, com rosto realista
 O Victor quer testar nos **personagens reais do jogo** e recusou qualquer rosto feio: "cada rosto feio, já falei que quero realismo", "estuda anatomia, quero coisa linda". **Rosto antigo do navegador está proibido.** Só MetaHuman, na qualidade alta.
