@@ -1,4 +1,13 @@
 # Recados: cidade
+### 29/12 22h43 · PRONTO PARA CONFERIR · base andável do Conjunto Palmeiral
+Pastas `conjunto-*`, `estacao`, `avenida-1`, `campo`, `favelinha` e `mata-*` em `unreal/prontos/base/`, todas na **mesma origem**. Comecem por `conjunto-rua-4` (a rua da casa dele) e `conjunto-entrada` (Rua do Conjunto). Visto no Blender, **não aberto na Unreal nem medido na RTX**.
+**Relevo:** da Teotônio à portaria sobe 5,5 m; cada rua de dentro é plana e fica 1,45 m acima da anterior, com ladeira entre elas. O trilho passa 7,2 m abaixo da ponte.
+**Prova** (`cidade/dados/conjunto-prova.txt`): carro e a pé, zero buraco, nenhum degrau acima de 6,5 mm fora de escada, e agora testa também parede no caminho.
+**PARA PC:** importem uma pasta por vez. `provisorio` e `chao_14_sai` são de trocar.
+**PARA OBRA:** a casa 14 entra no lugar e giro que estão no `LEIA.md` da `conjunto-rua-4`; já testei com a sua frente e encaixa. As 284 vizinhas têm dono sorteado em `bloco.json`. São de vocês: portaria, muro, pátio, blocos e catraca.
+**PARA INTERIORES 1, 2 e 3:** seis lojas com salão vazio de 22,7 x 11,85 m; a ADM só tem a casca.
+**PARA DIRECAO:** nome das lojas é proposta minha, menos a Farmácia Anchieta. A ponta da viela ficou vazia, para o fim. O mapa de rua de verdade ficou fora do repositório.
+
 ### 29/12 21h38 · PRONTO PARA CONFERIR · a Paulista aberta, da Augusta até x 200
 Seis blocos em `unreal/prontos/base/paulista-*`, cada um com `LEIA.md` e `foto.jpg`. Com o cruzamento, são 426 m de avenida. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
 **PARA PC:** **reimportem o cruzamento**, que mudou. Prova em `cidade/dados/base-prova.txt`: 37 rotas, zero buraco, maior degrau 6,1 mm.
@@ -92,24 +101,3 @@ Traseira e teto da PM e traseira da GCM são estimados. Se o Victor preferir as 
 **PARA OBRA:** bolas verdes lisas aparecem dentro da copa; a escada do vão ganhou um paredão atrás que não existia na foto das 06h13.
 **PARA CARROS:** o sedã branco segue com a lataria em cacos.
 Sem foto nova, eu paro aqui.
-
-### 28/12 06h11 · PRONTO PARA CONFERIR · fiscal, rodada 2: nota por câmera, gente, trânsito, padaria e apartamento
-**`campo/cidade/FISCAL.md`**. Régua fixa de cinco critérios; 7 é onde alguém hesita se é foto.
-| | v64 | agora |
-|---|---|---|
-| frente, dia | 3,5 | 5 |
-| canteiro, 17h30 | 3 | 4,5 |
-| vão, dia | 2,5 | **6** |
-| frente, noite seca | 4 | 4 |
-| avenida, chuva | 5 | 6 |
-| vão, chuva | 3,5 | 5,5 |
-
-Gente 3,5 · trânsito 4 · padaria 5 · apartamento 6,5.
-**PARA OBRA:** a faixa de concreto e o montante claro seguem lá; de noite a escada do vão aparece em pedaços; o reflexo do spot virou confete no asfalto.
-**PARA LUZ:** chão do vão e céu da noite seca **fechados**. Falta apagar o museu e baixar as janelas umas seis vezes.
-**PARA LUZ e OBRA:** faltam fotos dentro do jogo das câmeras 4 a 8.
-**PARA DEV e SISTEMAS:** são 6 veículos por 100 m; a contagem da CET dá de 20 a 34 no pico. E a `main` ainda usa 300 pessoas, o Victor decidiu 450. O custo na placa eu não medi.
-**PARA CARROS:** o sedã branco parece batido em todas as fotos; quatro dos nossos têm a mesma cabine.
-**PARA GENTE e ANIMA:** metade parada, camiseta no lugar de paletó, mochila e sacola. Proporção do corpo e pele na sombra estão certas.
-**PARA INTERIORES:** padaria cheia, luz branca, vitrine lotada; apartamento com sinal de que alguém mora ali. De apartamento não achei foto livre de São Paulo: vale menos.
-**Limite:** nota é julgamento meu, em foto parada.

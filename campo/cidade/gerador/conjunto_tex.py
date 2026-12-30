@@ -1,0 +1,24 @@
+"""Texturas próprias do conjunto (tudo por conta, nada de foto): telha de barro, bloco baiano, grama, terra, brita e placas das lojas. python3 conjunto_tex.py SAIDA"""
+import sys, os, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import gaussian_filter
+S = sys.argv[1]; os.makedirs(S, exist_ok=True); n = 1024; R = np.random.default_rng(9); g = lambda s: (lambda a: (a-a.mean())/a.std())(gaussian_filter(R.normal(size=(n, n)), s, mode='wrap')); yy, xx = np.mgrid[0:n, 0:n]/n; mix = lambda a, b, t: a*(1-t[..., None])+b*t[..., None]; C = lambda *c: np.ones((n, n, 1))*np.array(c); sm = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
+def grava(nome, cor, alt, rug, m):          # cor linear, altura em metros, m = quanto a imagem cobre
+    s = np.clip(cor, 0, 1); s = np.where(s <= .0031308, s*12.92, 1.055*s**(1/2.4)-.055); Image.fromarray((s*255+.5).astype(np.uint8)).save(f'{S}/T_conj_{nome}_cor.jpg', quality=90); dx = (np.roll(alt, -1, 1)-np.roll(alt, 1, 1))*n/m/2; dy = (np.roll(alt, -1, 0)-np.roll(alt, 1, 0))*n/m/2; N = np.stack([-dx, dy, np.ones_like(dx)], -1); N /= np.linalg.norm(N, axis=-1, keepdims=True); Image.fromarray(((N*.5+.5)*255+.5).astype(np.uint8)).save(f'{S}/T_conj_{nome}_normal.jpg', quality=90); Image.fromarray((np.stack([np.ones_like(rug), np.clip(rug, 0, 1), np.zeros_like(rug)], -1)*255).astype(np.uint8)).save(f'{S}/T_conj_{nome}_orm.jpg', quality=88)
+# telha: 2,2 m, 10 colunas de 22 cm, fiadas de 36,7 cm; o V corre morro abaixo
+c = xx*10; f = np.abs(c-np.floor(c)-.5)*2; linha = np.floor(yy*6); desl = yy*6-linha; id_ = R.random((6, 10))[linha.astype(int), np.floor(c).astype(int)]; h = .055*np.sqrt(np.clip(1-f**2, 0, 1))+.016*desl; cor = mix(C(.40, .155, .075), C(.27, .10, .055), id_); cor *= (1+.10*g(3)+.08*g(20))[..., None]; cor *= (.45+.55*sm(.02, .10, desl))[..., None]*(.38+.62*sm(1., .72, f))[..., None]; cor = mix(cor, C(.10, .095, .07), sm(.9, 2.1, g(26)+.5*g(5))*.6); grava('telha', cor, h, .86+.03*g(6), 2.2)
+# bloco baiano: 2,4 x 2,4 m, bloco 30 x 20 com junta de 1,5 cm e massa que escorreu
+l = np.floor(yy*12); u = xx*8+.5*(l % 2); j = np.minimum(np.abs(u-np.round(u))*.30, np.abs(yy*12-np.round(yy*12))*.20)+.0022*g(4); b = sm(.005, .010, j); id_ = R.random((12, 9))[l.astype(int), (np.floor(u) % 8).astype(int)]; t = mix(C(.40, .150, .075), C(.29, .12, .07), id_)*(1+.07*g(2)+.10*g(18)+.05*np.sin(yy*12*2*np.pi*8))[..., None]; cor = mix(C(.30, .285, .26)*(1+.08*g(2))[..., None], t, b); cor = mix(cor, C(.31, .295, .27), sm(1.2, 2.0, g(9)+.4*g(2))*.55); grava('bloco', cor, .007*b+.0008*g(2), .9+.02*g(3), 2.4)
+# grama pisada, terra de várzea, brita
+fi = g((1.1)); gr = g(30); cor = mix(C(.050, .085, .022), C(.105, .125, .040), sm(-1, 1.6, fi+.5*g(3))); cor = mix(cor, C(.17, .125, .072), sm(.9, 1.7, gr+.6*g(7))*.8); grava('grama', cor*(1+.12*g(60))[..., None], .012*fi*.5+.01*g(4), .95+.02*fi, 3.)
+cor = mix(C(.235, .135, .075), C(.155, .092, .055), sm(-1.2, 1.4, g(28)))*(1+.07*g(1.2)+.06*g(7))[..., None]; pe = sm(2.1, 2.5, g(2.2)); cor = mix(cor, C(.30, .26, .21), pe*.8); grava('terra', cor, .006*g(12)+.0015*g(2)+.006*pe, .93+.02*g(4), 3.)
+v = g(4); w = g(3.1); k = sm(-.2, .5, np.abs(v)-.35*np.abs(w)); cor = mix(C(.045, .04, .036), C(.21, .195, .18), k)*(1+.18*g(5))[..., None]; grava('brita', cor, .022*k, .92+.02*g(3), 1.6)
+# placas: letra pintada, nome inventado; OFL de campo/marca/letras
+L = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../marca/letras/'); fo = lambda f, s: ImageFont.truetype(L+f, s)
+PL = [('FARMÁCIA ANCHIETA', 'archivo-black-400-normal.ttf', (240, 240, 236), (24, 92, 78)), ('PANIFICADORA PÃO DAS CINCO', 'alfa-slab-one-400-normal.ttf', (250, 226, 160), (120, 34, 22)), ('BARBEARIA DO VÃO', 'anton-400-normal.ttf', (235, 232, 224), (26, 30, 38)), ('SALÃO & AÇAÍ DA RUA', 'baloo-2-800-normal.ttf', (250, 245, 250), (92, 34, 104)), ('MERCADINHO CABE TUDO', 'archivo-800-normal.ttf', (255, 236, 90), (22, 66, 132)), ('TABACARIA MEIA-NOITE', 'aldrich-400-normal.ttf', (190, 226, 214), (18, 20, 24)), ('TATUAGEM LINHA NOVE', 'anton-400-normal.ttf', (228, 222, 210), (54, 20, 24)), ('TEM DE TUDO', 'archivo-black-400-normal.ttf', (24, 24, 26), (242, 178, 32)), ('BAR DA RAMPA', 'alfa-slab-one-400-normal.ttf', (248, 240, 220), (150, 28, 26)), ('BORRACHARIA PNEU BOM', 'archivo-black-400-normal.ttf', (236, 236, 232), (34, 36, 40)), ('ESTAÇÃO PALMEIRAL', 'archivo-700-normal.ttf', (240, 242, 242), (22, 76, 84)), ('CONJUNTO PALMEIRAL', 'archivo-800-normal.ttf', (238, 234, 222), (38, 82, 56))]
+im = Image.new('RGB', (2048, 128*len(PL)))
+for i, (t, f, a, b) in enumerate(PL):
+    p = Image.new('RGB', (2048, 128), b); d = ImageDraw.Draw(p); s = 96
+    while d.textlength(t, font=fo(f, s)) > 1900: s -= 2
+    d.text((1024, 62), t, font=fo(f, s), fill=a, anchor='mm'); im.paste(p, (0, 128*i))
+im.save(S+'/T_conj_placas_cor.jpg', quality=92)

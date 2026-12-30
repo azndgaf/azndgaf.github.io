@@ -50,3 +50,6 @@ Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 
 `paulista-pamplona*.json`: divisa, número, calçada, árvore, poste e ponto do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0); contorno e altura dos prédios, © colaboradores do OpenStreetMap (ODbL 1.0). Fachada, janela, topo e loja são nossos. `gerador/entrada/edp.jpg`, `lotp.jpg` e `viap.jpg`: folhas do GeoSampa, CC BY-SA 4.0.
 
 `base-paulista.json` e `unreal/prontos/base/`: guia, calçada, árvore, poste e cota do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0); contorno e altura dos prédios, © colaboradores do OpenStreetMap (ODbL 1.0). Fachada, loja e cor são nossas.
+
+## Conjunto Palmeiral
+Lugar inventado: relevo, casa, loja e textura (`prontos/base/conjunto-comum`) feitos por nós, sem mapa de terceiros. Letras das placas de `campo/marca/letras` (OFL).
