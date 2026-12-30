@@ -4,7 +4,7 @@ S='/tmp/pf/fi/'; ZL=2.80; YM=-2.60
 for a in('/tmp/pf/ft/','/tmp/pf/tex/'):
     for f in os.listdir(a):
         if f.startswith('T_pf_') and not os.path.exists(S+f): os.symlink(a+f,S+f)
-ESC.update(capa=.25,felpa_a=.25,felpa_b=.25,felpa_c=.25,rede=.25,rejunte=.25,folhaj=1.)
+ESC.update(capa=.25,felpa_a=.25,felpa_b=.25,felpa_c=.25,rede=.25,rejunte=.25,folhaj=1.,oleo=1.,oleo_azul=1.)
 def eixo(a,b,cortes=(),q=.016): e=sorted({a,b,*cortes}); o=[]; [o.extend(np.linspace(u,w,max(1,int((w-u)/q))+1)[:-1]) for u,w in zip(e,e[1:])]; return np.array(o+[b])
 def lamina(p,nome,L,A,X,Z,pos,buraco=lambda x,z:False,ox=0.,oz=0.):
     G=np.load(S+f'alt_{nome}.npy').astype('f4'); h,w=G.shape; U,W=np.meshgrid(X,Z,indexing='ij'); H=cv2.remap(G,((U-ox)/L*(w-1)).astype('f4'),((A-W+oz)/A*(h-1)).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); vs=np.array([pos(x,z,a) for x,z,a in zip(U.ravel(),W.ravel(),H.ravel())]); n=len(Z); f=[];uv=[]; T=lambda i,j:((X[i]-ox)/L,(Z[j]-oz)/A)

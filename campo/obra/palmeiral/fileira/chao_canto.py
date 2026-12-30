@@ -3,7 +3,7 @@ import sys,os; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 S='/tmp/pf/fi/'; pinta.TMP=S; MT=UN+'exporta/materiais/'; LX,LY=4.055,14.9; T=Tela(2048,7168,LX,LY); X=T.X-7.83; Y=T.Y-8.3   # Y cresce para a rua de dentro: -8,3 no fundo, 6,6 na rua
 r=T.ru; v0,v1,v2,v3,v4=r(2.6,1,3),r(1.1,2,4),r(.42,3,5),r(.12,4,5),r(.03,5,4); gr=r(.0065,6,3,.7); cg=T.textura(MT+'T_concreto_cor.jpg',2.3,'s'); lum=np.clip(cg.mean(-1,keepdims=True)/cg.mean(),.5,1.6)**.55; del cg
 calc=lin('918b7e')*lum*(.72+.38*v2[...,None])*(.92+.16*gr[...,None]); Hh=(v0-.5)*.026+(v1-.5)*.014+(v2-.5)*.005+(v3-.5)*.0018+(gr-.5)*.0010; cor=calc.copy(); rug=np.full_like(X,.88)
-jd=ss(-.03,.03,np.minimum(X+6.62,2.45-Y)+.05*(v2-.5)+.03*(v3-.5)); cam=np.exp(-((X+6.05-.25*np.sin(Y*.8))/.30)**2)*jd; tor_=r(.05,21,4,.65); ped=ss(.72,.80,r(.028,22,2,.5)); terra=mx(np.broadcast_to(lin('4e3727'),cor.shape)*(.62+.75*tor_[...,None]),lin('86694c')*(.7+.5*v3[...,None]),cam*.75); terra=mx(terra,lin('8d8678')*(.6+.6*v4[...,None]),ped*.7); cor=mx(cor,terra,jd); Hh=Hh*(1-.3*jd)+jd*(.030+(tor_-.5)*.030*(1-.75*cam)+(v2-.5)*.03+ped*.006-.012*cam); rug=rug*(1-jd)+.95*jd
+jd=ss(-.03,.03,np.minimum(X+6.62,2.45-Y)+.05*(v2-.5)+.03*(v3-.5)); cam=np.exp(-((X+6.05-.25*np.sin(Y*.8))/.30)**2)*jd; tor_=r(.09,21,5,.72); ped=ss(.72,.80,r(.028,22,2,.5)); terra=mx(np.broadcast_to(lin('4e3727'),cor.shape)*(.62+.75*tor_[...,None]),lin('86694c')*(.7+.5*v3[...,None]),cam*.75); terra=mx(terra,lin('8d8678')*(.6+.6*v4[...,None]),ped*.7); cor=mx(cor,terra,jd); Hh=Hh*(1-.3*jd)+jd*(.030+(tor_-.5)*.017*(1-.75*cam)+(v2-.5)*.03+ped*.006-.012*cam); rug=rug*(1-jd)+.95*jd
 def junta(d,w,f):
     global Hh,cor
     k=np.exp(-(d/w)**2)*(1-jd); Hh-=k*f; cor=mx(cor,lin('3a3126'),k*.8)

@@ -1,15 +1,29 @@
 # Fotos só com arquivo entregue. python3 foto.py meiodia|tarde|noite|chuva LARG ALT AMOSTRAS cam,cam   (sol e céu de campo/unreal/LUZ-24H.md, aproximados)
 import sys,os,json,math,glob; AF=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AF,AF+'/..']; import bpy,numpy as np; from mathutils import Vector as V; from sala import poe_sala
 P_=os.environ.get('PRONTOS',os.path.abspath(AF+'/../../../unreal/prontos')+'/'); O=P_+'palmeiral-fileira/'; modo=sys.argv[1]; W,H,am=map(int,sys.argv[2:5]); quais=sys.argv[5].split(','); noite=modo in('noite','chuva'); molhado=modo=='chuva'
-bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; perto=quais[0].endswith('20'); F=P_+'palmeiral-frente/'; PS=[p for p in sorted(glob.glob(P_+'palmeiral-fileira*/')) if os.path.exists(p+'encaixe.json') and not(perto and p!=(O if quais[0]<'q' else P_+'palmeiral-fileira-2/'))]; EN=[json.load(open(p+'encaixe.json')) for p in PS]; some={}
+bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; perto=quais[0].endswith('20'); F=P_+'palmeiral-frente/'; PS=[p for p in sorted(glob.glob(P_+'palmeiral-fileira*/')) if os.path.exists(p+'encaixe.json') and not(perto and p!=(O if quais[0]<'q' else P_+'palmeiral-fileira-2/'))]; EN=[json.load(open(p+'encaixe.json')) for p in PS]; some={}; so=os.environ.get('SO')
+if so: PS=[p for p in PS if p.endswith(so+'/')]; EN=[json.load(open(p+'encaixe.json')) for p in PS]
 for e in EN: [some.setdefault(k,set()).update(v) for k,v in dict(e.get('some',{}),**({'palmeiral-frente':e['some_da_frente']} if 'some_da_frente' in e else {})).items()]
-for p in PS+([] if perto else [F]):
+for p in PS+([] if perto or os.environ.get('SEMFRENTE') else [F]):
     sai=some.get(os.path.basename(p[:-1]),set())
     for g in sorted(glob.glob(p+'*.gltf')):
-        a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g); [bpy.data.objects.remove(o) for o in set(bpy.data.objects)-a if o.name.split('.')[0] in sai]
+        a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g,import_pack_images=False); [bpy.data.objects.remove(o) for o in set(bpy.data.objects)-a if o.name.split('.')[0] in sai]
 if perto: [setattr(o,'hide_render',True) for o in bpy.data.objects if o.type=='MESH' and o.name in('chao_14','chao_15','muro_15_16') and quais[0]<'q']
-else:
-    poe_sala(F,noite); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('sala_quarto_')]; s.render.use_simplify=True; s.cycles.texture_limit_render='2048' if 'roupa14' not in quais else '4096'
+elif not os.environ.get('SEMFRENTE'):
+    poe_sala(F,noite); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('sala_quarto_')]; 0
+def enxuga(lim):   # uma textura, uma vez só na memória; de longe, cópia menor (só na foto)
+    import cv2; os.makedirs('/tmp/pf/mini',exist_ok=True); vis={}
+    for i in list(bpy.data.images):
+        if not i.filepath: continue
+        arq=os.path.realpath(bpy.path.abspath(i.filepath)); ch=(arq,i.colorspace_settings.name)
+        if ch in vis: i.user_remap(vis[ch]); bpy.data.images.remove(i); continue
+        vis[ch]=i; st=os.stat(arq); m=f'/tmp/pf/mini/{lim}_{int(st.st_mtime)}_{abs(hash(arq))%10**8 if 0 else __import__("zlib").crc32(arq.encode())}'+os.path.splitext(arq)[1]
+        if not os.path.exists(m):
+            q=cv2.imread(arq,cv2.IMREAD_UNCHANGED)
+            if q is None or max(q.shape[:2])<=lim: continue
+            k=lim/max(q.shape[:2]); cv2.imwrite(m,cv2.resize(q,None,fx=k,fy=k,interpolation=cv2.INTER_AREA))
+        i.filepath=m
+enxuga(4096 if perto or 'roupa14' in quais else 1536)
 for i in list(bpy.data.images):
     if not i.users: bpy.data.images.remove(i)
 bpy.ops.outliner.orphans_purge(do_recursive=True)

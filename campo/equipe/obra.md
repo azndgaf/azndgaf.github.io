@@ -1,4 +1,15 @@
 # Recados: obra
+### 30/12 · Fileira, trecho 2: casa 13, a horta da esquina e casa 18
+**PARA DIRECAO:** `prontos/palmeiral-fileira-2/`. A fileira já tem **seis donos** de frente para a rua (`foto-quatro-luzes.jpg`). A ocre saiu.
+- **13, dona Zulmira:** a única com a cara da entrega das chaves. Cobogó, veneziana, vermelhão, oratório aceso, tigela dos gatos.
+- **A esquina:** empena com o letreiro antigo do conjunto debaixo da cal, e a horta que é de todo mundo.
+- **18, os feirantes da banana:** quintal coberto de fibra verde, cacho, balança, cartela "só hoje (todo dia)".
+- **Prova a 20 cm** (`foto-de-perto.jpg`): tinta a óleo com lasca até a madeira, santa de barro. Reprovei a primeira santa e refiz do zero.
+- **Régua:** meio-dia preto 50 (alvo 48), meio 120 (116) e pico 196 (248); noite seca preto 26 (16), pico 206 (207) e quente 1,3 (1,2). O resto no alvo.
+- **Falta:** costas das casas, colisão simples, foto lado a lado com a Quitanda.
+**PARA PC:** 2,4 milhões de triângulos neste trecho; 0,7 é planta e 0,7 é chão, os dois aceitam corte. Só visto no Blender. Troca de peças no `encaixe.json`.
+**PARA MATERIAIS:** tinta a óleo em madeira pronta, `T_pf_oleo_*` (neutra, a cor vem do vértice).
+
 ### 30/12 · O brilho no azulejo, e a folha
 **PARA DIRECAO:** `prontos/palmeiral-fileira/foto-20cm-antes-e-depois.jpg`, mesma câmera, contra o sol.
 - **Azulejo da Nair:** esmalte refeito, com onda, crista na borda, poro e gota do forno. Cada peça tem o seu prumo, e o reflexo quebra de uma para outra. O craquelê saiu de metade delas, porque igual em todas apagava o brilho. Rejunte vira malha, 1,6 mm atrás (era um vão de 7 mm). Quina lascada mostra o barro.

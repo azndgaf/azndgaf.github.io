@@ -3,7 +3,7 @@ import bpy,json,math,os; from mathutils import Vector,Quaternion
 COR={2200:(1,.50,.20),2700:(1,.62,.33),3000:(1,.70,.43),4000:(1,.90,.74),6500:(.80,.90,1.),9000:(.52,.72,1.)}
 def poe_sala(O,noite,ve='antes'):
     Q=os.path.abspath(O+'../palmeiral')+'/'; J=json.load(open(Q+'casa.json')); e=json.load(open(O+'encaixe.json'))['origem']; V=lambda p:Vector((p[0],-p[2],p[1])); D=V(e); S=bpy.context.scene; M={}; antes=set(bpy.data.materials)
-    def imp(f): a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=Q+f); return [o for o in bpy.data.objects if o not in a]
+    def imp(f): a=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=Q+f,import_pack_images=False); return [o for o in bpy.data.objects if o not in a]
     for f in('casca','quarto_provisorio','moveis','mexem'):
         for o in (imp(f+'.gltf') if os.path.exists(Q+f+'.gltf') else []):
             if not o.parent: o.location=o.location+D

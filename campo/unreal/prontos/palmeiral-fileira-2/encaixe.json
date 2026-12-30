@@ -1,0 +1,165 @@
+{
+ "leia": "Mesma origem de prontos/palmeiral-frente (sobrado 14). Metros, eixos do glTF. Lotes 76 (casa 13) e 81 (casa 18) de palmeiral/planta/conjunto.json, e o canto ate a guia da Rua do Meio.",
+ "lotes": {
+  "13": -3.775,
+  "18": 14.725
+ },
+ "some": {
+  "palmeiral-frente": [
+   "vizinha_esquerda",
+   "vidro_vizinhos",
+   "telhado"
+  ],
+  "palmeiral-fileira": [
+   "vizinhanca"
+  ]
+ },
+ "troca": {
+  "telhado_14": "o telhado da 14 sem o pedaco da vizinha velha"
+ },
+ "luzes": [
+  {
+   "nome": "lampada_13",
+   "pos": [
+    -3.025,
+    2.3,
+    0.19
+   ],
+   "lumens": 620,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.03
+  },
+  {
+   "nome": "oratorio_13",
+   "pos": [
+    -2.375,
+    1.495,
+    0.1
+   ],
+   "lumens": 14,
+   "kelvin": 1900,
+   "cor": [
+    1.0,
+    0.52,
+    0.2
+   ],
+   "raio_m": 0.006
+  },
+  {
+   "nome": "sala_13",
+   "pos": [
+    -1.0,
+    1.95,
+    -0.75
+   ],
+   "lumens": 240,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.06
+  },
+  {
+   "nome": "lampada_18",
+   "pos": [
+    16.585,
+    2.14,
+    1.32
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "cor": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "raio_m": 0.03
+  },
+  {
+   "nome": "tv_18_cima",
+   "pos": [
+    16.7,
+    4.05,
+    -0.7
+   ],
+   "lumens": 170,
+   "kelvin": 9000,
+   "cor": [
+    0.52,
+    0.72,
+    1.0
+   ],
+   "raio_m": 0.12
+  }
+ ],
+ "tecidos": {
+  "avental_1": {
+   "tipo": "avental",
+   "preso": [
+    [
+     14.944,
+     4.857,
+     0.44
+    ],
+    [
+     15.306,
+     4.839,
+     0.44
+    ]
+   ],
+   "peso_kg": 0.16
+  },
+  "avental_2": {
+   "tipo": "avental",
+   "preso": [
+    [
+     15.444,
+     4.838,
+     0.44
+    ],
+    [
+     15.806,
+     4.855,
+     0.44
+    ]
+   ],
+   "peso_kg": 0.16
+  }
+ },
+ "esconderijo": [
+  {
+   "casa": 13,
+   "onde": "na gaveta do oratorio, atras da santa",
+   "pos": [
+    -2.415,
+    1.52,
+    0.03
+   ]
+  },
+  {
+   "casa": "13, horta",
+   "onde": "debaixo do pneu vermelho do tomate",
+   "pos": [
+    -4.38,
+    0.03,
+    -3.35
+   ]
+  },
+  {
+   "casa": 18,
+   "onde": "no fundo do caixote de baixo",
+   "pos": [
+    15.145,
+    0.03,
+    0.36
+   ]
+  }
+ ]
+}

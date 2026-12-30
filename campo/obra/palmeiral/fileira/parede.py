@@ -2,13 +2,14 @@
 import sys,os; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQ+'/../../../interiores/blender/rua'); from pinta import *; import pinta
 S='/tmp/pf/fi/'; pinta.TMP=S; Q=sys.argv[1]
 # vao: x0,x1,z0,z1 (z0=0 é porta). velha: tinta que aparece embaixo. gasto: quanto a casa apanhou. sol: desbota
-ZU=dict(tinta=('c9c5b6','d6d2c5'),velha=('9fb3bb','c2b596'),sem=1300); FE=dict(tinta=('667c5d','748a6a'),velha=('bfae80','9fb0b0'),sem=1800)
-C={'13t':dict(ZU,A=2.75,barra=('46617f',.92),vao=[(.55,1.35,0,2.20),(2.25,3.25,1.02,2.06)],gasto=.07,Zu=.42),
+ZU=dict(tinta=('c9c5b6','d6d2c5'),velha=('9fb3bb','c2b596'),sem=1300); FE=dict(tinta=('6d7c62','7a886d'),velha=('bfae80','9fb0b0'),sem=1800)
+C={'13t':dict(ZU,A=2.75,barra=('4d6076',.92),vao=[(.35,1.15,0,2.20),(2.0,2.9,1.02,2.06)],gasto=.07,Zu=.42),
  '13c':dict(ZU,A=2.66,barra=None,vao=[(1.0,2.3,1.0,2.10)],gasto=.05,sem=1350,Zu=-.4),
- '13e':dict(ZU,L=8.3,A=5.5,f=.55,barra=('46617f',.92),vao=[(5.2,5.8,3.95,4.55)],gasto=.11,sem=1380,Zu=.75),
+ '13e':dict(ZU,L=8.3,A=5.5,f=.55,barra=('4d6076',.92),vao=[(5.2,5.8,3.95,4.55)],gasto=.11,sem=1380,Zu=.75),
+ 'm13':dict(ZU,L=2.8,A=1.75,barra=('4d6076',.62),vao=[],gasto=.12,sem=1390,Zu=.45),
  '18t':dict(FE,A=2.75,barra=('a59c80',.98),vao=[(.45,1.65,1.02,2.06),(2.45,3.25,0,2.20)],gasto=.08,Zu=.40),
  '18c':dict(FE,A=2.66,barra=None,vao=[(1.3,2.7,1.0,2.10)],gasto=.06,sem=1850,Zu=-.4),
- 'm18':dict(L=2.8,A=1.75,tinta=('667c5d','748a6a'),barra=None,velha=('bfae80','9fb0b0'),vao=[],gasto=.14,sem=1880,Zu=.55),
+ 'm18':dict(L=2.8,A=1.75,tinta=('6d7c62','7a886d'),barra=None,velha=('bfae80','9fb0b0'),vao=[],gasto=.14,sem=1880,Zu=.55),
  '15t':dict(A=2.75,tinta=('a5796d','b18b7e'),barra=('6b5a52',.62),velha=('b9ad93','8f9c96'),vao=[(.45,1.25,0,2.20),(2.25,3.25,1.02,2.06)],gasto=.13,sem=1500,Zu=.62),
  '16c':dict(A=2.66,tinta=('b9ab88','c6bb9d'),barra=None,velha=('9aa88f','b7aea0'),vao=[(.75,2.15,1.0,2.10)],gasto=.03,sem=1600,Zu=-.4),
  '17t':dict(A=2.75,tinta=('9a6048','a6705a'),barra=None,velha=('8d9a9c','b5a88e'),vao=[(.35,1.15,0,2.20),(1.95,3.15,1.02,2.06)],gasto=.08,sem=1700,Zu=.45),
@@ -55,6 +56,12 @@ if Q=='15t':   # ele arrancou o reboco podre do canto e refez: massa nova, risco
         if i<2: F.append((1.78+.13*i,z0+.01,.16+.05*i,.005,.0))
     im=Image.new('L',(T.w,T.h)); d=ImageDraw.Draw(im); fo=IF.truetype(UN+'../marca/letras/caveat-brush-400-normal.ttf',int(.052*T.py)); [d.text((1.70*T.px,(A-z)*T.py),t,font=fo,fill=170) for t,z in(('1',1.325),('2',1.065),('3 ?',1.89))]; la=np.asarray(im).astype(f4)/255*ss(.25,.5,gao+.1); cor=mx(cor,lin('3d3a38'),la*.75)
 for (x,z,rx) in ((.0,.0,.0),): pass
+if Q=='13e':   # o letreiro da entrega do conjunto, que quarenta anos de cal não conseguiram cobrir
+    from PIL import ImageFont as IF
+    im=Image.new('L',(T.w,T.h)); d=ImageDraw.Draw(im); fd=UN+'../marca/letras/'; [d.text((x*T.px,(A-z)*T.py),t,font=IF.truetype(fd+f_n,int(h*T.py)),fill=255,anchor='mm') for t,x,z,h,f_n in(('CONJUNTO',3.05,3.62,.34,'barlow-condensed-700-normal.ttf'),('PALMEIRAL',3.05,3.02,.86,'barlow-condensed-700-normal.ttf'),('RUA DE DENTRO, 5',3.05,2.46,.24,'barlow-condensed-700-normal.ttf'))]; d.rectangle([1.25*T.px,(A-2.68)*T.py,4.85*T.px,(A-2.655)*T.py],fill=255)
+    le=np.asarray(im).astype(f4)/255; le=T.borra(le,.004); vis=np.clip(.16+1.1*(ss(.40,.70,.5*v1+.35*v2+.15*v3)),0,1)*(.72+.28*r(.05,75,4)); cor=mx(cor,lin('54687e')*(.85+.3*v3[...,None]),le*vis*.92); Hh+=le*.00015
+for k_ in(0,):
+    pass
 Hh-=tl*.0030; cor*=(1-.80*np.clip(tl*1.3,0,1))[...,None]
 def fio(x,z,L,w,f,sem,fer=0.):
     global cor,rug
