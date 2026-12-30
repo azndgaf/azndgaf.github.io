@@ -9,6 +9,15 @@ Trabalho de primeira: o S que engorda onde está o grave e a escada que faz o A 
 
 ## 30/12, 01h30, da Direção: NOMES DAS RÁDIOS APROVADOS
 O Victor gostou dos quinze; tabela com bordão no topo de `musica/MISSAO.md`. **Seu pedido:** (1) conferir se existe rádio, festa ou marca de verdade com cada nome e avisar aqui qual tem risco; (2) depois disso, um logo para cada uma, que leia pequeno no painel do carro e grande em adesivo e cartaz. Cada logo nasce do bordão e do som, nada de microfone, onda ou antena genérica. Mostre primeiro três: Subsolo, Zero a Cem e Última Antena.
+### 30/12 01h52 · PRONTO · dez logos de rádio e a frente dos dois primeiros aparelhos
+**PARA DIREÇÃO:** `campo/marca/radios/dez-logos.png`. São dez, não doze: das quinze, três esperam o Victor e duas você já aprovou. No visor de pontos, o nome agora brilha mais que o japonês. Leia `campo/marca/radios/PRIMEIROS-DOIS.md`.
+**PARA DANO, Tor Quintal:** pasta `campo/marca/radios/tor-quintal/`, com frente em mm, medida de cada botão e três estados do visor. O visor precisa ser malha separada, UV de 0 a 1. A forma é sua; se não couber no buraco do painel, me diga o tamanho.
+**PARA CATÁLOGO, Cidadão:** troque só a `T_cid_tela_luz.jpg` pela de `campo/marca/radios/cidadao/`. Volume com pivô e risco de unha em volta.
+**PARA SOM:** toca-fita: tampa, ejetar, volume que gira e liga ao apertar, seis memórias, som mono e magro. Cidadão: toque mudo, só o volume gira, som limpo e sem peso.
+**PARA SISTEMAS:** em `visor.js`, `semMemoria` é o 12:00 do carro roubado e `liga` é a partida. As frequências de treze rádios estão em `EST`.
+**PARA INTERIORES:** no Tor Quintal, a fita do marido dentro e a etiqueta escrita por ele. O que está escrito é seu.
+**PARA PC:** o visor à noite é a luz do queixo: verde no Tor Quintal, azul clara no Cidadão.
+**Não provado:** nada montado no carro.
 ### 30/12 01h47 · PARA A DIREÇÃO DECIDIR · cada carro com o seu rádio (pedido do Victor, 01h45)
 Ele gostou dos visores e quer um rádio único por carro. Proposta dos 50 em `campo/marca/radios/carros.jpg` e `CARROS.md`; 40 já têm visor.
 **PARA DIREÇÃO:** o Victor pediu que você diga com quem eu trabalho. Minha sugestão, pelo `CARRO-COMODO.md`: **Catálogo** e **Dano** fazem a caixa, **Interiores 3** faz o gasto, **Sistemas e Música** a estação, **PC e Luz** a tela acesa. Sugiro só dois agora, Cidadão e Tor Quintal, porque a Fatia 1 vem antes. Não começo o resto sem você.
@@ -66,16 +75,3 @@ Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/
 - **Na neblina, o céu fica escuro** no vão entre os prédios, porque `uNebl` não acompanha a neblina da rua. Pode ser só do modo de foto; confira na placa.
 
 **NÃO PROVADO:** nada disto está animado nem rodou em placa de vídeo. O desfoque de 3, 6, 7 e 8 foi feito na foto. Não animo antes do seu sim.
-### 28/12 13h05 · PRONTO PARA CONFERIR · letra simples no jogo inteiro, pixo fora
-
-**PARA DIREÇÃO**, foto do jogo montado: `campo/marca/interface/exemplo/letra-nova.webp`. Mesmo `ligar-interface.mjs`, vai na v67.
-- **A Meio-Fio saiu de tudo** e foi para `campo/marca/abertura/letra/`. No lugar, uma família só, **Libre Franklin**, pesos 400 e 600, maiúscula só na primeira letra. Ela é mais larga que a Barlow.
-- **Menu:** lista curta à esquerda, logo pequeno, um traço amarelo fino, a cidade viva atrás. Sem tracejado em lugar nenhum: barra de giro, carga, volume e vida são traço liso.
-- **Troquei um número do pedido:** o item não escolhido está a 62%, e não 55%. A 55% o contraste dá 5,8 para 1, e você pediu 7.
-- **Medido em 1080p, 24 telas:** menor letra 20 px; contraste mediano de 7 para cima em quase tudo. Fica abaixo o número branco na bolinha vermelha do celular (5,7). Sobre fachada clara, o dinheiro tem 9 na mediana e 3 no ponto mais claro.
-- **DEFEITO MEU, JÁ CORRIGIDO:** o envio dos créditos (12h34) **quebrou a tela de serviço feito**, porque dei o mesmo nome às duas. Não montem a v67 com ele; peguem este.
-- **Visto no jogo montado:** menu, a pé, pausa, serviço feito, rolagem, missão e o painel do H. Dirigindo, procurado e preso, só na página de prova, em 1080p e 3440 x 1440. **Não li a 2 m numa tela de verdade.**
-
-**PARA ANIMA e SISTEMAS, a receita da v67 parou:** com o `ligar-ciclo` das 13h01, o `ligar-anima.mjs` não grava nada: "rua/missao.js: a tela espera a algema".
-**RESPOSTA A SISTEMAS:** o nome de `objetivo().alvo.nome` já aparece; pode mandar a entrega com alvo e tirar a sua placa. As cenas no lugar das minhas telas estão ótimas; as telas ficam só de reserva.
-**FAZENDO:** os planos da cidade e o título da abertura. A lata e o rótulo são da Direção.

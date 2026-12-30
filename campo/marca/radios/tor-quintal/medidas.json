@@ -1,0 +1,124 @@
+{
+ "unidade": "mm",
+ "origem": "canto de cima, à esquerda, de frente",
+ "frente": [
+  178,
+  50
+ ],
+ "visor": {
+  "x": 33,
+  "y": 18.6,
+  "w": 118,
+  "h": 23.05
+ },
+ "visor_px": [
+  1024,
+  200
+ ],
+ "pecas": [
+  {
+   "id": "tampa_fita",
+   "x": 39.2,
+   "y": 4.6,
+   "w": 109.6,
+   "h": 12,
+   "movimento": "abre para dentro 70 graus, eixo em cima"
+  },
+  {
+   "id": "ejetar",
+   "x": 153,
+   "y": 4.6,
+   "w": 18,
+   "h": 6.4,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "avanca",
+   "x": 153,
+   "y": 12.2,
+   "w": 18,
+   "h": 5.4,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "volume",
+   "x": 5.5,
+   "y": 17,
+   "w": 22,
+   "h": 22,
+   "movimento": "gira 270 graus, pivô no centro; apertar liga"
+  },
+  {
+   "id": "sintonia_mais",
+   "x": 155,
+   "y": 20,
+   "w": 16,
+   "h": 9.6,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "sintonia_menos",
+   "x": 155,
+   "y": 31.2,
+   "w": 16,
+   "h": 9.6,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "memoria_1",
+   "x": 33.0,
+   "y": 43.6,
+   "w": 18.5,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "memoria_2",
+   "x": 52.9,
+   "y": 43.6,
+   "w": 18.5,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "memoria_3",
+   "x": 72.8,
+   "y": 43.6,
+   "w": 18.5,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "memoria_4",
+   "x": 92.7,
+   "y": 43.6,
+   "w": 18.5,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "memoria_5",
+   "x": 112.6,
+   "y": 43.6,
+   "w": 18.5,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "memoria_6",
+   "x": 132.5,
+   "y": 43.6,
+   "w": 18.5,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  },
+  {
+   "id": "hora",
+   "x": 155,
+   "y": 43.6,
+   "w": 16,
+   "h": 4.8,
+   "movimento": "aperta 0,8 mm"
+  }
+ ]
+}

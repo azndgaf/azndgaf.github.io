@@ -14,7 +14,7 @@ async def main():
             os.makedirs('../telas',exist_ok=True);n=0
             for l in['ponteiro','cristal','pontos','tunel','bala','central','fabrica','cartaz']:
                 for c in(await g.evaluate('Object.keys(CORES)') if l!='cartaz' else ['branco']):
-                    for e in['subsolo','zero','ultima'] if l in('cartaz','fabrica') else ['subsolo']:
+                    for e in['zero','ultima','grave','passaporte','sudor','sempressa','teto','tres15','matadouro','luto','franja','boato'] if l=='cartaz' else ['ultima']:
                         open(f'../telas/{l}_{e}'+('' if l=='cartaz' else '_'+c)+'.webp','wb').write(base64.b64decode((await J(l,c,e,1.37)).split(',')[1]));n+=1
             print(n)
         print(er);await b.close()

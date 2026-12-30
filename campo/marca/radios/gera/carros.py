@@ -56,7 +56,7 @@ L=[dict(zip(('carro','modelo','cor','historia'),l.split('|'))) for l in S.splitl
 cat=json.load(open('../../../carros/catalogo/carros.json'));cat=cat if isinstance(cat,list) else cat.get('carros',cat);cat=list(cat.values()) if isinstance(cat,dict) else cat
 N={c['nome']:c for c in cat};assert set(N)=={l['carro'] for l in L},set(N)^{l['carro'] for l in L}
 assert len({(l['modelo'],l['cor']) for l in L})==50
-TEM=['ponteiro','cristal','pontos','tunel','bala','central','fabrica','cartaz'];EST=['ultima','zero','subsolo']
+TEM=['ponteiro','cristal','pontos','tunel','bala','central','fabrica','cartaz'];EST=['ultima','zero','grave','passaporte','sudor','sempressa','teto','tres15','matadouro','luto','franja','boato']
 for l in L: l.update(id=N[l['carro']]['id'],ano=N[l['carro']]['ano'],desenhado=l['modelo'] in TEM)
 json.dump(dict(aviso='proposta da Marca; estacao de cada carro fica com Sistemas e Musica',carros=L),open('../carros.json','w'),ensure_ascii=False,indent=1)
 async def main():
@@ -67,7 +67,7 @@ async def main():
         T=[l for l in L if l['desenhado']];T.sort(key=lambda l:(l['modelo'] in('central','fabrica','cartaz'),l['ano']));fo=ImageFont.truetype('../../letras/outfit-700-normal.ttf',22);fi=ImageFont.truetype('../../letras/outfit-500-normal.ttf',17)
         W=500;I=[]
         for i,l in enumerate(T):
-            m=await f(l['modelo'],'branco' if l['modelo']=='cartaz' else l['cor'],EST[i%3],1.37+i*.61);I.append((l,m.resize((W,round(W*m.height/1024)),Image.LANCZOS)))
+            m=await f(l['modelo'],'branco' if l['modelo']=='cartaz' else l['cor'],EST[(i*5)%12],1.37+i*.61);I.append((l,m.resize((W,round(W*m.height/1024)),Image.LANCZOS)))
         x=y=0;o=Image.new('RGB',(4*W+5*16,4000),'#1b1c1e');d=ImageDraw.Draw(o);y=16;k=0
         for grupo in(0,1):
             G=[q for q in I if (q[1].height>150)==bool(grupo)]
@@ -78,5 +78,7 @@ async def main():
         # Cidadão: mesma folha do Catálogo (1024 x 1024), só a parte de cima muda
         await g.evaluate("window.HORA='21:47';window.TEMP='22 °C';window.BOT=[['Grave 011','91,4'],['Passaporte Falso','93,8'],['Sem Pressa','97,0'],['Boato FM','99,4'],['3h15','103,6'],['Última Antena','107,8']]")
         a=Image.open('../../../unreal/prontos/carros/cidadao/T_cid_tela_luz.jpg').convert('RGB');a.paste((await f('fabrica','gelo','ultima',2.2)).resize((1024,576),Image.LANCZOS),(0,0));os.makedirs('../cidadao',exist_ok=True);a.save('../cidadao/T_cid_tela_luz.jpg',quality=93,subsampling=0)
+        for n,js in(('sem-memoria',"semMemoria(c,'fabrica','gelo',.2)"),('ligando',"liga(c,'fabrica','gelo','ultima',.8)")):
+            d=await g.evaluate("(s)=>{const k=document.createElement('canvas');k.width=1024;k.height=546;new Function('c',s)(k.getContext('2d'));return k.toDataURL()}",js);Image.open(BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGB').save(f'../cidadao/tela-{n}.jpg',quality=92)
         await b.close()
 asyncio.run(main());print(len([l for l in L if l['desenhado']]))

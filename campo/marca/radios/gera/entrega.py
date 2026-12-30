@@ -16,6 +16,13 @@ for id,n in NO.items():
     arq(n+'-simbolo',s);arq(n+'-simbolo-pequeno',m);arq(n+'-nome',p);arq(n+'-junto',junto(id,c,a));arq(n+'-uma-cor-preto',[(g,'#000') for g,_ in junto(id,c,a)])
     def pk(L): A_,B_,C_,D_=mm(L);return dict(caixa=[round(v,2) for v in(A_,B_,C_,D_)],partes=[[d(g),i] for i,(g,_) in enumerate(L)])
     J[id]=dict(simbolo=pk(s),mini=pk(m),nome=pk(p),cores=[c,f,a])
+from logos2 import D2
+for id,(fn,n,cr) in D2.items():
+    s,m,p=fn();T=lambda L:[(g,(cr[0],cr[2])[q]) for g,q in L];S_=T(s);P_=T(p)
+    A_,B_,C_,E_=mm(P_);a,b,c,e=mm(S_);f=(E_-B_)*1.05/(e-b);j=[(A.translate(A.scale(g,f,f,origin=(a,b)),A_-a-(c-a)*f-(E_-B_)*.22,(B_+E_)/2-b-(e-b)*f/2),q) for g,q in S_]+P_
+    for x,L in(('simbolo',S_),('simbolo-pequeno',T(m)),('nome',P_),('junto',j),('uma-cor-preto',[(g,'#000') for g,_ in j])): arq(n+'-'+x,L)
+    def pk(L): a,b,c,e=mm([(g,0) for g,_ in L]);return dict(caixa=[round(v,2) for v in(a,b,c,e)],partes=[[d(g),q] for g,q in L])
+    J[id]=dict(simbolo=pk(s),mini=pk(m),nome=pk(p),cores=list(cr))
 json.dump(J,open('logos.json','w'))
 # cartazes A2, em mm
 def grao(op): return f'<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.38"/></filter><rect width="420" height="594" filter="url(#g)" opacity="{op}"/>'
