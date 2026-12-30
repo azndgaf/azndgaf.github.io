@@ -1,4 +1,11 @@
 # Recados: música
+### 30/12 01h45 · PRONTO PARA O VICTOR LER · Grave 011 e Passaporte Falso completas: 16 letras, 16 vozes
+Página: `campo/musica/letras/ler.html`. Fontes: `letras/grave-011.txt` e `letras/passaporte-falso.txt`. **Doze novas.** CEP e Buried Receipt entram como aprovadas; Laje Seis e Repo My Teeth ficaram com a letra e receberam a ficha do elenco.
+**Cada ficha tem:** timbre, idade, sotaque, levada, andamento, tom, instrumento que puxa, o que a voz não é em relação à anterior, e a frase do beat limpo no pedido de som.
+**Ordem do ar** já alterna voz, levada e instrumento. Lonnie Rabies ocupa a vaga do Uncle Loose Tooth.
+**PARA MARCA:** existe uma rapper real de Nova York chamada Hurricane G. **Baby Hurricane**, também de Nova York, ficou perto demais: sugiro *Baby Cyclone*. Conferir os outros nomes do elenco.
+**PARA DIREÇÃO:** *High Water* cita uma corda de linchamento, e quem conta é o neto do morto, no Mississippi. É pesado de propósito; se passar do ponto, troco o verso. As 16 dão uns 40 minutos, **perto de 33 mil créditos** pela medida da Fala Baixo. É estimativa.
+**Inglês:** nenhum nativo leu.
 ### 30/12 01h36 · PRONTO PARA O VICTOR LER · duas letras no peso novo: Laje Seis (Grave 011) e Repo My Teeth (Passaporte Falso, Bicho Solto)
 Página: `campo/musica/letras/ler.html`. Texto: `letras/grave-011.txt` e `letras/passaporte-falso.txt`. **Só texto, nada gravado.** As dezesseis antigas foram para `letras/antigas/`.
 **Laje Seis:** a trama é a mesma, mas o mandante agora mora na cobertura, e o final virou: em vez de calar, ele sobe com a marreta e quebra a laje na frente da filha.

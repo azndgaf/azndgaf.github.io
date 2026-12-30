@@ -1,15 +1,67 @@
-@radio passaporte-falso | Passaporte Falso | en | Só a primeira de Bicho Solto: caos, piada suja e voz rasgada. As outras seguem depois do sim.
+@radio passaporte-falso | Passaporte Falso | en | Oito faixas, oito cidades e bocas. Cinco de Punho, três de Bicho Solto, misturadas na ordem do ar. Só Buried Receipt foi gravada, em teste.
+
+# Buried Receipt
+aprovada: sim
+artista: Deacon Rust | 41 anos, Nova York. Foi diácono até ler a contabilidade da igreja.
+tema: Um homem vai ao saguão de quem lucrou com a ruína do bairro dele e pede a conta. Letra da Direção, aprovada pelo Victor.
+pt: O pai perdeu a pensão, a avó perdeu o quarteirão, o primo perdeu onze anos. Enterraram o recibo, mas não enterraram quem guardou. Ele entra no saguão com a própria caneta.
+bpm: 90
+tom: Dó menor
+estrutura: Fala, verso 10, refrão, verso 10, fala
+instrumentos: Piano de porão e corda
+voz: Homem de 41, Nova York, rouco, militante, furioso e lúcido
+levada: Densa, soco, rima no meio da linha
+contraste: Abre a rádio. É a régua das outras
+prompt: hardcore boom bap, 90 BPM, C minor, basement piano, dark strings, African American male rapper 41, New York, hoarse militant voice, dense punching flow
+---
+[Intro, spoken]
+Turn that down? Nah. Turn that shit up.
+
+[Verse 1]
+Pops broke his back for a pension, they broke the pension instead
+Now the same hand that shook his be signin' off on the dead
+I'm from where the tap run brown and the mayor run late
+Where the school got metal detectors and a padlock on the gate
+They ain't never gave us nothin' but a flag and a bill
+Took my granny block for pennies, put a wine bar on the hill
+I'm the rat in your foundation, I'm the crack in your wall
+I been hungry since the cradle, I ain't scared of none of y'all
+Keep your flowers, keep your speeches, bring a shovel and a light
+We finna dig up every paper that y'all buried last night
+
+[Chorus]
+They buried the receipt but they ain't bury me
+Got dirt all in my teeth and I'm still tryna eat
+Knock, knock. Who that? Everything that you owe
+Plus interest, motherfucker. Now open the door
+
+[Verse 2]
+My cousin did eleven for a pocket and a lie
+Judge ain't even look up, he was fixin' his tie
+Came home to a city that done painted over him
+Coffee cost nine dollars where his mama used to live
+He be up at four a.m., talkin' low to the wall
+Countin' heads like it's lockdown, sleepin' shoes on and all
+And you want me to be grateful? You want me to be calm?
+I learned to read off eviction notes, them sirens was my psalm
+So when I'm standin' in your lobby, don't be actin' surprised
+You wrote my whole name in red ink. I came to get it revised
+
+[Outro, spoken]
+Nah, keep the pen. I brought mine.
 
 # Repo My Teeth
 artista: Lonnie Rabies | 44 anos, três dentes de ouro, nenhum quitado. Canta com a boca cheia, briga com a banda no meio da faixa e nunca gravou duas vezes igual.
 tema: Um cobrador arromba a porta para arrancar três dentes de ouro com prestação atrasada. No meio da briga, os dois descobrem que devem para o mesmo dentista.
-pt: Ele comprou três dentes de ouro no carnê e está dois meses atrasado. Manda o cachorro do primo, de terno, ao tribunal no lugar dele. O cobrador chega com um alicate; ele está pelado na banheira seca, com um taco e um presunto, e morde o homem onde mais dói. Rolando escada abaixo, vê a etiqueta no dente do cobrador: mesma dívida, mesmo dentista. Dois ferrados brigando pela mandíbula de um rico. Aí vão os dois atrás do dentista, no caminhão da firma, e queimam as fichas de todo mundo.
+pt: Ele comprou três dentes de ouro no carnê e está dois meses atrasado. Manda o cachorro do primo, de terno, ao tribunal no lugar dele. O cobrador chega com um alicate; ele está pelado na banheira seca, com um taco e um presunto, e morde o homem onde mais dói. Rolando escada abaixo, vê a etiqueta no dente do cobrador: mesma dívida, mesmo dentista. Aí vão os dois atrás do dentista e queimam as fichas de todo mundo.
 bpm: 94
-tom: Mi menor, com o baixo meio desafinado de propósito
+tom: Mi menor
 estrutura: Fala com porta batendo, verso 12, refrão, verso 12, refrão, verso 8, refrão, fala
-instrumentos: Baixo de funk torto que escorrega fora da nota, clavinete sujo, bateria atrasada, piano de bar desafinado, porta sendo chutada no lugar da caixa, gente gritando no corredor
-voz: Homem de 40 e poucos, rasgada, bêbada de energia, meio cantada, meio berrada. Desafina, ri no meio, rosna no refrão. O corredor inteiro responde
-prompt: unhinged chaotic raw hip hop funk, 94 BPM, E minor, warped slippery bassline, dirty clavinet, late sloppy drums, detuned barroom piano, door kicks as snare, shouting hallway crowd, African American male rapper mid 40s, ragged half sung half screamed voice, growling, laughing, off key on purpose, explosive gang chorus, lo-fi basement mix
+instrumentos: Piano bêbado de bar, baixo gordo que escorrega fora da nota, porta chutada no lugar da caixa, gente gritando no corredor
+voz: Homem de 44, Brooklyn, quebrada, meio canta, meio berra. Ri no meio, rosna no refrão
+levada: Cai fora do tempo, tropeça e volta rindo na hora certa
+contraste: O Deacon é punho fechado. Este é o punho batendo na mesa errada
+prompt: unhinged chaotic hip hop funk, 94 BPM, E minor, drunk detuned barroom piano, fat slippery bassline, door kicks as snare, shouting hallway crowd, African American male rapper 44, Brooklyn, cracked half sung half screamed voice, growling and laughing, falls off beat and lands back, explosive gang chorus
 ---
 [Intro, spoken, pounding on the door]
 Ain't nobody home! ... That was the TV!
@@ -72,3 +124,422 @@ I'ma laugh at ya funeral in the same damn teeth!
 
 [Outro, spoken, mouth full]
 Hey. Hey! Who ate my ham?
+
+# Roll Call
+artista: Sister Voltage | 33 anos, Filadélfia. Foi costureira de turno, virou quem organiza o turno. Chama todo mundo pelo nome completo.
+tema: Uma fábrica pega fogo com a saída acorrentada. Onze não saem. A sobrevivente faz a chamada dos nomes até a chamada virar marcha.
+pt: Quarenta e uma mulheres costuram bandeiras num terceiro andar trancado. O patrão acorrentou a saída de incêndio e o chuveiro do teto era pintado. Ele recebe o seguro e compra um barco chamado Liberdade. Ela estuda a lei com a mão queimada, junta gente de porta em porta e lê onze nomes na cara dele. Hoje quem está numa sala trancada é ele. E ela ensina a novata a contar as saídas.
+bpm: 96
+tom: Fá sustenido menor
+passo: 1.5
+estrutura: Verso 12, refrão, verso 10, refrão, verso 4, refrão, fala
+instrumentos: Caixa de marcha, metal militar curto, bota no chão, corrente batendo em ferro no refrão
+voz: Mulher de 33, Filadélfia, contralto, comanda. Não pede silêncio, já tem
+levada: Rápida, precisa, sem respirar. Cada consoante é um passo
+contraste: Onde o Lonnie tropeça, ela marcha. Nenhuma sílaba fora do lugar
+prompt: militant marching hip hop, 96 BPM, F# minor, snare drumline, short military brass, boots stomping, chain on iron hits, African American female rapper 33, Philadelphia, powerful contralto commanding voice, fast precise breathless flow, crowd call and response chorus
+---
+[Verse 1]
+Attention. Feet flat, chin up, stop cryin', it's a job to do
+Twelve-hour shift in a ten-foot cage, and the boss man lockin' it, too
+North Philly, third floor, no fan, no window, no union, no break
+Forty-one women on forty-one needles, sewin' flags for the holiday sake
+He be countin' our bathroom minutes, he be dockin' us, minute for minute
+Put a chain on the fire exit, say we stealin' the thread, and it ain't shit in it
+Miss Odessa said, "I smell it." He said, "Smell what? Get your quota"
+Smoke come up through the floorboards slow, like somethin' somebody owe ya
+Hit the door: chain. Hit the door: chain. Hit the door with a whole machine
+And the sprinkler up on the ceilin' was painted on. Y'all know what "painted" mean?
+I went out the glass with Odessa coat on. Three floors. I ain't feel it
+Eleven ain't come out. He said, "Accident." I said, "Nah. Say it real. Spell it"
+
+[Chorus, crowd]
+Roll call! (HERE!) Who chained the door? (HE DID!)
+Roll call! (HERE!) What for? What for? (MONEY!)
+Say they names till it rattle the forty-fourth floor
+We ain't come to clock in. We came for the door!
+
+[Verse 2]
+Insurance cut him a check by Friday, cut us a fruit basket and a card
+He bought him a boat and he named it Freedom. Can't make it up, don't try hard
+I been deposed, I been followed, been offered, been called every kind of a liar
+Been learnin' the law with a burnt-up hand by a light on a borrowed wire
+Filed it, he stalled it, refiled it, he bought it, the judge was his wife first cousin
+So I knocked on doors like the rent was due, and the one turned into a dozen
+And the dozen was hundreds, the hundreds was boots, and the boots is the beat you hear
+Left, right, that's Odessa. Left, right, that's Renée. Left, right, that's Miss Lear
+We marched in his lobby in uniform, name tag, needle, no gun, no mask
+And I read him eleven names so slow he was cryin' before he could ask
+
+[Chorus, crowd]
+Roll call! (HERE!) Who chained the door? (HE DID!)
+Roll call! (HERE!) What for? What for? (MONEY!)
+Say they names till it rattle the forty-fourth floor
+We ain't come to clock in. We came for the door!
+
+[Verse 3]
+Now he in a room with the door locked, on the clock, countin' it minute for minute
+And it got a window, it got a fan. That's more than we had. And he in it
+So stand up straight, baby, wipe your face, it's a new girl startin' today
+Show her the exits. Count 'em out loud. Kick every one. Then you stay
+
+[Chorus, crowd]
+Roll call! (HERE!) Who chained the door? (HE DID!)
+Roll call! (HERE!) What for? What for? (MONEY!)
+Say they names till it rattle the forty-fourth floor
+We ain't come to clock in. We came for the door!
+
+[Outro, spoken]
+Door one. (Clear!) Door two. (Clear!) Door three.
+
+# High Water
+artista: Old Testament | 55 anos, Mississippi. Corta a grama da terra que era da família dele. Fala pouco porque está contando.
+tema: Roubaram a terra do avô com um papel que ele não sabia ler, e o avô sumiu no rio. Quarenta anos de silêncio depois, a enchente devolve o corpo no gramado do neto do ladrão.
+pt: O avô assinou com um X e foi à cidade perguntar da escritura. Voltaram só a mula e a sela. O neto do ladrão fez um lago e uma varanda em cima. Chove nove dias, o lago levanta e traz a bota, o cinto e a corda. O homem pergunta quanto ele quer. Ele não quer dinheiro: quer uma lápide com o nome, e quer que o outro leia em voz alta.
+bpm: 70
+tom: Mi menor, afinação aberta
+passo: 0.95
+estrutura: Fala, verso 10, refrão, verso 10, refrão, verso 8, refrão, fala
+instrumentos: Violão com slide, bumbo de pé batido no assoalho, corrente de rio, coro baixo de homens só no refrão
+voz: Homem de 55, Mississippi, baixo profundo, juiz. Não levanta a voz porque não precisa
+levada: Lenta, frase curta, ponto final. O silêncio também rima
+contraste: A Sister enche cada tempo. Ele deixa o tempo vazio e você ouve o rio
+prompt: delta blues hip hop, 70 BPM, E minor, bottleneck slide guitar, foot stomp kick on wooden floor, river ambience, low male choir on chorus, African American male rapper 55, Mississippi, profound bass voice, judge-like, slow short sentences with long silences, haunting
+---
+[Intro, spoken]
+Court in session. Sit down.
+
+[Verse 1]
+Man come up on the porch. Paper in his hand.
+Granddaddy made a X. There go the land.
+Forty acre of bottom. Black dirt. Deep.
+Sold for a mule and a promise he wasn't finna keep.
+Granddaddy went to town. Went to ask about the deed.
+Mule came home. Saddle came home. Mud up to the knee.
+Grandmama ain't holler. Grandmama swept the floor.
+Set his plate at the table. Ain't say grace no more.
+Sheriff said he drowned. River said, "That's a lie."
+River don't talk loud. But the river don't die.
+
+[Chorus, low choir]
+High water. Bring it up.
+Everything you buried. Bring it up.
+High water. Knock on wood.
+It's gon' rise. It's gon' rise. And it's gon' rise good.
+
+[Verse 2]
+Now his grandson got a porch. Columns on the front.
+Got a picture of my dirt. Say, "Family land." Say, "Hunt."
+Got a lake he dug hisself. Got a dock. Got a swing.
+Pay me to cut the grass. I cut it. Ain't say a thing.
+Fifty-five years old. Same hat. Same row.
+I know where every root at. I know what he don't know.
+Then it rain nine days. Lord, it rain like a debt.
+Levee broke on a Sunday. I was standin' there. Wet.
+And the lake stood up. And the lawn came loose.
+And a boot came floatin'. And a belt. And a noose.
+
+[Chorus, low choir]
+High water. Bring it up.
+Everything you buried. Bring it up.
+High water. Knock on wood.
+It's gon' rise. It's gon' rise. And it's gon' rise good.
+
+[Verse 3]
+He came out in his robe. Said, "Who is that? Who is that?"
+I said, "That's the man you been grillin' on. Take off that hat."
+He said, "How much you want?" I said, "Sit down."
+He said, "I ain't know." I said, "You do now."
+I got the paper. Got the X. Got the bone. Got the boot.
+Got the county. Got the state. In they good church suit.
+Don't want your money. Don't want you scared.
+Want a stone. With his name. And I want it read.
+
+[Chorus, low choir]
+High water. Brought it up.
+Everything you buried. Brought it up.
+High water. Knock on wood.
+It done rose. It done rose. And it done rose good.
+
+[Outro, spoken]
+Ezekiel Moss. ... Louder.
+
+# Make Sure He Stiff
+artista: Greasy Lou | 46 anos, Nova Orleans. Toca trombone em enterro e vende prato na saída. Nunca perdeu nem um nem outro.
+tema: Morreu o senhorio mais odiado do bairro. A vizinhança inteira vai ao velório para ter certeza.
+pt: O senhorio morreu no banheiro com o aluguel do Lou na mão. Ele cobrava pela goteira e tem um jacaré na banheira atrasado com a metade dele. No velório, o povo se abana com aviso de despejo e nem o pastor acha elogio. A viúva está com o encanador; a amante, com outro encanador. O Lou aproveita e pega o depósito de volta. No cortejo, o caixão começa a bater. O homem senta e cobra o aluguel. Eles fecham a tampa de novo.
+bpm: 100
+passo: 1.35
+tom: Si bemol maior, com o canto em menor
+estrutura: Refrão, verso 8, refrão, verso 8, refrão, verso 4, refrão trocado, fala
+instrumentos: Fanfarra suja de rua, trombone que ri, bumbo de rua, tuba andando, garrafa e tampa de panela
+voz: Homem de 46, Nova Orleans, rouca de festa, gargalhada no meio da palavra. A rua inteira responde
+levada: Chamada e resposta. Ele joga, o povo devolve, e o povo às vezes estraga
+contraste: O juiz quer silêncio. Este não deixa ninguém calar a boca nem no enterro
+prompt: raucous dirty brass band hip hop, 100 BPM, Bb, street parade bass drum, walking tuba, laughing trombone, bottle and pan percussion, African American male rapper 46, New Orleans accent, party hoarse voice, belly laughs, constant call and response with rowdy street crowd, dark comedy
+---
+[Chorus, Lou and the whole street]
+Is he stiff? (LIKE A BOARD!) Is you sure? (REAL SURE!)
+Poke him with a fork! (HE STIFF!) Poke him some more! (GOOD LORD!)
+Shut the lid! (SHUT IT!) Strike up the band! (BLOW!)
+He done shook the devil hand, and the devil lost a hand! (OH NO!)
+
+[Verse 1]
+Mister Boudreaux died on the toilet (Say what?) with my rent in his fist (My Lord!)
+Died with his drawers at his ankles (Uh-huh!) and a eviction list (Read it!)
+Roof been leakin' since the last storm (Which one?) Baby, pick you a name (All of 'em!)
+I be showerin' in the kitchen (For free?) Hell nah, he charge me for the rain! (Damn!)
+It's a gator in my bathtub (What he want?) He behind on his half (Pay up!)
+Got mold on my wall so old (How old?) it done learned how to laugh (Ha ha!)
+So when they told me he was gone (Gone?) whole ward put on a hat (A big hat!)
+Miss Earline brought a hammer and some nails (For what?) "I ain't takin' no chance with that" (BANG!)
+
+[Chorus, Lou and the whole street]
+Is he stiff? (LIKE A BOARD!) Is you sure? (REAL SURE!)
+Poke him with a fork! (HE STIFF!) Poke him some more! (GOOD LORD!)
+Shut the lid! (SHUT IT!) Strike up the band! (BLOW!)
+He done shook the devil hand, and the devil lost a hand! (OH NO!)
+
+[Verse 2]
+Church full of folk he put out (Go 'head!) fannin' theyself with the notice (Fan it!)
+Preacher said, "This man was a..." (A what?) Preacher said, "Lord, you know this" (HE KNOW!)
+Wife in the front with the plumber (Hey, Ray!) smellin' like gin and relief (Pour up!)
+Girlfriend in back with the other plumber (Hey, Jay!) Man had a real bad leak (Ooh!)
+I went up to pay my respects (Respects?) and I reached in the casket instead (LOU!)
+Got my deposit back, baby (How much?) took it right off the dead (Count it!)
+He had on a three-piece suit (Whose suit?) Man, that suit was mine! (TAKE IT!)
+Left him in socks and a necktie (Ooh, child!) and he was lookin' just fine (Cover that up!)
+
+[Chorus, Lou and the whole street]
+Is he stiff? (LIKE A BOARD!) Is you sure? (REAL SURE!)
+Poke him with a fork! (HE STIFF!) Poke him some more! (...ow.)
+Shut the lid! (SHUT IT!) Strike up the band! (BLOW!)
+He done shook the devil hand, and the devil lost a hand! (OH NO!)
+
+[Verse 3]
+Brass start to blow and we rollin' (Roll!) down through the Seventh Ward (Hey!)
+Casket start knockin' (That's the drum?) That ain't the drum, dear Lord (RUN!)
+Lid pop up and he sittin' there (NO!) nekkid and mad as a hen (Put it back!)
+Hollerin', "Rent is due on the first!" (AW, HELL!) So we shut it again! (BANG! BANG!)
+
+[Chorus, Lou and the whole street]
+Is he stiff? (HE WILL BE!) Is you sure? (GIVE IT A MINUTE!)
+Sit on the lid! (I'M SITTIN'!) Who else in it? (JUST HIM IN IT!)
+Dig it deep! (HOW DEEP?) Till you strike up the sand! (DIG!)
+Send the devil a sorry card and lend him a hand! (OH NO!)
+
+[Outro, spoken, trombone laughing]
+Miss Earline. Gimme another nail.
+
+# Who Told
+artista: Kilo & Prayer | Detroit. Kilo, 31, não para de falar. Prayer, 36, nunca precisou. Cresceram dividindo a mesma lata de comida.
+tema: Dois sócios num carro sem aquecimento. Alguém entregou o grupo. Um entra em pânico tentando descobrir quem foi, o outro dirige.
+pt: Kilo faz a conta em voz alta: quem estava lá, quem foi preso, quem morreu. Sobram dois. Ele confessa que roubou um dinheiro pequeno, e Prayer diz que deixou o dinheiro ali de propósito. Aí Kilo percebe o telefone novo e a porta que nunca arrombaram. Quem falou foi o Prayer, e falta um nome para fechar o caso. O carro para na beira do lago.
+bpm: 84
+tom: Dó sustenido menor
+passo: 1.05
+estrutura: Fala, diálogo 12, refrão, diálogo 10, refrão, verso do Prayer 8, fala
+instrumentos: Sintetizador gelado, 808 limpo e fundo, limpador de para-brisa, respiração no vidro
+voz: Dois homens de Detroit. Kilo é agudo e nervoso, atropela. Prayer é calmo, e o calmo é o pior
+levada: Diálogo. Kilo despeja, Prayer responde com três palavras e fecha a rima
+contraste: Acabou a rua cheia do Lou. Dois homens, um vidro fechado
+prompt: icy cinematic crime rap duet, 84 BPM, C# minor, cold analog synth pad, deep clean 808, windshield wipers, breath on glass, two African American male rappers from Detroit in dialogue, one high frantic nervous, one low calm chilling, conversational flow, suspense
+---
+[Intro, spoken]
+(Kilo) Heat work?
+(Prayer) Nah.
+
+[Verse 1]
+(Kilo) They hit the spot! They hit the spot! They knew the day, they knew the door!
+(Prayer) Mm. (Kilo) They took Dre, took Unc, took the safe up out the floor!
+(Kilo) Somebody talkin', man, somebody talkin', I ain't slept in a week!
+(Prayer) You ain't shaved, neither. Put your seatbelt on. Wipe your cheek.
+(Kilo) I been countin' who was in there: it was me, you, Dre, Unc, Boo
+(Prayer) Dre locked up. Unc locked up. Boo dead. (Kilo) So that leave... (Prayer) Two.
+(Kilo) What you sayin'? What you sayin'? I been solid since the plant closed!
+(Prayer) I ain't say nothin'. You the one sweatin' with the window froze.
+(Kilo) We ate out the same can, P! One can! One spoon!
+(Prayer) I remember. You ate first. (Kilo) Where we goin'? (Prayer) Soon.
+(Kilo) That ain't a place! That ain't a place! I said where, you said when!
+(Prayer) Breathe, Kilo. You foggin' up my glass again.
+
+[Chorus]
+(Kilo) Who told? (Prayer) Somebody told.
+(Kilo) It's cold! (Prayer) It's supposed to be cold.
+(Kilo) Who told? (Prayer) Look at the road.
+(Both) Everybody got a number. Everybody get sold.
+
+[Verse 2]
+(Kilo) It ain't no lights out here, man. Ain't no house, ain't no store
+(Prayer) My granddaddy built engines right there. Ain't no "there" no more.
+(Kilo) Okay! Okay! I took a little! Two stacks! My daughter had the flu!
+(Prayer) I know about the two. (Kilo) You knew? (Prayer) I set it out for you.
+(Kilo) That ain't snitchin'! That's stealin'! P, that's different! That's different, right?
+(Prayer) That's real different. Cut that dome light off. It's bright.
+(Kilo) So if it ain't me, and it ain't Dre, and Boo was in the ground by then...
+(Prayer) Keep goin'. (Kilo) Then it's... (Prayer) Take your time. Count again.
+(Kilo) Why you got a new phone, P? (Prayer) There you go.
+(Kilo) Why they ain't never kick your door in, P? (Prayer) There you go.
+
+[Chorus]
+(Kilo) Who told? (Prayer) Somebody told.
+(Kilo) It's cold! (Prayer) It's supposed to be cold.
+(Kilo) You told! (Prayer) Look at the road.
+(Prayer) Everybody got a number. Everybody get sold.
+
+[Verse 3, Prayer]
+They had me in a room nine hours. They ain't raise a hand.
+Showed me a picture of my mama porch. Said, "You understand?"
+I gave 'em Boo. I gave 'em Dre. I gave 'em Unc. I slept fine.
+They said, "We need one more to close it." It was your name or mine.
+See, you was always gon' run, and I was always gon' drive.
+One of us gotta be sorry. One of us gotta be alive.
+(Kilo) P. We brothers. (Prayer) We was. Get out. Stretch your legs.
+(Kilo) It's a lake out here. (Prayer) I know it is. Watch your step.
+
+[Outro, spoken, one car door]
+(Kilo) P? ... P!
+(Prayer) Heat work now.
+
+# Lower My Voice
+artista: Baby Hurricane | 24 anos, Bronx. Foi demitida de onze empregos por causa do volume. Do décimo segundo, demitiram o chefe.
+tema: Uma recepcionista temporária ouve que fala alto demais. O chefe passa a mão. Ela anota tudo num caderno e um dia pega o microfone do prédio.
+pt: Ela sussurra o que mandaram e grita o que pensa. Anota data, hora e qual mão. O RH é irmã dele e pede menos barulho. Numa reunião ele encosta de novo, ela vira a jarra no colo dele, tranca-se com o interfone e lê o caderno para onze andares. As mulheres do prédio saem para a escada. A segurança também estava esperando. Ele sai com o vaso de planta. A planta volta.
+bpm: 104
+tom: Lá menor
+passo: 1.3
+estrutura: Refrão, verso 12, refrão, verso 12, refrão, verso 6, refrão, fala
+instrumentos: Funk torto com baixo que anda, cowbell, palma, telefone de escritório tocando como sample nosso
+voz: Mulher de 24, Bronx, esganiçada, imprevisível. Sussurro colado no ouvido, grito do outro lado da rua
+levada: Sussurra, grita, para, xinga. A batida às vezes para junto, às vezes não
+contraste: O Prayer nunca sobe a voz. Ela não sabe fazer outra coisa, e é por isso que ganha
+prompt: wild off-kilter funk rap, 104 BPM, A minor, crooked walking bassline, cowbell, handclaps, office phone ringing, African American female rapper 24, Bronx, screechy unpredictable voice switching from close whisper to full scream, sudden stops, cursing, comedic rage, office crowd shouting back
+---
+[Chorus]
+(whisper) They said lower my voice. (scream) WHAT?
+(whisper) They said lower my voice. (scream) WHO?
+(whisper) I said okay, okay, okay, okay...
+(scream) THEN I TURNED THE WHOLE DAMN BUILDIN' UP ON YOU!
+
+[Verse 1]
+(whisper) Shh. Ninth floor. Nine a.m. Blouse on. Smile. Smile.
+(scream) MY FEET BEEN BLEEDIN' IN THESE HEELS FOR A WHILE!
+(whisper) Mister Kern say I'm "feisty." Say I'm "loud for a temp"
+(scream) MISTER KERN BREATH SMELL LIKE A HOT DOG IN A TENT!
+He be brushin' up on me, got the whole hallway, he could park a bus
+He be askin' is my hair real. Is your marriage? Let's discuss
+(stops) ...
+(whisper) I wrote it down. Every time. Date. Hour. Which hand.
+(scream) YOU GOT YOUR OWN CHAPTER, SIR! YOU IN HIGH DEMAND!
+(whisper) Took it to HR. HR said, "Aww." HR said, "Boys."
+(scream) HR IS HIS SISTER! (whisper) And she told me, "Watch the noise"
+
+[Chorus]
+(whisper) They said lower my voice. (scream) WHAT?
+(whisper) They said lower my voice. (scream) WHO?
+(whisper) I said okay, okay, okay, okay...
+(scream) THEN I TURNED THE WHOLE DAMN BUILDIN' UP ON YOU!
+
+[Verse 2]
+So Friday, big meetin', all the suits, all the cheese on a tray
+(whisper) They had me pourin' water like a ghost on a holiday
+He put his hand on my back. Low. (stops) So I counted slow
+(whisper) One Mississippi. Two Mississippi. (scream) OH, HELL NO!
+Dumped that pitcher in his lap, ice and lemon, the whole damn lake
+He jumped up like a toaster! (whisper) "Sir. That was my mistake"
+(scream) THEN I SNATCHED THE INTERCOM AND I LOCKED MYSELF IN WITH IT!
+Read my notebook to eleven floors, page by page, every bit
+"March third, copy room!" (floors) OOH! "April ninth, elevator!" (floors) OOH!
+"May! He told Denise in payroll he'd promote her later!" (Denise) HE SURE DO!
+(whisper) Then it's quiet. Then a chair. Then a chair. Then a chair
+(scream) EVERY WOMAN IN THAT BUILDIN' WAS STANDIN' ON THE STAIR!
+
+[Chorus]
+(whisper) They said lower my voice. (floors) WHAT?
+(whisper) They said lower my voice. (floors) WHO?
+(whisper) I said okay, okay, okay, okay...
+(everybody) THEN SHE TURNED THE WHOLE DAMN BUILDIN' UP ON YOU!
+
+[Verse 3]
+Security came up, it's Big Rhonda, she like, "Who the problem?" "Him"
+She said, "I been waitin' on this since they cut my dental and my gym"
+(whisper) We walked him out. With his plant. And his little plaque
+(scream) AND THE PLANT CAME BACK! THE PLANT CAME BACK!
+(whisper) Now I answer every phone up there. My name on the wall
+(scream) HURRICANE AND DENISE AND THEM! HOW MAY I DIRECT YOUR CALL?
+
+[Chorus]
+(whisper) They said lower my voice. (floors) WHAT?
+(whisper) They said lower my voice. (floors) WHO?
+(whisper) I said okay, okay, okay, okay...
+(everybody) THEN SHE TURNED THE WHOLE DAMN BUILDIN' UP ON YOU!
+
+[Outro, spoken, whispered]
+Please hold.
+
+# Bless Your Heart
+artista: Nine Lives Nita | 29 anos, Memphis. Enterrada uma vez com caixão vazio. Guarda o folheto da missa na geladeira.
+tema: O marido policial tentou matar ela várias vezes, e a cidade olhou para o lado. Um ano depois do enterro, ela aparece no almoço de homenagem com um bolo.
+pt: Ela conta as vidas que gastou: a escada, o travesseiro, a caminhonete, o médico que chamou de descuido, a sogra que limpou o chão, o rio com um tijolo no tornozelo. Ele chorou na televisão. Ela andou trinta quilômetros descalça. Um ano depois entra de véu no almoço dele e põe na mesa um bolo com o nome dela. Não encosta nele: toca a gravação. Sobrou uma vida.
+bpm: 74
+tom: Ré menor
+passo: 1.2
+estrutura: Verso 10, refrão, verso 8, refrão, verso 8, refrão, fala
+instrumentos: Sino, coro grave de mulheres, 808 limpo que desliza, prato de porcelana e garfo no contratempo
+voz: Mulher de 29, Memphis, arrastada, doce, ameaça sorrindo. Quanto mais mel, mais perigo
+levada: Tercinas, cadência em três, como valsa em chão molhado
+contraste: A Hurricane grita para ser ouvida. A Nita sussurra porque a sala já calou
+prompt: southern gothic triplet rap, 74 BPM, D minor, funeral bell, low female choir, clean gliding 808, porcelain plate and fork percussion, African American female rapper 29, Memphis drawl, sweet honeyed smiling menacing voice, rolling triplet waltz-like flow, slow burn revenge
+---
+[Verse 1]
+Married a man with a belt and a badge and a Sunday-best grin
+Whoopin' me Saturday, usherin' Sunday, then do it again
+Cousin them told me to pray for him, Nita, I prayed and I prayed
+Lord musta looked at him, looked at me, looked at the skillet I weighed
+One was the staircase and two was the pillow and three was the truck
+Four was the doctor that said I was clumsy and wished me good luck
+Five was his mama that mopped up the kitchen and told me to hush
+Six was the river, a brick on my ankle, November, the rush
+He went on home and he cried for the cameras, the ten o'clock news
+I came up coughin' and walked nineteen mile, and I ain't had no shoes
+
+[Chorus, with the choir]
+Bless your heart, bless your heart, baby, come in
+Nita been dead, and she back here again
+One for the staircase and six for the lake
+Nine little candles on top of the cake
+
+[Verse 2]
+Stayed with a woman in Orange Mound, waitin' on hair to grow back
+Learned how to shuffle a deck and a shotgun and dress in all black
+Year on the dot from my funeral, baby, they threw him a feast
+Officer, Deacon, and Widower, sittin' there, lips full of grease
+In come a lady with gloves and a veil and a red velvet cake
+Set it down gentle. "So sorry, sir." Baby, his hand start to shake
+Nine little candles. He looked at the icin'. It spelled out my name
+He said, "Who are you?" I lifted the veil, and I blew out the flame
+
+[Chorus, with the choir]
+Bless your heart, bless your heart, baby, come in
+Nita been dead, and she back here again
+One for the staircase and six for the lake
+Nine little candles on top of the cake
+
+[Verse 3]
+Now, I ain't touch him. I ain't have to touch him. I sat in his chair
+Played 'em the tape of him tellin' the river to keep me down there
+Room full of police and preachers and cousins, and nobody chew
+He went for the door, and my girls from the shelter was blockin' it, too
+Seven was him when he looked in my eyes and he saw him a ghost
+Eight was the jury. And nine, sugar, nine is the one I like most
+Nine is tomorrow. I got me a porch and a dog and a gun
+Come by and see me. I'm sweet as can be. And I still got one
+
+[Chorus, with the choir]
+Bless your heart, bless your heart, baby, come in
+Nita been dead, and she back here again
+Eight of 'em buried down deep in the lake
+One of 'em sittin' here, cuttin' the cake
+
+[Outro, spoken, laughing softly]
+Y'all ain't hungry?

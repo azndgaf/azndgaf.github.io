@@ -1,14 +1,144 @@
-@radio grave-011 | Grave 011 | pt | Só a primeira no peso novo, para acertar a mão. As outras seguem depois do sim.
+@radio grave-011 | Grave 011 | pt | Oito faixas, oito bocas. A ordem é a do ar: nenhuma voz, levada ou instrumento se repete em seguida. Só CEP foi gravada, em teste.
+
+# CEP
+aprovada: sim
+artista: Zóio de Vidro | 43 anos. Perdeu o olho numa abordagem e diz que com o outro vê melhor.
+tema: Um bairro inteiro fala pela boca de um homem só. Letra da Direção, aprovada pelo Victor.
+bpm: 88
+tom: Ré menor
+estrutura: Fala, verso 12, refrão, verso 12, fala
+instrumentos: Piano grave e corda
+voz: Homem de 43, São Paulo, grave e rasgada, de pregador. Fúria lúcida
+levada: Reta, atropela o tempo e cai no lugar certo
+contraste: Abre a rádio. É a régua das outras
+prompt: hardcore boom bap, 88 BPM, D minor, low piano, menacing strings, Brazilian Portuguese male rapper 43, deep raspy preacher voice, straight relentless flow
+---
+[Intro, falado]
+Anota aí meu CEP. Depois finge que não leu.
+
+[Verso 1]
+Nasci onde o asfalto acaba e o boletim começa
+Onde a sirene é o galo e a fome tem mais pressa
+Vi corpo na calçada com toalha de mesa em cima
+Domingo teve almoço nela, segunda virou cortina
+Meu pai virou estatística antes de virar avô
+Minha mãe lavou três prédio que o porteiro me barrou
+Mão na parede, perna aberta, cospe o nome, cadê o emprego
+Eles revista o meu bolso, quem me rouba dorme cedo
+Me ensinaram a baixar a cabeça, eu aprendi a contar
+Quantos passo até a porta, quantos vão me segurar
+Cê tem medo da minha rua? Minha rua te conhece
+Sobe aqui pra buscar droga, desce e fala que nóis fede
+
+[Refrão]
+Anota meu CEP, soletra, engole seco
+A cidade que cê ama foi erguida nesse beco
+Se a conta não fecha, não vem cobrar de mim
+Eu sou o começo da história que cê conta pelo fim
+
+[Verso 2]
+Meu parceiro Déo queria só um tênis e um futuro
+Conseguiu a metade, tá pintado ali no muro
+O laudo diz confronto, a sola diz que ele corria
+A perícia chegou tarde, a mentira chegou de dia
+Dona Cida guarda a chave, ainda deixa a luz acesa
+O prato dele emborcado, há seis anos, na mesa
+E o doutor na televisão, de gravata, analisando
+"É preciso ter calma." Calma é luxo, eu tô enterrando
+Eu não vim pedir desculpa, eu não vim pedir favor
+Eu vim com a voz de vinte que o silêncio sepultou
+Cê apagou o nome deles, eu gravei no osso, a faca
+Quando eu abro a minha boca é o bairro inteiro que te ataca
+
+[Final, falado]
+Zero, quatro, oito. O resto cê já sabe. Cê que mandou cercar.
+
+# Firma Reconhecida
+artista: Tonho Gaveta | 49 anos, ex-despachante. Sorri enquanto mede o seu bolso.
+tema: Um golpista vende a mesma casa três vezes. A terceira compradora é a mãe dele, e a casa era para ele.
+bpm: 92
+tom: Sol menor
+estrutura: Verso com breques, refrão, verso com breques, refrão, verso sem sorriso, refrão, fala
+instrumentos: Samba de breque escuro: cuíca grave, surdo, cavaco abafado, 808 limpo. A batida para seca em cada breque
+voz: Homem de 49, malandro de Santo Amaro, sorriso com faca. No terceiro verso o sorriso acaba
+levada: Sincopada, gingada, chega atrasado de propósito. No breque, fala sozinho no silêncio
+contraste: Não prega nem berra como o Zóio. Seduz, e isso é pior
+prompt: dark samba de breque rap, 92 BPM, G minor, low cuica, surdo, muted cavaquinho, full stops for spoken breaks, Brazilian Portuguese male rapper 49, sly smiling hustler voice with menace, syncopated swinging behind-the-beat flow, São Paulo malandro accent, stamp slam on the hook
+---
+[Verso 1]
+Chega mais, minha patroa, pode entrar, não repara
+Que a casa é um doce, e o doce tá caro, e a vida também tá cara
+Portão verde, acerola, azulejo português
+Vendi na segunda, vendi na quarta, hoje é sexta, é a vez
+(breque) Da senhora.
+Terno de defunto, sapato que brilha por dois
+Quem tem pressa de teto deixa a pergunta pra depois
+Tenho carimbo de cartório que nem o cartório tem
+Eu reconheço firma até de quem não é ninguém
+Banco faz isso de terno e cê chama de doutor
+Eu faço com dois cafezinho e o bandido é o vendedor?
+Botaram a cama da minha mãe na chuva, com oficial e fuzil
+Eu tinha nove anos, dona. Foi o despejo que me pariu
+(breque) E eu saí rindo.
+
+[Refrão, o bar inteiro]
+Firma reconhecida! (Bate!) Carimba! (Bate!)
+Quem chora na assinatura vai chorar de novo mais tarde
+Firma reconhecida! (Bate!) Carimba! (Bate!)
+Todo teto é teu até a hora que o portão te late
+
+[Verso 2]
+A terceira foi por telefone, chiado de padaria
+"Moço, é pro meu filho", ela tossia e dizia
+"Vinte e dois ano de costura, guardei ponto por ponto
+Ele não tem onde cair morto, eu quero deixar pronto"
+(breque) Que Deus lhe pague. Eu é que não vou.
+Mandei o Cutia buscar, eu não vou, eu tenho nojo
+Veio o dinheiro num pano, dobrado que nem estojo
+Contei na mesa, lambendo o dedo, nota de dez, de vinte
+Tinha sangue de agulha no canto, e eu: "Quem é o seguinte?"
+Aí eu olhei pro pano. Flor miúda, flor azul
+Era a cortina do barraco, lá no fundo da zona sul
+Rasguei ela com seis ano, corri e apanhei de chinelo
+Virei o contrato, e a letra era a do meu caderno amarelo
+(breque) Mãe.
+
+[Refrão, o bar inteiro]
+Firma reconhecida! (Bate!) Carimba! (Bate!)
+Quem chora na assinatura vai chorar de novo mais tarde
+Firma reconhecida! (Bate!) Carimba! (Bate!)
+Todo teto é teu até a hora que o portão te late
+
+[Verso 3, sem sorriso]
+Domingo ela fez macarrão, toalha limpa, roupa boa
+"Comprei tua casa, Antônio! Tua mãe não é à toa!"
+O garfo entortou na mão, o molho virou cimento
+Eu roubei o chão da velha, e ela me serviu alimento
+Eu, que falo mais que rádio, fiquei sem uma vogal
+Já tinha ido tudo: no terno, no cavalo, no carnaval
+"Quando é que a gente muda?" Falta um papel, dona Nair
+Falta um papel, falta um filho, falta o chão me engolir
+Faz quatro ano que ela dorme de mala atrás da porta
+E eu reconheço firma, sim. Reconheço a minha cara torta
+
+[Refrão, só ele, sem samba]
+Firma reconhecida. Bate. Carimba. Bate.
+Todo teto é teu até a hora que o portão te late
+
+[Final, falado, cuíca chorando]
+Ela já escolheu a cor da parede. Verde. Igual o portão.
 
 # Laje Seis
-artista: Anésio Treze | 60 anos. Largou a escola na obra e a obra na guarita. Rima com a voz de quem gritou a vida inteira por cima da betoneira.
+artista: Anésio Treze | 58 anos. Largou a escola na obra e a obra na guarita. Rima com a voz de quem gritou a vida inteira por cima da betoneira.
 tema: Obrigaram o mestre de obra a concretar um homem numa laje. Ele vira porteiro do prédio, o mandante mora na cobertura, e a filha do morto volta todo maio. Este ano ele sobe com a marreta.
-bpm: 90
+bpm: 72
 tom: Dó menor
 estrutura: Fala, verso 12, refrão, verso 12, refrão, verso 12, refrão, fala
-instrumentos: Bumbo e caixa secos como marretada, baixo gordo, piano grave batido com força, cordas que sobem no terceiro verso, vergalhão arrastado, sirene longe
-voz: Homem perto dos 60, grossa, rasgada, de pregador sem microfone. Encara desde a primeira linha. No terceiro verso, berra. Refrão com dez homens gritando junto
-prompt: aggressive heavy São Paulo hardcore boom bap, 90 BPM, C minor, punishing dry kick and snare like sledgehammer hits, fat distorted bass, pounding low piano, rising menacing strings, scraping rebar, distant siren, Brazilian Portuguese male rapper late 50s, thick raspy furious preacher voice, shouting in last verse, gang vocals on chorus, raw mix
+instrumentos: Betoneira girando, contrabaixo sozinho, bumbo como marretada. Mais nada até o terceiro verso
+voz: Homem de 58, periferia de São Paulo, rouca de cimento, fôlego curto. Respira no meio da frase e a respiração fica
+levada: Lenta, cada palavra pesa. Para antes da última
+contraste: Não ginga nem sorri como o Tonho. Anda como quem carrega saco nas costas
+prompt: slow crushing hardcore rap, 72 BPM, C minor, concrete mixer rhythm, solo upright bass, sledgehammer kick, very sparse, Brazilian Portuguese male rapper 58, cement hoarse voice, short of breath, slow heavy deliberate flow, rising fury in last verse, gang shout chorus
 ---
 [Intro, falado]
 Interfona pro seis. Pergunta se o chão lá é frio.
@@ -75,3 +205,359 @@ Concreto guarda tudo e não aprende a esquecer
 
 [Final, falado]
 Pode chamar a polícia. Fala que o corpo tá no seis. E o dono, na cobertura.
+
+# Motor Ligado
+artista: Os Fiadores | Dupla de irmãos de Itaquera. Seco, 38, dirige. Trovão, 40, entra. Nunca terminaram uma frase sem o outro se meter.
+tema: O que dirige tem uma regra de quatro minutos. O que entrou era o irmão dele. Os dois contam a mesma noite ao mesmo tempo, um de cada lado da porta.
+bpm: 98
+tom: Mi menor
+estrutura: Fala, verso 12, refrão, verso no relógio 12, refrão, verso 10, refrão, fala
+instrumentos: Baixo que anda sem parar, metal curto, prato como limpador de para-brisa, motor em marcha lenta embaixo de tudo
+voz: Dois homens. Seco é agudo, nervoso, sem ar. Trovão é grave, largo, enche a sala
+levada: Bate e volta. Um corta o outro no meio da linha e completa a rima
+contraste: Não tem silêncio nem peso lento como o Anésio. Aqui ninguém espera
+prompt: urgent duo hardcore rap, 98 BPM, E minor, walking bassline, short brass stabs, ticking ride cymbal, idling engine, two Brazilian Portuguese male rappers trading and interrupting mid line, one high dry nervous, one deep booming thunder voice, São Paulo east side accent, tense chase energy
+---
+[Intro, falado]
+(Seco) Quatro minuto.
+(Trovão) Cinco.
+(Seco) Quatro.
+
+[Verso 1]
+(Seco) Eu não entro, eu não aponto, eu não quero saber o que é
+(Trovão) Ele é volante, eu sou a porta, eu que entro com o pé
+(Seco) Despejo colado na porta, (Trovão) geladeira é só luz
+(Seco) A mãe vendendo a aliança (Trovão) no remédio que falta no SUS
+(Seco) Patrão deu justa causa, (Trovão) deu risada na minha cara
+(Seco) Hoje é o cofre dele, (Trovão) e hoje a mão não para
+(Seco) Regra minha: deu quatro, eu arranco, eu saio voado
+(Trovão) Eu sou teu sangue, seu merda! (Seco) Sangue mancha o estofado
+(Trovão) Me espera cinco! (Seco) É quatro! (Trovão) Cinco, porra! (Seco) É quatro!
+(Trovão) Bati a mão no capô e entrei de peito, no ato
+(Seco) Ele entrou assobiando (Trovão) uma que a mãe cantava
+(Seco) Eu ouvi até o corredor. (Trovão) Depois disso eu já não tava
+
+[Refrão]
+(Seco) Motor ligado! (Trovão) Cadê você?
+(Seco) Farol apagado! (Trovão) Volta pra ver!
+(Seco) Quatro é quatro! (Trovão) Irmão é irmão!
+(Os dois) Quem solta o freio solta a minha mão!
+
+[Verso 2, no relógio]
+(Seco) Um. A rua tá limpa. (Trovão) Um. O corredor tá mudo
+(Seco) Dois. Acendeu janela. (Trovão) Dois. Já deu ruim em tudo
+(Seco) Três. Saíram dois correndo. (Trovão) Três. Caí, torci o pé
+(Seco) "Cadê ele?" "Vem atrás!" (Trovão) Tô me arrastando, mané!
+(Seco) Três e meia. A sirene. (Trovão) Três e meia. A escada
+(Seco) Minha mão grudou no câmbio. (Trovão) A minha, na maçaneta gelada
+(Seco) Quatro. (Trovão) Abre! (Seco) Quatro. (Trovão) Abre! (Seco) Eu vi o teu boné
+(Trovão) Eu vi a tua nuca! (Seco) Eu vi você cair! (Trovão) Eu vi cê dar ré!
+(Seco) Quatro e dois, já era esquina. (Trovão) Quatro e dois, bota na cara
+(Seco) Eu chorei na avenida. (Trovão) Eu engoli dente na vala
+(Seco) Dois segundo! (Trovão) Dois segundo! (Seco) É o que custa um irmão!
+(Trovão) Nove ano de tranca, e cê dormindo num colchão
+
+[Refrão]
+(Seco) Motor ligado! (Trovão) Cadê você?
+(Seco) Farol apagado! (Trovão) Volta pra ver!
+(Seco) Quatro é quatro! (Trovão) Irmão é irmão!
+(Os dois) Quem solta o freio solta a minha mão!
+
+[Verso 3]
+(Trovão) Nove Natal no pavilhão, cê levou cigarro e retrato
+(Seco) Cê devolveu rasgado. (Trovão) Igual cê rasgou o trato
+(Trovão) Saí numa terça, sem mala, com a barba no coração
+(Seco) Eu na esquina, mesmo carro, (Trovão) mesma cara de cuzão
+(Trovão) Abri a porta. Sentei. (Seco) Não falei. (Trovão) Encarei
+(Seco) Ele agarrou minha nuca, (Trovão) apertei, (Seco) eu deixei
+(Seco) Bate! (Trovão) Não bato! (Seco) Me xinga! (Trovão) Não gasto
+(Trovão) Vou morar na tua nuca. Cê vai dirigir no meu rastro
+(Trovão) Virei a chave pra trás. O motor morreu no escuro
+(Seco) Quatro minuto de silêncio, com a testa no vidro duro
+
+[Refrão, sem motor]
+(Seco) Motor ligado. (Trovão) Cadê você?
+(Seco) Farol apagado. (Trovão) Voltei pra ver
+(Seco) Quatro é quatro. (Trovão) Irmão é irmão
+(Trovão) Quem soltou o freio soltou a minha mão
+
+[Final, falado]
+(Trovão) Cinco, desgraça. Era só cinco.
+
+# Caderneta
+artista: Rute Calada | 63 anos, costureira da Vila Matilde. Nunca levantou a voz. Quem ouviu ela baixar não esquece.
+tema: O agiota cobrou a dívida em cima do caixão do marido dela. Oito anos depois, a viúva senta na cadeira dele.
+bpm: 80
+tom: Fá menor
+estrutura: Fala, verso 10, refrão, verso 10, refrão, verso 8, refrão, fala
+instrumentos: Órgão de igreja em acorde preso, palma em pé de fila, bumbo. O 808 só entra no terceiro verso
+voz: Mulher de 63, funda, seca, sem tremor. Manda sem gritar. Trata por senhor e o senhor dói
+levada: Falada em cima do bumbo, uma frase por passo. Nunca corre
+contraste: Não tem correria nem dois homens se atropelando. Uma mulher, uma mesa, e todo mundo cala
+prompt: menacing gospel rap, 80 BPM, F minor, sustained church organ, stomping kick, congregation handclaps, Brazilian Portuguese female rapper 63, very low dry commanding voice, spoken on the kick, never shouts, cold authority, call and response chorus
+---
+[Intro, falado]
+Dia dez. Senta, seu Amaro. Hoje quem senta é o senhor.
+
+[Verso 1]
+O senhor entrou no velório com o chapéu na cabeça
+Deixou a conta no peito dele, "pra que ninguém se esqueça"
+Três meses de enxoval, no juro, virou três ano
+Juvenal caiu na marmita, com a cara no pano
+Eu tinha um defunto na sala e o senhor na minha cozinha
+Alisando a geladeira: "Essa aqui já quase é minha"
+Eu não gritei. Grito é troco miúdo, eu não dou
+Peguei um lápis. Escrevi a hora que o senhor entrou
+O dia. O sapato. O cheiro de cravo no dente
+Eu costuro pra fora, seu Amaro. Eu sou paciente
+
+[Refrão, com palmas]
+Tá na caderneta. (Tá!)
+Tá na caderneta. (Tá!)
+Homem que engorda da fome alheia
+Um dia senta na minha ceia
+
+[Verso 2]
+Todo dia dez, oito ano, na sua mesa, moeda
+Eu contava devagar, pra cada uma doer na queda
+Vi padre beijar sua mão. Vi mãe largar aliança
+Vi o senhor lamber o dedo pra virar folha de cobrança
+A sua vista foi embora. A minha ficou, afiada
+"Dona Célia, lê pra mim." Eu li. Li tudo. Calada
+De noite, máquina, pedal. De dia, de porta em porta:
+"Quanto que cê deve a ele?" "Tudo." "Assina. Não importa."
+Comprei a dívida do padre, do padeiro, do delegado
+Comprei a do seu capanga, que também tava atrasado
+
+[Refrão, com palmas]
+Tá na caderneta. (Tá!)
+Tá na caderneta. (Tá!)
+Homem que engorda da fome alheia
+Um dia senta na minha ceia
+
+[Verso 3]
+Agora o senhor me escuta, que eu falo uma vez, e baixo
+Não olha pra porta. O moço da porta agora sou eu que despacho
+Abre na última folha. Não enxerga? Eu leio. É o seu nome
+Embaixo, a soma: um marido, oito ano e a nossa fome
+A casa é minha. O carro é meu. O anel o senhor me entrega
+Não quero joelho no chão. Joelho em mim não pega
+O senhor vem todo dia dez, de chapéu na mão, a pé
+Contar moeda por moeda. E eu lhe sirvo um café
+
+[Refrão, com palmas]
+Tá na caderneta. (Tá!)
+Tá na caderneta. (Tá!)
+Homem que engorda da fome alheia
+Sentou. Sentou na minha ceia
+
+[Final, falado]
+Frio, seu Amaro. O café é frio.
+
+# Onze e Dez
+artista: Navalha | 27 anos, da Brasilândia. Aprendeu a rimar decorando processo. Fala mais rápido do que o medo.
+tema: Um escrivão mudou uma hora no depoimento e o pai dela pegou doze anos. Agora ela é a escrivã, e quem está na cadeira é o filho dele.
+bpm: 100
+tom: Si menor
+passo: 1.7
+estrutura: Verso 12, refrão, verso 12, refrão, verso 6, fala
+instrumentos: Violino nervoso em corda batida, caixa seca, tecla de máquina no lugar do chimbal, baixo que corre atrás dela
+voz: Mulher de 27, aguda, cortante. Raiva acelerada, dicção de lâmina. No fim, quase gentil
+levada: Metralhadora, rima dentro da rima, sem respirar até o breque
+contraste: O avesso da Rute: jovem, aguda, rapidíssima. A mesma paciência, outra velocidade
+prompt: rapid fire hardcore rap, 100 BPM, B minor, frantic staccato violin, dry snare, typewriter keys as hi-hats, running bassline, Brazilian Portuguese female rapper 27, high sharp cutting voice, machine gun multisyllabic flow, controlled rage, São Paulo north side accent, sudden stops
+---
+[Verso 1]
+Sete ano eu tinha, a janta na pia, e a porta voou na batida
+Meu pai de uniforme, de pão no bolso, mão pra cima, cara cuspida
+Saiu do mercado às onze em ponto, crachá, cartão, tudo batido
+O crime onze e dez, do outro lado da ponte: ou voa, ou tá sendo fodido
+Cinco viatura pra um repositor que repõe sabão e leva na cara
+E um escrivão de camisa passada, dois dedo na tecla, nem treme, nem para
+O chefe soprou: "Bota dez." Ele pôs. Um número, um, e a vida dispara
+Dez cabe no crime, dez cabe no laudo, dez cabe na cela, ninguém repara
+Doze ano! Doze! Por causa de um dígito, um toque, um dedinho, um favor
+Minha mãe toda terça, no banco de pau, de saia, de terço, no corredor
+E ele passava com bolo, com placa, com palma, com pose de trabalhador
+Eu gravei o sapato, gravei o pigarro, gravei o perfume do digitador
+
+[Refrão]
+Onze e dez! Onze e dez! Quem mexeu no relógio?
+Onze e dez! Onze e dez! Assina esse óbito!
+Um dedo, uma tecla, uma hora, um portão
+Cê matou sem sujar nem a manga, escrivão!
+
+[Verso 2]
+Estudei no busão, estudei na laje, com luz de poste e café de três dia
+Passei no concurso, sentei na cadeira, a mesma cadeira, e a mola rangia
+Ventilador torto, parede suada, a placa do homem ainda na moldura
+Eu limpo a poeira com cuspe e sorriso, que eu quero ela limpa na hora da fatura
+Vinte ano depois, uma da manhã, me trazem um moço da rua de cima
+Uniforme de mercado, crachá, pão no bolso. Irmão, nem Deus fez essa rima
+"Eu saí às onze, pergunta o gerente." E atrás dele um velho, gravata, tremendo
+"É o Caio, é meu filho, ele é trabalhador." Ouvi o pigarro. Já tava sabendo
+Meu chefe chegou por cima do ombro, bafo de menta, falando macio:
+"Onze, não. Bota dez." E a tecla embaixo do dedo, e a sala, e o frio
+O velho me olhou. Leu o meu crachá. Leu o sobrenome. Leu o do meu pai
+E eu com o dedo em cima do um, escutando o silêncio que cai, que cai
+
+[Refrão]
+Onze e dez! Onze e dez! Quem mexeu no relógio?
+Onze e dez! Onze e dez! Assina esse óbito!
+Um dedo, uma tecla, uma hora, um portão
+Cê matou sem sujar nem a manga, escrivão!
+
+[Verso 3]
+Cê lembra de mim? Cê não lembra. Cê lembra do bolo, da placa, da festa
+Eu sou a menina do corredor, com a marca do banco na testa
+Eu podia. Um toque, um dígito, um filho por um pai, tá pago, tá zero
+Eu podia te dar doze ano de terça. E eu quero. Cê sabe que eu quero
+Mas eu não sou você. Eu bato a verdade com força, que é pra cê ouvir:
+Um! Um! Dois ponto! Zero! Zero! Agora assiste o teu filho sair
+
+[Final, falado, baixinho]
+Onze. Viu? Não doía.
+
+# Alça Esquerda
+artista: Coveiro | 35 anos. Dizem que nunca foi visto sorrindo nem de dia. Ele não desmente.
+tema: O assassino do chefe carrega o caixão. O chefe sabia, e deixou um relógio para quem pegasse na alça esquerda.
+bpm: 76
+tom: Lá bemol menor
+passo: 1.15
+estrutura: Verso 10, refrão, verso 8, refrão, verso 8, refrão, fala
+instrumentos: Tuba e tambor de procissão, corrente, sino. Relógio de corda entra no segundo verso e não sai mais
+voz: Homem de 35, gravíssima, quase rosnado, boca fechada. O eco da sílaba é ele mesmo, mais grave ainda
+levada: Arrastada, sílaba dobrada no fim de cada verso, como terra caindo na tampa
+contraste: Depois da metralhadora da Navalha, tudo freia. Metade das palavras, o dobro do grave
+prompt: doom funeral procession rap, 76 BPM, Ab minor, tuba bassline, procession bass drum, chains, church bell, wind up watch ticking, Brazilian Portuguese male rapper 35, extremely deep growling bass voice, dragging slow flow, last syllable echoed lower at end of each line, monastic gang chorus
+---
+[Verso 1]
+Caixão de jacarandá, seis homem pra carregar, gar
+Eu peguei a alça esquerda, e fui eu que mandei matar, tar
+Vinte ano eu abri porta pra esse porco passar, sar
+Vinte ano eu lambi prato que ele mandava raspar, par
+Me achou caído na valeta, só osso, febre e faca, aca
+Me deu prato, me deu nome, me botou coleira e placa, aca
+Na sexta jantei com ele, elogiei o pirão, ão
+No sábado, a rede. No domingo, o caixão, ão
+Choro grosso, choro alto, choro de filho postiço, iço
+Quem chora mais bonito é quem fez o serviço, iço
+
+[Refrão, coro grave]
+Alça esquerda! Pesa, pesa
+Quem matou é que puxa a reza
+Alça esquerda! Desce, desce
+Enterra um rei, o outro cresce
+
+[Verso 2]
+A viúva na cozinha, nem uma gota no rosto, osto
+Me deu café sem açúcar: "Tá amargo do teu gosto?", osto
+Tirou do avental um relógio, corrente suja de terra, erra
+"Ele deixou com recado. Ele sabia da guerra", erra
+"Se eu morrer velho, me enterra com ele no pulso, ulso
+Se for na rede, de tiro, dá pro filho que eu não expulso", ulso
+"Que filho?", eu perguntei. A xícara bateu no dente, ente
+"O que pegar na alça esquerda." O velho morreu ciente, ente
+
+[Refrão, coro grave]
+Alça esquerda! Pesa, pesa
+Quem matou é que puxa a reza
+Alça esquerda! Desce, desce
+Enterra um rei, o outro cresce
+
+[Verso 3]
+Hoje a cabeceira é minha, a chave, a faca, a panela, ela
+Durmo de costa pra parede, com o olho na janela, ela
+Peguei um cria na valeta, dezoito ano, febre e faca, aca
+Dei prato, dei nome, dei coleira e dei placa, aca
+Ontem jantou comigo. Comeu quieto. Limpou o prato, ato
+Elogiou o pirão. Eu conheço esse retrato, ato
+O relógio bateu. Ele olhou. Eu olhei também, bém
+"Que mão cê usa, filho?" "A esquerda, senhor." Amém, mém
+
+[Refrão, coro grave]
+Alça esquerda! Pesa, pesa
+Quem matou é que puxa a reza
+Alça esquerda! Desce, desce
+Enterra um rei. O outro cresce
+
+[Final, falado, só o relógio]
+Dá corda. Dá corda. Não deixa parar.
+
+# Fila do Pão
+artista: Bonde da Baixada Seca | Quatro vizinhos que se conheceram numa fila. Bigode, Dona Neusa, Tico Fumaça e Magrela. Ensaiam na calçada.
+tema: Quatro da manhã, trezentas pessoas, uma padaria fechada. Cada um conta por que está ali, até a Magrela subir no muro e ver o que o dono faz com o pão que sobra.
+bpm: 94
+tom: Sem harmonia, bateria afinada em Ré
+passo: 1.25
+estrutura: Grito, quatro versos de 6, um de cada voz, refrão de todos entre eles, grito
+instrumentos: Só bateria, baixo e grito. Lata, portão de ferro e pé no asfalto fazem o resto
+voz: Bigode, 52, barítono de peito. Dona Neusa, 61, grossa e cansada de ter razão. Tico Fumaça, 26, chiado, rápido. Magrela, 19, fina e esgoelada
+levada: Cada um na sua: Bigode marcha, Neusa pontua, Tico atropela, Magrela grita e tropeça. O refrão junta
+contraste: O Coveiro é um só no escuro. Aqui é uma rua inteira de dia
+prompt: raw street crew rap, 94 BPM, drums bass and shouts only, metal cans, iron gate hits, stomping feet, four Brazilian Portuguese rappers one verse each: chest baritone man 52, thick voiced woman 61, wheezy fast man 26, shrill screaming girl 19, huge crowd gang chorus, protest energy
+---
+[Intro, todos]
+(Bigode) Quem é o último?
+(Magrela) Sou eu!
+(Todos) Então segura!
+
+[Verso 1, Bigode]
+Quatro da manhã, trezentos na fila, padaria apagada
+Ergui três escola no bairro, e a minha filha estuda na calçada
+Carteira assinada com sangue, com baixa, com carimbo de adeus
+O patrão levou pra Miami os dez por cento que eram meus
+Dobra a esquina, dobra o preço, dobra o joelho, dobra a conta
+Quem falou "trabalha e vence" nunca segurou essa ponta
+
+[Refrão, todos]
+Fila do pão! Quem furou? Quem furou?
+Foi quem nunca pegou fila e comeu o que sobrou!
+Fila do pão! Quem tem fome? Eu tenho!
+Vem do trigo que eu carrego e do forno que eu acendo!
+
+[Verso 2, Dona Neusa]
+Criei filho de madame no colo, no braço, na minha mão
+E o meu no portão me esperando, chupando um pano em vez de pão
+"Você é da família", ela disse. Da família, com prato separado
+Da família, com copo de plástico, com elevador do outro lado
+Eu sei o que tem na tua geladeira, eu sei o que vai pro lixo
+Sete quilo de carne vencida e um cadeado. Quem que é o bicho?
+
+[Refrão, todos]
+Fila do pão! Quem furou? Quem furou?
+Foi quem nunca pegou fila e comeu o que sobrou!
+Fila do pão! Quem tem fome? Eu tenho!
+Vem do trigo que eu carrego e do forno que eu acendo!
+
+[Verso 3, Tico Fumaça]
+Entrego comida com o estômago roncando mais alto que a moto
+Cinco estrela, cinco conto, cinco ponto na perna, e a foto
+Caí na avenida, o cliente ligou: "E o meu lanche, vai demorar?"
+Eu com o osso pra fora, irmão, e o pedido esfriando no ar
+O aplicativo é meu patrão, não tem cara, não tem porta, não tem mão
+Me bloqueou no hospital, e eu com fome, abraçado na refeição
+
+[Refrão, todos]
+Fila do pão! Quem furou? Quem furou?
+Foi quem nunca pegou fila e comeu o que sobrou!
+Fila do pão! Quem tem fome? Eu tenho!
+Vem do trigo que eu carrego e do forno que eu acendo!
+
+[Verso 4, Magrela]
+Sete hora ele abre a porta, de avental, com a mão na cintura, com a pá:
+"Acabou." Acabou? Eu senti o cheiro! Tem fornada aí! Tá lá!
+Dei a volta, subi no muro e eu vi, com esse olho que a terra come
+Ele jogando cândida no pão! Cândida! Pra não dar pra quem tem fome!
+Eu gritei: "Ô, fila!" E a fila virou. Trezentos. Um bicho de mil dedo
+E pela primeira vez na vida foi o dono do pão que teve medo
+
+[Refrão, todos, só pé e grito]
+Fila do pão! Quem furou? Quem furou?
+Foi quem nunca pegou fila e comeu o que sobrou!
+Fila do pão! Quem tem fome? Eu tenho!
+Abre a porta, que esse forno sou eu que acendo!
+
+[Final, falado]
+(Bigode) Quem é o primeiro agora?
+(Todos) TODO MUNDO!
