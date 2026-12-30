@@ -1,7 +1,7 @@
 """A tira do dia: 24 quadros da mesma rua, cada um guiado por uma linha do dia/*.csv.   DIA=verao-temporal python3 tira.py um MINUTO LARG AM   |   python3 tira.py monta"""
 import sys,os,csv,json,subprocess as sp,numpy as np; AQ=os.path.dirname(os.path.abspath(__file__)); PV='/home/claude/previa/luz24/'; DIA=os.environ.get('DIA','verao-temporal')
 MIN=[318,337,352,375,430,520,600,672,760,860,892,940,981,990,1020,1050,1068,1095,1110,1125,1138,1152,1170,1320]
-EV=lambda e:float(np.interp(e,[5.05,6.0,6.8,7.75,8.5,10.9,11.3,12.9,13.4,13.65],[2.1,-.35,-2.1,-3.9,-5.3,-6.2,-6.8,-7.9,-9.0,-9.45]))      # EV da camera -> exposicao da previa do Blender, pelos acertos do revela.py
+EV=lambda e:float(np.interp(e,[5.05,6.0,6.8,7.75,8.5,10.9,11.3,12.9,13.4,13.65],[1.2,-.35,-2.1,-3.9,-5.3,-6.2,-6.8,-7.9,-9.0,-9.45]))      # EV da camera -> exposicao da previa do Blender, pelos acertos do revela.py
 A={'amanhecer':-1.9,'manha':.10,'depois':-.8,'azul':-2.35,'noite':.0,'temporal':-2.0,'nublado':-.85}
 def cond(r): a=float(r['sol_altura']); return 'temporal' if float(r['chuva_mm_h'])>5 else 'nublado' if float(r['ceu_lux'])>5000 and float(r['sol_lux'])<2600 else 'noite' if a<-8 else 'azul' if a<0 else 'depois' if a<16 else 'manha'
 if __name__=='__main__':

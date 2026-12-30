@@ -1,5 +1,5 @@
 # MF_Molhado: um número de 0 a 1 molha e seca a rua
-*Material Function* que entra no fim de todo material de rua, antes de ligar nas saídas. A conta está em `fonte/molhado.py`. **Não abri na Unreal.** Custo esperado: uns 45 cálculos e uma leitura (`M_variacao`), nada novo de luz.
+*Material Function* que entra no fim de todo material de rua, antes de ligar nas saídas. A conta está em `fonte/molhado.py`. **Não abri na Unreal.** Custo esperado: uns 45 cálculos e duas leituras (`M_variacao`), nada novo de luz.
 
 ## Entradas
 Do material: `Cor`, `Rugosidade`, `Normal`, `Altura` (0 a 1), e dois números do *Material Instance*: `Bebe` (tabela) e `Chao` (1 chão, 0 parede).
@@ -7,10 +7,10 @@ Do `MPC_Clima`: `Molhado` (coluna `molhado` do dia), `Secando` (0 ou 1, em rampa
 Do lugar: `Coberto` (0 aberto, 1 debaixo de marquise ou toldo) e `Sarjeta` (0 no meio da faixa, 1 na guia). `Sarjeta` = 1 - `Saturate`(distância até a guia / 2,6 m), pintada em cor de vértice ou calculada do eixo da rua.
 
 ## 1. Quem seca primeiro: `ordem`, de 0 (primeiro) a 1 (último)
-- **Chão:** `ordem = 0,12 + 0,52 x Sarjeta + 0,30 x (1 - Altura) + 0,22 x (V - 0,5)`; poça (`M_poca` acima do nível da água) = **1**.
+- **Chão:** `ordem = 0,12 + 0,52 x Sarjeta + 0,30 x (1 - Altura) + 0,50 x (V - 0,5)`; poça (`M_poca` acima do nível da água) = **1**.
   Na trilha do pneu, -0,12: o carro enxuga.
-- **Parede:** `ordem = 0,80 - 0,62 x Saturate(alturaDoChao / 5 m) + 0,28 x (V - 0,5)`; embaixo de beiral e janela, -0,15. **Seca de cima para baixo**; o pé da parede fica escuro por último.
-- `V` = `M_variacao` lida a cada 3 m, canal G. É ela que deixa a borda em mancha, e não em linha reta.
+- **Parede:** `ordem = 0,80 - 0,62 x Saturate(alturaDoChao / 5 m) + 0,90 x (V - 0,5)`; embaixo de beiral e janela, -0,15. **Seca de cima para baixo**; o pé da parede fica escuro por último.
+- `V` = `M_variacao`, canal G, em duas leituras: 0,62 x a de 23 m + 0,38 x a de 7,3 m, girada. Uma só faz bolinha (testei). É ela que deixa a borda em mancha, e não em linha reta.
 
 ## 2. Quanto está molhado aqui: `m`
 - **Molhando:** `chega = 0,30 x V + 0,25 x (parede ? Saturate(alturaDoChao / 5) : 0)`; `sobe = SmoothStep(chega; chega + 0,45; Molhado) x (1 - 0,92 x Coberto)`. A parede começa pelo pé, onde respinga.

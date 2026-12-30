@@ -19,7 +19,9 @@ def liga(bpy,pos,M,sec,textura):
         g=N('ShaderNodeNewGeometry').outputs['Position']; s_=N('ShaderNodeSeparateXYZ'); L(g,s_.inputs[0])
         dt=N('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; r=N('ShaderNodeVectorMath'); r.operation='SUBTRACT'; L(g,r.inputs[0]); r.inputs[1].default_value=o; L(r.outputs[0],dt.inputs[0]); dt.inputs[1].default_value=ey; Y=dt.outputs['Value']
         dx=N('ShaderNodeVectorMath'); dx.operation='DOT_PRODUCT'; L(r.outputs[0],dx.inputs[0]); dx.inputs[1].default_value=ex; X=dx.outputs['Value']
-        mp=N('ShaderNodeVectorMath'); mp.operation='SCALE'; mp.inputs[3].default_value=1/5.5; L(g,mp.inputs[0]); i=N('ShaderNodeTexImage'); i.image=img; i.projection='BOX'; i.projection_blend=.3; L(mp.outputs[0],i.inputs[0]); c=N('ShaderNodeSeparateColor'); L(i.outputs[0],c.inputs[0]); V=mt('SUBTRACT',c.outputs[1],.5)
+        def var(met,giro):      # M_variacao, canal G, em duas escalas que nao casam: uma so faz bolinha
+            mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/met,)*3; mp.inputs['Rotation'].default_value=(0,0,giro); L(g,mp.inputs[0]); i=N('ShaderNodeTexImage'); i.image=img; i.projection='BOX'; i.projection_blend=.3; L(mp.outputs[0],i.inputs[0]); c=N('ShaderNodeSeparateColor'); L(i.outputs[0],c.inputs[0]); return mt('SUBTRACT',c.outputs[1],.5)
+        V=mt('ADD',mt('MULTIPLY',var(23.,.6),.62),mt('MULTIPLY',var(7.3,1.9),.38))
         subida=mt('SUBTRACT',s_.outputs[2],mt('ADD',o.z+.1,mt('MULTIPLY',X,-.062)))        # altura acima da rua em ladeira
         if chao: sar=mt('SUBTRACT',1.,mt('DIVIDE',mt('ABSOLUTE',mt('SUBTRACT',Y,-10.35)),2.6),cl=True); ordem=mt('ADD',mt('ADD',.12,mt('MULTIPLY',sar,.52)),mt('ADD',.15,mt('MULTIPLY',V,.5)))
         else: ordem=mt('ADD',mt('SUBTRACT',.80,mt('MULTIPLY',mt('DIVIDE',subida,5.,cl=True),.62)),mt('MULTIPLY',V,.9))

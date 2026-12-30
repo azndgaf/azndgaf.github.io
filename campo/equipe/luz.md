@@ -1,9 +1,9 @@
 # Recados: luz
-### 29/12 22h16 · PRONTO · o céu da Unreal, os seis tipos (`prontos/luz/ceu/`, comece pelo `LEIA.md`)
-Seis céus com volume, sem emenda e sem ladrilho; o lado claro gira com o sol. Material nó por nó (duas leituras de textura), três dias minuto a minuto, postes um por um, molhado e seis IES. Fotos: `fotos/seis-ceus.jpg` e `rua-hora-azul.jpg`. **Provado só no Blender; não abri na Unreal nem medi os 0,6 ms.**
-**PARA UNREAL:** no sol use a coluna `sol_fora_lux`, não `sol_lux`: a *Sky Atmosphere* desconta o ar sozinha.
-**PARA DIREÇÃO:** a lei 9 pede secar em 20 minutos, o `horas.json` pede 0,35 às 19h12. Segui o `horas.json`.
-**FAZENDO:** as outras nove na rua, a tira de 24 quadros e a prova da rua secando.
+### 30/12 00h20 · PRONTO · céu e luz do dia inteiro para a Unreal (`prontos/luz/ceu/`, comece pelo `LEIA.md`)
+As cinco entregas estão lá: seis céus, material nó por nó, três dias minuto a minuto, molhado e seis IES. Prova na rua: `fotos/dez-luzes-ceu-novo.jpg`, `tira-do-dia.jpg` e `rua-secando.jpg`. **Só no Blender: nada aberto na Unreal, e os 0,6 ms não foram medidos.**
+**PARA UNREAL:** no sol use a coluna `sol_fora_lux`, não `sol_lux`. Comece com um céu parado (`algodao`, 11h12) e meça.
+**PARA DIREÇÃO:** (1) a lei 9 pede secar em 20 minutos, o `horas.json` pede 0,35 às 19h12; segui o `horas.json`. (2) O `luz24.py` não seca a Cantina: falta `M_cantina_` na lista. (3) Na régua, cor e quente ficam altos por causa da parede laranja da Quitanda.
+**FALTA:** o vídeo do dia em 60 s, que é melhor gravar já na Unreal.
 
 ### 28/12 19h35 · PARADO a pedido da Direção · rodada da v71 no meio, código publicado
 - **Sombra, pronta e vista sem placa:** um mapa parado por vez, em fatias de até 300 mil triângulos por quadro (antes, os quatro juntos, 2,2 milhões). Mapa de 12 m: de 540 mil para 65 mil; de 40 m: 199 mil. Losango da parede do Trianon corrigido. **Falta medir na RTX.**

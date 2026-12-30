@@ -25,12 +25,20 @@ Tudo feito por nós, em código. **Nada foi aberto na Unreal nem medido na RTX.*
 - `postes`: fração acesa, só para conferir. Quem manda é `postes.csv`: acende quando `ceu_lux` cai abaixo de `acende_lux`, espera `atraso_min` do jogo e sobe em 1,5 s. Apaga em `apaga_lux`, mais alto, para nuvem não fazer piscar. O sódio velho sobe a 20% em 1,5 s e leva 90 s para esquentar, do rosa ao laranja.
 
 ## Conferido
-- Os dez pontos do `horas.json` saem da tabela: lux do sol com até 3% de diferença, o resto igual. **Uma exceção:** a hora azul de 0,35 de molhado vale no dia de temporal; no dia limpo ela é seca.
+- Os dez pontos do `horas.json` saem da tabela: lux do sol com até 3% de diferença, o resto igual. **Duas exceções:** nublado e temporal guardam um resto de sol (uns 2.100 e 120 lux), para o número não cair a zero de um minuto para o outro; e a hora azul de 0,35 de molhado vale no dia de temporal; no dia limpo ela é seca.
 - Exposição: no dia limpo muda no máximo 0,07 por minuto; na chegada do temporal, 0,55 por minuto, em rampa.
 - Emenda das texturas: na volta dos 360 graus a diferença é da mesma ordem da de dois pontos vizinhos.
 - IES: lidos de volta, a soma da luz bate com os lumens do cabeçalho em menos de 1%.
 
+- Fotos na régua (`regua.py`): a noite passa em preto, meio, claro e pico. **Fora do alvo:** cor e quente, por causa da parede laranja da Quitanda, que toma metade do quadro; preto da garoa alto; pico do dia em 228 (alvo 248), menos na manhã de junho, que chega a 253; meio do temporal escuro (48, alvo 62).
+- De tarde, das 12h às 17h, a rua fica toda na sombra dos prédios: baixei a exposição alvo em até 0,95 ali, senão a fachada some.
+
+## As fotos
+`dez-luzes-ceu-novo.jpg`, `tira-do-dia.jpg` (24 quadros do dia de temporal, tirados da tabela), `seis-ceus.jpg`, `gira-com-o-sol.jpg`, `rua-secando.jpg`, `ies-fachos.jpg`.
+
 ## O que falta ou pode incomodar
+- **Os IES e o acender um por um não estão nas fotos da rua:** elas usam os focos simples da cena. Os fachos foram conferidos só na conta e na figura.
+- O retângulo espelhado das primeiras fotos secas era o trecho da Cantina, que o `luz24.py` não conhece (falta `M_cantina_*` na lista). O `prova24.py` já corrige.
 - **Farol baixo:** a Unreal guarda o IES com pouca definição (uns 0,7 grau), então o corte pode amaciar. Se amaciar demais, use a mesma figura como *Light Function*.
 - **IES não traz cor nem força:** ponha os lumens e o Kelvin do cabeçalho na luz, e *Use IES Intensity* desligado.
 - Nuvem parada muito perto do zênite tem um pouco de grão. Na rua ninguém vê.
