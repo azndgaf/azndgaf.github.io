@@ -21,7 +21,7 @@ def malha_molde(P,h):   # malha triangulada que respeita o contorno (Delaunay co
         for x in np.arange(x0+(h/2 if j%2 else 0),x1,h):
             if dentro_(P,(x,y))>h*.55: G.append((x,y))
     V=np.vstack([B,np.array(G)]); t=Delaunay(V); F=[tuple(s) for s in t.simplices if dentro_(P,V[s].mean(0))>1e-4]; cz=lambda a,b:a[0]*b[1]-a[1]*b[0]; F=[tuple(int(i) for i in f) for f in F]; F=[f if cz(V[f[1]]-V[f[0]],V[f[2]]-V[f[0]])>0 else f[::-1] for f in F]; return V,F,len(B)
-def veste(nome,P,abre,h,pinos,linha,uvc,p,quadros=70,vento=(.0,.0),massa_=.28,dobra=.25,solta=.02,gira=0.,seed=0):
+def veste(nome,P,abre,h,pinos,linha,uvc,p,quadros=70,vento=(.0,.0),massa_=.28,dobra=.25,solta=.02,gira=0.,seed=0,obst=(),topo=None):
     """P: contorno (u, v) com v para baixo a partir do varal; abre(u,v)=True onde a borda fica aberta; pinos: [u] presos; linha(t)->ponto no varal"""
     V,F,nb=malha_molde(P,h); n=len(V); r=np.random.default_rng(seed); seam=np.array([i<nb and not abre(*V[i]) for i in range(n)]); mp=np.where(seam,np.arange(n),-1); k=n; idx=np.arange(n).copy(); vs=list(range(n)); back=np.empty(n,int); nv=[]
     for i in range(n):
@@ -29,13 +29,14 @@ def veste(nome,P,abre,h,pinos,linha,uvc,p,quadros=70,vento=(.0,.0),massa_=.28,do
         else: back[i]=k; nv.append(i); k+=1
     A=np.vstack([V,V[nv]]); tr=np.r_[np.zeros(n),np.ones(len(nv))]; L=np.array([linha(u) for u in A[:,0]]); d=np.array(linha(1.))-np.array(linha(0.)); d/=np.linalg.norm(d); nn=np.cross(d,(0,0,1)); nn/=np.linalg.norm(nn)
     meio=np.array([0 if (i<n and seam[i]) else 1 for i in range(len(A))]); W=L+np.array([0,0,-1.])*A[:,1:2]+nn*((np.where(tr>0,1,-1)*meio*(.007))+.010*np.sin(A[:,0]*23+seed)*np.minimum(1,A[:,1]*6))[:,None]; FF=F+[tuple(back[j] for j in f[::-1]) for f in F]
-    top=[i for i in range(len(A)) if A[i,1]<h*.8]; pin=[i for i in top for u in pinos if abs(A[i,0]-u)<h*.9]
+    top=[i for i in range(len(A)) if A[i,1]<(topo or h*.8)]; pin=[i for i in top for u in pinos if abs(A[i,0]-u)<h*.9]
     # pregador junta o pano: quem está preso chega um pouco mais perto do vizinho, e o meio afunda
     for i in pin: u=min(pinos,key=lambda q:abs(q-A[i,0])); c=np.mean(pinos); u2=c+(u-c)*(1-solta*2)+(A[i,0]-u); W[i]=np.array(linha(u2))+nn*(.004 if tr[i]>0 else -.004)-np.array([0,0,A[i,1]])
-    ch='/tmp/pf/ft/v_'+nome+hashlib.md5((repr(W.round(4).tolist())+repr((quadros,vento,massa_,dobra,gira))).encode()).hexdigest()[:8]+'.npy'
+    ch='/tmp/pf/ft/v_'+nome+hashlib.md5((repr(W.round(4).tolist())+repr((quadros,vento,massa_,dobra,gira)+((len(obst),topo) if obst else ()))).encode()).hexdigest()[:8]+'.npy'
     if os.path.exists(ch): R=np.load(ch)
     else:
-        sc=bpy.context.scene; sc.use_gravity=True; me=bpy.data.meshes.new('v'); me.from_pydata(W.tolist(),[],FF); o=bpy.data.objects.new('v',me); sc.collection.objects.link(o); g=o.vertex_groups.new(name='pin'); g.add([int(i) for i in pin],1,'REPLACE'); c=o.modifiers.new('c','CLOTH'); s=c.settings; s.quality=8; s.mass=massa_; s.tension_stiffness=s.compression_stiffness=18; s.shear_stiffness=8; s.bending_stiffness=dobra; s.air_damping=1.2; s.vertex_group_mass='pin'; k_=c.collision_settings; k_.use_collision=False; k_.use_self_collision=True; k_.self_distance_min=.003; c.point_cache.frame_start=1; c.point_cache.frame_end=quadros; sc.frame_end=quadros; fs=[]
+        sc=bpy.context.scene; sc.use_gravity=True; me=bpy.data.meshes.new('v'); me.from_pydata(W.tolist(),[],FF); o=bpy.data.objects.new('v',me); sc.collection.objects.link(o); g=o.vertex_groups.new(name='pin'); g.add([int(i) for i in pin],1,'REPLACE'); c=o.modifiers.new('c','CLOTH'); s=c.settings; s.quality=8; s.mass=massa_; s.tension_stiffness=s.compression_stiffness=18; s.shear_stiffness=8; s.bending_stiffness=dobra; s.air_damping=1.2; s.vertex_group_mass='pin'; k_=c.collision_settings; k_.use_collision=bool(obst); k_.distance_min=.006; k_.collision_quality=3; k_.use_self_collision=True; k_.self_distance_min=.003; c.point_cache.frame_start=1; c.point_cache.frame_end=quadros; sc.frame_end=quadros; fs=[]
+        for ov,of in obst: om=bpy.data.meshes.new('ob'); om.from_pydata([tuple(q) for q in ov],[],of); om.validate(); ob_=bpy.data.objects.new('ob',om); sc.collection.objects.link(ob_); ob_.modifiers.new('c','COLLISION'); ob_.collision.thickness_outer=.008; ob_.collision.cloth_friction=20; fs.append(ob_)
         if vento[0]:
             e=bpy.data.objects.new('w',None); sc.collection.objects.link(e); bpy.context.view_layer.update(); 
             with bpy.context.temp_override(object=e,active_object=e): bpy.ops.object.forcefield_toggle()
