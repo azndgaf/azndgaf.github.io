@@ -1,0 +1,1168 @@
+{
+ "leia": "Receita da Fatia 1. Metros, eixos do glTF (Y para cima). \"ancora\" põe a frente e a fileira no mundo da planta; a sala soma \"sala\" antes. Gerada por receita.py: não edite, mude lá.",
+ "lote": 94,
+ "ancora": {
+  "pos": [
+   111.146,
+   10.5,
+   -194.62
+  ],
+  "giro": 14.0,
+  "pos_cm": [
+   11114.6,
+   -19462.0,
+   1050.0
+  ],
+  "quat_ue": [
+   0,
+   0,
+   -0.12186934340514748,
+   0.992546151641322
+  ]
+ },
+ "sala": [
+  0.075,
+  0.1,
+  -0.15
+ ],
+ "ordem": [
+  {
+   "pasta": "fatia1",
+   "arquivos": [
+    "chao"
+   ],
+   "espaco": "planta",
+   "nota": "no lugar do chao.gltf de base/conjunto-rua-4"
+  },
+  {
+   "pasta": "base/conjunto-rua-4",
+   "arquivos": [
+    "predios",
+    "rua",
+    "mata",
+    "colisao"
+   ],
+   "espaco": "planta",
+   "nota": "colisao: caixas UCX, invisíveis, bloqueiam"
+  },
+  {
+   "pasta": "palmeiral-frente",
+   "arquivos": [
+    "parede",
+    "porta",
+    "janela_cima",
+    "pecas",
+    "roupa",
+    "plantas",
+    "soltos",
+    "luz"
+   ],
+   "espaco": "ancora"
+  },
+  {
+   "pasta": "fatia1",
+   "arquivos": [
+    "portao"
+   ],
+   "espaco": "ancora"
+  },
+  {
+   "pasta": "palmeiral-fileira",
+   "arquivos": [
+    "casas",
+    "chao",
+    "esquadrias",
+    "fios",
+    "grades",
+    "luz",
+    "panos",
+    "pecas",
+    "plantas",
+    "telhados",
+    "vidros"
+   ],
+   "espaco": "ancora"
+  },
+  {
+   "pasta": "palmeiral-fileira-2",
+   "arquivos": [
+    "casas",
+    "chao",
+    "esquadrias",
+    "feira",
+    "fibra",
+    "fios",
+    "horta",
+    "luz",
+    "panos",
+    "pecas",
+    "plantas",
+    "telhados",
+    "vidros"
+   ],
+   "espaco": "ancora"
+  },
+  {
+   "pasta": "palmeiral",
+   "arquivos": [
+    "casca",
+    "escada",
+    "moveis",
+    "mexem",
+    "cima_casca",
+    "cima_moveis",
+    "cima_mexem",
+    "quintal_casca",
+    "quintal_moveis"
+   ],
+   "espaco": "sala",
+   "nota": "soltos e luzes do casa.json, versão \"antes\""
+  }
+ ],
+ "some": {
+  "palmeiral-frente": [
+   "vizinha_esquerda",
+   "vizinho_direita",
+   "vidro_vizinhos",
+   "telhado",
+   "portao",
+   "chao",
+   "vizinhanca"
+  ],
+  "palmeiral-fileira": [
+   "vizinhanca"
+  ],
+  "base/conjunto-rua-4": [
+   "sobrado_093",
+   "sobrado_094",
+   "sobrado_095",
+   "sobrado_096",
+   "sobrado_097",
+   "sobrado_098"
+  ]
+ },
+ "some_colisao": [
+  "UCX_sobrado_093",
+  "UCX_sobrado_094",
+  "UCX_sobrado_095",
+  "UCX_sobrado_096",
+  "UCX_sobrado_097",
+  "UCX_sobrado_098"
+ ],
+ "copia": [
+  {
+   "de": [
+    "base/conjunto-rua-4/predios",
+    "sobrado_079"
+   ],
+   "anda": [
+    -7.18,
+    0.0,
+    1.79
+   ],
+   "por": "a base guardava o lote 77 só com fundo; sem isto sobra um buraco do outro lado da rua"
+  }
+ ],
+ "colisao": {
+  "caixas": "palmeiral/casa.json, bloco \"colisao\" (73 caixas)",
+  "malha": [
+   "palmeiral-frente",
+   "palmeiral-fileira",
+   "palmeiral-fileira-2",
+   "fatia1"
+  ],
+  "sem": [
+   "plantas",
+   "panos",
+   "fios",
+   "roupa",
+   "vidros",
+   "luz",
+   "palmeiral (as caixas já bloqueiam)"
+  ]
+ },
+ "versao": "antes",
+ "nao_ligar": [
+  "poste_da_rua",
+  "poste_no_quarto"
+ ],
+ "comeca": {
+  "pos": [
+   2.025,
+   2.8000000000000003,
+   -0.9
+  ],
+  "olha": [
+   0,
+   0,
+   -1
+  ],
+  "nota": "ao lado da cama, de pé"
+ },
+ "esquina": [
+  -7.0,
+  0.0,
+  4.6
+ ],
+ "abre": [
+  {
+   "id": "forno",
+   "pecas": [
+    [
+     "palmeiral/mexem",
+     "forno"
+    ]
+   ],
+   "pivo": [
+    2.914,
+    0.29000000000000004,
+    -7.168
+   ],
+   "eixo": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "abre": 85,
+   "comeca": 0,
+   "leva_junto": [
+    {
+     "id": "pano_de_prato",
+     "qual": null
+    }
+   ],
+   "seg": 0.8,
+   "passa": false,
+   "fecha_encaixa": false,
+   "mao": [
+    -0.0242,
+    0.5,
+    0
+   ],
+   "folha": [
+    0,
+    0,
+    0.244
+   ]
+  },
+  {
+   "id": "geladeira_porta_baixo",
+   "pecas": [
+    [
+     "palmeiral/mexem",
+     "geladeira_porta_baixo"
+    ]
+   ],
+   "pivo": [
+    2.8315,
+    0.175,
+    -6.1000000000000005
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": 90,
+   "comeca": 0,
+   "leva_junto": [
+    {
+     "id": "conta_de_luz",
+     "qual": null
+    },
+    {
+     "id": "lista",
+     "qual": null
+    },
+    {
+     "id": "ima_fruta",
+     "qual": "baixo"
+    }
+   ],
+   "seg": 0.8,
+   "passa": false,
+   "fecha_encaixa": true,
+   "mao": [
+    0,
+    0.825,
+    -0.5704
+   ],
+   "folha": [
+    0,
+    0,
+    -0.62
+   ]
+  },
+  {
+   "id": "geladeira_porta_cima",
+   "pecas": [
+    [
+     "palmeiral/mexem",
+     "geladeira_porta_cima"
+    ]
+   ],
+   "pivo": [
+    2.8315,
+    1.215,
+    -6.1000000000000005
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": 90,
+   "comeca": 0,
+   "leva_junto": [
+    {
+     "id": "desenho",
+     "qual": null
+    },
+    {
+     "id": "ima_fruta",
+     "qual": "cima"
+    }
+   ],
+   "seg": 0.8,
+   "passa": false,
+   "fecha_encaixa": true,
+   "mao": [
+    0,
+    0.1,
+    -0.5704
+   ],
+   "folha": [
+    0,
+    0,
+    -0.62
+   ]
+  },
+  {
+   "id": "porta_banheiro",
+   "pecas": [
+    [
+     "palmeiral/cima_mexem",
+     "porta_banheiro"
+    ]
+   ],
+   "pivo": [
+    1.692,
+    2.8000000000000003,
+    -4.373
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": -168,
+   "comeca": 0,
+   "leva_junto": [],
+   "seg": 1.1,
+   "passa": true,
+   "fecha_encaixa": true,
+   "mao": [
+    0,
+    0.9,
+    -0.5465
+   ],
+   "folha": [
+    0,
+    0,
+    -0.594
+   ]
+  },
+  {
+   "id": "porta_fundos",
+   "pecas": [
+    [
+     "palmeiral/cima_mexem",
+     "porta_fundos"
+    ]
+   ],
+   "pivo": [
+    3.1020000000000003,
+    2.8000000000000003,
+    -5.303
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": -90,
+   "comeca": 0,
+   "leva_junto": [],
+   "seg": 1.1,
+   "passa": true,
+   "fecha_encaixa": true,
+   "mao": [
+    -0.6385,
+    0.9,
+    0
+   ],
+   "folha": [
+    -0.694,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "porta_quarto",
+   "pecas": [
+    [
+     "palmeiral/cima_mexem",
+     "porta_quarto"
+    ]
+   ],
+   "pivo": [
+    1.768,
+    2.8000000000000003,
+    -3.5469999999999997
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": -106,
+   "comeca": -78,
+   "leva_junto": [],
+   "seg": 1.1,
+   "passa": true,
+   "fecha_encaixa": true,
+   "mao": [
+    0.6385,
+    0.9,
+    0
+   ],
+   "folha": [
+    0.694,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "porta_quintal",
+   "pecas": [
+    [
+     "palmeiral/mexem",
+     "porta_quintal"
+    ]
+   ],
+   "pivo": [
+    1.184,
+    0.1,
+    -8.185
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": 88,
+   "comeca": 0,
+   "leva_junto": [],
+   "seg": 1.1,
+   "passa": true,
+   "fecha_encaixa": true,
+   "mao": [
+    -0.679,
+    0.9,
+    0
+   ],
+   "folha": [
+    -0.738,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "porta_rua",
+   "pecas": [
+    [
+     "palmeiral/mexem",
+     "porta_rua"
+    ],
+    [
+     "palmeiral-frente/porta",
+     "porta_por_fora"
+    ]
+   ],
+   "pivo": [
+    0.406,
+    0.1,
+    -0.11499999999999999
+   ],
+   "eixo": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "abre": 88,
+   "comeca": 0,
+   "leva_junto": [
+    {
+     "id": "cobrinha_da_porta",
+     "qual": null
+    }
+   ],
+   "seg": 1.1,
+   "passa": true,
+   "fecha_encaixa": true,
+   "mao": [
+    0.679,
+    0.9,
+    0
+   ],
+   "folha": [
+    0.738,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "portao",
+   "pecas": [
+    [
+     "fatia1/portao",
+     "portao_esq"
+    ]
+   ],
+   "pivo": [
+    0.975,
+    0.0,
+    2.58
+   ],
+   "eixo": [
+    0,
+    1,
+    0
+   ],
+   "abre": 87.1,
+   "comeca": 0,
+   "leva_junto": [],
+   "seg": 1.4,
+   "passa": true,
+   "fecha_encaixa": true,
+   "par": {
+    "pecas": [
+     [
+      "fatia1/portao",
+      "portao_dir"
+     ]
+    ],
+    "pivo": [
+     2.625,
+     0.0,
+     2.58
+    ],
+    "abre": -85.9,
+    "mao": [
+     -0.6946,
+     1.0,
+     0
+    ],
+    "folha": [
+     -0.755,
+     0,
+     0
+    ]
+   },
+   "mao": [
+    0.6946,
+    1.0,
+    0
+   ],
+   "folha": [
+    0.755,
+    0,
+    0
+   ]
+  }
+ ],
+ "interruptores": [
+  {
+   "id": "sala",
+   "pos": [
+    1.295,
+    1.2000000000000002,
+    -0.157
+   ],
+   "luzes": [
+    "meio",
+    "mesa"
+   ]
+  },
+  {
+   "id": "cozinha",
+   "pos": [
+    1.395,
+    1.2200000000000002,
+    -5.056
+   ],
+   "luzes": [
+    "pia"
+   ]
+  },
+  {
+   "id": "quintal",
+   "pos": [
+    1.345,
+    1.55,
+    -8.144
+   ],
+   "luzes": [
+    "quintal"
+   ]
+  },
+  {
+   "id": "quarto",
+   "pos": [
+    2.568,
+    3.9,
+    -3.25
+   ],
+   "luzes": [
+    "quarto",
+    "quarto_quente"
+   ]
+  },
+  {
+   "id": "corredor",
+   "pos": [
+    1.9749999999999999,
+    3.9,
+    -5.144
+   ],
+   "luzes": [
+    "corredor",
+    "corredor_quente",
+    "banheiro"
+   ]
+  },
+  {
+   "id": "fundos",
+   "pos": [
+    2.2350000000000003,
+    3.9,
+    -5.306
+   ],
+   "luzes": [
+    "fundos"
+   ]
+  },
+  {
+   "id": "tv",
+   "pos": [
+    0.265,
+    0.91,
+    -2.0
+   ],
+   "luzes": [
+    "tv"
+   ]
+  },
+  {
+   "id": "abajur",
+   "pos": [
+    0.22199999999999998,
+    3.7413000000000003,
+    -0.214
+   ],
+   "luzes": [
+    "abajur"
+   ]
+  }
+ ],
+ "luzes": [
+  {
+   "nome": "poste_da_rua",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    2.975,
+    3.2,
+    2.15
+   ],
+   "kelvin": 3000,
+   "lumens": 9000,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.08,
+   "material_que_acende": null,
+   "nota": "poste da rua de dentro: é ele que desenha a grade na cortina. Vira luz da rua na etapa 4",
+   "unreal": {
+    "pos_cm": [
+     290.0,
+     230.0,
+     310.0
+    ]
+   }
+  },
+  {
+   "nome": "tv",
+   "quando": [
+    "antes"
+   ],
+   "pos": [
+    0.265,
+    0.91,
+    -2.0
+   ],
+   "kelvin": 6500,
+   "lumens": 200,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    0.93,
+    0.53
+   ],
+   "aponta": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "material_que_acende": "M_pm_aceso_tv",
+   "nota": "o clarão do jogo; oscile uns 15% devagar",
+   "unreal": {
+    "pos_cm": [
+     19.0,
+     -185.0,
+     81.0
+    ]
+   }
+  },
+  {
+   "nome": "meio",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    1.795,
+    2.592,
+    -2.4499999999999997
+   ],
+   "kelvin": 2700,
+   "lumens": 300,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_lampada_nova",
+   "nota": "o bocal do meio estava vazio; a lâmpada é nova",
+   "unreal": {
+    "pos_cm": [
+     172.0,
+     -230.0,
+     249.2
+    ]
+   }
+  },
+  {
+   "nome": "mesa",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    0.42,
+    1.885,
+    -3.63
+   ],
+   "kelvin": 2700,
+   "lumens": 1000,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.009,
+   "material_que_acende": "M_pm_aceso_bulbo",
+   "nota": "lâmpada comum de 60 W; a sombra dos furos do escorredor é o desenho no teto",
+   "unreal": {
+    "pos_cm": [
+     34.5,
+     -348.0,
+     178.5
+    ]
+   }
+  },
+  {
+   "nome": "pia",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    2.225,
+    2.243,
+    -8.095
+   ],
+   "kelvin": 4000,
+   "lumens": 1300,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    0.58,
+    0.03
+   ],
+   "aponta": [
+    0.0,
+    -0.9119,
+    0.4104
+   ],
+   "material_que_acende": "M_pm_aceso_tubo",
+   "nota": "tubo de LED em cima da pia",
+   "unreal": {
+    "pos_cm": [
+     215.0,
+     -794.5,
+     214.3
+    ]
+   }
+  },
+  {
+   "nome": "casinha",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    0.27999999999999997,
+    1.8525,
+    -1.7
+   ],
+   "kelvin": 2200,
+   "lumens": 26,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_mini",
+   "nota": "a luz de dentro da casinha: acende a prateleira e o rosto de quem chega perto",
+   "unreal": {
+    "pos_cm": [
+     20.5,
+     -155.0,
+     175.25
+    ]
+   }
+  },
+  {
+   "nome": "abajur",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    0.22199999999999998,
+    3.7413000000000003,
+    -0.214
+   ],
+   "kelvin": 2700,
+   "lumens": 620,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.03,
+   "material_que_acende": "M_pm_aceso_abajur",
+   "nota": "abajur do quarto: só existe depois dela",
+   "unreal": {
+    "pos_cm": [
+     14.7,
+     -6.4,
+     364.13
+    ]
+   }
+  },
+  {
+   "nome": "quarto_quente",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    1.405,
+    5.212,
+    -1.8499999999999999
+   ],
+   "kelvin": 2700,
+   "lumens": 380,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_lampada_nova",
+   "nota": "ele trocou a lâmpada fria por uma quente",
+   "unreal": {
+    "pos_cm": [
+     133.0,
+     -170.0,
+     511.2
+    ]
+   }
+  },
+  {
+   "nome": "quarto",
+   "quando": [
+    "antes"
+   ],
+   "pos": [
+    1.405,
+    5.212,
+    -1.8499999999999999
+   ],
+   "kelvin": 6500,
+   "lumens": 620,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_lampada_quarto",
+   "nota": "lâmpada fria e sozinha",
+   "unreal": {
+    "pos_cm": [
+     133.0,
+     -170.0,
+     511.2
+    ]
+   }
+  },
+  {
+   "nome": "poste_no_quarto",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    1.275,
+    5.1,
+    2.0500000000000003
+   ],
+   "kelvin": 3000,
+   "lumens": 700,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.1,
+   "material_que_acende": null,
+   "nota": "o mesmo poste, visto de cima",
+   "unreal": {
+    "pos_cm": [
+     120.0,
+     220.0,
+     500.0
+    ]
+   }
+  },
+  {
+   "nome": "corredor",
+   "quando": [
+    "antes"
+   ],
+   "pos": [
+    2.375,
+    5.212,
+    -4.550000000000001
+   ],
+   "kelvin": 6500,
+   "lumens": 260,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_lampada_quarto",
+   "nota": "desce pela escada: a sala recebe um pedaço frio",
+   "unreal": {
+    "pos_cm": [
+     230.0,
+     -440.0,
+     511.2
+    ]
+   }
+  },
+  {
+   "nome": "corredor_quente",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    2.375,
+    5.212,
+    -4.550000000000001
+   ],
+   "kelvin": 2700,
+   "lumens": 230,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_lampada_nova",
+   "nota": "desce pela escada",
+   "unreal": {
+    "pos_cm": [
+     230.0,
+     -440.0,
+     511.2
+    ]
+   }
+  },
+  {
+   "nome": "banheiro",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    0.7949999999999999,
+    5.212,
+    -4.9
+   ],
+   "kelvin": 3000,
+   "lumens": 470,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_banho",
+   "nota": "lâmpada do banheiro",
+   "unreal": {
+    "pos_cm": [
+     72.0,
+     -475.0,
+     511.2
+    ]
+   }
+  },
+  {
+   "nome": "claraboia",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    0.8049999999999999,
+    5.819999999999999,
+    -4.42
+   ],
+   "kelvin": 9000,
+   "lumens": 260,
+   "tipo": "RectLight",
+   "tamanho_m": [
+    0.62,
+    0.62
+   ],
+   "aponta": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "material_que_acende": null,
+   "nota": "noite pela claraboia. De dia vira o facho de sol; na chuva, os pingos batem no vidro",
+   "unreal": {
+    "pos_cm": [
+     73.0,
+     -427.0,
+     572.0
+    ]
+   }
+  },
+  {
+   "nome": "fundos",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    1.775,
+    5.212,
+    -6.7
+   ],
+   "kelvin": 3000,
+   "lumens": 760,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_lampada_nova",
+   "nota": "a lâmpada queimada foi trocada quando ela chegou",
+   "unreal": {
+    "pos_cm": [
+     170.0,
+     -655.0,
+     511.2
+    ]
+   }
+  },
+  {
+   "nome": "mesa_dela",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    1.135,
+    3.697,
+    -7.9
+   ],
+   "kelvin": 2700,
+   "lumens": 120,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.02,
+   "material_que_acende": "M_pm_aceso_abajur",
+   "nota": "o abajur da mesa dela",
+   "unreal": {
+    "pos_cm": [
+     106.0,
+     -775.0,
+     359.7
+    ]
+   }
+  },
+  {
+   "nome": "quintal",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    1.45,
+    2.38,
+    -8.41
+   ],
+   "kelvin": 2700,
+   "lumens": 1500,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.05,
+   "material_que_acende": "M_pm_aceso_tartaruga",
+   "nota": "arandela de cima da porta: é a única luz do quintal e a que entra pela janela do quarto",
+   "unreal": {
+    "pos_cm": [
+     137.5,
+     -826.0,
+     228.0
+    ]
+   }
+  },
+  {
+   "nome": "vela",
+   "quando": [
+    "depois"
+   ],
+   "pos": [
+    1.146,
+    0.6649999999999999,
+    -12.24
+   ],
+   "kelvin": 2200,
+   "lumens": 24,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.008,
+   "material_que_acende": "M_pm_aceso_chama",
+   "nota": "a vela no banco; trema devagar",
+   "unreal": {
+    "pos_cm": [
+     107.1,
+     -1209.0,
+     56.5
+    ]
+   }
+  },
+  {
+   "nome": "do_vizinho",
+   "quando": [
+    "antes",
+    "depois"
+   ],
+   "pos": [
+    2.7750000000000004,
+    5.8,
+    -14.05
+   ],
+   "kelvin": 4000,
+   "lumens": 17000,
+   "tipo": "PointLight",
+   "raio_fonte_m": 0.06,
+   "material_que_acende": null,
+   "nota": "lâmpada da casa de trás: é ela que desenha a grade no chão do quarto dos fundos quando a de dentro está queimada",
+   "unreal": {
+    "pos_cm": [
+     270.0,
+     -1390.0,
+     570.0
+    ]
+   }
+  }
+ ]
+}

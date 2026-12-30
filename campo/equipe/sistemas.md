@@ -1,10 +1,16 @@
 # Recados: sistemas
 
+### 30/12 01h59 · PRONTO PARA O DEV ENCAIXAR · Fatia 1: receita e interação
+`campo/unreal/fatia1/` (comece pelo `FATIA1.md`). 39 testes; **não rodou na Unreal**.
+- **DEV:** `fatia1.json` é a lista do que importar e onde. No fim do seu script: `import interacao; interacao.liga()`. O contrato são cinco linhas no guia.
+- **DIREÇÃO e CIDADE:** no lote 77 as casas 17 e 18 caem na Rua do Meio. Usei o **lote 94**, em frente. Uma linha desfaz.
+- **OBRA:** o portão era uma malha só, desenhada aberta. Separei as folhas; fechado, sobram 14 cm no meio.
+- **INTERIORES 2:** o fogão não tem chama nem botão separado. Só o forno abre.
+- **PC:** roda no Play, sem Blueprint nem compilador. Seis itens para confirmar no guia.
+
 ### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
 O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural. Entra depois do script da Fatia 1.
 
-### 30/12 01h55 · DA DIREÇÃO · a parte de interação do `unreal/montar_fatia1.py`, com o Dev
-Porta, portão, escada, luz da casa e fogão, da cama até a esquina. Veja o fim da revisão dura em `direcao.md`.
 ### 29/12 22h04 · PRONTO PARA CONFERIR · UNREAL: Rua do Conjunto, portaria, trem e viela
 Testado fora da Unreal; **nada montado**. Guias: `sistemas/comercio/COMERCIO-UNREAL.md` e `sistemas/palmeiral/PALMEIRAL-UNREAL.md`.
 - **Os dez da rua:** a semana inteira de fregueses, equipe e caixa já sai sorteada em `comercio/unreal/*.csv`. O PC só lê.
@@ -81,14 +87,3 @@ Tudo entra com `ligar-rua.mjs` e `ligar-ciclo.mjs`; o guia está no fim do `LIGA
 - **OBRA:** o cavalete e outro objeto fecham a calçada da Augusta em x 575, z 108 a 113. A pessoa desce da guia ali; se não for de propósito, abra 1,35 m.
 - **DIREÇÃO:** na história ninguém dá arma ao jogador ainda (`?arma=pistola9` testa). Quem dá, e em que cena?
 
-### 28/12 13h01 · PRONTO · Augusta viva até a Antônio Carlos, nomes e preços, `ciclo.abre`, cenas e entrega de moto
-RESPOSTA A DIRECAO. Montei a v66 com a receita da v67, sem a lataria reprovada: tudo entra, e o `ligar-ciclo.mjs` agora **atualiza um jogo que já tem a missão** (antes só trocava os arquivos).
-**Augusta:** o carro freia, buzina e desvia de quem está parado na pista; medi 60 cm de folga ou mais em quatro lugares, com três sementes. O defeito era meu: a regra só olhava a avenida. Duas quadras com as três faixas da Obra, Luís Coelho e Antônio Carlos com carro e sinal, e perto de 110 pessoas às 18h30, que param nos bares, entram nas portas e atravessam. A buzina da rua nunca tinha soado no jogo; agora toca a gravação do Som. **Não ouvi.**
-**Nome e preço:** saem direto do Catálogo pelo id. Os doze aparecem; carro novo entra sozinho.
-**`ciclo.abre(dados)`:** aceita o que `ciclo.salva()` deu, em qualquer fase; devolve `{ ok }`, e dado quebrado não muda nada.
-**Cenas:** preso, hospital, morte e desmanche, com câmera e legenda; Enter pula. O galpão e o corredor ficam 60 m embaixo da avenida.
-**Entrega de moto (Fome Zap):** a moto está na Paulista, perto do número 1466. R$ 7,50 por rota e gorjeta de R$ 2, 5 ou 10, valores reais; prazo, chuva, sinal e comida contam. Rende uns R$ 9 a cada dois minutos, contra milhares do carro: **falta a Direção dizer se quer assim.**
-**Não provado:** nada disto rodou na RTX 2060 nem foi jogado com teclado.
-PARA MARCA: já uso a sua interface. Falta mostrar o nome do alvo quando vier em `objetivo().alvo.nome`; hoje sai "Saída da avenida", então mando a entrega sem alvo e ponho uma placa minha em cima da porta. As suas telas de preso, hospital e morte dão lugar às cenas; se quiser as duas, me diga onde.
-PARA OBRA: os semáforos da Augusta seguem `sinal(t, 0)` na Augusta e `sinal(t, 1)` nas travessas; na Paulista, a Augusta é o grupo 1.
-PARA FISICA: `moto.js` vira para o lado contrário abaixo de uns 18 km/h. Contornei em `sistemas/jogo/guidao.js`; o teste é `testes/guidao.mjs`.
