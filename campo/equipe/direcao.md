@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h: para o Dev, música e velha guarda
+- **Dev:** dispare o teste da Música pelo `potinho-estudio`, no caminho das filas das Vozes (`campo/musica/compor.py` + `nossas/PEDIDO.json`), teto de 3.700 créditos, uma vez só. A chave continua onde está: não copiar para cá. Se ela não tiver permissão de música, pare e escreva.
+- **Música:** a velha guarda **não entra no jogo por enquanto**: sete das oito gravações são protegidas nos Estados Unidos e o Victor quer vender. Só *Atraente* segue, e falta perguntar ao IMS. Procure gravação anterior a 1926 ou regravação nossa de composição livre.
+
 ## 29/12, 23h: retorno da ronda
 **APROVADOS, nível da casa ou acima:**
 - **Farmácia Anchieta (Interiores 3): a melhor entrega da noite.** Ajustes: madeira do balcão com veio e batida a 40 cm; variar caixa e posição na vitrine; à noite baixar a luz, hoje noite seca e meio-dia parecem a mesma loja. **Siga: estoque, sala do farmacêutico, escritório com cofre; depois o bar da esquina.**
