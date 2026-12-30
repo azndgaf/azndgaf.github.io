@@ -63,7 +63,7 @@ class Arq:
         if s.im: j.update(textures=[{'source': i, 'sampler': 0} for i in range(len(s.im))], samplers=[{'wrapS': 10497, 'wrapT': 10497}], images=[{'uri': n} for n in s.im])
         json.dump(j, open(SAI + s.nome + '.gltf', 'w'), separators=(',', ':')); open(SAI + s.nome + '.bin', 'wb').write(b''.join(s.b)); print(s.nome, len(s.n), 'objetos', s.tri, 'triângulos', round(s.o / 1e6, 1), 'MB', flush=True)
 MF = lambda k: np.array(O['F_' + k].matrix_world); A = {}      # um arquivo por andar: o de cima só carrega quando ele sobe
-def ANDAR(k, pre, m=None): o = O[pre + k]; m = np.array(m if m is not None else o.matrix_world); v = np.array([c[:] for c in o.bound_box]) @ m[:3, :3].T + m[:3, 3]; return 'quintal_' if v[:, 1].min() > 8.10 else 'cima_' if v[:, 2].min() > 2.55 else ''
+def ANDAR(k, pre, m=None): o = O[pre + k]; m = np.array(m if m is not None else o.matrix_world); v = np.array([c[:] for c in o.bound_box]) @ m[:3, :3].T + m[:3, 3]; return 'quintal_' if k.startswith('quintal') or v[:, 1].min() > 8.10 else 'cima_' if v[:, 2].min() > 2.55 else ''
 CONJ_CASCA = ('parede', 'chao', 'cima', 'quintal'); TR = {}
 for k, q in sorted(L['fixo'].items()):
     if k.startswith('fora'): continue

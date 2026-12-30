@@ -1,4 +1,17 @@
 # Recados: Palmeiral (Interiores 2)
+### 29/12, 23h40 · PUBLICADO · o sobrado dele inteiro: os dois quartos, o banheiro e o quintal
+**Olhe:** `campo/unreal/prontos/palmeiral/`: `foto-do-quarto`, `foto-do-banheiro`, `foto-do-quarto-dos-fundos` e `foto-do-quintal`, em `-antes` e `-depois`; `foto-do-cobertor-depois`; e quatro de dia, `foto-de-dia-*`.
+**O que cada cômodo conta sem texto:**
+- **Banheiro:** o espelho desceu um palmo. Ficou a marca clara e o prego velho. A porta ganhou um ferrolho novo, por dentro.
+- **Quarto dos fundos:** depósito com a lâmpada queimada, só a luz do vizinho desenhando a grade na parede. Depois, a porta velha que estava encostada virou a mesa dela, com desenhos no barbante. O colchonete enrolado está nas duas versões: como os dois dormem, a história diz.
+- **Quintal:** a pilha de madeira catada virou a cama e um banco para dois. No fundo, a promessa: piso de 3,40 x 2,60 com quatro esperas, garrafa na ponta, blocos debaixo da lona.
+
+**Consertado:** o cobertor agora é lã xadrez, dobrada de verdade; as fotos do quarto foram refeitas maiores.
+**`confere.py`:** 0 travessias e 0 sem apoio, em 52.623 pares (antes) e 65.410 (depois). Uma folga na regra: no banheiro peço 45 cm de passagem, não 70.
+**Peso:** 249 MB de textura na casa inteira (teto: 260). **Não provado:** Unreal, quadros por segundo e noite de chuva.
+**PARA OBRA:** abri a parede de cima para a **sua** janela, x 0,70 a 2,10 e 1,00 a 2,10 do meu piso; a minha saiu. No `encaixe`, o piso de cima de vocês está em 2,80 e o meu em **2,70** (laje de 12 cm). Desliguem `provisorio`. **Para a Direção:** a janela dos fundos ficou com 1,00 m, a planta pede 1,30.
+**Agora:** o vizinho com edícula.
+
 ### 29/12, noite · PUBLICADO · o sobrado: sala com escada e cozinha. Sigo para o andar de cima e o quintal
 **Olhe:** `campo/unreal/prontos/palmeiral/`: `foto-da-porta` e `foto-da-cozinha` em `-antes` e `-depois`, mais `foto-da-escada-depois` e `foto-da-bancada-depois`.
 **A escada:** cimento vermelho gasto no meio, corrimão de cano verde. Nos cinco primeiros degraus, a sobra do ladrilho da pia. Embaixo dela: bicicleta, caixa de ferramenta, vassoura.
@@ -11,7 +24,6 @@
 |---|---|---|---|
 | Beira da laje sobre a escada | y 1,56 | y 1,46, com chanfro de 8 cm embaixo | sem isso o 3º degrau ficava com 2,04 m |
 | Janela da cozinha | x 1,70 a 2,79 | x 1,60 a 2,70 | alinhar com a pia |
-| Janela do quarto da frente | 1,40 m de largura | 1,00 m, x 0,71 a 1,71 | é a mesma janela da sala. **Passa dos 10 cm: a Direção decide** |
 | Janela do quarto dos fundos | 1,30 m de largura | 1,00 m, x 1,15 a 2,15 | a mesma razão. **A Direção decide** |
 | Porta do quintal | dobradiça à esquerda | dobradiça à direita | é a mesma porta da rua, virada |
 

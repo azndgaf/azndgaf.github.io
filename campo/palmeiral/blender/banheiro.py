@@ -9,7 +9,7 @@ def azulejos(M):
                 xa, xb = a0 + c * q_, min(a0 + (c + 1) * q_, L); w = xb - xa - .0025
                 if w < .014: continue
                 k = 2 if l == 8 else 1 if l == 9 else 0; v, fc, _ = cx(w, .1495, .007, .0022, 3); u = np.stack([(k + .5 + np.asarray(v)[:, 0] / .1495 * .97) / 4, .5 + np.asarray(v)[:, 1] / .1495 * .97], -1); o.append((v, fc, u, M['azulejo'], f((xa + xb) / 2) @ T(0, -.0045 - g.uniform(0, .0006), (l + .5) * q_, PI / 2 + g.normal(0, .0025), g.normal(0, .0025), 0)))
-    faz(lambda s: DIR(BY - s, X0) @ T(rz=PI), BY); faz(lambda s: DIR(s, X1), .588); faz(lambda s: DIR(1.372 + s, X1), .088); faz(lambda s: FRE(X0 + s, 0, 0), XD0); faz(lambda s: FRE(XD1 + s, 0, 0), W2 - XD1); faz(lambda s: FUN(X0 + s, 0, BY), W2); faz(lambda s: DIR(s, XD0), YD); faz(lambda s: DIR(YD - s, XD1) @ T(rz=PI), YD); fixo('banho_azulejo', o, 'chao', reusa='azulejo')
+    faz(lambda s: DIR(BY - s, X0) @ T(rz=PI), BY); faz(lambda s: DIR(s, X1), .588); faz(lambda s: DIR(1.372 + s, X1), .088); faz(lambda s: FRE(X0 + s, 0, 0), XD0); faz(lambda s: FRE(XD1 + s, 0, 0), W2 - XD1); faz(lambda s: FUN(X0 + s, 0, BY), W2); faz(lambda s: DIR(s, XD0), YD); faz(lambda s: DIR(YD - s, XD1) @ T(rz=PI), YD); fixo('banho_azulejo', o, 'banho')
     j = .004; o = [(np.array([(0, 0, 0), (W2, 0, 0), (W2, BY, 0), (0, BY, 0)]), [(0, 1, 2, 3)], None, M['rejunte'], T(X0, 0, -.0026))]; L = .1705; pf = [(0, -.006), (0, -.0016), (.0006, -.0005), (.0018, 0)]
     for a in range(16):
         for b in range(9):

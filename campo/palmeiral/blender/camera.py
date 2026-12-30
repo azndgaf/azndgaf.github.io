@@ -5,7 +5,7 @@ COR = {2200: (1, .50, .20), 2700: (1, .62, .33), 3000: (1, .70, .43), 4000: (1, 
 def camera(S, q, pos=Vector):
     p, a, mm, prop, ab = CAM[q]; p, a = pos(p), pos(a); c = bpy.data.cameras.new(q); c.lens = mm; c.clip_start = .03; c.dof.use_dof = True; c.dof.aperture_fstop = ab; c.dof.focus_distance = min(2.9, (Vector(a) - Vector(p)).length); o = bpy.data.objects.new(q, c); S.collection.objects.link(o); o.location = p; o.rotation_euler = (Vector(a) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); S.camera = o; S['prop'] = prop; return o
 HORA = os.environ.get('HORA', 'noite')      # noite, chuva, dia, tarde: só para provar a textura nas quatro luzes (campo/unreal/LUZ-24H.md)
-CEU = {'dia': ((.36, .56, 1.), .9, 5.2, (1, .94, .86), (58, 20)), 'tarde': ((.55, .46, .62), .32, 3.0, (1, .58, .28), (11, 62))}
+CEU = {'dia': ((.42, .60, 1.), 1.5, 6.5, (1, .94, .86), (58, 20)), 'tarde': ((.55, .46, .62), .32, 3.0, (1, .58, .28), (11, 62))}
 def luzes(S, L, versao, k=.034, pos=Vector):
     if HORA in CEU: d = bpy.data.lights.new('sol', 'SUN'); d.energy = CEU[HORA][2]; d.color = CEU[HORA][3]; d.angle = .0093; o = bpy.data.objects.new('sol', d); S.collection.objects.link(o); el, az = [math.radians(float(v)) for v in os.environ.get('SOL', '%s,%s' % CEU[HORA][4]).split(',')]; v = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el))); o.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
     for l in L:

@@ -12,6 +12,6 @@ XQ, YQ, YN = 2.50, 3.40, 1.36      # quarto da frente: parede da escada, parede 
 YB0, YB1, XB, XC = 3.54, 5.00, 1.45, 1.60      # banheiro e corredor
 YF = 5.15      # quarto dos fundos começa
 PQ1, PQ2, PBN = (1.66, 2.42, 2.10), (2.30, 3.06, 2.10), (4.19, 4.85, 2.10)      # portas de cima: quarto da frente, quarto dos fundos (em x) e banheiro (em y)
-JQ1, JQ2 = (.71, 1.71, 1.02, 2.06), (1.15, 2.15, 1.02, 2.06)      # janelas de cima: rua e quintal (z do piso de cima)
+JQ1, JQ2 = (.70, 2.10, 1.00, 2.10), (1.15, 2.15, 1.02, 2.06)      # janelas de cima: rua (a janela em si é da Obra, prontos/palmeiral-frente/janela_cima) e quintal (z do piso de cima)
 CL = (.38, 1.08, 3.92, 4.62)      # claraboia do banheiro
 YM = 12.35      # muro do fundo do quintal

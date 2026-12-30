@@ -2,7 +2,7 @@
 from fixas import *; import sobrado_med as S_; from sobrado_med import *
 R9, R18 = -PI / 2, PI
 G = {'tv': T(3.40, 3.57, 0, 0, 0, PI), 'sofa': T(2.585, 3.39, 0, 0, 0, PI), 'braco': T(2.585, 4.62, 0, 0, 0, PI), 'mesa': T(0, .35), 'pia': T(.24, 3.25), 'janela': T(.45, 3.25), 'fogao': T(-1.35, 7.70, 0, 0, 0, R9), 'gel': T(-1.35, 9.19, 0, 0, 0, R9),
-     'vento': T(1.74, .285) @ T(rz=math.radians(-93)) @ T(-3.055, -.67), 'cama': T(6.05, 4.75, Z2, 0, 0, PI), 'jan_q': T(6.51, 4.75, Z2, 0, 0, PI), 'arara': T(4.90, -3.66, Z2, 0, 0, PI / 2), 'ferr': T(.0, .0)}
+     'vento': T(1.74, .285) @ T(rz=math.radians(-93)) @ T(-3.055, -.67), 'cama': T(6.05, 4.75, Z2, 0, 0, PI), 'jan_q': T(6.45, 4.75, Z2, 0, 0, PI), 'arara': T(4.90, -3.66, Z2, 0, 0, PI / 2), 'ferr': T(.0, .0)}
 QUEM = {'tv': 'rack prateleira tv aceso_tv casinha_pronta santa vela capacete carne_da_tv caixinha_do_sinal', 'sofa': 'sofa assentos encostos manta chinelo_dele chinelo_dela', 'braco': 'controle celular carregador_emendado',
         'mesa': 'luminaria aceso_bulbo mesa cadeira_1 cadeira_2 casinha_em_obra jornal palito telha cola estilete regua lata_de_fosforo caneca_dele caneca_dela pao prato_do_pao jaqueta_dela',
         'pia': 'azulejo pia arame_da_pia cortininha_pia cortininha_pia_barra torneira escorredor prato copo porta_talher garfo colher detergente esponja filtro_de_barro cafe tapete_da_pia', 'janela': 'basculante vidro_basculante calha aceso_tubo planta_na_lata planta_no_vaso',
@@ -26,6 +26,10 @@ def anda(M):
     for k, q in SOLTO.items(): q['un'] = [(v, (G[g_(k, v, m)] @ m) if g_(k, v, m) else m) for v, m in q['un']]
     for k in ('abajur', 'aceso_abajur'): SOLTO[k]['un'] = [(v, T(-1.255) @ m) for v, m in SOLTO[k]['un']]
     for k in ('aceso_lampada_quarto', 'aceso_lampada_nova'): SOLTO[k]['un'] = [(v, T(0, 0, H2 - H) @ m if m.translation[2] > 3 else m) for v, m in SOLTO[k]['un']]
+    for k in ('quarto_janela_frente', 'quarto_vidro_frente'): FIXO.pop(k)      # a janela da rua, em cima, vem da Obra
+    for k in [k for k in FIXO if k.startswith('quarto_cortina') and '_2' not in k]: pass
+    for k, dx in (('quarto_cortina', .0), ('quarto_cortina_barra', .0), ('quarto_cortina_2', .52), ('quarto_cortina_2_barra', .52), ('quarto_varao', .0)): FIXO[k]['M'] = T(dx) @ FIXO[k]['M']
+    FIXO['quarto_varao_2'] = dict(FIXO['quarto_varao'], M=T(.56) @ FIXO['quarto_varao']['M'], copia='F_varao')
     q = SOLTO['caixa_de_ferramenta']; q['un'] = [('ad', T(3.10, 4.52, .001, 0, 0, PI + .06))]
     LG = {'tv': 'tv', 'mesa': 'mesa', 'pia': 'janela', 'casinha': 'tv', 'abajur': 'cama', 'quarto_quente': 'cama', 'quarto': 'cama'}
     for l in LUZ:
@@ -196,4 +200,4 @@ def banho2(M):
     import banheiro; posto(banheiro.tudo, M, T(0, YB0, Z2)); d = MEXE['porta_banheiro']['M']; SOLTO['ferrolho']['un'] = [('d', d @ T(.538, .0386, 1.22, 0, 0, PI))]; SOLTO['batente_do_ferrolho']['un'] = [('d', T(XC + .017 - .0506, PBN[1] - .0302, Z2 + 1.22))]
     a0, a1, b0, b1 = CL; zt = Z2 + H2 + .30; c = ((a0 + a1) / 2, (b0 + b1) / 2); B = M['ferro_branco']; o = [cx(a1 - a0, .035, .035, .003)[:3] + (B, T(c[0], y, zt)) for y in (b0 + .0175, b1 - .0175, c[1])] + [cx(.035, b1 - b0 - .07, .034, .003)[:3] + (B, T(x, c[1], zt)) for x in (a0 + .0175, a1 - .0175)]; fixo('claraboia', o, 'banho_coisas'); fixo('vidro_claraboia', [cx(a1 - a0 - .02, b1 - b0 - .02, .005, .001, 2)[:3] + (M['vidro_canelado'], T(c[0], c[1], zt + .0355))], None)
     luz('claraboia', (c[0], c[1], zt + .22), 9000, 260, 'RectLight', tam=(.62, .62), dire=(0, 0, -1), nota='noite pela claraboia. De dia vira o facho de sol; na chuva, os pingos batem no vidro')
-def tudo(M): materiais2(M); anda(M); casca2(M); portas2(M); eletrica2(M); escada(M); coisas(M); cozinha2(M); banho2(M); import fundos; posto(fundos.tudo, M, T(0, YF, Z2)); solto('cobertor', fundos.cobertor(M), [(v, m) for v, m in SOLTO['cobertor']['un']], 'panos_soltos', 1.3, 'pano', mole=True, dens=.8); import quintal; posto(quintal.tudo, M, T(0, 8.15, 0)); luz('do_vizinho', (2.7, 13.9, 5.7), 4000, 5200, raio=.06, nota='lâmpada da casa de trás: é ela que desenha a grade no chão do quarto dos fundos quando a de dentro está queimada')
+def tudo(M): materiais2(M); anda(M); casca2(M); portas2(M); eletrica2(M); escada(M); coisas(M); cozinha2(M); banho2(M); import fundos; posto(fundos.tudo, M, T(0, YF, Z2)); solto('cobertor', fundos.cobertor(M), [(v, m) for v, m in SOLTO['cobertor']['un']], 'panos_soltos', 1.3, 'pano', mole=True, dens=.8); import quintal; posto(quintal.tudo, M, T(0, 8.15, 0)); luz('do_vizinho', (2.7, 13.9, 5.7), 4000, 17000, raio=.06, nota='lâmpada da casa de trás: é ela que desenha a grade no chão do quarto dos fundos quando a de dentro está queimada')
