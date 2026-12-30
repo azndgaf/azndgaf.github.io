@@ -95,14 +95,14 @@
   "linhas": [
    [
     0,
-    "[explaining quickly] Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito."
+    "[explaining quickly] Ensino a jogar em cinco minutos. É fácil, juro."
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 5,
   "quem": "cartas",
-  "texto": "Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito.",
+  "texto": "Ensino a jogar em cinco minutos. É fácil, juro.",
   "tom": "explaining quickly",
   "ajuste": {
    "stability": 0.35,
@@ -161,14 +161,14 @@
   "linhas": [
    [
     0,
-    "[excited whisper] Que bom que veio. Chegou uma. Não fala alto, que ela é sensível."
+    "[excited whisper] Que bom que veio. Chegou uma. Vem ver, vem ver."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 1,
   "quem": "cartas",
-  "texto": "Que bom que veio. Chegou uma. Não fala alto, que ela é sensível.",
+  "texto": "Que bom que veio. Chegou uma. Vem ver, vem ver.",
   "tom": "excited whisper",
   "ajuste": {
    "stability": 0.35,
@@ -205,14 +205,14 @@
   "linhas": [
    [
     0,
-    "[quick, warm] Guardei três pra você. Uma é boa, duas é amizade."
+    "[quick, warm] Guardei três pra você. Uma é muito boa."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 3,
   "quem": "cartas",
-  "texto": "Guardei três pra você. Uma é boa, duas é amizade.",
+  "texto": "Guardei três pra você. Uma é muito boa.",
   "tom": "quick, warm",
   "ajuste": {
    "stability": 0.35,
@@ -227,14 +227,14 @@
   "linhas": [
    [
     0,
-    "[competitive] Hoje eu ganho. Treinei. Treinei contra mim e empatei."
+    "[competitive] Hoje eu ganho. Treinei a semana inteira."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 4,
   "quem": "cartas",
-  "texto": "Hoje eu ganho. Treinei. Treinei contra mim e empatei.",
+  "texto": "Hoje eu ganho. Treinei a semana inteira.",
   "tom": "competitive",
   "ajuste": {
    "stability": 0.35,
@@ -667,14 +667,14 @@
   "linhas": [
    [
     0,
-    "[eager] Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa."
+    "[eager] Pode olhar todas. Só mantém a ordem, que é por cor e por ano."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 3,
   "quem": "cartas",
-  "texto": "Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa.",
+  "texto": "Pode olhar todas. Só mantém a ordem, que é por cor e por ano.",
   "tom": "eager",
   "ajuste": {
    "stability": 0.35,
@@ -689,14 +689,14 @@
   "linhas": [
    [
     0,
-    "[firm, nervous] O cofre não. O cofre é só decoração. Decoração trancada."
+    "[firm, nervous] O cofre não, por favor. O cofre não."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 4,
   "quem": "cartas",
-  "texto": "O cofre não. O cofre é só decoração. Decoração trancada.",
+  "texto": "O cofre não, por favor. O cofre não.",
   "tom": "firm, nervous",
   "ajuste": {
    "stability": 0.35,
@@ -711,14 +711,14 @@
   "linhas": [
    [
     0,
-    "[fast, helpful] Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro."
+    "[fast, helpful] Tá procurando qual? Me fala a cor, o bicho, o que lembrar."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 5,
   "quem": "cartas",
-  "texto": "Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro.",
+  "texto": "Tá procurando qual? Me fala a cor, o bicho, o que lembrar.",
   "tom": "fast, helpful",
   "ajuste": {
    "stability": 0.35,
@@ -733,14 +733,14 @@
   "linhas": [
    [
     0,
-    "[amused] Já é a quarta vez que você volta nessa. Ela gostou de você também."
+    "[amused] Já é a quarta vez que você volta nessa. Leva logo."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 6,
   "quem": "cartas",
-  "texto": "Já é a quarta vez que você volta nessa. Ela gostou de você também.",
+  "texto": "Já é a quarta vez que você volta nessa. Leva logo.",
   "tom": "amused",
   "ajuste": {
    "stability": 0.35,
@@ -777,14 +777,14 @@
   "linhas": [
    [
     0,
-    "[sympathetic] Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado."
+    "[sympathetic] Ih, não foi. Relaxa, acontece direto aqui."
    ]
   ],
   "ev": "comercio",
   "sit": "sem_dinheiro",
   "n": 1,
   "quem": "cartas",
-  "texto": "Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado.",
+  "texto": "Ih, não foi. Relaxa, acontece direto aqui.",
   "tom": "sympathetic",
   "ajuste": {
    "stability": 0.35,
@@ -799,14 +799,14 @@
   "linhas": [
    [
     0,
-    "[dealing] Tem carta pra trocar? Dinheiro é só uma carta muito repetida."
+    "[dealing] Tem carta pra trocar? Às vezes a gente se acerta."
    ]
   ],
   "ev": "comercio",
   "sit": "sem_dinheiro",
   "n": 2,
   "quem": "cartas",
-  "texto": "Tem carta pra trocar? Dinheiro é só uma carta muito repetida.",
+  "texto": "Tem carta pra trocar? Às vezes a gente se acerta.",
   "tom": "dealing",
   "ajuste": {
    "stability": 0.35,
@@ -909,14 +909,14 @@
   "linhas": [
    [
     0,
-    "[gentle, dry] Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso."
+    "[gentle, dry] Vender a sua? Pensa até amanhã. Sério."
    ]
   ],
   "ev": "comercio",
   "sit": "sem_dinheiro",
   "n": 7,
   "quem": "cartas",
-  "texto": "Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso.",
+  "texto": "Vender a sua? Pensa até amanhã. Sério.",
   "tom": "gentle, dry",
   "ajuste": {
    "stability": 0.35,
@@ -1239,14 +1239,14 @@
   "linhas": [
    [
     0,
-    "[hurt, quiet] Eu sei o estado de conservação de todo mundo. O seu piorou."
+    "[hurt, quiet] Eu lembro de você. Lembro muito bem."
    ]
   ],
   "ev": "comercio",
   "sit": "volta_foi_voce",
   "n": 1,
   "quem": "cartas",
-  "texto": "Eu sei o estado de conservação de todo mundo. O seu piorou.",
+  "texto": "Eu lembro de você. Lembro muito bem.",
   "tom": "hurt, quiet",
   "ajuste": {
    "stability": 0.25,
@@ -1349,14 +1349,14 @@
   "linhas": [
    [
     0,
-    "[flat] Seu nome tá na gaveta. A dos arrependimentos."
+    "[flat] Eu não vou te vender nada. Nunca mais."
    ]
   ],
   "ev": "comercio",
   "sit": "volta_foi_voce",
   "n": 6,
   "quem": "cartas",
-  "texto": "Seu nome tá na gaveta. A dos arrependimentos.",
+  "texto": "Eu não vou te vender nada. Nunca mais.",
   "tom": "flat",
   "ajuste": {
    "stability": 0.25,
@@ -1686,14 +1686,14 @@
    ],
    [
     1,
-    "Vale a lembrança."
+    "Agora? Nada."
    ]
   ],
   "ev": "conversa",
   "sit": "conversa",
   "n": 3,
   "quem": "cartas",
-  "texto": "Quanto vale essa? / Sem o café em cima? / Com o café. / Vale a lembrança."
+  "texto": "Quanto vale essa? / Sem o café em cima? / Com o café. / Agora? Nada."
  },
  {
   "arq": "comercios/cartas/conversa_4.opus",

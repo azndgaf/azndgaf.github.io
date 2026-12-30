@@ -15,17 +15,17 @@ fala: Começa história antiga e larga antes do fim. Serve antes de perguntar. F
 ---
 primeira_vez|slow, welcoming|Vai entrando. A cadeira que balança é a do canto. Todas as outras também.
 primeira_vez|raspy, dry|O cardápio sou eu. Pergunta.
-primeira_vez|deadpan|Tio é apelido. Sobrinho não tem desconto.
-primeira_vez|proud|O ovo colorido é da casa. A cor é segredo, o ovo não.
+primeira_vez|deadpan|Tio é apelido. Pode chamar de Nércio também.
+primeira_vez|proud|O ovo colorido sou eu que faço. Esse aí é de hoje.
 primeira_vez|amused|Banheiro é lá no fundo. Se a porta não fechar, canta.
 primeira_vez|inviting|Joga sinuca? A mesa cai pra esquerda. Agora você já sabe mais que muita gente.
 primeira_vez|storytelling, trailing off|Isso aqui em oitenta e quatro era uma sapataria... mas senta, senta.
 de_sempre|warm, raspy|Seu copo tá aí. Ninguém usou, eu não deixo.
 de_sempre|continuing an old story|Então, como eu ia te contando semana passada...
-de_sempre|teasing|Chegou cedo. Perdeu o emprego ou o relógio?
+de_sempre|teasing|Chegou cedo hoje. Aconteceu alguma coisa?
 de_sempre|fond|Tava faltando um pra fechar a mesa. Faltava você.
 de_sempre|conspiratorial|Não olha agora, mas o Dema tá usando o seu taco.
-de_sempre|serving|Já vou pondo o torresmo. Se não quiser, você me avisa comendo.
+de_sempre|serving|Já vou pondo o torresmo, tá?
 de_sempre|quiet, observant|Hoje você falou pouco. Senta, que eu falo pelos dois.
 chuva|content|Chuva é bom. O povo entra pra se esconder e esquece de sair.
 chuva|practical|Puxa a cadeira pra dentro, que esse toldo é mais enfeite.
@@ -33,8 +33,7 @@ chuva|remembering|Em noventa e seis entrou água até aqui, ó. Vendi do mesmo j
 chuva|dry|O balde é pra goteira. Não é gorjeta. Mas já caiu moeda.
 chuva|kind|Fica aí. Ninguém se molha no meu bar de graça.
 chuva|raspy laugh|Escuta o trovão. Meu joelho avisou isso ontem.
-chuva|deadpan|A sinuca hoje tá mais rápida. É a umidade ou é mentira minha.
-madrugada|low, slow|Depois das duas eu só vendo água e conselho. O conselho é ruim.
+madrugada|low, slow|Depois das duas é só água. Pode reclamar.
 madrugada|firm, fatherly|Essa foi a última. Não é a saideira, é a última.
 madrugada|quiet|Fala, que eu tô ouvindo. Parece que não, mas eu tô.
 madrugada|tired, amused|Já varri em volta do Dema duas vezes. Ele levanta o pé e continua.
@@ -46,19 +45,19 @@ mexe_sem_comprar|flat|A caixa de sapato tem sapato. Pode deixar ela quieta.
 mexe_sem_comprar|proud, warning|O troféu não sai da prateleira. Foi suado, e eu tomei cinco gols.
 mexe_sem_comprar|dry|O vidro de ovo não é aquário. Para de bater.
 mexe_sem_comprar|patient|Tá olhando garrafa por garrafa. Tá escolhendo ou tá lendo?
-mexe_sem_comprar|teasing|Quem fica em pé no meu bar tá devendo ou tá fugindo.
+mexe_sem_comprar|teasing|Senta, pô. Vai ficar em pé aí?
 mexe_sem_comprar|raspy|A laranja não come, não. A laranja é a sete.
 sem_dinheiro|easy|Deixa. Você paga quando lembrar, e eu lembro pra você.
-sem_dinheiro|dry|Fiado eu não vendo mais. Agora eu empresto a bebida.
+sem_dinheiro|dry|Fiado eu tinha parado. Só dessa vez, hein.
 sem_dinheiro|slow, honest|Dinheiro não tem? E tempo? Então seca esses copos pra mim.
 sem_dinheiro|gruff|Cartão recusado eu conheço pelo barulho. Guarda, guarda.
 sem_dinheiro|kind|Água não se cobra. Quem cobrou água aqui foi o meu sócio.
 sem_dinheiro|deadpan|Relógio eu já tenho dois. Nenhum anda.
-sem_dinheiro|warm, low|Come um ovo. Azul é de quem tá sem sorte.
+sem_dinheiro|warm, low|Come um ovo aí. Depois a gente vê.
 susto|raspy shout|Eita! Que que foi?
 susto|startled, slow|Opa... opa. Foi a prateleira ou foi o meu ombro?
 susto|alarmed|O vidro de ovo! Alguém segura o vidro de ovo!
-susto|hand on chest|Nessa idade a gente não assusta. A gente confere se ainda tá aqui.
+susto|hand on chest|Não faz isso comigo, que eu já operei do coração.
 susto|shouting|Todo mundo pra baixo da sinuca! Ela aguenta!
 susto|shaken|Caiu o quadro do time. Quarenta anos na parede e cai hoje.
 susto|irritated, relieved|Ô, Dema! Avisa quando for cair!
@@ -75,7 +74,7 @@ volta_foi_voce|quiet|O copo que era seu eu quebrei.
 volta_foi_voce|raspy, hard|Aqui já entrou muita gente ruim. Você eu achei que não era.
 volta_foi_voce|final|Pode sair. O bar é pequeno, mas eu escolho quem cabe.
 volta_foi_voce|grave|O Dema passou mal aquele dia. Ele senta ali, ó. Olha pra ele.
-volta_foi_outro|dry|Levaram a caixa. Comprei outro sapato só pra ter outra.
+volta_foi_outro|dry|Levaram a caixa com tudo. Agora eu guardo em outro lugar.
 volta_foi_outro|weary, amused|O delegado veio, tomou um café e mandou eu ter cuidado. Tô tendo.
 volta_foi_outro|honest|Pensei em fechar. Aí deu seis horas e eu abri.
 volta_foi_outro|moved|O pessoal fez vaquinha. Não fala pra eles que eu contei.

@@ -51,14 +51,14 @@
   "linhas": [
    [
     0,
-    "[deadpan] Tio é apelido. Sobrinho não tem desconto."
+    "[deadpan] Tio é apelido. Pode chamar de Nércio também."
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 3,
   "quem": "nercio",
-  "texto": "Tio é apelido. Sobrinho não tem desconto.",
+  "texto": "Tio é apelido. Pode chamar de Nércio também.",
   "tom": "deadpan",
   "ajuste": {
    "stability": 0.35,
@@ -73,14 +73,14 @@
   "linhas": [
    [
     0,
-    "[proud] O ovo colorido é da casa. A cor é segredo, o ovo não."
+    "[proud] O ovo colorido sou eu que faço. Esse aí é de hoje."
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 4,
   "quem": "nercio",
-  "texto": "O ovo colorido é da casa. A cor é segredo, o ovo não.",
+  "texto": "O ovo colorido sou eu que faço. Esse aí é de hoje.",
   "tom": "proud",
   "ajuste": {
    "stability": 0.35,
@@ -205,14 +205,14 @@
   "linhas": [
    [
     0,
-    "[teasing] Chegou cedo. Perdeu o emprego ou o relógio?"
+    "[teasing] Chegou cedo hoje. Aconteceu alguma coisa?"
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 3,
   "quem": "nercio",
-  "texto": "Chegou cedo. Perdeu o emprego ou o relógio?",
+  "texto": "Chegou cedo hoje. Aconteceu alguma coisa?",
   "tom": "teasing",
   "ajuste": {
    "stability": 0.35,
@@ -271,14 +271,14 @@
   "linhas": [
    [
     0,
-    "[serving] Já vou pondo o torresmo. Se não quiser, você me avisa comendo."
+    "[serving] Já vou pondo o torresmo, tá?"
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 6,
   "quem": "nercio",
-  "texto": "Já vou pondo o torresmo. Se não quiser, você me avisa comendo.",
+  "texto": "Já vou pondo o torresmo, tá?",
   "tom": "serving",
   "ajuste": {
    "stability": 0.35,
@@ -440,28 +440,6 @@
   }
  },
  {
-  "arq": "comercios/nercio/chuva_7.opus",
-  "vozes": [
-   "tgNw6tiDA4uX31lHaLu8"
-  ],
-  "linhas": [
-   [
-    0,
-    "[deadpan] A sinuca hoje tá mais rápida. É a umidade ou é mentira minha."
-   ]
-  ],
-  "ev": "comercio",
-  "sit": "chuva",
-  "n": 7,
-  "quem": "nercio",
-  "texto": "A sinuca hoje tá mais rápida. É a umidade ou é mentira minha.",
-  "tom": "deadpan",
-  "ajuste": {
-   "stability": 0.35,
-   "similarity_boost": 0.75
-  }
- },
- {
   "arq": "comercios/nercio/madrugada_1.opus",
   "vozes": [
    "tgNw6tiDA4uX31lHaLu8"
@@ -469,14 +447,14 @@
   "linhas": [
    [
     0,
-    "[low, slow] Depois das duas eu só vendo água e conselho. O conselho é ruim."
+    "[low, slow] Depois das duas é só água. Pode reclamar."
    ]
   ],
   "ev": "comercio",
   "sit": "madrugada",
   "n": 1,
   "quem": "nercio",
-  "texto": "Depois das duas eu só vendo água e conselho. O conselho é ruim.",
+  "texto": "Depois das duas é só água. Pode reclamar.",
   "tom": "low, slow",
   "ajuste": {
    "stability": 0.35,
@@ -733,14 +711,14 @@
   "linhas": [
    [
     0,
-    "[teasing] Quem fica em pé no meu bar tá devendo ou tá fugindo."
+    "[teasing] Senta, pô. Vai ficar em pé aí?"
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 6,
   "quem": "nercio",
-  "texto": "Quem fica em pé no meu bar tá devendo ou tá fugindo.",
+  "texto": "Senta, pô. Vai ficar em pé aí?",
   "tom": "teasing",
   "ajuste": {
    "stability": 0.35,
@@ -799,14 +777,14 @@
   "linhas": [
    [
     0,
-    "[dry] Fiado eu não vendo mais. Agora eu empresto a bebida."
+    "[dry] Fiado eu tinha parado. Só dessa vez, hein."
    ]
   ],
   "ev": "comercio",
   "sit": "sem_dinheiro",
   "n": 2,
   "quem": "nercio",
-  "texto": "Fiado eu não vendo mais. Agora eu empresto a bebida.",
+  "texto": "Fiado eu tinha parado. Só dessa vez, hein.",
   "tom": "dry",
   "ajuste": {
    "stability": 0.35,
@@ -909,14 +887,14 @@
   "linhas": [
    [
     0,
-    "[warm, low] Come um ovo. Azul é de quem tá sem sorte."
+    "[warm, low] Come um ovo aí. Depois a gente vê."
    ]
   ],
   "ev": "comercio",
   "sit": "sem_dinheiro",
   "n": 7,
   "quem": "nercio",
-  "texto": "Come um ovo. Azul é de quem tá sem sorte.",
+  "texto": "Come um ovo aí. Depois a gente vê.",
   "tom": "warm, low",
   "ajuste": {
    "stability": 0.35,
@@ -997,14 +975,14 @@
   "linhas": [
    [
     0,
-    "[hand on chest] Nessa idade a gente não assusta. A gente confere se ainda tá aqui."
+    "[hand on chest] Não faz isso comigo, que eu já operei do coração."
    ]
   ],
   "ev": "comercio",
   "sit": "susto",
   "n": 4,
   "quem": "nercio",
-  "texto": "Nessa idade a gente não assusta. A gente confere se ainda tá aqui.",
+  "texto": "Não faz isso comigo, que eu já operei do coração.",
   "tom": "hand on chest",
   "ajuste": {
    "stability": 0.25,
@@ -1371,14 +1349,14 @@
   "linhas": [
    [
     0,
-    "[dry] Levaram a caixa. Comprei outro sapato só pra ter outra."
+    "[dry] Levaram a caixa com tudo. Agora eu guardo em outro lugar."
    ]
   ],
   "ev": "comercio",
   "sit": "volta_foi_outro",
   "n": 1,
   "quem": "nercio",
-  "texto": "Levaram a caixa. Comprei outro sapato só pra ter outra.",
+  "texto": "Levaram a caixa com tudo. Agora eu guardo em outro lugar.",
   "tom": "dry",
   "ajuste": {
    "stability": 0.35,

@@ -27,11 +27,11 @@
     "tom": "raspy, dry"
    },
    {
-    "texto": "Tio é apelido. Sobrinho não tem desconto.",
+    "texto": "Tio é apelido. Pode chamar de Nércio também.",
     "tom": "deadpan"
    },
    {
-    "texto": "O ovo colorido é da casa. A cor é segredo, o ovo não.",
+    "texto": "O ovo colorido sou eu que faço. Esse aí é de hoje.",
     "tom": "proud"
    },
    {
@@ -57,7 +57,7 @@
     "tom": "continuing an old story"
    },
    {
-    "texto": "Chegou cedo. Perdeu o emprego ou o relógio?",
+    "texto": "Chegou cedo hoje. Aconteceu alguma coisa?",
     "tom": "teasing"
    },
    {
@@ -69,7 +69,7 @@
     "tom": "conspiratorial"
    },
    {
-    "texto": "Já vou pondo o torresmo. Se não quiser, você me avisa comendo.",
+    "texto": "Já vou pondo o torresmo, tá?",
     "tom": "serving"
    },
    {
@@ -101,15 +101,11 @@
    {
     "texto": "Escuta o trovão. Meu joelho avisou isso ontem.",
     "tom": "raspy laugh"
-   },
-   {
-    "texto": "A sinuca hoje tá mais rápida. É a umidade ou é mentira minha.",
-    "tom": "deadpan"
    }
   ],
   "madrugada": [
    {
-    "texto": "Depois das duas eu só vendo água e conselho. O conselho é ruim.",
+    "texto": "Depois das duas é só água. Pode reclamar.",
     "tom": "low, slow"
    },
    {
@@ -159,7 +155,7 @@
     "tom": "patient"
    },
    {
-    "texto": "Quem fica em pé no meu bar tá devendo ou tá fugindo.",
+    "texto": "Senta, pô. Vai ficar em pé aí?",
     "tom": "teasing"
    },
    {
@@ -173,7 +169,7 @@
     "tom": "easy"
    },
    {
-    "texto": "Fiado eu não vendo mais. Agora eu empresto a bebida.",
+    "texto": "Fiado eu tinha parado. Só dessa vez, hein.",
     "tom": "dry"
    },
    {
@@ -193,7 +189,7 @@
     "tom": "deadpan"
    },
    {
-    "texto": "Come um ovo. Azul é de quem tá sem sorte.",
+    "texto": "Come um ovo aí. Depois a gente vê.",
     "tom": "warm, low"
    }
   ],
@@ -211,7 +207,7 @@
     "tom": "alarmed"
    },
    {
-    "texto": "Nessa idade a gente não assusta. A gente confere se ainda tá aqui.",
+    "texto": "Não faz isso comigo, que eu já operei do coração.",
     "tom": "hand on chest"
    },
    {
@@ -285,7 +281,7 @@
   ],
   "volta_foi_outro": [
    {
-    "texto": "Levaram a caixa. Comprei outro sapato só pra ter outra.",
+    "texto": "Levaram a caixa com tudo. Agora eu guardo em outro lugar.",
     "tom": "dry"
    },
    {

@@ -7,14 +7,14 @@
   "linhas": [
    [
     0,
-    "[brisk, polite] Comanda. Sem comanda eu não existo."
+    "[brisk, polite] Comanda, por favor. Sem comanda eu não consigo cobrar."
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 1,
   "quem": "caixa",
-  "texto": "Comanda. Sem comanda eu não existo.",
+  "texto": "Comanda, por favor. Sem comanda eu não consigo cobrar.",
   "tom": "brisk, polite",
   "ajuste": {
    "stability": 0.35,
@@ -95,14 +95,14 @@
   "linhas": [
    [
     0,
-    "[deadpan] Bala não é troco. Bala é bala, e ela tem preço."
+    "[deadpan] Bala não é troco. Pera, que eu te dou moeda."
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 5,
   "quem": "caixa",
-  "texto": "Bala não é troco. Bala é bala, e ela tem preço.",
+  "texto": "Bala não é troco. Pera, que eu te dou moeda.",
   "tom": "deadpan",
   "ajuste": {
    "stability": 0.35,
@@ -227,14 +227,14 @@
   "linhas": [
    [
     0,
-    "[teasing] Hoje teve sonho, hein? Eu não julgo. Eu registro."
+    "[teasing] Hoje teve sonho, hein? Dois. Tá aqui na comanda."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 4,
   "quem": "caixa",
-  "texto": "Hoje teve sonho, hein? Eu não julgo. Eu registro.",
+  "texto": "Hoje teve sonho, hein? Dois. Tá aqui na comanda.",
   "tom": "teasing",
   "ajuste": {
    "stability": 0.35,
@@ -425,14 +425,14 @@
   "linhas": [
    [
     0,
-    "[practical] Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste."
+    "[practical] Tem três guarda-chuvas sem dono ali atrás. Pode pegar um."
    ]
   ],
   "ev": "comercio",
   "sit": "chuva",
   "n": 6,
   "quem": "caixa",
-  "texto": "Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste.",
+  "texto": "Tem três guarda-chuvas sem dono ali atrás. Pode pegar um.",
   "tom": "practical",
   "ajuste": {
    "stability": 0.35,
@@ -469,14 +469,14 @@
   "linhas": [
    [
     0,
-    "[quiet, busy] Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa."
+    "[quiet, busy] Tô abrindo o caixa. Dois minutinhos, que eu tô contando moeda."
    ]
   ],
   "ev": "comercio",
   "sit": "madrugada",
   "n": 1,
   "quem": "caixa",
-  "texto": "Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa.",
+  "texto": "Tô abrindo o caixa. Dois minutinhos, que eu tô contando moeda.",
   "tom": "quiet, busy",
   "ajuste": {
    "stability": 0.35,
@@ -667,14 +667,14 @@
   "linhas": [
    [
     0,
-    "[sharp] A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?"
+    "[sharp] A lata é de achados. Você perdeu alguma coisa?"
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 3,
   "quem": "caixa",
-  "texto": "A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?",
+  "texto": "A lata é de achados. Você perdeu alguma coisa?",
   "tom": "sharp",
   "ajuste": {
    "stability": 0.35,
@@ -742,28 +742,6 @@
   "quem": "caixa",
   "texto": "Pode encostar no balcão. Na gaveta, não.",
   "tom": "sweetly threatening",
-  "ajuste": {
-   "stability": 0.35,
-   "similarity_boost": 0.75
-  }
- },
- {
-  "arq": "comercios/caixa/mexe_sem_comprar_7.opus",
-  "vozes": [
-   "Jcktwk9Pl4yzm5vqSdT1"
-  ],
-  "linhas": [
-   [
-    0,
-    "[amused] Tá decidindo há quanto tempo? Eu já me aposentei e voltei."
-   ]
-  ],
-  "ev": "comercio",
-  "sit": "mexe_sem_comprar",
-  "n": 7,
-  "quem": "caixa",
-  "texto": "Tá decidindo há quanto tempo? Eu já me aposentei e voltei.",
-  "tom": "amused",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -887,14 +865,14 @@
   "linhas": [
    [
     0,
-    "[practical] Tira o refrigerante que fecha certinho. Viu? Matemática."
+    "[practical] Tira o refrigerante que fecha certinho."
    ]
   ],
   "ev": "comercio",
   "sit": "sem_dinheiro",
   "n": 6,
   "quem": "caixa",
-  "texto": "Tira o refrigerante que fecha certinho. Viu? Matemática.",
+  "texto": "Tira o refrigerante que fecha certinho.",
   "tom": "practical",
   "ajuste": {
    "stability": 0.35,
@@ -1415,14 +1393,14 @@
   "linhas": [
    [
     0,
-    "[dry] Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei."
+    "[dry] Agora eu recolho o dinheiro de hora em hora. Ordem do patrão."
    ]
   ],
   "ev": "comercio",
   "sit": "volta_foi_outro",
   "n": 3,
   "quem": "caixa",
-  "texto": "Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei.",
+  "texto": "Agora eu recolho o dinheiro de hora em hora. Ordem do patrão.",
   "tom": "dry",
   "ajuste": {
    "stability": 0.35,
@@ -1656,14 +1634,14 @@
    ],
    [
     1,
-    "Diz pra olhar com os olhos."
+    "Diz pra olhar de novo."
    ]
   ],
   "ev": "conversa",
   "sit": "conversa",
   "n": 2,
   "quem": "caixa",
-  "texto": "A chapa mandou dizer que acabou o guardanapo. / Diz pra chapa que tá embaixo da pia. / Ele falou que já olhou. / Diz pra olhar com os olhos."
+  "texto": "A chapa mandou dizer que acabou o guardanapo. / Diz pra chapa que tá embaixo da pia. / Ele falou que já olhou. / Diz pra olhar de novo."
  },
  {
   "arq": "comercios/caixa/conversa_3.opus",
@@ -1708,14 +1686,14 @@
    ],
    [
     1,
-    "[sharp, polite, amused] De alguém com uma orelha só esperando."
+    "[sharp, polite, amused] Não sei. Tá aí desde agosto."
    ]
   ],
   "ev": "conversa",
   "sit": "conversa",
   "n": 4,
   "quem": "caixa",
-  "texto": "Esse brinco na lata é de quem? / De alguém com uma orelha só esperando."
+  "texto": "Esse brinco na lata é de quem? / Não sei. Tá aí desde agosto."
  },
  {
   "arq": "comercios/caixa/conversa_5.opus",
@@ -1768,14 +1746,14 @@
    ],
    [
     1,
-    "Não reparei. Treze anos e não reparei."
+    "Dá pro gasto."
    ]
   ],
   "ev": "conversa",
   "sit": "conversa",
   "n": 6,
   "quem": "caixa",
-  "texto": "Ele cozinha bem, né? / Quem? / O chapeiro. / Não reparei. Treze anos e não reparei."
+  "texto": "Ele cozinha bem, né? / Quem? / O chapeiro. / Dá pro gasto."
  },
  {
   "arq": "comercios/caixa/conversa_7.opus",

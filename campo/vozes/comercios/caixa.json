@@ -19,7 +19,7 @@
  "falas": {
   "primeira_vez": [
    {
-    "texto": "Comanda. Sem comanda eu não existo.",
+    "texto": "Comanda, por favor. Sem comanda eu não consigo cobrar.",
     "tom": "brisk, polite"
    },
    {
@@ -35,7 +35,7 @@
     "tom": "precise"
    },
    {
-    "texto": "Bala não é troco. Bala é bala, e ela tem preço.",
+    "texto": "Bala não é troco. Pera, que eu te dou moeda.",
     "tom": "deadpan"
    },
    {
@@ -61,7 +61,7 @@
     "tom": "gossiping"
    },
    {
-    "texto": "Hoje teve sonho, hein? Eu não julgo. Eu registro.",
+    "texto": "Hoje teve sonho, hein? Dois. Tá aqui na comanda.",
     "tom": "teasing"
    },
    {
@@ -99,7 +99,7 @@
     "tom": "amused"
    },
    {
-    "texto": "Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste.",
+    "texto": "Tem três guarda-chuvas sem dono ali atrás. Pode pegar um.",
     "tom": "practical"
    },
    {
@@ -109,7 +109,7 @@
   ],
   "madrugada": [
    {
-    "texto": "Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa.",
+    "texto": "Tô abrindo o caixa. Dois minutinhos, que eu tô contando moeda.",
     "tom": "quiet, busy"
    },
    {
@@ -147,7 +147,7 @@
     "tom": "dry"
    },
    {
-    "texto": "A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?",
+    "texto": "A lata é de achados. Você perdeu alguma coisa?",
     "tom": "sharp"
    },
    {
@@ -161,10 +161,6 @@
    {
     "texto": "Pode encostar no balcão. Na gaveta, não.",
     "tom": "sweetly threatening"
-   },
-   {
-    "texto": "Tá decidindo há quanto tempo? Eu já me aposentei e voltei.",
-    "tom": "amused"
    }
   ],
   "sem_dinheiro": [
@@ -189,7 +185,7 @@
     "tom": "sharp, amused"
    },
    {
-    "texto": "Tira o refrigerante que fecha certinho. Viu? Matemática.",
+    "texto": "Tira o refrigerante que fecha certinho.",
     "tom": "practical"
    },
    {
@@ -293,7 +289,7 @@
     "tom": "soft, surprised"
    },
    {
-    "texto": "Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei.",
+    "texto": "Agora eu recolho o dinheiro de hora em hora. Ordem do patrão.",
     "tom": "dry"
    },
    {
@@ -363,7 +359,7 @@
     "A chapa mandou dizer que acabou o guardanapo.",
     "Diz pra chapa que tá embaixo da pia.",
     "Ele falou que já olhou.",
-    "Diz pra olhar com os olhos."
+    "Diz pra olhar de novo."
    ]
   },
   {
@@ -393,7 +389,7 @@
    ],
    "falas": [
     "Esse brinco na lata é de quem?",
-    "De alguém com uma orelha só esperando."
+    "Não sei. Tá aí desde agosto."
    ]
   },
   {
@@ -425,7 +421,7 @@
     "Ele cozinha bem, né?",
     "Quem?",
     "O chapeiro.",
-    "Não reparei. Treze anos e não reparei."
+    "Dá pro gasto."
    ]
   },
   {

@@ -1,4 +1,11 @@
 # Recados: vozes
+### 29/12 21h31 · PRONTO · balcões revisados e os dois na primeira volta, só texto
+**Balcões:** 67 frases trocadas ou cortadas nos cinco que faltavam e na rua. Saiu a piada que chamava atenção para si; ficou o que se fala com a mão ocupada. Nélson e porteiro não mudaram.
+**PARA DIRECAO e UNREAL, os dois:** `campo/vozes/protagonista/volta1.json`, 112 falas: sete momentos, oito variações para cada um, com `passo` da `VOLTA-1.md`, `texto` e `tom`. Ele é seco, cansado e faz conta. Ela é rápida, fala com as coisas e dá bronca em si mesma.
+**No jogo:** no máximo uma a cada dois passos, e às vezes nenhuma. Silêncio também é dele.
+**Inventei e vocês confirmam:** ele veio criança à Paulista com o pai; ela já trabalhou ali perto.
+**Crédito: zero gasto, nenhum pedido criado.** Gravar as 112 custaria uns 2.400 dos 6.280 que restam.
+
 ### 29/12 21h19 · PUBLICADO E EM PAUSA · os sete dos balcões e as 40 conversas de rua, só texto
 **PARA DIRECAO:** `campo/vozes/comercios/`: Nélson, porteiro, `farmaceutica` (Cibele), `chapeiro` (Valtinho), `caixa` (Rosângela), `nercio`, `cartas` (Téo) e `conversas-rua.json`, por hora e clima. 603 gravações previstas, 43.813 letras. **Nenhum crédito gasto, nenhum pedido criado.**
 **Não cabe no crédito de hoje:** gravar tudo custaria uns 19.300, e restam uns 6.280, guardados para o capítulo 1. Escolham o que entra.

@@ -35,7 +35,7 @@
     "tom": "helpful"
    },
    {
-    "texto": "Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito.",
+    "texto": "Ensino a jogar em cinco minutos. É fácil, juro.",
     "tom": "explaining quickly"
    },
    {
@@ -49,7 +49,7 @@
   ],
   "de_sempre": [
    {
-    "texto": "Que bom que veio. Chegou uma. Não fala alto, que ela é sensível.",
+    "texto": "Que bom que veio. Chegou uma. Vem ver, vem ver.",
     "tom": "excited whisper"
    },
    {
@@ -57,11 +57,11 @@
     "tom": "teasing"
    },
    {
-    "texto": "Guardei três pra você. Uma é boa, duas é amizade.",
+    "texto": "Guardei três pra você. Uma é muito boa.",
     "tom": "quick, warm"
    },
    {
-    "texto": "Hoje eu ganho. Treinei. Treinei contra mim e empatei.",
+    "texto": "Hoje eu ganho. Treinei a semana inteira.",
     "tom": "competitive"
    },
    {
@@ -147,19 +147,19 @@
     "tom": "pained"
    },
    {
-    "texto": "Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa.",
+    "texto": "Pode olhar todas. Só mantém a ordem, que é por cor e por ano.",
     "tom": "eager"
    },
    {
-    "texto": "O cofre não. O cofre é só decoração. Decoração trancada.",
+    "texto": "O cofre não, por favor. O cofre não.",
     "tom": "firm, nervous"
    },
    {
-    "texto": "Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro.",
+    "texto": "Tá procurando qual? Me fala a cor, o bicho, o que lembrar.",
     "tom": "fast, helpful"
    },
    {
-    "texto": "Já é a quarta vez que você volta nessa. Ela gostou de você também.",
+    "texto": "Já é a quarta vez que você volta nessa. Leva logo.",
     "tom": "amused"
    },
    {
@@ -169,11 +169,11 @@
   ],
   "sem_dinheiro": [
    {
-    "texto": "Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado.",
+    "texto": "Ih, não foi. Relaxa, acontece direto aqui.",
     "tom": "sympathetic"
    },
    {
-    "texto": "Tem carta pra trocar? Dinheiro é só uma carta muito repetida.",
+    "texto": "Tem carta pra trocar? Às vezes a gente se acerta.",
     "tom": "dealing"
    },
    {
@@ -193,7 +193,7 @@
     "tom": "quick"
    },
    {
-    "texto": "Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso.",
+    "texto": "Vender a sua? Pensa até amanhã. Sério.",
     "tom": "gentle, dry"
    }
   ],
@@ -259,7 +259,7 @@
   ],
   "volta_foi_voce": [
    {
-    "texto": "Eu sei o estado de conservação de todo mundo. O seu piorou.",
+    "texto": "Eu lembro de você. Lembro muito bem.",
     "tom": "hurt, quiet"
    },
    {
@@ -279,7 +279,7 @@
     "tom": "nervous, firm"
    },
    {
-    "texto": "Seu nome tá na gaveta. A dos arrependimentos.",
+    "texto": "Eu não vou te vender nada. Nunca mais.",
     "tom": "flat"
    }
   ],
@@ -379,7 +379,7 @@
     "Quanto vale essa?",
     "Sem o café em cima?",
     "Com o café.",
-    "Vale a lembrança."
+    "Agora? Nada."
    ]
   },
   {

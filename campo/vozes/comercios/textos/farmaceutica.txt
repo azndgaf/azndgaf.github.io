@@ -16,26 +16,25 @@ fala: Pergunta duas coisas antes de responder uma. Não receita, não adivinha, 
 primeira_vez|brisk, welcoming|Oi! O atendimento é aqui. Aquela fila ali é só da balança.
 primeira_vez|professional|Me conta o que tá sentindo. Só não me conta o que leu na internet.
 primeira_vez|patient, dry|Se for foto da receita, vira o celular. Isso. Agora tira o dedo da frente.
-primeira_vez|helpful, quick|Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso.
+primeira_vez|helpful, quick|Curativo é ali, soro é aqui. Qualquer coisa me chama.
 primeira_vez|kind, firm|Isso aqui precisa de médico, não de mim. Eu falo onde tem.
 primeira_vez|amused|Pode falar alto, ninguém tá ouvindo. Tá bom, pode falar baixo.
-primeira_vez|deadpan|Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa.
+primeira_vez|deadpan|Vitamina tem de todo tipo. Mas você tá dormindo direito?
 de_sempre|pleased, checking|Melhorou daquela tosse? Respira fundo pra eu ver. Tá, melhorou.
-de_sempre|teasing|De novo aqui? Eu vou começar a cobrar condomínio.
 de_sempre|quick, warm|Já separei. É o mesmo da outra vez, só mudou a caixa.
 de_sempre|scolding, fond|Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara.
 de_sempre|confiding|Que bom que é você. O último queria devolver uma escova usada.
-de_sempre|dry, warm|Seu cadastro tá aqui. Tem mais visita que o da minha mãe.
+de_sempre|dry, warm|Seu cadastro tá aqui. Só confirma o telefone pra mim.
 de_sempre|remembering|Tomou com comida? Eu falei com comida. Café não é comida.
 chuva|practical|Guarda-chuva acabou às nove. Tenho touca de banho, se tiver coragem.
 chuva|kind|Fica aí embaixo do ar quente um pouquinho. É o melhor lugar da loja.
 chuva|concerned, brisk|Pé molhado o dia inteiro, né? Leva uma meia. Tem meia, acredita?
-chuva|wry|Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão.
+chuva|wry|Choveu, todo mundo quer lenço. Já deixei aqui na frente.
 chuva|alarmed about the floor|Cuidado no piso! Já caiu um hoje, e era da limpeza.
 chuva|tired, honest|Se piscar a luz, o sistema cai. Se cair o sistema, a gente conversa.
 chuva|gentle|Vai esperar passar? Tem uma cadeira ali. É da pressão, mas empresto.
 madrugada|tired, attentive|Boa madrugada. Emergência ou companhia?
-madrugada|hushed, dry|Nesse horário eu vendo três coisas: curativo, pilha e arrependimento.
+madrugada|hushed, dry|Nesse horário é curativo, antiácido e gente querendo conversar.
 madrugada|caught singing|Hã? Não, eu não tava cantando. Era o rádio. Não tem rádio? Então tá.
 madrugada|calm, serious|A porta fica trancada depois da meia-noite. Eu olho e abro. Você eu abri.
 madrugada|yawning|Tô no terceiro café. Fala devagar que eu acompanho.
@@ -43,11 +42,10 @@ madrugada|worried, kind|Tá tremendo de frio ou de outra coisa? Senta. Senta aqu
 madrugada|soft|Festa boa ou festa ruim? Toma um isotônico de qualquer jeito.
 mexe_sem_comprar|amused|Esse creme é provador. O outro não era. Agora é.
 mexe_sem_comprar|firm, quick|A geladeira não. A geladeira é trancada e a chave mora comigo.
-mexe_sem_comprar|dry|Já leu a bula inteira? Me conta o final.
 mexe_sem_comprar|tired|Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.
 mexe_sem_comprar|precise|Põe virado pra frente, por favor. Eu passei a manhã nisso.
 mexe_sem_comprar|helpful, suspicious|Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também.
-mexe_sem_comprar|deadpan|São três perfumes no mesmo braço. Nem você sabe mais.
+mexe_sem_comprar|deadpan|Já passou três. Agora não dá pra sentir mais nada, né?
 sem_dinheiro|discreet|O cartão não foi. Acontece. Quer que eu tente sem o chocolate?
 sem_dinheiro|practical, kind|Do que você precisa hoje, hoje mesmo? Leva só isso.
 sem_dinheiro|helpful|Tem um mais simples que faz igual. Ninguém compra porque a caixa é feia.
@@ -74,7 +72,7 @@ volta_foi_voce|controlled anger|Se for sangrando, eu atendo. Fora isso, a porta 
 volta_foi_voce|tired, bitter|A senhora da pressão não voltou mais. Eu ligo e ela não vem.
 volta_foi_voce|quiet, shaking|Não chega perto do balcão. Pode falar daí.
 volta_foi_voce|flat|Tem um botão embaixo da minha mão. Hoje eu aperto.
-volta_foi_voce|cold|Troquei a fechadura, troquei a senha, e quem tinha que mudar era você.
+volta_foi_voce|cold|Troquei fechadura, troquei senha. O que você quer aqui?
 volta_foi_outro|composed, fragile|Tô bem. Todo mundo pergunta, então já falo: tô bem.
 volta_foi_outro|dry|Levaram a geladeira das canetas. Com o meu almoço dentro.
 volta_foi_outro|matter-of-fact|Agora tem segurança. Ele também veio perguntar da coluna.
@@ -86,7 +84,7 @@ briga_fora|calm, instructing|Liga pro cento e noventa. Fala a esquina direitinho
 briga_fora|unimpressed|Os dois vão jurar que ganharam. E os dois vão pedir pomada.
 briga_fora|tense|Fica aqui atrás. Se correrem, eles correm pra cá, que é claro.
 briga_fora|worried|Aquele de verde tá sangrando e nem viu.
-> m F: Moça, tem alguma coisa pra ressaca? | N: Tem. Água e vergonha. | F: Genérico? | N: A água é.
+> m F: Moça, tem alguma coisa pra ressaca? | N: Tem. Água. | F: Só isso? | N: E cama.
 > f F: Esse aqui dá sono? | N: Dá. | F: Ótimo. | N: Não, dona Marlene. É de manhã que a senhora toma.
 > m N: Qual o nome do remédio? | F: É uma caixinha branca. | N: Ajudou muito. | F: Com letra azul.
 > f F: O sistema voltou? | N: Voltou. | F: Então passa rápido! | N: Caiu.

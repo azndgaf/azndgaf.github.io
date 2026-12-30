@@ -73,14 +73,14 @@
   "linhas": [
    [
     0,
-    "[helpful, quick] Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso."
+    "[helpful, quick] Curativo é ali, soro é aqui. Qualquer coisa me chama."
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 4,
   "quem": "farmaceutica",
-  "texto": "Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso.",
+  "texto": "Curativo é ali, soro é aqui. Qualquer coisa me chama.",
   "tom": "helpful, quick",
   "ajuste": {
    "stability": 0.35,
@@ -139,14 +139,14 @@
   "linhas": [
    [
     0,
-    "[deadpan] Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa."
+    "[deadpan] Vitamina tem de todo tipo. Mas você tá dormindo direito?"
    ]
   ],
   "ev": "comercio",
   "sit": "primeira_vez",
   "n": 7,
   "quem": "farmaceutica",
-  "texto": "Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa.",
+  "texto": "Vitamina tem de todo tipo. Mas você tá dormindo direito?",
   "tom": "deadpan",
   "ajuste": {
    "stability": 0.35,
@@ -183,15 +183,15 @@
   "linhas": [
    [
     0,
-    "[teasing] De novo aqui? Eu vou começar a cobrar condomínio."
+    "[quick, warm] Já separei. É o mesmo da outra vez, só mudou a caixa."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 2,
   "quem": "farmaceutica",
-  "texto": "De novo aqui? Eu vou começar a cobrar condomínio.",
-  "tom": "teasing",
+  "texto": "Já separei. É o mesmo da outra vez, só mudou a caixa.",
+  "tom": "quick, warm",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -205,15 +205,15 @@
   "linhas": [
    [
     0,
-    "[quick, warm] Já separei. É o mesmo da outra vez, só mudou a caixa."
+    "[scolding, fond] Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 3,
   "quem": "farmaceutica",
-  "texto": "Já separei. É o mesmo da outra vez, só mudou a caixa.",
-  "tom": "quick, warm",
+  "texto": "Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara.",
+  "tom": "scolding, fond",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -227,15 +227,15 @@
   "linhas": [
    [
     0,
-    "[scolding, fond] Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara."
+    "[confiding] Que bom que é você. O último queria devolver uma escova usada."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 4,
   "quem": "farmaceutica",
-  "texto": "Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara.",
-  "tom": "scolding, fond",
+  "texto": "Que bom que é você. O último queria devolver uma escova usada.",
+  "tom": "confiding",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -249,15 +249,15 @@
   "linhas": [
    [
     0,
-    "[confiding] Que bom que é você. O último queria devolver uma escova usada."
+    "[dry, warm] Seu cadastro tá aqui. Só confirma o telefone pra mim."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
   "n": 5,
   "quem": "farmaceutica",
-  "texto": "Que bom que é você. O último queria devolver uma escova usada.",
-  "tom": "confiding",
+  "texto": "Seu cadastro tá aqui. Só confirma o telefone pra mim.",
+  "tom": "dry, warm",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -271,34 +271,12 @@
   "linhas": [
    [
     0,
-    "[dry, warm] Seu cadastro tá aqui. Tem mais visita que o da minha mãe."
-   ]
-  ],
-  "ev": "comercio",
-  "sit": "de_sempre",
-  "n": 6,
-  "quem": "farmaceutica",
-  "texto": "Seu cadastro tá aqui. Tem mais visita que o da minha mãe.",
-  "tom": "dry, warm",
-  "ajuste": {
-   "stability": 0.35,
-   "similarity_boost": 0.75
-  }
- },
- {
-  "arq": "comercios/farmaceutica/de_sempre_7.opus",
-  "vozes": [
-   "eabgQyq9no9rW5ZiGiaZ"
-  ],
-  "linhas": [
-   [
-    0,
     "[remembering] Tomou com comida? Eu falei com comida. Café não é comida."
    ]
   ],
   "ev": "comercio",
   "sit": "de_sempre",
-  "n": 7,
+  "n": 6,
   "quem": "farmaceutica",
   "texto": "Tomou com comida? Eu falei com comida. Café não é comida.",
   "tom": "remembering",
@@ -381,14 +359,14 @@
   "linhas": [
    [
     0,
-    "[wry] Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão."
+    "[wry] Choveu, todo mundo quer lenço. Já deixei aqui na frente."
    ]
   ],
   "ev": "comercio",
   "sit": "chuva",
   "n": 4,
   "quem": "farmaceutica",
-  "texto": "Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão.",
+  "texto": "Choveu, todo mundo quer lenço. Já deixei aqui na frente.",
   "tom": "wry",
   "ajuste": {
    "stability": 0.35,
@@ -491,14 +469,14 @@
   "linhas": [
    [
     0,
-    "[hushed, dry] Nesse horário eu vendo três coisas: curativo, pilha e arrependimento."
+    "[hushed, dry] Nesse horário é curativo, antiácido e gente querendo conversar."
    ]
   ],
   "ev": "comercio",
   "sit": "madrugada",
   "n": 2,
   "quem": "farmaceutica",
-  "texto": "Nesse horário eu vendo três coisas: curativo, pilha e arrependimento.",
+  "texto": "Nesse horário é curativo, antiácido e gente querendo conversar.",
   "tom": "hushed, dry",
   "ajuste": {
    "stability": 0.35,
@@ -667,15 +645,15 @@
   "linhas": [
    [
     0,
-    "[dry] Já leu a bula inteira? Me conta o final."
+    "[tired] Já mediu a pressão três vezes. A máquina é que tá ficando nervosa."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 3,
   "quem": "farmaceutica",
-  "texto": "Já leu a bula inteira? Me conta o final.",
-  "tom": "dry",
+  "texto": "Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.",
+  "tom": "tired",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -689,15 +667,15 @@
   "linhas": [
    [
     0,
-    "[tired] Já mediu a pressão três vezes. A máquina é que tá ficando nervosa."
+    "[precise] Põe virado pra frente, por favor. Eu passei a manhã nisso."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 4,
   "quem": "farmaceutica",
-  "texto": "Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.",
-  "tom": "tired",
+  "texto": "Põe virado pra frente, por favor. Eu passei a manhã nisso.",
+  "tom": "precise",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -711,15 +689,15 @@
   "linhas": [
    [
     0,
-    "[precise] Põe virado pra frente, por favor. Eu passei a manhã nisso."
+    "[helpful, suspicious] Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também."
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 5,
   "quem": "farmaceutica",
-  "texto": "Põe virado pra frente, por favor. Eu passei a manhã nisso.",
-  "tom": "precise",
+  "texto": "Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também.",
+  "tom": "helpful, suspicious",
   "ajuste": {
    "stability": 0.35,
    "similarity_boost": 0.75
@@ -733,36 +711,14 @@
   "linhas": [
    [
     0,
-    "[helpful, suspicious] Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também."
+    "[deadpan] Já passou três. Agora não dá pra sentir mais nada, né?"
    ]
   ],
   "ev": "comercio",
   "sit": "mexe_sem_comprar",
   "n": 6,
   "quem": "farmaceutica",
-  "texto": "Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também.",
-  "tom": "helpful, suspicious",
-  "ajuste": {
-   "stability": 0.35,
-   "similarity_boost": 0.75
-  }
- },
- {
-  "arq": "comercios/farmaceutica/mexe_sem_comprar_7.opus",
-  "vozes": [
-   "eabgQyq9no9rW5ZiGiaZ"
-  ],
-  "linhas": [
-   [
-    0,
-    "[deadpan] São três perfumes no mesmo braço. Nem você sabe mais."
-   ]
-  ],
-  "ev": "comercio",
-  "sit": "mexe_sem_comprar",
-  "n": 7,
-  "quem": "farmaceutica",
-  "texto": "São três perfumes no mesmo braço. Nem você sabe mais.",
+  "texto": "Já passou três. Agora não dá pra sentir mais nada, né?",
   "tom": "deadpan",
   "ajuste": {
    "stability": 0.35,
@@ -1349,14 +1305,14 @@
   "linhas": [
    [
     0,
-    "[cold] Troquei a fechadura, troquei a senha, e quem tinha que mudar era você."
+    "[cold] Troquei fechadura, troquei senha. O que você quer aqui?"
    ]
   ],
   "ev": "comercio",
   "sit": "volta_foi_voce",
   "n": 6,
   "quem": "farmaceutica",
-  "texto": "Troquei a fechadura, troquei a senha, e quem tinha que mudar era você.",
+  "texto": "Troquei fechadura, troquei senha. O que você quer aqui?",
   "tom": "cold",
   "ajuste": {
    "stability": 0.25,
@@ -1618,22 +1574,22 @@
    ],
    [
     1,
-    "[brisk, dry, kind] Tem. Água e vergonha."
+    "[brisk, dry, kind] Tem. Água."
    ],
    [
     0,
-    "Genérico?"
+    "Só isso?"
    ],
    [
     1,
-    "A água é."
+    "E cama."
    ]
   ],
   "ev": "conversa",
   "sit": "conversa",
   "n": 1,
   "quem": "farmaceutica",
-  "texto": "Moça, tem alguma coisa pra ressaca? / Tem. Água e vergonha. / Genérico? / A água é."
+  "texto": "Moça, tem alguma coisa pra ressaca? / Tem. Água. / Só isso? / E cama."
  },
  {
   "arq": "comercios/farmaceutica/conversa_2.opus",

@@ -31,7 +31,7 @@
     "tom": "patient, dry"
    },
    {
-    "texto": "Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso.",
+    "texto": "Curativo é ali, soro é aqui. Qualquer coisa me chama.",
     "tom": "helpful, quick"
    },
    {
@@ -43,7 +43,7 @@
     "tom": "amused"
    },
    {
-    "texto": "Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa.",
+    "texto": "Vitamina tem de todo tipo. Mas você tá dormindo direito?",
     "tom": "deadpan"
    }
   ],
@@ -51,10 +51,6 @@
    {
     "texto": "Melhorou daquela tosse? Respira fundo pra eu ver. Tá, melhorou.",
     "tom": "pleased, checking"
-   },
-   {
-    "texto": "De novo aqui? Eu vou começar a cobrar condomínio.",
-    "tom": "teasing"
    },
    {
     "texto": "Já separei. É o mesmo da outra vez, só mudou a caixa.",
@@ -69,7 +65,7 @@
     "tom": "confiding"
    },
    {
-    "texto": "Seu cadastro tá aqui. Tem mais visita que o da minha mãe.",
+    "texto": "Seu cadastro tá aqui. Só confirma o telefone pra mim.",
     "tom": "dry, warm"
    },
    {
@@ -91,7 +87,7 @@
     "tom": "concerned, brisk"
    },
    {
-    "texto": "Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão.",
+    "texto": "Choveu, todo mundo quer lenço. Já deixei aqui na frente.",
     "tom": "wry"
    },
    {
@@ -113,7 +109,7 @@
     "tom": "tired, attentive"
    },
    {
-    "texto": "Nesse horário eu vendo três coisas: curativo, pilha e arrependimento.",
+    "texto": "Nesse horário é curativo, antiácido e gente querendo conversar.",
     "tom": "hushed, dry"
    },
    {
@@ -147,10 +143,6 @@
     "tom": "firm, quick"
    },
    {
-    "texto": "Já leu a bula inteira? Me conta o final.",
-    "tom": "dry"
-   },
-   {
     "texto": "Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.",
     "tom": "tired"
    },
@@ -163,7 +155,7 @@
     "tom": "helpful, suspicious"
    },
    {
-    "texto": "São três perfumes no mesmo braço. Nem você sabe mais.",
+    "texto": "Já passou três. Agora não dá pra sentir mais nada, né?",
     "tom": "deadpan"
    }
   ],
@@ -279,7 +271,7 @@
     "tom": "flat"
    },
    {
-    "texto": "Troquei a fechadura, troquei a senha, e quem tinha que mudar era você.",
+    "texto": "Troquei fechadura, troquei senha. O que você quer aqui?",
     "tom": "cold"
    }
   ],
@@ -345,9 +337,9 @@
    ],
    "falas": [
     "Moça, tem alguma coisa pra ressaca?",
-    "Tem. Água e vergonha.",
-    "Genérico?",
-    "A água é."
+    "Tem. Água.",
+    "Só isso?",
+    "E cama."
    ]
   },
   {

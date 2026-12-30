@@ -39,7 +39,7 @@
    ],
    [
     1,
-    "[quiet, resigned] É São Paulo pensando se chove."
+    "[quiet, resigned] Ainda não. Mas vai."
    ]
   ],
   "ev": "conversa",
@@ -47,7 +47,7 @@
   "hora": "manha",
   "clima": "garoa",
   "quem": "rua",
-  "texto": "Isso é chuva? / É São Paulo pensando se chove."
+  "texto": "Isso é chuva? / Ainda não. Mas vai."
  },
  {
   "arq": "comercios/rua/passa_03.opus",
@@ -389,7 +389,7 @@
    ],
    [
     1,
-    "[laughing] Ele sempre foi do contra."
+    "[laughing] De novo! Esse não presta."
    ]
   ],
   "ev": "conversa",
@@ -397,7 +397,7 @@
   "hora": "tarde",
   "clima": "chuva",
   "quem": "rua",
-  "texto": "Teu guarda-chuva virou. / Ele sempre foi do contra."
+  "texto": "Teu guarda-chuva virou. / De novo! Esse não presta."
  },
  {
   "arq": "comercios/rua/passa_17.opus",
@@ -493,7 +493,7 @@
    ],
    [
     0,
-    "Então ele mente melhor que você."
+    "Passou nada, eu tava aqui."
    ]
   ],
   "ev": "conversa",
@@ -501,7 +501,7 @@
   "hora": "tarde",
   "clima": "garoa",
   "quem": "rua",
-  "texto": "O ônibus tá chegando? / O aplicativo diz que já passou. / Então ele mente melhor que você."
+  "texto": "O ônibus tá chegando? / O aplicativo diz que já passou. / Passou nada, eu tava aqui."
  },
  {
   "arq": "comercios/rua/passa_21.opus",
@@ -624,7 +624,7 @@
    ],
    [
     1,
-    "[romantic, dry] Tá. Meu pé é que não tá vendo."
+    "[romantic, dry] Tá. Mas anda, que eu tô com frio."
    ]
   ],
   "ev": "conversa",
@@ -632,7 +632,7 @@
   "hora": "noite",
   "clima": "garoa",
   "quem": "rua",
-  "texto": "Tá bonita a rua molhada, né? / Tá. Meu pé é que não tá vendo."
+  "texto": "Tá bonita a rua molhada, né? / Tá. Mas anda, que eu tô com frio."
  },
  {
   "arq": "comercios/rua/passa_26.opus",
@@ -832,7 +832,7 @@
    ],
    [
     0,
-    "Ele também tá te matando."
+    "E você vai como?"
    ]
   ],
   "ev": "conversa",
@@ -840,7 +840,7 @@
   "hora": "madrugada",
   "clima": "frio",
   "quem": "rua",
-  "texto": "Meu sapato tá me matando. / Quer o meu? / Ele também tá te matando."
+  "texto": "Meu sapato tá me matando. / Quer o meu? / E você vai como?"
  },
  {
   "arq": "comercios/rua/passa_34.opus",

@@ -1,5 +1,5 @@
 manha|frio|mf|sleepy, walking|Você trouxe blusa? / Trouxe a coragem. / Então amanhã traz a blusa.
-manha|garoa|ff|quiet, resigned|Isso é chuva? / É São Paulo pensando se chove.
+manha|garoa|ff|quiet, resigned|Isso é chuva? / Ainda não. Mas vai.
 manha|seco|mm|hurried|Que horas é a reunião? / Era.
 manha|seco|fm|half asleep|Você desceu no ponto errado? / Desci no certo. O escritório é que mudou.
 manha|chuva|fm|irritated|Eu falei pra vir de bota. / Achei que era exagero. / Era. Aí choveu.
@@ -13,16 +13,16 @@ almoco|calor|ff|exhausted|Que calor é esse? / Diz que refresca à noite. / Diz 
 almoco|garoa|fm|worried|Esqueci o crachá. / De novo? / O porteiro já me chama pelo nome.
 tarde|seco|mm|confused|É pra lá a Consolação? / É. / Mas a gente veio de lá.
 tarde|calor|mf|tired|Vamos a pé, é pertinho. / Você falou isso faz quarenta minutos.
-tarde|chuva|ff|laughing|Teu guarda-chuva virou. / Ele sempre foi do contra.
+tarde|chuva|ff|laughing|Teu guarda-chuva virou. / De novo! Esse não presta.
 tarde|pos_chuva|fm|gentle|Pisa ali, que tá seco. / Aquilo é um buraco. / Tava seco.
 tarde|seco|fm|suspicious|Por que você tá me olhando? / Tem um adesivo de maçã na sua testa. / Desde quando?
 tarde|frio|mm|deadpan|Tua tia gostou do presente? / Gostou. Me deu de volta no Natal.
-tarde|garoa|mf|patient|O ônibus tá chegando? / O aplicativo diz que já passou. / Então ele mente melhor que você.
+tarde|garoa|mf|patient|O ônibus tá chegando? / O aplicativo diz que já passou. / Passou nada, eu tava aqui.
 tarde|seco|ff|proud|Minha filha falou a primeira palavra. / Qual? / Não.
 noite|chuva|mf|cozy, walking close|Chega mais pra cá, tá molhando. / Eu tô no meio do guarda-chuva. / Então o guarda-chuva é pequeno.
 noite|seco|mm|excited|Bora comer alguma coisa? / A gente acabou de jantar. / Por isso. Já tô treinado.
 noite|frio|ff|whispering|É ele ali? / É. Não olha. / Ele tá acenando.
-noite|garoa|fm|romantic, dry|Tá bonita a rua molhada, né? / Tá. Meu pé é que não tá vendo.
+noite|garoa|fm|romantic, dry|Tá bonita a rua molhada, né? / Tá. Mas anda, que eu tô com frio.
 noite|calor|mm|laughing|Quem escolheu esse bar? / Você. / E ninguém me impediu?
 noite|pos_chuva|ff|relieved|Parou de chover! / Fala baixo, que recomeça.
 noite|seco|fm|annoyed, fond|Você falou que tava chegando. / Eu tava chegando no banho.
@@ -30,7 +30,7 @@ noite|chuva|mm|shouting over rain|Cadê o carro? / Você que estacionou! / Eu ac
 noite|frio|mf|sincere|Eu passei na prova. / Você passou? Por que tá falando baixo? / Porque eu não acredito ainda.
 noite|seco|ff|gossiping|Ele mandou mensagem? / Mandou. Um polegar. / Só um?
 madrugada|seco|mm|slurred, patient|Qual é o seu prédio? / O que não tá girando. / Então senta, que a gente espera.
-madrugada|frio|fm|tired, tender|Meu sapato tá me matando. / Quer o meu? / Ele também tá te matando.
+madrugada|frio|fm|tired, tender|Meu sapato tá me matando. / Quer o meu? / E você vai como?
 madrugada|chuva|ff|laughing, soaked|A gente devia ter ido embora às onze. / A gente falou isso às onze.
 madrugada|garoa|mf|hungry, hopeful|Será que a padaria tá aberta? / Tô sentindo cheiro de pão. / Isso é fome.
 madrugada|pos_chuva|mm|quiet|Escuta. / O quê? / Nada. Olha que raro.

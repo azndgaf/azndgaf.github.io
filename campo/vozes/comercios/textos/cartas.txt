@@ -17,13 +17,13 @@ primeira_vez|enthusiastic, fast|Oi! Coleciona, joga ou se perdeu na galeria? Tud
 primeira_vez|warning, earnest|Só um aviso: começa com um pacotinho. Foi assim comigo, e olha onde eu tô.
 primeira_vez|proud|Trezentas no total. Eu tenho duzentas e noventa e nove. Não quero falar sobre isso.
 primeira_vez|helpful|Comum é aqui, rara é no vidro, e aquela gaveta é a dos meus erros.
-primeira_vez|explaining quickly|Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito.
+primeira_vez|explaining quickly|Ensino a jogar em cinco minutos. É fácil, juro.
 primeira_vez|friendly|Mesa de duelo é livre. Bebida longe da mesa. Isso é lei, não é pedido.
 primeira_vez|honest|Essa da vitrine é bonita, mas não vale o preço. Eu que pus, eu sei.
-de_sempre|excited whisper|Que bom que veio. Chegou uma. Não fala alto, que ela é sensível.
+de_sempre|excited whisper|Que bom que veio. Chegou uma. Vem ver, vem ver.
 de_sempre|teasing|E aí, achou a repetida que você jurou que não tinha?
-de_sempre|quick, warm|Guardei três pra você. Uma é boa, duas é amizade.
-de_sempre|competitive|Hoje eu ganho. Treinei. Treinei contra mim e empatei.
+de_sempre|quick, warm|Guardei três pra você. Uma é muito boa.
+de_sempre|competitive|Hoje eu ganho. Treinei a semana inteira.
 de_sempre|gossiping|O menino voltou. Dez anos. Ganhou de novo e me deu a mão, com pena.
 de_sempre|content|Tua pasta tá mais arrumada que a minha. Isso me ofende um pouco.
 de_sempre|earnest|Troca comigo? Eu perco nessa, mas perco feliz.
@@ -43,18 +43,18 @@ madrugada|embarrassed|Eu não moro aqui. Esse travesseiro é da mesa de duelo.
 madrugada|quiet, honest|No banco eu saía às seis. Aqui eu nem saio, e tô melhor.
 mexe_sem_comprar|panicked politeness|Pelas bordas! Segura pelas bordas, pelo amor de Deus!
 mexe_sem_comprar|pained|Você dobrou. Um pouquinho. Eu vi. Tá tudo bem. Não tá.
-mexe_sem_comprar|eager|Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa.
-mexe_sem_comprar|firm, nervous|O cofre não. O cofre é só decoração. Decoração trancada.
-mexe_sem_comprar|fast, helpful|Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro.
-mexe_sem_comprar|amused|Já é a quarta vez que você volta nessa. Ela gostou de você também.
+mexe_sem_comprar|eager|Pode olhar todas. Só mantém a ordem, que é por cor e por ano.
+mexe_sem_comprar|firm, nervous|O cofre não, por favor. O cofre não.
+mexe_sem_comprar|fast, helpful|Tá procurando qual? Me fala a cor, o bicho, o que lembrar.
+mexe_sem_comprar|amused|Já é a quarta vez que você volta nessa. Leva logo.
 mexe_sem_comprar|dry|Respirar perto pode. Em cima, não.
-sem_dinheiro|sympathetic|Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado.
-sem_dinheiro|dealing|Tem carta pra trocar? Dinheiro é só uma carta muito repetida.
+sem_dinheiro|sympathetic|Ih, não foi. Relaxa, acontece direto aqui.
+sem_dinheiro|dealing|Tem carta pra trocar? Às vezes a gente se acerta.
 sem_dinheiro|generous|Leva uma comum. É comum pra mim. Pra você é a primeira.
 sem_dinheiro|honest|Não gasta o do aluguel com isso. Eu fiz. A carta caiu de preço.
 sem_dinheiro|earnest|Eu seguro até sábado. Ponho seu nome e viro ela de costas.
 sem_dinheiro|quick|Varre a mesa de duelo e eu te dou um pacotinho. Eu varro mal.
-sem_dinheiro|gentle, dry|Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso.
+sem_dinheiro|gentle, dry|Vender a sua? Pensa até amanhã. Sério.
 susto|yelp|Ai! As cartas!
 susto|panicked, fast|Ninguém respira! Voou tudo! Ninguém pisa!
 susto|shaky|Eu abracei o cofre. Foi instinto. Que vergonha.
@@ -69,12 +69,12 @@ assalto|pleading|Leva o dinheiro. As cartas têm número, todo mundo vai saber.
 assalto|slow, trembling|Minha mão vai no cofre agora. Só no cofre. Tá?
 assalto|voice cracking|Essa não. Essa era do meu avô. ... Tá. Leva.
 assalto|barely audible|Acabou? Pode ir. Eu fico aqui no chão, eu fico.
-volta_foi_voce|hurt, quiet|Eu sei o estado de conservação de todo mundo. O seu piorou.
+volta_foi_voce|hurt, quiet|Eu lembro de você. Lembro muito bem.
 volta_foi_voce|controlled|A do meu avô apareceu à venda. Eu comprei de volta. Paguei o dobro.
 volta_foi_voce|cold|A mesa é livre pra quem quiser. Menos você.
 volta_foi_voce|bitter|A mesa de duelo ficou vazia um mês. Isso você também levou.
 volta_foi_voce|nervous, firm|Eu tô tremendo, mas eu tô falando: vai embora.
-volta_foi_voce|flat|Seu nome tá na gaveta. A dos arrependimentos.
+volta_foi_voce|flat|Eu não vou te vender nada. Nunca mais.
 volta_foi_outro|forced lightness|Levaram o cofre fechado. Tava vazio. Eu ri, depois eu chorei.
 volta_foi_outro|earnest|Agora tem campainha. Você toca, eu olho, eu finjo que não me assustei.
 volta_foi_outro|touched|O pessoal da galeria veio dormir aqui comigo. Todo mundo perdeu no duelo.
@@ -88,7 +88,7 @@ briga_fora|sad|Eu conheço os dois. Brigaram por causa de uma troca. Eu avisei.
 briga_fora|earnest|Liga você, que eu falo rápido e eles não entendem o endereço.
 > m F: Tem a do pombo? | N: Qual das quatro? | F: A que ele tá bravo. | N: Ele tá bravo nas quatro.
 > f F: Isso é investimento? | N: Não. | F: Você não quer vender? | N: Quero. Mas não é.
-> m F: Quanto vale essa? | N: Sem o café em cima? | F: Com o café. | N: Vale a lembrança.
+> m F: Quanto vale essa? | N: Sem o café em cima? | F: Com o café. | N: Agora? Nada.
 > f F: Meu filho falou que ganhou do senhor. | N: Foi sorte. | F: Três vezes. | N: Muita sorte.
 > m N: Vou cortar o baralho. | F: Você já cortou. | N: Eu fico nervoso.
 > f F: Sua mãe ligou aqui na loja de disco. | N: Falou o quê? | F: Perguntou da sua licença. | N: Diz que renovaram.

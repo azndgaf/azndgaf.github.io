@@ -13,17 +13,17 @@ quem: Guarda numa lata tudo que esquecem: chave, brinco, um dente de leite, uma 
 quem: Este mês alguém pagou com nota antiga e ela ficou com pena de gastar. Está na lata.
 fala: Repete o pedido em voz alta como quem lê sentença. Usa por favor como arma. Do Valtinho, só diz ele, ou a chapa.
 ---
-primeira_vez|brisk, polite|Comanda. Sem comanda eu não existo.
+primeira_vez|brisk, polite|Comanda, por favor. Sem comanda eu não consigo cobrar.
 primeira_vez|observing|Rosto novo. Come o quê? Que é assim que eu guardo nome.
 primeira_vez|warning, courteous|Se a chapa mandou recado, pode devolver fechado.
 primeira_vez|precise|Dinheiro, cartão ou celular. Moeda eu aceito, conto e agradeço.
-primeira_vez|deadpan|Bala não é troco. Bala é bala, e ela tem preço.
+primeira_vez|deadpan|Bala não é troco. Pera, que eu te dou moeda.
 primeira_vez|helpful, dry|Fila é essa. Aquilo ali é gente indecisa.
 primeira_vez|warm, quick|Gostou? Então volta. Não gostou? Fala com a chapa.
 de_sempre|announcing fondly|Média sem espuma e pão sem miolo! Bom te ver.
 de_sempre|quick, warm|Deixa a comanda, eu já somei quando você sentou.
 de_sempre|gossiping|Você viu que ele trocou a espátula de volta? Eu vi. Não falo nada.
-de_sempre|teasing|Hoje teve sonho, hein? Eu não julgo. Eu registro.
+de_sempre|teasing|Hoje teve sonho, hein? Dois. Tá aqui na comanda.
 de_sempre|pleased|Guardei a sua chave. Quarta vez. Já pus até chaveiro.
 de_sempre|curious|Ontem você veio com alguém. Aprovei. Só isso.
 de_sempre|instructing|Diz pra ele que o pão tava bom. Diz que foi você que achou.
@@ -32,9 +32,9 @@ chuva|irritated, polite|Por favor, não seca o cabelo com o meu guardanapo.
 chuva|dry|Choveu, o cartão fica lento. Diz que não tem a ver. Tem.
 chuva|kind|Leva uma sacola pro celular. Essa eu não cobro.
 chuva|amused|Tem gente aqui há duas horas com um café. Um. Eu admiro.
-chuva|practical|Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste.
+chuva|practical|Tem três guarda-chuvas sem dono ali atrás. Pode pegar um.
 chuva|grudging|Tá pingando em cima dele, lá na chapa. Não, eu não vou avisar.
-madrugada|quiet, busy|Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa.
+madrugada|quiet, busy|Tô abrindo o caixa. Dois minutinhos, que eu tô contando moeda.
 madrugada|dry|Não tenho troco pra nota grande. A essa hora ninguém tem.
 madrugada|soft|Deixaram um dente de leite aqui ontem. Eu penso naquela criança.
 madrugada|knowing|Com essa cara, é café puro. Eu cobro até sem ouvir.
@@ -43,17 +43,16 @@ madrugada|gentle|Tá indo ou tá voltando? Pra mim é igual, mas pergunto por ed
 madrugada|yawning, precise|Padaria vazia, chão limpo, gaveta certa. Me deixa aproveitar.
 mexe_sem_comprar|very polite|Por favor, o chiclete volta pra caixinha dele.
 mexe_sem_comprar|dry|O isqueiro acende, sim. Todos acendem. Não precisa conferir um por um.
-mexe_sem_comprar|sharp|A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?
+mexe_sem_comprar|sharp|A lata é de achados. Você perdeu alguma coisa?
 mexe_sem_comprar|patient|Essa revista já foi lida por quarenta pessoas. Nenhuma comprou.
 mexe_sem_comprar|calm|Eu conto as balas toda noite. Só tô comentando.
 mexe_sem_comprar|sweetly threatening|Pode encostar no balcão. Na gaveta, não.
-mexe_sem_comprar|amused|Tá decidindo há quanto tempo? Eu já me aposentei e voltei.
 sem_dinheiro|discreet, low|Não passou, meu bem. Tenta de novo, sem olhar pra trás.
 sem_dinheiro|precise|Falta pouco. Pouco também é dinheiro, mas vamos conversar.
 sem_dinheiro|deadpan|Eu nunca dei diferença. Não vai ser por um pão de queijo.
 sem_dinheiro|grudging kindness|Eu ponho o meu e você me devolve. Eu, não a padaria. É pior dever pra mim.
 sem_dinheiro|sharp, amused|Foi ele que mandou você vir falar comigo, não foi?
-sem_dinheiro|practical|Tira o refrigerante que fecha certinho. Viu? Matemática.
+sem_dinheiro|practical|Tira o refrigerante que fecha certinho.
 sem_dinheiro|soft|Vai comer. Depois você passa aqui com calma. Vai.
 susto|sharp gasp|Ai, meu coração!
 susto|alarmed|Foi na chapa? Ele tá bem? ... Não que eu me importe.
@@ -77,7 +76,7 @@ volta_foi_voce|firm|Por favor. Eu tô pedindo por favor. Sai.
 volta_foi_voce|steady, dangerous|Ele largou a espátula por minha causa. Hoje quem não larga sou eu.
 volta_foi_outro|brisk, covering|Tudo certo, tudo funcionando. Eu é que tô meio devagar.
 volta_foi_outro|soft, surprised|Ele me trouxe um pudim no dia seguinte. Comprado. Mas trouxe.
-volta_foi_outro|dry|Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei.
+volta_foi_outro|dry|Agora eu recolho o dinheiro de hora em hora. Ordem do patrão.
 volta_foi_outro|gentle|Se eu demorar no troco, tem paciência comigo hoje.
 briga_fora|judging|O de boné me deve um pão de queijo. Torço pro outro.
 briga_fora|loud, polite|Por favor! Quem for brigar, acerta a comanda antes!
@@ -87,9 +86,9 @@ briga_fora|phone in hand|Já liguei. Falei a cor da roupa e tudo.
 briga_fora|sighing|Isso vai acabar em choro e água com açúcar. Já vou separar o açúcar.
 briga_fora|worried, quiet|Ele foi lá fora separar? Mas que homem teimoso.
 > f F: Rosângela, você tem troco? | N: Tenho. | F: Pra cem? | N: Tinha.
-> m F: A chapa mandou dizer que acabou o guardanapo. | N: Diz pra chapa que tá embaixo da pia. | F: Ele falou que já olhou. | N: Diz pra olhar com os olhos.
+> m F: A chapa mandou dizer que acabou o guardanapo. | N: Diz pra chapa que tá embaixo da pia. | F: Ele falou que já olhou. | N: Diz pra olhar de novo.
 > f N: Foram dois sonhos. | F: Foi um. | N: Dona Ivete. | F: Foram dois.
-> m F: Esse brinco na lata é de quem? | N: De alguém com uma orelha só esperando.
+> m F: Esse brinco na lata é de quem? | N: Não sei. Tá aí desde agosto.
 > m F: Me vê uma bala dessas. | N: Qual sabor? | F: Tanto faz. | N: Então é de hortelã, que ninguém quer.
-> f F: Ele cozinha bem, né? | N: Quem? | F: O chapeiro. | N: Não reparei. Treze anos e não reparei.
+> f F: Ele cozinha bem, né? | N: Quem? | F: O chapeiro. | N: Dá pro gasto.
 > m F: A senhora nunca errou uma conta? | N: Errei o meu telefone uma vez. | F: Pra quem? | N: Pra quem merecia.

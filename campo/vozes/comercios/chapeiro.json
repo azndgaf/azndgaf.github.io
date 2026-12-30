@@ -19,20 +19,16 @@
  "falas": {
   "primeira_vez": [
    {
-    "texto": "Fala! Encosta aí, que o banquinho roda mas não morde!",
+    "texto": "Fala! Encosta aí, tem banquinho vago!",
     "tom": "cheerful shout"
    },
    {
-    "texto": "Pão na chapa, misto, americano. O resto tá na parede, e a parede mente.",
+    "texto": "Pão na chapa, misto, americano. O resto tá na parede ali.",
     "tom": "quick"
    },
    {
     "texto": "Aqui você pede pra mim e paga lá no caixa. Boa sorte lá no caixa.",
     "tom": "friendly, explaining"
-   },
-   {
-    "texto": "Primeira vez? Então vai de pão na chapa. É o meu cartão de visita.",
-    "tom": "proud"
    },
    {
     "texto": "Com manteiga ou com muita manteiga? Só trabalho com essas duas.",
@@ -87,11 +83,11 @@
     "tom": "knowing"
    },
    {
-    "texto": "Tá pingando na coifa. Escuta... é água ou é bacon?",
+    "texto": "Tá pingando na coifa. Beto, cadê o balde?",
     "tom": "worried"
    },
    {
-    "texto": "Sacode o guarda-chuva pra lá! Pro pão francês não, que ele é sensível!",
+    "texto": "Sacode o guarda-chuva pra lá! Em cima do pão não!",
     "tom": "loud, friendly"
    },
    {
@@ -113,7 +109,7 @@
     "tom": "hushed, friendly"
    },
    {
-    "texto": "O primeiro pão sai daqui a pouco. Se esperar, ele te conhece quente.",
+    "texto": "O primeiro pão sai daqui a pouco. Se esperar, leva quentinho.",
     "tom": "tired, happy"
    },
    {
@@ -121,11 +117,11 @@
     "tom": "knowing, amused"
    },
    {
-    "texto": "Essa música? Eu sei a letra. Eu que não concordo com ela.",
+    "texto": "Essa música? Eu sei a letra. Mais ou menos.",
     "tom": "scraping, singing badly"
    },
    {
-    "texto": "Coxinha a essa hora é a de ontem. É boa, mas ela tem passado.",
+    "texto": "Coxinha a essa hora é a de ontem. Tô avisando.",
     "tom": "practical"
    },
    {
@@ -143,11 +139,11 @@
     "tom": "amused"
    },
    {
-    "texto": "Se apertar o pão doce, casa com ele.",
+    "texto": "Apertou o pão, levou, hein!",
     "tom": "mock serious"
    },
    {
-    "texto": "Vai pedir ou tá esperando a coxinha fazer sinal?",
+    "texto": "Vai pedir ou ainda tá pensando?",
     "tom": "busy"
    },
    {
@@ -159,7 +155,7 @@
     "tom": "loud"
    },
    {
-    "texto": "Já rodou no banquinho umas nove vezes. Tá esperando decolar?",
+    "texto": "Para de rodar nesse banquinho, que solta o parafuso.",
     "tom": "teasing"
    },
    {
@@ -189,7 +185,7 @@
     "tom": "joking gently"
    },
    {
-    "texto": "Paga amanhã. Se amanhã não der, a gente vê o que é amanhã.",
+    "texto": "Paga amanhã. Se não der, me avisa.",
     "tom": "warm"
    },
    {
@@ -259,7 +255,7 @@
   ],
   "volta_foi_voce": [
    {
-    "texto": "Pra você a chapa tá fria.",
+    "texto": "Pra você eu não faço nada, não.",
     "tom": "quiet, no joy"
    },
    {
@@ -347,7 +343,7 @@
     "Valtinho, o meu era sem queijo.",
     "Esse é sem queijo.",
     "E isso aqui?",
-    "Isso é saudade do queijo."
+    "Ih. Me dá aqui."
    ]
   },
   {
@@ -378,7 +374,7 @@
     "Capricha, hein?",
     "E ontem foi o quê?",
     "Ontem tava bom.",
-    "Então hoje eu repito e a gente chama de capricho."
+    "Então fica quieto e come."
    ]
   },
   {
