@@ -7,3 +7,8 @@ BALCAO = (-.55, 2.85, 6.50, 7.06, .985); PASSA = (2.85, 3.60); ARM = (.02, 2.74,
 LADR = (-2.173, 3.20)      # o ladrilho da farmácia velha cobre de x > e y >; o resto é vermelhão
 GONDOLAS = ((-3.75, 1.75, 4.75), (-1.35, 1.55, 4.55)); EST = (1.10, 7.30)      # gôndolas (x, y0, y1); estante da parede esquerda (y0, y1)
 COFRE = (3.20, 11.35); MACA = (1.35, 9.35)
+# por fora
+YA, ZC, YG0 = .11, -.09, -2.55      # face da frente, calçada junto da parede, guia
+XE = -7.33      # beira esquerda: o corredor da escada de quem mora em cima vai de XE a X0 - .15
+ZL, ZTB = 3.62, 6.55      # piso do sobrado, beiral
+XS = .46      # o sobrado vai de XE a XS; daí para a direita é laje aberta

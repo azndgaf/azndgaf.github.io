@@ -17,4 +17,4 @@ if MODO == 'monta':
     for nm, v in SO.items(): me = v[0].me; objeto('S_' + nm, me, T(0, 0, -50)); LG['S_' + nm] = {'nome': me['solto'], 'M': [[round(x, 5) for r in q.M for x in r] for q in v]}
     json.dump({'soltos': LG, 'info': INFO, 'piv': {k: ([round(x, 5) for r in m for x in r], a) for k, (m, a) in PIV.items()}, 'luz': LUZ}, open(TMP + 'lugares.json', 'w')); bpy.ops.wm.save_as_mainfile(filepath=TMP + 'loja.blend'); print('gravado'); sys.exit()
 for v in SO.values(): [objeto(q.me['solto'], q.me, q.M) for q in v]
-import camera_f; camera_f.foto(S, LUZ, sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5].split(','), 'barro' in sys.argv)
+[bpy.data.objects.remove(o) for o in list(S.objects) if 'ABERTA' in os.environ and o.name.startswith(('mexe:grade_', 'mexe:porta_de_aco'))]; import camera_f; camera_f.foto(S, LUZ, sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5].split(','), 'barro' in sys.argv)

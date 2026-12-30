@@ -1,27 +1,33 @@
-# Farmácia Anchieta, o salão inteiro
-Metros, Y para cima. **Origem local: o meio da frente, no piso**; X para a direita de quem olha da rua, Z para a rua. Normal em **OpenGL** (ligue Flip Green Channel). `_orm`: R oclusão, G rugosidade, B metal. Textura **seca**. As fotos foram feitas no Blender **só com estes arquivos**. **Não abri na Unreal.** História e planta: `PLANTA.md`.
+# Farmácia Anchieta, a loja inteira: fachada, sobrado, calçada, salão e fundos
+Metros, Y para cima. **Origem local: o meio da frente do salão, no piso**; X para a direita de quem olha da rua, Z para a rua. Normal em **OpenGL** (ligue Flip Green Channel). `_orm`: R oclusão, G rugosidade, B metal. Textura **seca**. Fotos feitas no Blender **só com estes arquivos**. **Não abri na Unreal.** História e planta: `PLANTA.md`.
 
 ## Onde entra
-Rua do Conjunto, lado norte, x = -118 no `conjunto.json`, giro 4,45°. O arquivo traz piso, paredes, laje, pilares e grades; **não traz** letreiro, calçada nem o andar de cima. A Cidade decide o recuo.
+Rua do Conjunto, lado norte, no lugar de `loja_farmacia` da base (porta em -118,62 / 2,613 / -102,465, giro 4,45). **A calçada fica 9 cm abaixo do piso da loja**, com rampa na porta do meio: suba a loja 9 cm ou desça a calçada. Vêm junto 2,66 m de calçada, guia e um palmo de asfalto para a Cidade emendar.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
-| `casca_piso`, `casca_azulejo`, `casca_parede` | ladrilho e azulejo peça por peça, vermelhão, parede, laje, pilares | Nanite. Ladrilho e azulejo: **Vertex Color vezes Base Color** |
-| `moveis` | balcão, armário, geladeira, balança, gôndolas, luminárias | Nanite. `aceso_*` é o que brilha; `tranca_corrente` some ao destrancar |
-| `mexem` | 3 grades, 2 portas do fundo, porta da geladeira, 2 do armário, meia-porta, ventilador | pivô no zero; giro ou subida em `portas` |
-| `solto_caixas`, `solto_frascos`, `solto_coisas` | 84 malhas, pivô no centro de massa | o lugar de cada uma está em `soltos` |
+| `fachada` | sobrado, azulejo, chapa de 1958, toldo, janelas com cômodo atrás, telhado, calha, laje, fiação | Nanite |
+| `calcada` | cimento, cacos, nome riscado, guia, sarjeta | Nanite |
+| `casca_piso`, `casca_azulejo`, `casca_parede` | por dentro, com os fundos | Nanite. **Vertex Color vezes Base Color** em `ladrilho`, `azulejo` e `rejunte`, dentro e fora |
+| `moveis` | balcão, armário, geladeira, balança, gôndolas, estoque, cofre | Nanite. `aceso_*` brilha; `tranca_corrente` some ao destrancar |
+| `mexem` | 2 portas de aço, 1 grade, portão da escada, portas de dentro, geladeira, armário, cofre, ventilador | pivô no zero; giro ou subida em `portas` |
+| `solto_*` | pivô no centro de massa | o lugar de cada um está em `soltos` |
 
 **Vidro** (`M_fa_vidro*`, `gel`, `pet`, `fita_adesiva`): translúcido, sem Nanite. Use *Thin Translucent*.
-**Grades:** vêm **fechadas** no arquivo. De dia, esconda. `grade_2` tem a janelinha do plantão.
-**Portas do fundo:** deixe trancadas; atrás delas só há uma parede escura provisória.
-**Soltos:** 5.162 unidades, instância parada; acorda só quem o jogador tocar. `centro_da_caixa_m` ajuda na colisão.
-**Luz:** dois globos quentes são a estrela; o terceiro quebrou e virou lâmpada fria. `lumens` é ponto de partida meu.
+**Portas da rua:** vêm **fechadas** no arquivo. De dia e à noitinha, esconda as três. No plantão, feche.
+**Brilho do azulejo:** esmalte com rugosidade de 0,05 a 0,10. *Max Roughness To Trace* tem de passar disso, senão some o reflexo.
+**Relevo fino da parede:** `T_fa_rolo_normal.jpg` entra como *Detail Normal* em `M_fa_parede` e `M_fa_fora`; números em `relevo_fino` do `loja.json`. O glTF não carrega isso sozinho.
+**Luz:** `lumens` é ponto de partida meu. O tubo do teto foi baixado para a noite não parecer meio-dia.
 
 ## Peso
-Fixo 505 mil triângulos; solto 216 mil guardados, 2,4 milhões na tela. Textura: 11 conjuntos, 8 com cor em 4K e o resto em 2K. Pasta: uns 65 MB. Nada medido em placa.
+Fixo 867 mil triângulos, solto 290 mil guardados e 2,7 milhões na tela, 5.777 unidades. Dezoito conjuntos de textura; pasta de 104 MB. **Na placa, por conta, uns 500 MB se tudo carregar inteiro: é mais que a Quitanda (335).** Corte sem dó com *Maximum Texture Size* 2048 em `parede`, `chao`, `fora`, `rua`, `coisas`, `movel`: tira uns 100 MB. Nada medido em placa.
+
+## Azulejo
+É o esmalte **aprovado da biblioteca** (`prontos/materia/`), a mesma conta do `esmalte.hlsl`, assado em 16 peças porque o glTF não leva o nó. A inclinação de cada peça e o rejunte com fundo são malha. Quando o PC provar o `esmalte.hlsl`, dá para trocar o material e economizar as três texturas.
 
 ## Provas
-`interiores/blender/farmacia/confere.py`: caixa contra caixa, **nenhuma entra mais de 1,5 mm**. Contra móvel, piso e balcão, até 3,4 mm (pé da cadeira, teclado, frasco de álcool). Peça de forma irregular foi medida só pela caixa em volta. Fotos: `foto-*.jpg`.
+`interiores/blender/farmacia/confere.py`: entre 5.777 unidades, uma caixa entra 2,7 mm em outra, dentro da geladeira; o resto fica abaixo de 1,5 mm. Pé de cadeira, teclado e álcool encostam até 3,4 mm no móvel. Planta, cavalete e peça torta foram medidos só pela caixa em volta, que dá alarme falso; olhei nas fotos.
+**Não passam a 20 cm:** a madeira do balcão tem o gasto do joelho, mas falta fibra; a parede de dentro é lisa. As duas esperam a biblioteca de matéria.
 
 ## Licença
-Tudo modelado e pintado por nós. Rótulos de `campo/marca` e nomes novos, inventados aqui, que a Marca ainda precisa conferir. Letras OFL de `campo/marca/letras`.
+Tudo modelado e pintado por nós. Letreiro e rótulos de `campo/marca`; nomes novos ainda sem conferência da Marca. Letras OFL de `campo/marca/letras`.
