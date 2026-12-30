@@ -46,7 +46,7 @@ Fotos em `fotos/`, mesma câmera, mesma semente e mesmos tiros: `antes-e-depois-
 **Não provado:** os 60 quadros na RTX 2060 (aqui não há placa de vídeo) e a secagem inteira, que leva minutos: as fotos têm poucos segundos. Se pesar, corte o espelho em `sala.js`, `EL = 0`.
 
 # A volta final do Designer: miolo, osso, gota e ombro (30/12)
-Fotos em `fotos/`, mesma câmera e mesma semente: `antes-e-depois-miolo`, `antes-e-depois-ossos-e-gota`, `tres-voltas-miolo`.
+Fotos em `fotos/`, mesma câmera e mesma semente: `antes-e-depois-miolo`, `antes-e-depois-ossos-e-gota`, `tres-voltas-miolo` (órgãos, bacia, crânio e gota; a ferida aberta só tem foto da volta 2 em diante, e por isso não está nela).
 
 **Volta 1.** Esqueleto novo, camadas com lóbulo e feixe, gota com cauda e fio, cava da manga em curva única. *Crítica:* 1) osso com furo de verme; 2) mão e punho partidos na grade; 3) tudo com o mesmo brilho de plástico; 4) vaso forte demais; 5) gota ainda gorda.
 **Volta 2.** Furo por célula, punho colado, filme molhado quebrado, gota menor. *Crítica:* 1) intestino grosso com faixa de interferência; 2) dente em zigue-zague; 3) músculo e pulmão com rede de rachadura; 4) sangue no osso cor de tinta; 5) gordura parecia milho.
