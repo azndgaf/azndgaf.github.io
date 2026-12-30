@@ -3,8 +3,9 @@ Base andável, lugar inventado. Metros, Y para cima, x leste, z sul; origem no z
 
 | Arquivo | Triângulos | O que é |
 |---|---|---|
-| `chao` | 3.288 | chão, guia, muro de arrimo |
-| `mata` | 207.254 | árvores, por cópia de 6 malhas |
+| `chao` | 3.285 | chão, guia, muro de arrimo |
+| `mata` | 1.580,630 | embaúba, jerivá, bananeira, moita e capim, por cópia |
 
 - **Base Color vezes Vertex Color.** Texturas em `exporta/`, `prontos/palmeiral-frente/` e `../conjunto-comum/`: não mudem de lugar.
 - Peças, giro, dono e luzes em `bloco.json`.
+- **365 sibipirunas do Catálogo** em `bloco.json`, `arvores`: porte, x, y, z, giro em graus, escala e se tem cal (1) ou não (0). Usem `prontos/arvores/sibipiruna` com os três níveis. Sem elas a mata fica rala.

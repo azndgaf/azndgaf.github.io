@@ -173,16 +173,108 @@ def copa(v):
             d = r.normal(size=3); d[1] = d[1]*.7+.25; d /= np.linalg.norm(d); p = c+d*R_*(.5+.5*r.random()); a = np.cross(d, r.normal(size=3)); a /= np.linalg.norm(a); b1 = np.cross(d, a); t = H*.105*(.8+.5*r.random()); k = qd if r.random() < .8 else (qd+1) % 4; u0, v0 = (k % 2)*.25, (k//2)*.25; som = .55+.45*min(1, max(0, (p[1]-H*.42)/(H*.5))); n = d*.7+np.array([0, .5, 0]); cc = np.array([.62, .70, .56])*som*(.8+.35*r.random())
             P = np.float32([p-a*t-b1*t, p+a*t-b1*t, p+a*t+b1*t, p-a*t+b1*t]); n = n/np.linalg.norm(n); m.tri('folha', P, [n]*4, [(u0, v0+.25), (u0+.25, v0+.25), (u0+.25, v0), (u0, v0)], [cc]*4, [0, 1, 2, 0, 2, 3])
     return m
+ARV = collections.defaultdict(list)
+def blocos():
+    """os 16 blocos: cada um montado na origem dele e posto no lugar por nó. Escada, guarda-corpo, cobertura e colisão são a mesma malha em todos"""
+    GB = {}
+    for b in K.BLO:
+        aq, lu = BM.monta(b['grupo'], b['num'], b['viela']); g = GB.setdefault('blocos-'+b['grupo'].lower(), (collections.defaultdict(dict), [], [])); giro = math.atan2(b['w'][0], -b['w'][1]); P = g3(*b['c'], b['L']); ca, sa = math.cos(giro), math.sin(giro); lev = lambda p: P+np.float32([p[0]*ca+p[2]*sa, p[1], -p[0]*sa+p[2]*ca]); n = b['nome'].lower()
+        for a, q in aq.items():
+            for nome, v in q.items():
+                if isinstance(v, tuple): ch, M, p, gi, es = v; g[0][a][f'{n}_{nome}'] = (ch, M, lev(p), giro+gi, es); continue
+                if not v.d: continue
+                igual = a in ('escadas', 'ferro', 'colisao') or nome == 'cobertura'; no = f'UCX_{n}_{nome[4:]}' if nome.startswith('UCX_') else f'{n}_{nome}'; g[0][a][no] = (f'comum/{nome}' if igual else f'{n}/{a}/{nome}', v, P, giro, 1.)
+        g[1].extend([[round(float(z), 2) for z in lev(l[:3])]+[l[3]] for l in lu]); g[2].append(dict(tipo='bloco', nome=f"{b['grupo']} {b['num']}", pos=[round(float(z), 3) for z in P], giro=round(math.degrees(giro) % 360, 2), viela=b['viela'], cores=BM.PARES[b['grupo']][b['num']-1]))
+    return GB
+def capim(s_, H=.42, n=13):
+    """touceira de lâmina, 13 folhas dobradas"""
+    r = np.random.default_rng(s_); m = Malha()
+    for j in range(n):
+        a = j*2.4+r.random(); q = r.uniform(0, .10); b0 = np.array([q*math.cos(a), -.02, q*math.sin(a)]); L_ = H*r.uniform(.6, 1.2); d = np.array([math.cos(a)*r.uniform(.2, .8), 1, math.sin(a)*r.uniform(.2, .8)]); d /= np.linalg.norm(d); l = np.array([-math.sin(a), 0, math.cos(a)])*.006; p1 = b0+d*L_*.55; p2 = p1+(d+np.array([0, -.55, 0]))*L_*.5; c = np.array([(.24, .30, .085), (.36, .33, .13), (.17, .25, .07)][int(r.integers(3))])*r.uniform(.7, 1.25); nn = np.cross(l, d); nn = nn if nn[1] > 0 else -nn; m.tri('mato_folha', [b0-l, b0+l, p1+l*.8, p1-l*.8, p2], [nn+Y*.6]*5, [(0, 0)]*5, [c*.6, c*.6, c, c, c*1.15], [0, 1, 2, 0, 2, 3, 3, 2, 4])
+    return m
+MAT['mato_folha'] = (None, 1, (1, 1, 1), .85, 'dois'); MAT['poca'] = (None, 1, (.030, .024, .018), .05); MAT['fuligem'] = (CM+'bloco', 2.4, (.10, .09, .085), 1); MAT['madeira'] = (OB+'casca', 1.2, (.8, .62, .45), 1)
+def planta(faz): m = Malha(); faz(m); return m
+def estradinha():
+    B_ = 'conjunto-blocos-b'; r = np.random.default_rng(31); T5 = [capim(q) for q in range(6)]; L_ = K.EST.length; pt = lambda s, d: (lambda a, b: tuple((a+b)/2+np.array([-(b-a)[1], (b-a)[0]])/np.linalg.norm(b-a)*d))(*(np.array(K.EST.interpolate(s+e).coords[0]) for e in (-.3, .3))); k = 0; alt = lambda p: float(np.ravel(K.alt_est(np.array([p[0]]), np.array([p[1]])))[0])
+    for s in np.arange(4, L_-2, .17):
+        for d, pr in ((r.normal(0, .13), .62), (r.uniform(1.25, 1.75), .55), (-r.uniform(1.25, 1.75), .55), (r.uniform(1.8, 2.8), .8), (-r.uniform(1.8, 2.8), .8)):
+            if r.random() > pr: continue
+            p = pt(s, d); h = alt(p) if abs(d) < 1.7 else hg(*p); q = int(r.integers(6)); OBJ[bl_de(*p)]['mata'][f'capim_{k:04d}'] = (f'capim_{q}', T5[q], g3(*p, h), r.uniform(0, 6.28), r.uniform(.45, .8) if abs(d) < 1.3 else r.uniform(.8, 1.7)); k += 1
+    P_ = novo(B_, 'chao', 'poca')
+    for s, sd, a, b in ((14, 1, 1.3, .30), (27, -1, .9, .26), (41, 1, 1.7, .33), (55, -1, 1.1, .28), (66, 1, .8, .25)):
+        if s > L_-4: continue
+        an = np.linspace(0, 2*math.pi, 25)[:-1]; q_ = lambda p: g3(*p, alt(p)+.012); Q = [q_(pt(s, sd*.78))]+[q_(pt(s+a*k_*math.cos(t)*(1+.12*math.sin(3*t)), sd*.78+b*.8*k_*math.sin(t)*(1+.15*math.cos(2*t)))) for k_ in (.33, .66, 1.) for t in an]; T_ = [[0, 1+j, 1+(j+1) % 24] for j in range(24)]+[q for g_ in (0, 1) for j in range(24) for a_, b_, c_, d_ in [(1+24*g_+j, 1+24*g_+(j+1) % 24, 25+24*g_+(j+1) % 24, 25+24*g_+j)] for q in ([a_, d_, c_], [a_, c_, b_])]; T_ = [t if np.cross(Q[t[1]]-Q[t[0]], Q[t[2]]-Q[t[0]])[1] > 0 else [t[0], t[2], t[1]] for t in T_]; P_.tri('poca', Q, [Y]*73, [(0, 0)]*73, [(1, 1, 1)]*73, T_)
+def churrasqueira():
+    """base da área de churrasco: quiosque, churrasqueira de tijolo, pia, mesas, tambor, varal de lâmpada, placa. Interiores 1 faz a de perto"""
+    B_ = 'conjunto-blocos-b'; c = np.array(K.CHU.exterior.coords)[:4]; ce = c.mean(0); up = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); H = K.HCH; f = F(novo(B_, 'predios', 'churrasqueira'), g3(*ce, H), v3(up)); mm = f.m; k0 = -3.7; con = (.95, .93, .88); r = np.random.default_rng(8)          # +w = norte, por onde a estradinha chega
+    f.q('cimento', [(-4.6, .004, k0+3.1), (4.6, .004, k0+3.1), (4.6, .004, k0-3.1), (-4.6, .004, k0-3.1)], (0, 1, 0), c=(.92, .88, .82))
+    for u in (-4., 0, 4.):
+        for w in (k0-2.5, k0+2.5): f.caixa('bloco', u-.15, u+.15, 0, 2.5, w-.15, w+.15, f='fbed'); f.caixa('concreto', u-.17, u+.17, 0, .3, w-.17, w+.17, con, 'fbted'); caixa_col(B_, f'quiosque_{u}_{w:.1f}', f, u-.15, u+.15, 0, 2.5, w-.15, w+.15)
+        for sg in (-1, 1): f.q('madeira', [(u-.05, 2.46, k0+sg*3.0), (u+.05, 2.46, k0+sg*3.0), (u+.05, 3.72, k0), (u-.05, 3.72, k0)], (0, -1, 0)); [f.q('madeira', [(u+e*.05, 2.46, k0+sg*3.0), (u+e*.05, 2.60, k0+sg*3.0), (u+e*.05, 3.86, k0), (u+e*.05, 3.72, k0)], (e, 0, 0)) for e in (-1, 1)]
+    for w in (k0-2.5, k0+2.5): f.caixa('madeira', -4.5, 4.5, 2.5, 2.64, w-.06, w+.06)
+    f.caixa('madeira', -4.6, 4.6, 3.74, 3.88, k0-.06, k0+.06)
+    for sg in (-1, 1):
+        ps = [(0, 3.98), (3.35, 2.60)]; f.q('telha', [(-4.9, 3.98, k0), (4.9, 3.98, k0), (4.9, 2.60, k0+sg*3.35), (-4.9, 2.60, k0+sg*3.35)], (0, 1, .41*sg), uv=[(0, 0), (4.45, 0), (4.45, 1.647), (0, 1.647)], c=(.9, .86, .82)); f.q('madeira', [(-4.9, 3.93, k0), (4.9, 3.93, k0), (4.9, 2.55, k0+sg*3.35), (-4.9, 2.55, k0+sg*3.35)], (0, -1, -.41*sg), c=(.55, .5, .45)); f.caixa('telha', -4.9, 4.9, 2.53, 2.61, k0+sg*3.35-.01, k0+sg*3.35+.01, (.7, .65, .6), 'fb')
+    f.caixa('telha', -4.9, 4.9, 3.94, 4.06, k0-.12, k0+.12, (.8, .76, .72), 'fbted')
+    # churrasqueira de tijolo e pia, encostadas no fundo
+    g = f.sub(-1.6, 0, k0-2.35); caixa_col(B_, 'churrasqueira', g, -1.3, 1.3, 0, 2.2, 0, .95); g.caixa('bloco', -1.3, -1.15, 0, 1.75, 0, .95); g.caixa('bloco', 1.15, 1.3, 0, 1.75, 0, .95); g.caixa('bloco', -1.15, 1.15, 0, .70, .0, .95, f='ft'); g.q('fuligem', [(-1.15, .705, .95), (1.15, .705, .95), (1.15, .705, .02), (-1.15, .705, .02)], (0, 1, 0)); g.q('fuligem', [(-1.15, .7, .02), (1.15, .7, .02), (1.15, 1.75, .02), (-1.15, 1.75, .02)], (0, 0, 1)); [g.q('fuligem', [(sg*1.148, .7, .02), (sg*1.148, .7, .9), (sg*1.148, 1.75, .9), (sg*1.148, 1.75, .02)], (-sg, 0, 0)) for sg in (-1, 1)]; g.caixa('bloco', -1.3, 1.3, 1.75, 2.0, 0, .95); g.q('fuligem', [(-.9, 1.76, .955), (.9, 1.76, .955), (.55, 2.0, .955), (-.6, 1.98, .955)], (0, 0, 1)); [g.caixa('bloco', a, b_, 2.0, 4.75, *z) for a, b_, z in ((-.36, .36, (.1, .70)),)]; g.caixa('fuligem', -.40, .40, 4.75, 4.83, .06, .74); [BM.tubo(mm, 'ferro', g.p(u, .98, .06), g.p(u, .98, .98), .006, (.10, .09, .08), 5) for u in np.arange(-1.05, 1.06, .07)]; [g.caixa('fuligem', a, a+.09, .705, .705+q, z, z+.08) for a, q, z in zip(r.uniform(-1, .95, 40), r.uniform(.03, .08, 40), r.uniform(.15, .8, 40))]
+    g = f.sub(2.1, 0, k0-2.35); caixa_col(B_, 'pia', g, -1.1, 1.1, 0, .9, 0, .62); g.caixa('azulejo', -1.1, 1.1, 0, .82, 0, .58, (.80, .82, .80), 'fed'); g.caixa('cimento', -1.14, 1.14, .82, .88, 0, .64, (.8, .78, .75)); g.caixa('aluminio_', -.35, .35, .878, .884, .12, .52, (.34, .35, .36), 'ft'); g.caixa('azulejo', -1.1, 1.1, .88, 1.45, 0, .03, (.80, .82, .80), 'fted'); BM.tubo(mm, 'aluminio_', g.p(0, 1.05, .02), g.p(0, 1.05, .22), .013, (.6, .6, .6)); BM.tubo(mm, 'aluminio_', g.p(0, 1.05, .22), g.p(0, .98, .24), .011, (.6, .6, .6))
+    # mesas de concreto: duas embaixo do quiosque, duas no terreiro
+    def mesa(u, w, i): h_ = f.sub(u, 0, w); h_.caixa('concreto', -.85, .85, .70, .77, -.38, .38, con); h_.caixa('concreto', -.5, -.38, 0, .70, -.22, .22, con, 'fbed'); h_.caixa('concreto', .38, .5, 0, .70, -.22, .22, con, 'fbed'); [(h_.caixa('concreto', -.85, .85, .40, .46, *sorted((sg*.60, sg*.90)), con), [h_.caixa('concreto', q-.06, q+.06, 0, .40, *sorted((sg*.66, sg*.84)), con, 'fbed') for q in (-.5, .5)]) for sg in (-1, 1)]; caixa_col(B_, f'mesa_{i}', h_, -.85, .85, 0, .77, -.38, .38); [caixa_col(B_, f'banco_{i}_{sg}', h_, -.85, .85, 0, .46, *sorted((sg*.6, sg*.9))) for sg in (-1, 1)]
+    [mesa(*q, i) for i, q in enumerate(((-2.3, k0+.9), (2.2, k0+.9), (-5.9, .9), (5.6, .6)))]
+    # tambor de lixo, placa da regra, poste de lâmpada, pneu pintado na borda, banco de tora
+    BM.torno(mm, np.array(f.p(4.9, 0, k0+2.9)), [(.0, .0), (.29, .0), (.29, .30), (.305, .31), (.29, .32), (.29, .58), (.305, .59), (.29, .60), (.29, .88), (.27, .88), (.27, .5), (0, .5)], (.06, .15, .30), 14); caixa_col(B_, 'tambor', f, 4.6, 5.2, 0, .9, k0+2.6, k0+3.2)
+    g = f.sub(-5.4, 0, k0+2.9); [g.caixa('madeira', u-.04, u+.04, 0, 1.9, -.04, .04, f='fbed') for u in (-.55, .55)]; g.caixa('aluminio_', -.65, .65, 1.05, 1.95, .04, .06, (.70, .69, .62)); BM.NUM = 0; [BM.texto(g, t, a, 0, y, .064, c=cc) for t, a, y, cc in (('CHURRASQUEIRA', .085, 1.80, (.10, .22, .12)), ('RESERVE NA ADM', .055, 1.66, (.12, .12, .12)), ('SOM ATÉ 22H', .055, 1.54, (.12, .12, .12)), ('LEVE O SEU LIXO', .055, 1.42, (.12, .12, .12)), ('CARVÃO QUENTE NÃO VAI NO MATO', .038, 1.30, (.40, .06, .05)), ('PROIBIDO CAVALO', .045, 1.17, (.12, .12, .12)))]
+    pl = f.sub(5.6, 0, 4.6); BM.tubo(mm, 'madeira', pl.p(0, -.1, 0), pl.p(0, 3.6, 0), .055); caixa_col(B_, 'poste_lampada', pl, -.06, .06, 0, 3.6, -.06, .06); A0 = pl.p(0, 3.5, 0)
+    for alvo in (f.p(4., 2.75, k0+2.7), f.p(-4., 2.75, k0+2.7)):
+        P = [A0*(1-t)+alvo*t-Y*(1.2*t*(1-t)) for t in np.linspace(0, 1, 13)]; [BM.tubo(mm, 'ferro', a, b_, .006, (.03, .03, .03), 4) for a, b_ in zip(P, P[1:])]
+        for q in P[1:-1:2]: BM.torno(mm, q-Y*.04, [(.012, .03), (.028, -.01), (.030, -.04), (.016, -.065), (.0, -.072)], (1, 1, 1), 8, 'luz_quente'); LUZ[B_].append([round(float(z), 2) for z in q-Y*.08]+['lampada'])
+    for i, t in enumerate(np.linspace(-7.2, 7.2, 13)):
+        if abs(t) < 0: continue
+        g = f.sub(t, 0, -7.7); an = np.linspace(0, math.pi, 9); cc = [(.62, .60, .55), (.45, .07, .05), (.08, .18, .36), (.55, .42, .08)][i % 4]; [g.q('plastico_', [(.30*math.cos(a), .30*math.sin(a), .09), (.30*math.cos(b_), .30*math.sin(b_), .09), (.30*math.cos(b_), .30*math.sin(b_), -.09), (.30*math.cos(a), .30*math.sin(a), -.09)], (math.cos((a+b_)/2), math.sin((a+b_)/2), 0), c=cc) for a, b_ in zip(an, an[1:])]; [g.q('plastico_', [(.17*math.cos(a), .17*math.sin(a), sg*.09), (.17*math.cos(b_), .17*math.sin(b_), sg*.09), (.30*math.cos(b_), .30*math.sin(b_), sg*.09), (.30*math.cos(a), .30*math.sin(a), sg*.09)], (0, 0, sg), c=np.array(cc)*.8) for a, b_ in zip(an, an[1:]) for sg in (-1, 1)]
+    for u, w, gi in ((-6.6, 4.4, .5), (6.9, 3.0, -.7)): a, b_ = f.p(u-.8*math.cos(gi), .22, w-.8*math.sin(gi)), f.p(u+.8*math.cos(gi), .22, w+.8*math.sin(gi)); BM.tubo(mm, 'casca', a, b_, .21, (1, .95, .9), 12); d_ = (b_-a)/np.linalg.norm(b_-a); l_ = np.cross(d_, Y); [mm.tri('madeira', [o_]+[o_+.21*(l_*math.cos(t)+Y*math.sin(t)) for t in np.linspace(0, 2*math.pi, 13)], [sg*d_]*14, [(0, 0)]+[(.2*math.cos(t), .2*math.sin(t)) for t in np.linspace(0, 2*math.pi, 13)], [(1.1, 1., .85)]*14, [[0, j+1, j+2] if sg > 0 else [0, j+2, j+1] for j in range(12)]) for o_, sg in ((a, -1), (b_, 1))]
+    PEC[B_].append(dict(tipo='churrasqueira', pos=[round(float(x), 3) for x in f.o], giro=round(math.degrees(math.atan2(f.n[0], f.n[2])) % 360, 2)))
+MAT['aluminio_'] = (None, 1, (1, 1, 1), .4); MAT['plastico_'] = (None, 1, (1, 1, 1), .75)
+def horta():
+    """o terreno no fim da favelinha: horta de canteiro e galinheiro"""
+    c = np.array(K.BIQ.exterior.coords)[:4]; ce = c.mean(0); t = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); f = F(novo('favelinha', 'predios', 'horta'), g3(*ce, K.HC+K.SOBEV), v3(np.array([-t[1], t[0]]))); Pl = novo('favelinha', 'mata', 'horta')
+    for i, u in enumerate((-9, -6.6, -4.2, -1.8, .6)):
+        f.caixa('terra', u-.6, u+.6, 0, .18, -7, 4, (.62, .60, .56), 'fbted'); [f.caixa('madeira', *q, 0, .22, *z, f='fbted') for q, z in (((u-.65, u-.6), (-7.05, 4.05)), ((u+.6, u+.65), (-7.05, 4.05)))]; caixa_col('favelinha', f'canteiro_{i}', f, u-.65, u+.65, 0, .22, -7, 4)
+        for k, w in enumerate(np.arange(-6.6, 3.8, .62)): p = f.p(u+.25*(-1)**k, .18, w); (BM.moita if i % 2 == 0 else BM.espada)(Pl, p[0], p[2], 700+i*40+k, p[1], .42 if i % 2 == 0 else .55)
+    g = f.sub(6.5, 0, -3.5); g.caixa('madeira', -2.2, 2.2, 0, .5, -.03, .03, f='fbted'); [g.caixa('madeira', u-.05, u+.05, 0, 2.0, w-.05, w+.05, f='fbed') for u in (-2.2, 0, 2.2) for w in (0, -3)]; [BM.tubo(f.m, 'aluminio_', g.p(a, .5, 0), g.p(a+.9 if a < 1.3 else 2.2, 1.95, 0), .005, (.45, .45, .43), 4) for a in np.arange(-2.2, 2.2, .14)]; [BM.tubo(f.m, 'aluminio_', g.p(a, .5, 0), g.p(max(-2.2, a-.9), 1.95, 0), .005, (.45, .45, .43), 4) for a in np.arange(-2.2, 2.2, .14)]; g.sub(2.2, 0, -3, 'a').parede('bloco', 0, 4.4, 0, 2.0, 0); [g.caixa('madeira', *q, 0, 1.2, -3, 0, f='fbted') for q in ((-2.23, -2.18), (2.18, 2.23))]; g.q('zinco', [(-2.5, 2.02, .3), (2.5, 2.02, .3), (2.5, 2.3, -3.3), (-2.5, 2.3, -3.3)], (0, 1, .1), c=(.8, .72, .66)); g.q('zinco', [(-2.5, 2.0, .3), (2.5, 2.0, .3), (2.5, 2.28, -3.3), (-2.5, 2.28, -3.3)], (0, -1, 0), c=(.5, .46, .42)); caixa_col('favelinha', 'galinheiro', g, -2.25, 2.25, 0, 2.2, -3, 0)
 def mata():
-    CP = [copa(v) for v in range(6)]; r = np.random.default_rng(7); tip = {t['tipo']: None for t in K.T_}; livre = shapely.unary_union([t['pol'] for t in K.T_ if t['tipo'] in ('mato',) and t['nome'] == 'corte']); ocup = shapely.unary_union([K.pista.buffer(2.2), K.calc.buffer(1.2), K.caixa.buffer(1.5), K.TR.buffer(12), K.LOT.buffer(1.5), K.CAMPO.buffer(7), K.BIQ.buffer(2), K.CAMV.buffer(1.5), *[a.buffer(1.5) for a in K.FAV], *[a.buffer(.8) for a in K.ATA], K.ADM.buffer(2.5), *[b.buffer(2.8) for b in K.BL], *[l['pol'].buffer(2) for l in K.LOJ], *[d.buffer(.5) for d in K.dentro]]); jard = shapely.unary_union(K.BA+[K.anel, K.MORRO]); shapely.prepare(ocup); shapely.prepare(jard)
-    n = 0; cel = {}
-    for t in range(60000):
-        x, y = r.uniform(K.X0+2, K.X1-2), r.uniform(K.Y0+2, K.Y1-2); j = shapely.contains_xy(jard, x, y); e = 7.5 if j else 4.6; c = (int(x//8), int(y//8))
-        if shapely.contains_xy(ocup, x, y) or any((x-a)**2+(y-b_)**2 < e*e for dx in (-1, 0, 1) for dy in (-1, 0, 1) for a, b_ in cel.get((c[0]+dx, c[1]+dy), ())): continue
-        if shapely.contains_xy(K.MORRO, x, y) and r.random() < .7: continue
-        cel.setdefault(c, []).append((x, y)); b = bl_de(x, y); v = int(r.integers(6)); es = r.uniform(.75, 1.25)*(1.1 if not j else .9); h = min(hg(x, y), float(K.fundo_corte(np.array([x]), np.array([y]))[0]) if K.TR.distance(Point(x, y)) < 24 else 99); OBJ[b]['mata'][f'arvore_{n:04d}'] = (f'copa_{v}', CP[v], g3(x, y, h), r.uniform(0, 6.28), es); caixa_col(b, f'arvore_{n:04d}', F(None, g3(x, y, h), (0, 0, 1)), -.15, .15, 0, 3, -.15, .15) if j else None; n += 1
-    # canteiro da avenida
-    print('árvores', n)
+    """mata de verdade: as árvores grandes são as do Catálogo, postas por lista; embaúba, jerivá, bananeira, moita e capim são nossos. Dentro é escuro e livre; na borda o mato fecha"""
+    r = np.random.default_rng(7); ES = dict(embauba=[planta(lambda m, q=q: (BM.mamoeiro(m, 0, 0, [7.5, 9.5, 6.][q], 50+q), BM.mamoeiro(m, .5, .3, [5.5, 7., 4.5][q], 60+q))) for q in range(3)], jeriva=[planta(lambda m, q=q: BM.palmeira(m, 0, 0, [7.5, 9.5, 5.5][q], 70+q)) for q in range(3)], bananeira=[planta(lambda m, q=q: [BM.bananeira(m, x, z, h_, 80+q*5+i) for i, (x, z, h_) in enumerate(((0, 0, 2.9), (.9, .4, 2.2), (-.7, .7, 1.7), (.2, -.9, 2.4)))]) for q in range(3)], moita=[planta(lambda m, q=q: [BM.moita(m, x, z, 90+q*7+i, 0, e, [2, 1, 0][(i+q) % 3]) for i, (x, z, e) in enumerate(((0, 0, 1.6), (.6, .3, 1.2), (-.5, .5, 1.3), (.1, -.7, 1.1)))]) for q in range(4)], capim=[capim(q) for q in range(6)])
+    seco = shapely.unary_union([K.pista.buffer(1.2), K.calc.buffer(.6), K.caixa.buffer(1.5), K.TR.buffer(8), K.LOT.buffer(1.), K.CAMPO.buffer(4), K.CAMV.buffer(1.), *[a.buffer(1.) for a in K.FAV], *[a.buffer(.6) for a in K.ATA], K.ADM.buffer(2.), *[b.buffer(.5) for b in K.BL], *[l['pol'].buffer(1.) for l in K.LOJ], *[d.buffer(.5) for d in K.dentro], K.EST.buffer(2.3), K.CHU.buffer(.3)]); longe = seco.buffer(2.6); jard = shapely.unary_union(K.BA+[K.anel]); morro = K.MORRO.union(K.BIQ); [shapely.prepare(q) for q in (seco, longe, jard, morro)]; n = 0; cont = collections.Counter(); usado = {}
+    def alt(x, y): return min(hg(x, y), float(K.fundo_corte(np.array([x]), np.array([y]))[0])) if K.TR.distance(Point(x, y)) < 24 else hg(x, y)
+    def livre(x, y, e, cl): c = (int(x//10), int(y//10)); return all((x-a)**2+(y-b_)**2 >= (max(e, e2) if cl == c2 else .8)**2 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for a, b_, e2, c2 in usado.get((c[0]+dx, c[1]+dy), ()))
+    def poe(tp, x, y, e, cl, **kw): usado.setdefault((int(x//10), int(y//10)), []).append((x, y, e, cl)); cont[tp] += 1
+    for t in range(34000):          # copa alta
+        x, y = r.uniform(K.X0+2, K.X1-2), r.uniform(K.Y0+2, K.Y1-2); j = shapely.contains_xy(jard, x, y); mo = shapely.contains_xy(morro, x, y); e = 11 if j else 5.6
+        if shapely.contains_xy(longe, x, y) or mo and r.random() < .93 or not livre(x, y, e, 'copa'): continue
+        q = r.random(); b = bl_de(x, y); h = alt(x, y); es = float(r.uniform(.88, 1.12)); gi = float(r.uniform(0, 360))
+        if q < (.60 if not j else .75):
+            p = r.choice(['adulta', 'larga', 'nova'], p=[.55, .30, .15] if not j else [.25, .5, .25]); ARV[b].append([f'sibipiruna-{p}', *[round(float(v), 2) for v in g3(x, y, h)], round(gi, 1), round(es, 2), int(j)]); poe(f'sibipiruna-{p}', x, y, e, 'copa')
+        else: tp = 'embauba' if q < .80 and not j else 'jeriva'; v = int(r.integers(3)); OBJ[b]['mata'][f'{tp}_{n:04d}'] = (f'{tp}_{v}', ES[tp][v], g3(x, y, h), math.radians(gi), es*(1. if tp == 'jeriva' else 1.1)); poe(tp, x, y, e, 'copa'); n += 1
+        if j or K.EST.distance(Point(x, y)) < 14: caixa_col(b, f'tronco_{len(OBJ[b]["colisao"]):04d}', F(None, g3(x, y, h), (0, 0, 1)), -.18, .18, 0, 3, -.18, .18)
+    borda = longe.buffer(9); shapely.prepare(borda)
+    for t in range(90000):          # borda fechada: bananeira, moita, capim. Miolo só com moita rala
+        x, y = r.uniform(K.X0+2, K.X1-2), r.uniform(K.Y0+2, K.Y1-2); j = shapely.contains_xy(jard, x, y)
+        if shapely.contains_xy(seco, x, y): continue
+        nb = shapely.contains_xy(borda, x, y); q = r.random()
+        if j: tp = 'capim' if q < .22 else 'moita' if q < .24 else None
+        elif shapely.contains_xy(morro, x, y): tp = 'capim' if q < .12 else 'moita' if q < .14 else 'bananeira' if q < .146 else None
+        elif nb: tp = 'moita' if q < .42 else 'bananeira' if q < .47 else 'capim' if q < .85 else None
+        else: tp = 'moita' if q < .13 else 'capim' if q < .20 else 'bananeira' if q < .212 else None
+        if not tp or not livre(x, y, dict(capim=.5, moita=1.7, bananeira=3.2)[tp], tp): continue
+        b = bl_de(x, y); v = int(r.integers(len(ES[tp]))); OBJ[b]['mata'][f'{tp}_{n:05d}'] = (f'{tp}_{v}', ES[tp][v], g3(x, y, alt(x, y)), float(r.uniform(0, 6.28)), float(r.uniform(.8, 1.5) if tp != 'capim' else r.uniform(.5, .9) if j else r.uniform(.9, 2.2))); poe(tp, x, y, dict(capim=.5, moita=1.7, bananeira=3.2)[tp], tp); n += 1
+    # cupinzeiro no gramado dos blocos
+    for i in range(400):
+        if cont['cupim'] >= 14: break
+        x, y = r.uniform(-14, 155), r.uniform(-18, 203)
+        if not shapely.contains_xy(jard, x, y) or shapely.contains_xy(seco.buffer(.4), x, y) or shapely.contains_xy(K.anel, x, y) or not livre(x, y, 14, 'cupim'): continue
+        e = r.uniform(.7, 1.3); BM.torno(novo(bl_de(x, y), 'mata', 'cupinzeiro'), np.array(g3(x, y, hg(x, y))), [(.34*e, -.08), (.31*e, .10*e), (.27*e, .24*e), (.20*e, .38*e), (.11*e, .47*e), (.0, .50*e)], (.34, .17, .09), 11, 'terra'); poe('cupim', x, y, 14, 'cupim')
+    print('mata', dict(cont))
 def tinta():
     """faixa pintada, 6 mm acima do asfalto, acompanhando a rua"""
     def traco(l, d, s0, s1, larg, cor):
@@ -242,8 +334,8 @@ def ponte_e_estacao():
 ESC = []
 def portarias():
     """provisório: volume da portaria, cancela e muro. Sai quando a Obra entregar"""
-    for nome, (x, y), n, b, w in (('principal', K.D['portarias']['blocos_a'], (-1, .04), 'conjunto-entrada', 5), ('casas', K.D['portarias']['casas'], (1, 0), None, 3.5)):
-        b = b or bl_de(211, 103.8); xx = x if nome == 'principal' else 210.5; yy = float(K.eR.intersection(LineString([(xx, 0), (xx, 200)])).y) if nome == 'principal' else 103.9; h = hg(xx, yy); s = F(novo(b, 'provisorio', 'portaria_'+nome), g3(xx, yy, h), v3(n)); g = s.sub(-w-1.7, .15, 0); g.parede('reboco', -1.1, 1.1, 0, 2.7, 1.2, [(-.8, .8, 1., 2.1)], (.66, .62, .5)); g.janela(-.8, .8, 1., 2.1, 1.2, (.2, .2, .2), 2, .3, 2., None, True, .05, 2.5)
+    for nome, (x, y), n, b, w in (('principal', K.D['portarias']['blocos_a'], (-1, .04), 'conjunto-entrada', 5), ('casas', K.D['portarias']['casas'], (1, 0), None, 3.5), ('adm', K.D['portarias']['adm'], (-.99, .14), None, 3.5)):
+        b = b or (bl_de(211, 103.8) if nome == 'casas' else bl_de(95, 87.4)); xx = 210.5 if nome == 'casas' else x; yy = 87.38 if nome == 'adm' else float(K.eR.intersection(LineString([(xx, 0), (xx, 200)])).y) if nome == 'principal' else 103.9; h = hg(xx, yy); s = F(novo(b, 'provisorio', 'portaria_'+nome), g3(xx, yy, h), v3(n)); g = s.sub(-w-1.7, .15, 0); g.parede('reboco', -1.1, 1.1, 0, 2.7, 1.2, [(-.8, .8, 1., 2.1)], (.66, .62, .5)); g.janela(-.8, .8, 1., 2.1, 1.2, (.2, .2, .2), 2, .3, 2., None, True, .05, 2.5)
         for nm, u, z in (('e', -1.1, -1.2), ('t', 1.1, 1.2)): q = g.sub(u, 0, z, nm); q.parede('reboco', 0, 2.4, 0, 2.7, 0, [(.8, 1.6, 1. if nm == 'e' else 1., 2.1)], (.66, .62, .5)); q.janela(.8, 1.6, 1., 2.1, 0, (.2, .2, .2), 1, .4, .9, None, True)
         g.sub(1.1, 0, -1.2, 'a').parede('reboco', 0, 2.2, 0, 2.7, 0, [], (.66, .62, .5)); g.caixa('concreto', -1.5, 1.5, 2.7, 2.85, -1.6, 1.6, (.85, .83, .8)); caixa_col(b, 'guarita_'+nome, g, -1.1, 1.1, 0, 2.7, -1.2, 1.2)
         s.caixa('concreto', -w-3.2, w+2.2, 4.6, 5.3, -.6, .6, (.85, .83, .8)); s.q('placa', [(-w, 4.62, .61), (w, 4.62, .61), (w, 5.28, .61), (-w, 5.28, .61)], (0, 0, 1), uv=[(.1, 11.97/12), (.9, 11.97/12), (.9, 11.03/12), (.1, 11.03/12)]); s.caixa('concreto', w+1.5, w+2.0, .0, 4.6, -.25, .25, (.85, .83, .8), 'fbed'); s.caixa('concreto', -w-3.1, -w-2.85, .0, 4.6, -.25, .25, (.85, .83, .8), 'fbed'); s.caixa('ferro', -w-.35, -w-.1, .1, 1.15, .3, .6, (.6, .40, .05), 'fbted')
@@ -273,5 +365,4 @@ def pecas():
     for l in K.linhas:
         for u, i in l['us']: sobrado(i, l, u, d[i])
     for l in K.LOJ: loja(l)
-    for i, (p, h) in enumerate(zip(K.BL, K.HB)): predio(i, p, h, f'bloco_{"b" if i < len(K.D["blocos_b"]) else "a"}{i:02d}')
-    adm(); postes(); tinta(); ponte_e_estacao(); portarias(); casinhas(); mata(); json.dump(ESC, open(E+'/escadas.json', 'w'))
+    adm(); postes(); tinta(); ponte_e_estacao(); portarias(); casinhas(); estradinha(); churrasqueira(); horta(); mata(); json.dump(ESC, open(E+'/escadas.json', 'w'))

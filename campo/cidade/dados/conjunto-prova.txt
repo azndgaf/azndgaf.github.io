@@ -1,35 +1,43 @@
 Carro (rodas a 0,75 m do centro)
-Rua do Conjunto, faixa -3.2                      297 m  sobe  +6.98  rampa  3.5%  buracos 0  degrau   0.1 mm em (-143.8, 89.3)  OK
-Rua do Conjunto, faixa -1.8                      297 m  sobe  +6.98  rampa  3.5%  buracos 0  degrau   0.1 mm em (-143.7, 90.7)  OK
-Rua do Conjunto, faixa +1.8                      297 m  sobe  +6.96  rampa  3.5%  buracos 0  degrau   0.1 mm em (-141.7, 94.4)  OK
-Rua do Conjunto, faixa +3.2                      297 m  sobe  +6.96  rampa  3.5%  buracos 0  degrau   0.1 mm em (-141.8, 95.8)  OK
-Rua da Escola -1.5                               129 m  sobe  -1.26  rampa  6.5%  buracos 0  degrau   0.8 mm em (80.1, 87.9)  OK
-Rua do Meio -1.5                                 122 m  sobe  +5.13  rampa  8.7%  buracos 0  degrau   0.2 mm em (105.7, 178.1)  OK
-Rua dos Blocos -1.5                               89 m  sobe  -1.98  rampa 10.2%  buracos 0  degrau   0.5 mm em (73.9, 85.7)  OK
+Rua do Conjunto, faixa -3.2                      297 m  sobe  +6.85  rampa  3.6%  buracos 0  degrau   0.1 mm em (-143.6, 89.3)  OK
+Rua do Conjunto, faixa -1.8                      297 m  sobe  +6.84  rampa  3.6%  buracos 0  degrau   0.1 mm em (-142.3, 90.8)  OK
+Rua do Conjunto, faixa +1.8                      297 m  sobe  +6.83  rampa  3.6%  buracos 0  degrau   0.1 mm em (-141.5, 94.5)  OK
+Rua do Conjunto, faixa +3.2                      297 m  sobe  +6.83  rampa  3.6%  buracos 0  degrau   0.1 mm em (-141.8, 95.8)  OK
+Rua da Escola -1.5                               129 m  sobe  -1.27  rampa  7.3%  buracos 0  degrau   0.9 mm em (79.4, 88.0)  OK
+Rua do Meio -1.5                                 122 m  sobe  +5.13  rampa  8.7%  buracos 0  degrau   0.2 mm em (113.7, 145.4)  OK
+Rua dos Blocos -1.5                               89 m  sobe  -2.00  rampa  9.9%  buracos 0  degrau   0.3 mm em (74.2, 88.1)  OK
 Volta de Cima -1.5                               544 m  sobe  -5.77  rampa  8.8%  buracos 0  degrau   0.6 mm em (146.8, 322.8)  OK
-Rua da Escola +1.5                               128 m  sobe  -1.08  rampa  8.9%  buracos 0  degrau   0.6 mm em (80.4, 90.9)  OK
-Rua do Meio +1.5                                 122 m  sobe  +5.14  rampa  8.7%  buracos 0  degrau   0.1 mm em (127.0, 90.5)  OK
-Rua dos Blocos +1.5                               88 m  sobe  -1.98  rampa 10.5%  buracos 0  degrau   0.7 mm em (77.3, 88.2)  OK
-Volta de Cima +1.5                               559 m  sobe  -5.56  rampa  9.0%  buracos 0  degrau   0.6 mm em (148.9, 325.9)  OK
-da Teotônio até a porta da casa dele             474 m  sobe +10.26  rampa 11.8%  buracos 0  degrau   0.8 mm em (75.9, 88.6)  OK
+Rua da Escola +1.5                               128 m  sobe  -1.08  rampa  9.2%  buracos 0  degrau   0.6 mm em (80.4, 90.9)  OK
+Rua do Meio +1.5                                 122 m  sobe  +5.14  rampa  8.7%  buracos 0  degrau   0.1 mm em (121.8, 106.9)  OK
+Rua dos Blocos +1.5                               88 m  sobe  -1.99  rampa 10.5%  buracos 0  degrau   0.9 mm em (77.1, 87.2)  OK
+Volta de Cima +1.5                               559 m  sobe  -5.56  rampa  9.0%  buracos 0  degrau   1.1 mm em (15.1, 204.8)  OK
+da Teotônio até a porta da casa dele             474 m  sobe +10.26  rampa  8.7%  buracos 0  degrau   0.7 mm em (72.1, 88.9)  OK
 sai pela portaria das casas até o campo          206 m  sobe  -4.58  rampa  8.9%  buracos 0  degrau   0.2 mm em (188.2, 178.0)  OK
 Teotônio, entra na Rua do Conjunto                98 m  sobe  +1.96  rampa  3.4%  buracos 0  degrau   0.1 mm em (-238.8, 84.3)  OK
-Teotônio, sentido norte                          435 m  sobe  +5.21  rampa  1.2%  buracos 0  degrau   0.0 mm em (-221.3, 128.6)  OK
+Teotônio, sentido norte                          444 m  sobe  +5.32  rampa  1.2%  buracos 0  degrau   0.0 mm em (-222.3, 126.2)  OK
 rua de dentro 1, de ponta a ponta                104 m  sobe  -0.16  rampa  1.1%  buracos 0  degrau   0.1 mm em (212.9, 102.3)  OK
-rua de dentro 2, de ponta a ponta                 81 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (127.8, 118.4)  OK
-rua de dentro 3, de ponta a ponta                 81 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (189.5, 171.1)  OK
-rua de dentro 4, de ponta a ponta                 80 m  sobe  -0.00  rampa  3.0%  buracos 0  degrau   0.2 mm em (106.7, 187.7)  OK
-rua de dentro 5, de ponta a ponta                154 m  sobe  -0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (31.8, 206.4)  OK
+rua de dentro 2, de ponta a ponta                 82 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (120.0, 116.4)  OK
+rua de dentro 3, de ponta a ponta                 82 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (110.6, 151.4)  OK
+rua de dentro 4, de ponta a ponta                 80 m  sobe  +0.00  rampa  3.2%  buracos 0  degrau   0.2 mm em (106.7, 187.7)  OK
+rua de dentro 5, de ponta a ponta                154 m  sobe  -0.01  rampa  0.6%  buracos 0  degrau   0.0 mm em (22.3, 204.0)  OK
 rua de dentro 6, de ponta a ponta                153 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (16.0, 239.7)  OK
-rua de dentro 7, de ponta a ponta                130 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (123.6, 303.9)  OK
+rua de dentro 7, de ponta a ponta                130 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (139.0, 307.7)  OK
+estacionamento da fileira B 5, de ponta a ponta   118 m  sobe  +0.02  rampa 13.7%  buracos 0  degrau   1.8 mm em (54.0, 129.0)  OK
+estacionamento da fileira B 8, de ponta a ponta   103 m  sobe  +0.05  rampa  1.3%  buracos 0  degrau   0.1 mm em (103.1, 155.1)  OK
+estacionamento da fileira A 2, de ponta a ponta    67 m  sobe  +0.34  rampa  6.4%  buracos 0  degrau   0.3 mm em (57.7, 9.1)  OK
+estacionamento da fileira A 4, de ponta a ponta    64 m  sobe  +0.14  rampa 23.9%  buracos 0  degrau   3.7 mm em (59.0, 42.9)  OK
+estacionamento da fileira A 6, de ponta a ponta    59 m  sobe  -0.25  rampa  7.7%  buracos 0  degrau   0.5 mm em (75.1, -4.0)  OK
+estacionamento da fileira A 8, de ponta a ponta    63 m  sobe  -0.15  rampa 15.9%  buracos 0  degrau   2.6 mm em (98.3, 26.2)  OK
+garagem do B 1, da Rua do Conjunto até a vaga     17 m  sobe  +0.31  rampa  7.1%  buracos 0  degrau   0.5 mm em (3.2, 106.1)  OK
+estradinha, da rua de cima até a churrasqueira    97 m  sobe  -5.68  rampa 20.0%  buracos 0  degrau   4.3 mm em (-6.7, 180.3)  OK
 A pé
-calçada da Rua do Conjunto +6.6, de 2 a 45 m      43 m  sobe  +1.44  rampa  7.0%  buracos 0  degrau   2.7 mm em (-203.9, 94.6)  OK
+calçada da Rua do Conjunto +6.6, de 2 a 45 m      43 m  sobe  +1.44  rampa  7.0%  buracos 0  degrau   2.8 mm em (-207.1, 94.4)  OK
 calçada da Rua do Conjunto -6.6, de 2 a 45 m      43 m  sobe  +1.46  rampa  7.8%  buracos 0  degrau   2.2 mm em (-204.8, 81.3)  OK
-calçada da Rua do Conjunto +6.6, de 95 a 215 m   121 m  sobe  +3.37  rampa 11.7%  buracos 0  degrau   2.7 mm em (-28.7, 104.4)  OK
-calçada da Rua do Conjunto -6.6, de 95 a 215 m   119 m  sobe  +3.34  rampa 15.3%  buracos 0  degrau   3.0 mm em (-111.5, 88.4)  OK
-por cima da ponte +6.6                            58 m  sobe  +0.65  rampa 10.2%  buracos 0  degrau   0.8 mm em (-169.6, 97.2)  OK
-por cima da ponte -6.6                            58 m  sobe  +0.64  rampa  9.7%  buracos 0  degrau   1.6 mm em (-183.1, 82.9)  OK
-entra: Farmácia                                   12 m  sobe  +0.02  rampa  1.0%  buracos 0  degrau   3.5 mm em (-118.6, 102.4)  OK
+calçada da Rua do Conjunto +6.6, de 95 a 215 m   121 m  sobe  +3.45  rampa 10.8%  buracos 0  degrau   1.9 mm em (-73.7, 104.6)  OK
+calçada da Rua do Conjunto -6.6, de 95 a 215 m   119 m  sobe  +3.41  rampa 11.5%  buracos 0  degrau   3.1 mm em (-111.5, 88.4)  OK
+por cima da ponte +6.6                            58 m  sobe  +0.65  rampa  9.2%  buracos 0  degrau   0.7 mm em (-170.7, 97.1)  OK
+por cima da ponte -6.6                            58 m  sobe  +0.65  rampa  9.6%  buracos 0  degrau   1.6 mm em (-183.1, 82.9)  OK
+entra: Farmácia                                   12 m  sobe  +0.02  rampa  0.9%  buracos 0  degrau   3.6 mm em (-118.6, 102.4)  OK
 entra: Padaria                                    12 m  sobe  +0.02  rampa  1.0%  buracos 0  degrau   3.0 mm em (-92.6, 104.6)  OK
 entra: Barbearia                                  12 m  sobe  +0.02  rampa  1.0%  buracos 0  degrau   3.0 mm em (-66.6, 106.6)  OK
 entra: Mercado e caixa                            12 m  sobe  -0.01  rampa  0.8%  buracos 0  degrau   3.0 mm em (-117.4, 86.4)  OK
@@ -38,13 +46,56 @@ entra: Bar com sinuca                             12 m  sobe  +0.02  rampa  1.1%
 portão da casa dele até a rua                      4 m  sobe  -0.05  rampa  1.4%  buracos 0  degrau   0.1 mm em (115.0, 186.7)  OK
 viela, do campo até a ponta                      163 m  sobe  +9.50  rampa  9.1%  buracos 0  degrau   0.7 mm em (256.4, 199.3)  OK
 viela, encostado                                 159 m  sobe  +9.50  rampa  9.9%  buracos 0  degrau   0.8 mm em (267.0, 178.2)  OK
-atalho 1                                          28 m  sobe  +1.63  rampa 11.9%  buracos 0  degrau   0.4 mm em (274.4, 179.5)  OK
-atalho 2                                          30 m  sobe  -1.20  rampa 12.0%  buracos 0  degrau   0.4 mm em (249.2, 201.4)  OK
-atalho 3                                          25 m  sobe  +1.27  rampa 12.0%  buracos 0  degrau   0.6 mm em (296.3, 230.5)  OK
-atalho 4                                          28 m  sobe  +0.98  rampa  8.6%  buracos 0  degrau   0.3 mm em (240.8, 160.0)  OK
+estradinha a pé, no lombo do meio                 98 m  sobe  -5.78  rampa 16.2%  buracos 0  degrau   2.9 mm em (-12.0, 160.6)  OK
+churrasqueira, até a brasa                        12 m  sobe  -0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (-18.9, 120.9)  OK
+B1: passeio, pátio de ponta a ponta               71 m  sobe  -0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (8.9, 121.3)  OK
+B1: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (23.4, 125.7)  OK (escada)
+B1: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (6.5, 123.6)  OK (escada)
+B2: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (28.1, 118.2)  OK
+B2: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (37.0, 117.9)  OK (escada)
+B3: passeio, pátio de ponta a ponta               71 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (3.2, 156.1)  OK
+B3: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (28.6, 158.8)  OK (escada)
+B3: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (11.5, 155.3)  OK (escada)
+B4: passeio, pátio de ponta a ponta               69 m  sobe  -0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (44.8, 149.5)  OK
+B4: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (59.6, 156.1)  OK (escada)
+B4: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (42.1, 150.5)  OK (escada)
+B5: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (75.4, 144.6)  OK
+B5: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (73.0, 147.0)  OK (escada)
+B6: passeio, pátio de ponta a ponta               71 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (18.9, 187.5)  OK
+B6: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (33.9, 191.9)  OK (escada)
+B6: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (16.8, 188.7)  OK (escada)
+B7: passeio, pátio de ponta a ponta               69 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (50.0, 182.6)  OK
+B7: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (64.9, 189.5)  OK (escada)
+B7: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (47.4, 183.6)  OK (escada)
+B8: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (80.6, 177.7)  OK
+B8: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (78.1, 179.3)  OK (escada)
+A1: passeio, pátio de ponta a ponta               71 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (13.0, 35.3)  OK
+A1: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (27.9, 42.2)  OK (escada)
+A1: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (10.6, 37.7)  OK (escada)
+A2: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (43.6, 30.4)  OK
+A2: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (41.0, 32.0)  OK (escada)
+A3: passeio, pátio de ponta a ponta               71 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (17.7, 68.4)  OK
+A3: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (32.7, 72.8)  OK (escada)
+A3: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (15.7, 69.9)  OK (escada)
+A4: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (48.4, 63.6)  OK
+A4: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (46.2, 64.8)  OK (escada)
+A5: passeio, pátio de ponta a ponta               71 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (81.4, 14.0)  OK
+A5: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (106.8, 16.8)  OK (escada)
+A5: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (89.8, 13.8)  OK (escada)
+A6: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (122.5, 7.5)  OK
+A6: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (120.4, 9.0)  OK (escada)
+A7: passeio, pátio de ponta a ponta               71 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (97.6, 45.4)  OK
+A7: viela até a rua de cima                       20 m  sobe  +1.40  rampa 52.7%  buracos 0  degrau 177.0 mm em (112.1, 49.8)  OK (escada)
+A7: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (95.0, 46.7)  OK (escada)
+A8: passeio, pátio de ponta a ponta               62 m  sobe  +0.00  rampa  0.4%  buracos 0  degrau   4.0 mm em (127.7, 40.6)  OK
+A8: primeiro lance da escada do meio               4 m  sobe  +1.40  rampa 70.1%  buracos 0  degrau 177.3 mm em (125.6, 41.5)  OK (escada)
+atalho 1                                          28 m  sobe  +1.66  rampa 12.2%  buracos 0  degrau   0.6 mm em (288.8, 182.5)  OK
+atalho 2                                          30 m  sobe  -1.18  rampa 11.9%  buracos 0  degrau   0.4 mm em (249.2, 201.4)  OK
+atalho 3                                          25 m  sobe  +1.32  rampa 12.3%  buracos 0  degrau   0.6 mm em (283.0, 225.0)  OK
+atalho 4                                          28 m  sobe  +0.99  rampa  8.6%  buracos 0  degrau   0.3 mm em (240.8, 160.0)  OK
 atravessa o campo                                 63 m  sobe  +0.00  rampa  0.0%  buracos 0  degrau   0.0 mm em (284.9, 121.9)  OK
 estação: desce a escada 1 até a plataforma        16 m  sobe  -6.20  rampa 69.3%  buracos 0  degrau 176.2 mm em (-147.4, 63.9)  OK (escada)
 estação: desce a escada 2 até a plataforma        16 m  sobe  -6.20  rampa 69.3%  buracos 0  degrau 176.2 mm em (-166.8, 61.9)  OK (escada)
 
-Varredura: 118400 pontos de chão andável, 0 vazios []
+Varredura: 118747 pontos de chão andável, 0 vazios []
 TUDO OK

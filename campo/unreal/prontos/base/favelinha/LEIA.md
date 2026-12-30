@@ -3,11 +3,12 @@ Base andável, lugar inventado. Metros, Y para cima, x leste, z sul; origem no z
 
 | Arquivo | Triângulos | O que é |
 |---|---|---|
-| `chao` | 9.112 | chão, guia, muro de arrimo |
-| `colisao` | 1.716 | `UCX_`; o chão usa a própria malha |
-| `mata` | 94.884 | árvores, por cópia de 6 malhas |
-| `predios` | 40.324 | casas e lojas |
+| `chao` | 9.147 | chão, guia, muro de arrimo |
+| `colisao` | 1.188 | `UCX_`; o chão usa a própria malha |
+| `mata` | 673.097 | embaúba, jerivá, bananeira, moita e capim, por cópia |
+| `predios` | 41.070 | casas e lojas |
 
 - **Base Color vezes Vertex Color.** Texturas em `exporta/`, `prontos/palmeiral-frente/` e `../conjunto-comum/`: não mudem de lugar.
 - Peças, giro, dono e luzes em `bloco.json`.
-- 93 casas de volume simples, para a Obra trocar. A viela sobe 9,5 m em 150 m. O terreno da ponta está vazio de propósito.
+- 93 casas de volume simples, para a Obra trocar. A viela sobe 9,5 m em 150 m. No fim, horta e galinheiro; a biqueira saiu daqui.
+- **161 sibipirunas do Catálogo** em `bloco.json`, `arvores`: porte, x, y, z, giro em graus, escala e se tem cal (1) ou não (0). Usem `prontos/arvores/sibipiruna` com os três níveis. Sem elas a mata fica rala.

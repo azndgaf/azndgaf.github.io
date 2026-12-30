@@ -18,7 +18,7 @@ def patamar(v):
 def cos_rampa(x, xs, ys):          # perfil com quina macia
     q = np.arange(xs[0]-30, xs[-1]+30, .5); p = gaussian_filter(np.interp(q, xs, ys), 10); return np.interp(x, q, p)
 RUAS = {k: (LineString(r['linha']), r['largura']) for k, r in D['ruas'].items()}; HJ = float(patamar(np.dot((76, 90), V)))
-perf_rua = lambda x: cos_rampa(x, [-260, -231, -176, -138, -12, 60, 90], [0, 0, DECK, DECK, 5.45, HJ, HJ])
+perf_rua = lambda x: cos_rampa(x, [-260, -231, -176, -138, -12, 46, 72, 90], [0, 0, DECK, DECK, 5.55, 6.2, HJ, HJ])
 AV = LineString(D['avenida']); TR = LineString(D['trilho']); SX = AV.project(Point(-246.5, 86)); perf_av = lambda s: -.012*(s-SX)*-1
 # ---- casas: cada fileira tem frente, quintal e nível
 FIL = {}
@@ -29,13 +29,25 @@ for j, k in enumerate(sorted(FIL)):
     vc = Q0+PER*rua-f*9.75; us = [(U0C+3.7*round((u-U0C)/3.7), i) for u, i in us]          # tira o arredondamento da planta: 3,70 exatos
     linhas.append(dict(v=vc, f=f, us=us, frente=vc+f*4.15, rua=rua, H=H1+SOBE*rua, u0=us[0][0]-1.85, u1=us[-1][0]+1.85, fundo=vc-f*8.35))
 faixa = lambda u0, u1, v0, v1: Polygon([W(u0, v0), W(u1, v0), W(u1, v1), W(u0, v1)])
-anel = Polygon(D['ruas']['Rua do Meio']['linha']+D['ruas']['Volta de Cima']['linha'][1:]+D['ruas']['Rua da Escola']['linha'][::-1][1:2])
 flat = lambda l, w: l.buffer(w, cap_style=2, join_style=1)
+anel = Polygon(D['ruas']['Rua do Meio']['linha']+D['ruas']['Volta de Cima']['linha'][1:]+D['ruas']['Rua da Escola']['linha'][::-1][1:2])
+# ---- blocos e estacionamento
+BLO = []; _n = dict(A=0, B=0); NIV = dict(B1=6.0, B2=6.0, B3=7.6, B4=7.6, B5=7.6, B6=9.0, B7=9.0, B8=9.0, A1=4.75, A2=4.75, A3=5.85, A4=5.85, A5=4.5, A6=4.5, A7=5.55, A8=5.55)          # nível do pátio; a lâmina de cima fica 1,40 m acima, que é o nível da fileira seguinte
+for b in D['blocos']:
+    _n[b['grupo']] += 1; k = b['grupo']+str(_n[b['grupo']]); c = np.mean(b['patio'], 0); t = np.array(b['cima'][0])-b['cima'][3]; t = t/np.linalg.norm(t); w = np.mean(b['baixo'], 0)-c; w = w/np.linalg.norm(w); BLO.append(dict(nome=k, grupo=b['grupo'], num=_n[b['grupo']], c=c, t=t, w=w, L=NIV[k], viela=bool(b['viela'])))
+ret = lambda b, u0, u1, w0, w1: Polygon([tuple(b['c']+b['t']*u+b['w']*w) for u, w in ((u0, w0), (u1, w0), (u1, w1), (u0, w1))])
+for b in BLO: b['d'] = 18 if b['viela'] else 14.6; b['e'] = -13 if any(o['viela'] and np.linalg.norm(o['c']+o['t']*31-b['c']) < 3 for o in BLO) else -14.6
+BL = [ret(b, b['e'], b['d'], -11.9, 17.4) for b in BLO]; FILAS = [('B', 5), ('B', 8), ('A', 2), ('A', 4), ('A', 6), ('A', 8)]          # rua de estacionamento na frente de cada fileira
+_e = np.array([(9.5, 212.7), (1.5, 208), (-2.8, 198)]+[tuple(p) for p in D['estradinha']['linha'][2:]], float)          # a planta corta a quina do bloco B 6: a entrada desvia 5 m para oeste
+for _ in range(3): _e = np.concatenate([_e[:1], np.stack([_e[:-1]*.75+_e[1:]*.25, _e[:-1]*.25+_e[1:]*.75], 1).reshape(-1, 2), _e[-1:]])
+EST = LineString(_e); CHU = Polygon(D['churrasqueira'])
 # ---- pista
 av_p = flat(AV, 10.8); av_c = flat(AV, 15); cant = flat(AV, 1.0)
 eixoR = LineString([(-246, 85), *D['ruas']['Rua do Conjunto']['linha'][1:]]); pr = [flat(eixoR, 5)]+[flat(l, w/2) for n, (l, w) in RUAS.items() if n != 'Rua do Conjunto']; pr += [Point(l.coords[i]).buffer(w/2) for n, (l, w) in RUAS.items() for i in (0, -1) if n != 'Rua dos Blocos' or i == 0]
 LOT = unary_union([faixa(l['u0'], l['u1'], min(l['fundo'], l['frente']+l['f']*2.6), max(l['fundo'], l['frente']+l['f']*2.6)) for l in linhas])
-loc = unary_union(pr).difference(faixa(-400, 400, -400, -399)); loc = loc.buffer(4).buffer(-4).difference(LOT.buffer(.9)).buffer(0); pista = unary_union([loc, av_p]); pista = pista.buffer(3).buffer(-3).difference(LOT.buffer(.9))
+for g_, n_ in FILAS:
+    b = next(o for o in BLO if o['grupo'] == g_ and o['num'] == n_); r_ = RUAS['Rua do Meio' if g_ == 'B' else 'Rua dos Blocos'][0]; i0 = min(float(np.dot(o['c']-b['c'], b['t'])) for o in BLO if o['L'] == b['L'] and o['grupo'] == g_); p0 = b['c']+b['w']*20.4; ea = LineString([tuple(p0+b['t']*(i0-60)), tuple(p0+b['t']*90)]); x_ = ea.intersection(LineString([r_.interpolate(0), *r_.coords[1:-1], tuple(np.array(r_.coords[-1])*2-np.array(r_.coords[-2]))])); x_ = x_ if x_.geom_type == 'Point' else x_.geoms[0]; q_ = ea.project(x_); oeste = q_ < 60; l_ = shapely.ops.substring(ea, q_, 60-i0+18) if oeste else shapely.ops.substring(ea, 45, q_); b['rua'] = l_; pr.append(flat(l_, 3.0))
+loc = unary_union(pr).difference(faixa(-400, 400, -400, -399)); loc = loc.buffer(4).buffer(-4).difference(LOT.buffer(.9)).difference(unary_union(BL)).buffer(0); pista = unary_union([loc, av_p]); pista = pista.buffer(3).buffer(-3).difference(LOT.buffer(.9))
 corte_cant = Point(-246.5, 86).buffer(11); cant = cant.difference(corte_cant); pista = pista.difference(cant)
 # ---- comércio alinhado com o eixo da rua
 eR = RUAS['Rua do Conjunto'][0]; LOJ = []
@@ -52,7 +64,7 @@ troca = faixa(u14+1.85-6.34, u14+1.85+.94, L14['frente'], L14['frente']+6.52)   
 # ---- trilho
 caixa = flat(LineString([TR.interpolate(TR.project(Point(-161, y))) for y in (12, 30, 50, 70, 90, 106)]), 11); dT = lambda X, Y: shapely.distance(TR, shapely.points(X, Y))
 ponte = caixa.intersection(unary_union([flat(eR, 8), Polygon([(-190, 71), (-130, 71), (-130, 95), (-190, 90)])]))
-BL = [Polygon(b) for b in D['blocos_b']+D['blocos_a']]; CAMPO = box(*D['campo']); BIQ = Polygon(D['biqueira']); FAV = [Polygon(p) for p in D['favelinha']]; ADM = Polygon(D['adm'])
+CAMPO = box(*D['campo']); BIQ = Polygon([(272, 268), (300, 264), (306, 290), (276, 294)]); FAV = [Polygon(p) for p in D['favelinha']]; ADM = Polygon(D['adm'])
 def macia(p, k=3):          # a viela torce com curva macia, não com quina
     p = np.array(p, float); q = [p[0]]
     for a, b, c in zip(p, p[1:], p[2:]): q += [b+(a-b)*min(.5, 2.2/np.linalg.norm(a-b)), b, b+(c-b)*min(.5, 2.2/np.linalg.norm(c-b))]
@@ -69,6 +81,11 @@ for l in linhas: m = dent(faixa(l['u0'], l['u1'], *sorted((l['fundo'], l['frente
 m = dent(flat(eR, 9)); alvo[m] = perf_rua(GX)[m]; m = dent(flat(RUAS['Rua dos Blocos'][0], 5)); alvo[m] = (HJ-.028*np.maximum(0, 82-GY))[m]
 m = dent(av_c.buffer(1)); S_ = shapely.line_locate_point(AV, shapely.points(GX[m], GY[m])); alvo[m] = perf_av(S_)
 alvo[dent(ponte.buffer(1.5))] = DECK
+alvo[dent(unary_union([ret(b, b['e'], b['d'], 17, 27) for b in BLO if b['L'] == 6.0]).difference(flat(eR, 5.2)))] = np.nan          # rampa da rua até a garagem
+for b in BLO:
+    if 'rua' in b: m = dent(flat(b['rua'], 3.4).difference(unary_union([RUAS[n][0].buffer(11) for n in RUAS]))); alvo[m] = b['L']
+for b in BLO: alvo[dent(ret(b, b['e']-.6, b['d']+.6, -2.5, 17.9))] = b['L']; alvo[dent(ret(b, b['e']-.6, b['d']+.6, -12.4, -2.5))] = b['L']+1.4
+HCH = 6.35; m = dent(flat(EST, 2.3).difference(RUAS['Volta de Cima'][0].buffer(4))); _s = shapely.line_locate_point(EST, shapely.points(GX[m], GY[m])); alvo[m] = np.interp(_s, [2, 9, EST.length-7, EST.length], [float(patamar(np.dot((9, 212), V)))-.05, float(patamar(np.dot((9, 212), V)))-.45, HCH, HCH]); alvo[dent(CHU.buffer(.5))] = HCH
 for l in LOJ: alvo[dent(l['pol'])] = l['H']-.15
 m = dent(flat(RUAS['Rua do Campo'][0], 5)); alvo[m] = np.interp(GX, [206, 214, 240], [float(patamar(49)), float(patamar(49)), HC])[m]
 m = dent(flat(VIE, 2.2)); alvo[m] = perf_viela(shapely.line_locate_point(VIE, shapely.points(GX[m], GY[m]))); alvo[dent(CAMPO.buffer(1.5))] = HC; alvo[dent(BIQ.buffer(.5))] = HC+SOBEV
@@ -81,8 +98,7 @@ S = sum(k*(x.T@x) for k, x in OP)
 def resolve(al, z0):
     w = np.where(np.isnan(al), 0, 60.).ravel(); B = (S+diags(w)).tocsr(); z, _ = cg(B, w*np.nan_to_num(al).ravel(), x0=z0.ravel(), rtol=1e-8, maxiter=6000, M=diags(1/B.diagonal())); return z.reshape(h_, w_)
 z0 = np.where(np.isnan(alvo), 5, alvo); G1 = resolve(alvo, z0); media = lambda p, G: float(G[dent(p)].mean())
-HB = [round(media(p, G1), 2) for p in BL]; HADM = round(media(ADM, G1), 2)
-for p, h in zip(BL, HB): alvo[dent(p.buffer(1.0))] = h
+HADM = round(media(ADM, G1), 2)
 alvo[dent(ADM.buffer(1))] = HADM; G2 = resolve(alvo, G1); d = distance_transform_edt(np.isnan(alvo)); r = np.random.default_rng(14); ruido = sum(a*gaussian_filter(r.normal(size=GX.shape), s)*s*3.5 for a, s in ((.9, 14), (.25, 5))); G2 = G2+ruido*np.clip((d-6)/14, 0, 1)
 SP = RectBivariateSpline(gy, gx, G2); G = lambda x, y: SP.ev(np.asarray(y, float), np.asarray(x, float))
 def fundo_corte(x, y): return TRILHO+np.maximum(0, dT(x, y)-6.2)/1.35
@@ -98,7 +114,8 @@ for j, l in enumerate(linhas):
     for nm, tp, p, q in (('frente', 'frente', a, b), ('casa', 'laje', b, c), ('quintal', 'quintal', c, e)): poe(f'{nm}_{j}', tp, faixa(l['u0'], l['u1'], *sorted((p, q))), (lambda x, y, H=l['H']: H+cai14(x, y)) if l is L14 and nm == 'frente' else cte(l['H']), .8 if l is L14 and nm == 'frente' else 3)
 for l in LOJ: poe('piso_'+l['nome'], 'laje', l['pol'], cte(l['H']), 12)
 bocas = [d.intersection(anel).difference(pista) for d in dentro]; boca_m = unary_union([d.boundary.intersection(pista.buffer(2.2)) for d in bocas])
-RAMP = [boca_m]+[Point(p) for p in ((-24, 91.5), (-24, 106), (-140, 87.5), (-140, 98.5), (-172, 85), (-172, 96), (62, 97), (62, 86), (-60, 93.5), (-60, 104.5), (-100, 90.3), (-100, 101.3))]; RAMP = [r if r.geom_type != 'Point' else r.buffer(1.3) for r in RAMP]; RAMPA = unary_union(RAMP+[Point(209, 103.9).buffer(5), Point(246, 103).buffer(5)])
+RAMP = [boca_m]+[Point(p) for p in ((-24, 91.5), (-24, 106), (-140, 87.5), (-140, 98.5), (-172, 85), (-172, 96), (62, 97), (62, 86), (-60, 93.5), (-60, 104.5), (-100, 90.3), (-100, 101.3))]; RAMP = [r if r.geom_type != 'Point' else r.buffer(1.3) for r in RAMP]; _fr = unary_union([ret(b, b['e'], b['d'], 17, 27) for b in BLO if b['L'] == 6.0])
+RAMPA = unary_union(RAMP+[Point(8, 212).buffer(4), _fr.intersection(calc)]+[Point(209, 103.9).buffer(5), Point(246, 103).buffer(5)])
 PISTA = pista = pista.difference(CAMPO); calc = calc.difference(CAMPO)
 def alt_calc(x, y):
     P = shapely.points(x, y); h = G(x, y)+.15*np.clip((shapely.distance(RAMPA, P)-.1)/1.5, 0, 1)
@@ -106,22 +123,30 @@ def alt_calc(x, y):
         u = (x-l['o'][0])*l['t'][0]+(y-l['o'][1])*l['t'][1]; w = (x-l['o'][0])*l['n'][0]+(y-l['o'][1])*l['n'][1]; k = np.clip((3.2-abs(u))/2, 0, 1)*np.clip((w-6.0)/1.2, 0, 1)*(w < 8.6); h = h*(1-k)+l['H']*k
     return h
 PONTE_P = ponte.intersection(pista); alt_ponte = lambda x, y: np.full(np.shape(x), DECK+.15)
-poe('ponte_pista', 'pista', PONTE_P, G, 2.); poe('ponte_calcada', 'calcada', ponte.difference(pista), alt_calc, 2.)
+PONTE_P = ponte.intersection(pista); poe('ponte_pista', 'pista', PONTE_P, G, 2.); poe('ponte_calcada', 'calcada', ponte.difference(pista), alt_calc, 2.)
 poe('leito', 'brita', caixa.difference(ponte), cte(TRILHO), 6)
 poe('canteiro', 'canteiro', cant, lambda x, y: G(x, y)+.15, 4)
 poe('pista', 'pista', pista, G, 2.2)
 for k, d in enumerate(dentro): poe(f'dentro_{k+1}', 'dentro', d, (lambda x, y: G(x, y)+cai14(x, y)) if k == L14['rua'] else G, .8 if k == L14['rua'] else 2.2)
-for i, (p, h) in enumerate(zip(BL, HB)): poe(f'laje_bloco_{i}', 'laje', p, cte(h+.12), 12)
+for b in BLO:
+    n, L_ = b['nome'], b['L']; fr = [('patio', 'nada', (-13, 13, -2.5, 2.5), L_, 9), ('baixo', 'laje', (-13, 13, 2.5, 10.5), L_, 12), ('cima', 'laje', (-13, 13, -10.5, -2.5), L_+1.4, 12), ('vagas', 'cimento', (-13, 10.4, 11.9, 17.4), L_, 5), ('passeio', 'passeio', (b['e'], b['d'], 10.5, 11.9), L_, 5), ('lado', 'passeio', (10.4, b['d'], 11.9, 17.4), L_, 5), ('fundos', 'passeio', (b['e'], b['d'], -11.9, -10.5), L_+1.4, 5)]
+    if b['e'] < -13: fr += [('ponta', 'passeio', (-14.6, -13, -2.5, 10.5), L_, 4), ('ponta2', 'grama', (-14.6, -13, -10.5, -2.5), L_+1.4, 4), ('ponta3', 'passeio', (-14.6, -13, 11.9, 17.4), L_, 4)]
+    if b['viela']: fr += [('viela_', 'nada', (13, 18, -2.5, 10.5), L_, 9), ('degraus', 'nada', (13, 18, -10.5, -2.5), L_+1.4, 9)]
+    else: fr += [('fim', 'passeio', (13, 14.6, -2.5, 10.5), L_, 4), ('fim2', 'grama', (13, 14.6, -10.5, -2.5), L_+1.4, 4)]
+    for a_, tp, q_, h_, ar_ in fr: poe(f'{n}_{a_}', tp, ret(b, *q_), cte(h_), ar_)
 corte = unary_union([TR.buffer(24, cap_style=2)]).difference(caixa); cal2 = calc.difference(corte.difference(flat(eR, 9)))
+def alt_est(x, y):          # sulco de roda dos dois lados, lombo de mato no meio
+    P = shapely.points(x, y); d = shapely.distance(EST, P); s = shapely.line_locate_point(EST, P); ponta = np.clip(np.minimum(s-4, EST.length-3-s)/8, 0, 1); k = np.exp(-((d-.78)/.24)**2); return G(x, y)+ponta*(-.075*k*(1+.5*np.sin(s*.55)+.4*np.sin(s*1.3+1))+.045*np.exp(-(d/.28)**2)+.018*np.sin(s*2.1+d*3))
+poe('estradinha', 'terra', flat(EST, 1.7), alt_est, .10); poe('churrasqueira', 'terra', CHU, G, 1.)
 poe('calcada', 'calcada', unary_union([cal2, bar.difference(av_p)]), alt_calc, 2.2)
 poe('viela', 'viela', CAMV.difference(shapely.unary_union([CAMPO]+FAV)), G, 1.); poe('atalhos', 'viela', unary_union([flat(a, .75) for a in ATA]), G, 1.); poe('biqueira', 'terra', BIQ, cte(HC+SOBEV), 3.)
 HF = [round(media(p, G2), 2) for p in FAV]
 for i, (p, h) in enumerate(zip(FAV, HF)): poe(f'laje_casinha_{i}', 'laje', p, cte(h+.1), 12)
 poe('laje_adm', 'laje', ADM, cte(HADM+.12), 12)
 poe('campo', 'campo', CAMPO, cte(HC), 14)
-poe('volta_bloco', 'cimento', unary_union([p.buffer(1.4, join_style=2) for p in BL+[ADM]]), G, 4)
+poe('volta_bloco', 'cimento', unary_union([p.buffer(1.4, join_style=2) for p in [ADM]]), G, 4)
 poe('corte', 'mato', corte, lambda x, y: np.minimum(G(x, y), fundo_corte(x, y)), 5)
-BA = [Polygon(p).buffer(2) for p in ([(18, 200), (92, 200), (108, 150), (124, 98), (-4, 110), (2, 150)], [(-2, 84), (66, 72), (60, 2), (14, 8), (-10, 40)], [(82, 72), (146, 66), (154, 34), (128, -6), (78, 2)])]
+BA = [Polygon(p).buffer(3) for p in ([(5, 203), (96, 203), (108, 160), (124, 96), (-8, 103), (-6, 140)], [(-6, 88), (68, 84), (66, -8), (-6, 2), (-14, 40)], [(74, 84), (146, 72), (156, 30), (148, -20), (74, -16)])]
 poe('jardim', 'grama', unary_union(BA), G, 6); poe('sobra', 'grama', anel, G, 4); MORRO = Polygon([(212, 146), (306, 144), (318, 250), (308, 268), (308, 296), (270, 296), (268, 264), (250, 264), (220, 242)]); poe('beco', 'terra', MORRO, G, 4)
 poe('beira_campo', 'terra', CAMPO.buffer(4, join_style=2), G, 6); poe('mata', 'mato', box(X0, Y0, X1, Y1), G, 22)
 if __name__ == '__main__':

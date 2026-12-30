@@ -1,0 +1,9 @@
+"""Chão de mata: folha seca sobre folha seca, graveto, terra preta embaixo. python3 mata_tex.py SAIDA"""
+import sys, numpy as np
+src = open(__file__.replace('mata_tex', 'conjunto_tex')).read().split('# telha:')[0]; exec(src)
+R = np.random.default_rng(77); r = R; cor = C(.040, .030, .020)*(1+.12*g(3)+.15*g(30))[..., None]; alt = .003*g(8); M_ = 3.0; pal = np.array([(.17, .095, .042), (.115, .062, .030), (.22, .145, .070), (.075, .045, .026), (.26, .19, .10), (.13, .10, .045), (.10, .115, .035)])
+for k in range(7200):          # cada folha é uma elipse pontuda, dobrada na nervura, por cima das de baixo
+    L = r.uniform(.028, .085)/M_*n; W = L*r.uniform(.28, .5); a = r.uniform(0, 6.283); cx, cy = r.integers(n), r.integers(n); q = int(L)+2; Y_, X_ = np.mgrid[-q:q+1, -q:q+1]; u = (X_*np.cos(a)+Y_*np.sin(a))/L; v = (-X_*np.sin(a)+Y_*np.cos(a))/W; m = (np.abs(u) < 1) & (np.abs(v) < (1-u**2)*(1-.25*u)); iy, ix = (cy+Y_[m]) % n, (cx+X_[m]) % n; c = pal[r.choice(7, p=[.24, .22, .15, .17, .07, .10, .05])]*r.uniform(.7, 1.25); s = 1-.35*np.exp(-(v[m]/.10)**2)+.10*np.sign(v[m])-.25*np.abs(v[m])**3; cor[iy, ix] = c[None]*s[:, None]; alt[iy, ix] = k*1.1e-6+.0035*np.abs(v[m])*r.uniform(.2, 1.2)+.002*u[m]*r.uniform(-1, 1)
+for k in range(70):          # graveto
+    L = r.uniform(.12, .5)/M_*n; a = r.uniform(0, 6.283); cx, cy = r.integers(n), r.integers(n); t = np.linspace(-L/2, L/2, int(L*2)); w = 3*np.sin(t/L*r.uniform(2, 6)); [(cor.__setitem__(((cy+t*np.sin(a)+w+e).astype(int) % n, (cx+t*np.cos(a)-w).astype(int) % n), np.array([.12, .085, .055])*(1.2-.4*e)), alt.__setitem__(((cy+t*np.sin(a)+w+e).astype(int) % n, (cx+t*np.cos(a)-w).astype(int) % n), .012-.003*abs(e-.5))) for e in (0, 1)]
+cor = mix(cor, C(.055, .085, .025)*(1+.2*fi)[..., None] if 'fi' in globals() else C(.055, .085, .025), sm(1.5, 2.2, g(16)+.4*g(3))*.6); grava('mata', cor*(1+.10*g(60))[..., None], gaussian_filter(alt, .6, mode='wrap'), .92+.03*g(5), M_)

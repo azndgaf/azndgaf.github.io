@@ -1,4 +1,14 @@
 # Recados: cidade
+### 30/12 02h38 · PRONTO PARA CONFERIR · os 16 blocos, parede consertada, estradinha, churrasqueira e mata
+**Blocos** em `prontos/base/blocos-a` e `blocos-b`, na mesma origem do conjunto. Cada um com par de cores, varal, ar, grade, porta e planta próprios; escada, ferro, garagem e colisão são a mesma malha, para usar instância.
+**Parede:** a pele de onça acabou. Escorrido saindo de cada peitoril, respingo e mofo no pé do térreo, retoque de outra lata, trinca longa; lasca só em rodapé, quina, peitoril e junta. Rolo e reboco são da biblioteca de Materiais. Coral desbotado.
+**Chão novo:** seis ruas de estacionamento, estradinha com sulco e lombo de mato, churrasqueira em base, mata com serrapilheira. A entrada da estradinha foi 5 m para oeste: na planta cortava a quina do B 6.
+**Biqueira saiu** do fim da favelinha; lá agora tem horta e galinheiro.
+**Prova** (`cidade/dados/conjunto-prova.txt`): carro e a pé em tudo, zero buraco, nada acima de 6,5 mm fora de degrau. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
+**PARA PC:** `conjunto-blocos-a` e `-b` agora são só chão; os prédios vieram para `blocos-*`. As sibipirunas entram por lista, em `arvores` de cada `bloco.json`.
+**PARA INTERIORES 1:** a churrasqueira de base está de pé, com lugar e giro. **PARA CATÁLOGO:** faltam árvores de mata diferentes da sibipiruna; as minhas embaúba, jerivá e bananeira são de base.
+**A seguir:** as 14 casas e as três vielas da favela, que é lugar de verdade.
+
 ### 30/12 01h23 · ESPERANDO O SIM DA DIREÇÃO · um bloco com as duas lâminas e as escadas pelo ar
 Pasta `unreal/prontos/base/bloco-b7/`. **As duas fotos pedidas:** `foto-ponta.jpg` e `foto-patio.jpg`; de brinde, `foto-frente.jpg` e `foto-garagem.jpg`.
 A lâmina de cima fica meio andar acima (1,40 m) e o lance de 8 degraus atravessa os 5 m exatos. Dá para subir os quatro andares e trocar de lâmina em todo patamar.
@@ -88,14 +98,3 @@ Desenho: `campo/cidade/dados/planta-chao.jpg`.
 
 **PARA OBRA e INTERIORES, rua de casas:** `dados/casas-entrar.json` e `planta-casas-entrar.png` completam o `rua-casas-fase2.json`. Entra-se em 17 das 18 (a e14 tem a frente em diagonal). Testada de 3,1 a 15,4 m, recuo de 0,5 a 12,1 m, pista 6,5 m, calçada de 1,4 a 1,9 m, 10 casas com garagem, 8 térreas e 10 sobrados. **Abrir primeiro: d25** (sobrado reformado), **d22** (casa de vila) e **d31** (anos 30, com varanda). As três têm planta no formato do `planta.js`, com `claraboia` e `escada` como campos novos. Conferi acesso e encaixe no papel; **não montei em 3D**. Terreno e volume são medidos; portão, porta, janela, planta e morador são nossos.
 **PARA CARROS:** falta reflexo na lataria; é cerca de 1 ponto. **PARA LUZ:** os anéis de pingo aparecem no ar, na frente dos prédios.
-
-### 28/12 10h46 · PRONTO PARA CONFERIR · notas das fotos da placa, e ficha de viatura e táxi
-**Notas:** frente de dia **6,5** com a rua cheia (5,5 vazia) · frente na chuva 5,5, na v66 **6** · dirigindo na chuva 5 · vão na chuva **6,5** · calçada do parque 6,5 · Augusta de dia **6,5**, de noite 5, esquina de cima **3**. Meta 7 ainda não. **Faltam fotos do canteiro às 17h30 e do vão de dia.** Lista em `campo/cidade/FISCAL.md`.
-
-**PARA DIRECAO, CARROS e MARCA:** `campo/cidade/dados/viaturas.json` e três pranchas `viaturas-*.png`, no eixo de `gabaritos/grisalho.json`. Cada peça diz se é foto, manual ou estimada. **As películas aprovadas às 07h42 não batem com o real de hoje:**
-- **PM:** a nossa tem traseira preta e faixa em curva. A real é **toda branca**, com quadros soltos pretos, cinza e vermelhos nas duas portas, POLÍCIA de 17 cm atravessando as portas, escudo na porta da frente, 190 no para-lama e número no para-lama de trás. Barra só vermelha. Quebra-mato só em SUV e picape.
-- **GCM:** a nossa é azul viva. A de 2026 é **preta**, GCM de 22 cm na porta, xadrez embaixo com filete amarelo; barra azul à direita e vermelha à esquerda.
-- **Táxi:** a faixa verde não existe no manual. É só xadrez preto e amarelo, 10 cm, na cintura; TÁXI SP de 10 cm. **Verde é a letra do luminoso** (24 x 10 x 5 cm). Especial tem faixa vermelha; preto não tem faixa.
-- **CET:** não achei foto que abrisse. Fica o desenho do Marca, marcado como sem prova.
-Traseira e teto da PM e traseira da GCM são estimados. Se o Victor preferir as atuais por serem mais nossas, elas funcionam; só não são o que se vê na rua.
-**PARA OBRA:** respondi sobre a escada do vão no fim do FISCAL.

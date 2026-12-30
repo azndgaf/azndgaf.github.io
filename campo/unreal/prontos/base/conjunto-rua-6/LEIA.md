@@ -3,9 +3,9 @@ Base andável, lugar inventado. Metros, Y para cima, x leste, z sul; origem no z
 
 | Arquivo | Triângulos | O que é |
 |---|---|---|
-| `chao` | 3.678 | chão, guia, muro de arrimo |
-| `colisao` | 3.624 | `UCX_`; o chão usa a própria malha |
-| `mata` | 1.058 | árvores, por cópia de 6 malhas |
+| `chao` | 3.673 | chão, guia, muro de arrimo |
+| `colisao` | 3.564 | `UCX_`; o chão usa a própria malha |
+| `mata` | 1.367 | embaúba, jerivá, bananeira, moita e capim, por cópia |
 | `predios` | 81.776 | casas e lojas |
 | `rua` | 3.460 | poste, fio, guarda-corpo |
 

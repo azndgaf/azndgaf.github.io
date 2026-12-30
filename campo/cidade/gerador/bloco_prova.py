@@ -2,15 +2,16 @@
 python3 bloco_prova.py ../../unreal/prontos/base/bloco-b7"""
 import json, sys, math, collections, numpy as np
 S = sys.argv[1]; TR = {}
-for arq in ('chao', 'escadas', 'ferro', 'predio', 'patio', 'garagem', 'colisao'):
+for arq in ('chao', 'escadas', 'ferro', 'predio', 'patio', 'garagem', 'janelas', 'portas', 'vida', 'colisao'):
     g = json.load(open(f'{S}/{arq}.gltf')); d = open(f'{S}/{arq}.bin', 'rb').read(); L = []
     def ac(i): a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; return np.frombuffer(d, {5126: np.float32, 5125: np.uint32}[a['componentType']], a['count']*(3 if a['type'] == 'VEC3' else 1), v['byteOffset'])
     for n in g['nodes']:
-        for q in g['meshes'][n['mesh']]['primitives']: P = ac(q['attributes']['POSITION']).reshape(-1, 3)+np.float32(n['translation']); L.append(P[ac(q['indices']).reshape(-1, 3)])
+        rt = n.get('rotation', [0, 0, 0, 1]); an = 2*math.atan2(rt[1], rt[3]); MR = np.array([[math.cos(an), 0, math.sin(an)], [0, 1, 0], [-math.sin(an), 0, math.cos(an)]])*n.get('scale', [1])[0]
+        for q in g['meshes'][n['mesh']]['primitives']: P = ac(q['attributes']['POSITION']).reshape(-1, 3)@MR.T+np.float32(n['translation']); L.append(P[ac(q['indices']).reshape(-1, 3)])
     TR[arq] = np.concatenate(L).astype(float)
 def raio(T, o, d):
     e1 = T[:, 1]-T[:, 0]; e2 = T[:, 2]-T[:, 0]; h = np.cross(d, e2); a = (e1*h).sum(1); k = abs(a) > 1e-10; f = np.where(k, 1/np.where(k, a, 1), 0); s = o-T[:, 0]; u = f*(s*h).sum(1); q = np.cross(s, e1); v = f*(q@d); t = f*(e2*q).sum(1); return t[k & (u >= -1e-6) & (v >= -1e-6) & (u+v <= 1+1e-6) & (t > 0)]
-VIS = np.concatenate([TR[k] for k in ('chao', 'escadas', 'garagem')]); OBS = np.concatenate([TR[k] for k in ('escadas', 'ferro', 'predio', 'patio', 'garagem')]); COL = TR['colisao']; tudo = []
+VIS = np.concatenate([TR[k] for k in ('chao', 'patio', 'escadas', 'garagem')]); OBS = np.concatenate([TR[k] for k in ('escadas', 'ferro', 'predio', 'patio', 'garagem', 'janelas', 'portas', 'vida')]); COL = TR['colisao']; tudo = []
 def perto(T, p, r): return T[(T.min(1)[:, 0] <= p[0]+r) & (T.max(1)[:, 0] >= p[0]-r) & (T.min(1)[:, 2] <= p[2]+r) & (T.max(1)[:, 2] >= p[2]-r)]
 def rota(nome, pts, sobe=False):
     p = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, [0, 2]], axis=0), axis=1))]; q = np.arange(0, s[-1], .02); X, Z = np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 2]); y = p[0, 1]; hs = []; cab = 9.; bur = 0; bt = []; dc = 0; T0 = []
