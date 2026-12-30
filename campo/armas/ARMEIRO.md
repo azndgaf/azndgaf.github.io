@@ -1,5 +1,13 @@
 # Armeiro: missão (Direção, 30/12/2026, 03h45)
 
+## 30/12, 04h26: A ENTREGA DA G9 PARA O VICTOR
+Ele pediu: "quero ver ela animada, atirando e tal, 360". Duas peças, nesta ordem:
+1. **Vídeo** (`gecko-g9/g9-360.mp4`, 20 a 30 s, 1080p, luz de estúdio de foto de produto): uma volta completa parada; três tiros em velocidade normal; um tiro bem lento, de lado, para ver ferrolho, cápsula, cano e gatilho; recarga com o carregador caindo; ferrolho aberto na última bala; volta final nas três skins.
+2. **Página** (`gecko-g9/ver.html`, abre no navegador e no celular): arrasta para girar 360, aproxima até 20 cm, botões **Atirar**, **Recarregar**, **Câmera lenta** e **Skin**. Sem baixar nada de fora do repositório.
+
+**Movimento com peso:** o tiro é rápido e seco (ferrolho vai e volta em cerca de 2 quadros a 30), a mão volta devagar; a cápsula gira, cai, quica e fica no chão; a fumaça sai fina da boca e da janela. Som do acervo livre da equipe, um para cada movimento. Só peças que se veem de fora: por dentro é escuro.
+**Ordem:** primeiro a forma e a pele aprovadas no `DE-PERTO.md`, depois a animação. Nada de vídeo com cara de brinquedo.
+
 **30/12, 04h25: leia `DE-PERTO.md` antes da próxima prova.** A G9 fica mais quadrada, com seis detalhes só nossos, e o Designer de interiores 1 ensina e critica.
 Pedido do Victor: **umas 100 armas de fogo e 50 de corpo a corpo**, inspiradas em armas reais, com **marca fictícia**, customização de todo tipo e skins, e **fácil de crescer** quando vier ideia nova.
 
