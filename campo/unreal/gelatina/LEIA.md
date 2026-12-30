@@ -1,5 +1,11 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+**30/12, 15h: SEGUNDA VERSÃO. O Victor disse da primeira:** "os bonecos tão duros não, achei paia, eles precisam ter reação ao impacto; achei o sangue muito mal trabalhado; precisa do designer de interiores pra deixar as coisas lindas."
+- **Corpo com juntas e músculo** (`src/boneco.js`, motor Rapier, Apache 2.0): 14 ossos, cada junta com limite e força. Fica de pé porque os músculos seguram, não porque está pregado. O tiro empurra o osso atingido, o tronco gira para o lado do impacto, um pé sai para buscar o peso, a mão livre vai ao ferimento. Osso quebrado perde a força. Sem força, cai mole, cada vez de um jeito.
+- **Membro por um fio se rompe:** a fatia que perdeu dois terços não segura o peso. Toco sangra em pulso e a pessoa enfraquece até cair.
+- **Sangue líquido** (`src/sangue.js`): chão e parede são campos de altura em milímetros. A gota entra com o volume que tem, o excesso anda, a poça cresce e junta, a parede escorre. Cor pela espessura: fina é clara, funda é quase preta. Mais névoa, fios em fila, roupa que encharca em volta do furo e filete que desce pela pele.
+- **Na Unreal:** Physical Animation e Physics Control no esqueleto; o campo de altura vira Render Target no chão e na parede perto do corpo; a roupa encharca por máscara na textura da pessoa.
+
 **Pedido:** "o gore perfeito mesmo. Física de desmembramento a depender da arma e de como o tiro acerta. Que dê pra cortar um braço ou uma cabeça atirando uma bala do lado da outra; vários balins de uma 12 causam um spread maior. Estudos de gelatina balística. Munição é projétil real que sai da arma, atinge o alvo e causa dano. Bullet cam configurável: sempre, só no último inimigo, chance aleatória ou desligada. E a câmera lenta que mostra o cara tomando o tiro."
 
 **Prova jogável: `ver.html`** (navegador, sem instalar). Fonte em `src/`. Os números são do jogo, não de arma real.
@@ -18,7 +24,7 @@
 | Grade de 12,5 mm no corpo inteiro | **grade por membro, presa ao osso do esqueleto** (cabeça, tronco, braço, antebraço, coxa, perna), de 10 mm, só acordada quando a pessoa leva tiro |
 | Malha refeita no pedaço atingido | malha dinâmica para o miolo da ferida; a pele do personagem é escondida por máscara no buraco |
 | Procura do que está ligado | igual, por membro. Cortou: solta o osso, ativa a física e veste a tampa com o miolo da grade |
-| Boneco inteiro duro | corpo com músculo: cede no lugar do tiro, a mão vai ao ferimento, tenta ficar de pé, cai do seu jeito |
+| Corpo de 14 ossos com músculo | corpo com músculo: cede no lugar do tiro, a mão vai ao ferimento, tenta ficar de pé, cai do seu jeito |
 
 **Orçamento:** 2 ms no quadro do tiro, zero nos outros; até 4 pessoas com grade acordada, as mais antigas viram malha parada.
 
