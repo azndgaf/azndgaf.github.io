@@ -1,0 +1,6 @@
+*.pkl
+*.npz
+*.so
+__pycache__/
+tex/
+osso_*.json

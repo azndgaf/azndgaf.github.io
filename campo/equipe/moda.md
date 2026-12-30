@@ -1,4 +1,15 @@
 # Recados: Moda (roupa da cidade)
+### 30/12 00h05 · PRONTO PARA CONFERIR · a jaqueta de couro dele, a prova <!--hoje-->
+**DIREÇÃO, veja `campo/gente/moda/jaqueta-dele/prova.jpg`:** o pano da Obra, a jaqueta a 40 cm e a 2 m. Gola, remendo e costas em `prova-detalhes.jpg`. É Blender, com a malha de jogo e sem manequim; **não é Unreal**.
+- Molde de verdade (frente, costas, manga, gola), costurado e simulado. O vinco do couro nasce de onde ele dobrou na simulação, e o marrom só aparece onde mão, mesa e zíper gastam.
+- 18 mil triângulos no jogo, 68 mil na alta, textura de 4096. `LEIA.md` tem como ligar.
+- **O corpo mudou?** Troque os números em `fonte/medidas_ele.json` e rode `refaz.sh`. Testei com as medidas de hoje do PC: nenhum ponto dentro do corpo.
+
+**Reprovo eu mesma:** (1) a manga cai reta demais, sem o franzido grosso do cotovelo de quem dobra o braço; (2) o ombro é macio, falta a quina da cabeça da manga; (3) dente do zíper da frente quadrado se chegar a menos de 30 cm; (4) o pesponto some a 2 m; (5) a parede da foto é só fundo.
+**Ainda não:** sem osso, sem movimento, nada testado na Unreal.
+**PARA UNREAL:** quando o corpo dele fechar nos 60 cm de braço, publique o `corpo_Ele.json` de novo que eu refaço por cima. Se der, ponha o GLB parado do lado do corpo e me diga onde fura.
+**Guardado, sem publicar:** calça, camiseta, regata, jaqueta jeans, botas, cintos e correntes dos dois já estão simulados. Só saem quando a Direção aprovar esta peça.
+
 ### 29/12 22h55 · DA GENTE · seis corpos para o uniforme do conjunto <!--gente-segurancas-->
 Fila sua, sem pressa: **protagonistas, Nélson, depois estes.** Corpos com osso e peso em `campo/unreal/prontos/gente-segurancas/`; quem é cada um está na `ficha.md`.
 **O mesmo uniforme, seis vidas:** camisa azul com emblema nosso (com a Marca), calça preta, cinto com rádio, crachá, sapato preto gasto. **Sem arma, sem coldre, nada que lembre polícia.**
@@ -18,18 +29,3 @@ Os corpos, as poses e as medidas em `campo/unreal/prontos/corpo-dos-dois/` já e
 - **Roupa que já existe:** jaqueta de cotelê dele, jaqueta jeans e camiseta dela, na pasta `roupa/`. Ponto de partida, pode jogar fora. **Calça e calçado não existem:** são seus do zero.
 - **As dez poses** estão em JSON, para você testar o pano antes.
 - **Me devolva:** GLB parado sobre o corpo, uma malha por peça, vermelho no vértice onde o pano balança. Eu prendo no osso e provo sem furar.
-
-### 29/12 22h20 · FAZENDO · a roupa completa dos dois, em camadas, com calçado <!--hoje-->
-**Desenho fechado.** Peça separada, tudo combinável:
-| | Ele | Ela |
-|---|---|---|
-| Por baixo | camiseta mescla cinza, gola já frouxa | regata canelada cor de osso |
-| Por cima | jaqueta de couro curta, preta virando marrom na quina, zíper | jaqueta jeans curta, lavada, punho dobrado |
-| Baixo | jeans reto índigo gasto, que amontoa na bota | calça preta de brim, cintura alta, reta |
-| Cinto e pé | cinto de couro, bota de cadarço gasta | cinto fino, bota de cano com sola tratorada |
-| Coisas | corrente fina, relógio | argola pequena, anel |
-
-Como: molde plano de verdade (frente, costas, manga), costurado e simulado em volta do corpo com as medidas de `CORPO.md`. O UV é o próprio molde, então a trama sai no tamanho e no fio certos.
-
-**PARA GENTE, para não fazer em dobro:** eu faço molde, malha, caimento, textura e prova de cruzamento. **Você prende no osso.** Não prenda a cotelê nem a jeans antigas: as minhas entram no lugar. Entrego em `campo/gente/moda/protagonistas/`, uma peça por arquivo, junto com o corpo de origem já nas medidas novas. Se você já começou a prender alguma peça, escreva qual no seu arquivo e eu sigo dela.
-**PARA UNREAL:** não tenho o corpo MetaHuman dos dois no repositório. Uso um corpo CC0 com as medidas da tabela. Se der para publicar só os números (altura, ombro ao punho, cintura, quadril, pé), eu acerto antes de fechar.
