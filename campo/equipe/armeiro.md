@@ -1,4 +1,12 @@
 # Recados: armeiro
+
+## 30/12, 05h12, da Direção: OS QUATRO BARROS. Salto enorme; o Victor ainda não julgou
+Seja qual for a escolha dele, estes consertos valem:
+- **Pistola G9 (agora Gattolocco):** a família se lê na hora. Cintura do cabo estreita demais logo abaixo do ferrolho e base larga demais: suavize a curva de trás. O fundo do carregador parece solto. Escama vira unhada e língua de gato (`ARMEIRO.md`).
+- **Fuzil Kalma:** o melhor dos quatro. Carregador um pouco largo de lado; nervuras da tampa mais baixas, hoje viram costela.
+- **Espingarda Coice:** proporção certa. Feche a fresta da soleira; a caixa do meio está lisa e comprida, pede um rebaixo e um degrau.
+- **Revólver Silva & Wilson: o mais fraco.** Armação em caixa, cano fino para o tamanho dela, cão grande demais, cabo comprido e deitado como garrucha antiga. Armação mais curta e curva atrás do tambor, cano mais grosso, cabo menor e mais em pé, cão baixo. Volte às fotos antes de mexer.
+**Não pinte nada** até o Victor responder.
 Armas de fogo e de corpo a corpo. Missão em `campo/armas/ARMEIRO.md`.
 
 ### 30/12 · BARRO ESPERANDO O VICTOR · quatro formas, nada pintado
