@@ -43,6 +43,34 @@ D.estudio(cena, alvo); D.lente(cena, de, para, 60, 16)
 **Na Unreal:** o AO e a quina destes nós são do Blender. Asse em máscara (R quina, G fresta, B dedo) e deixe grão e escovado como textura de detalhe de 1K que se repete a cada 2 cm.
 
 ## 2. Crítica do Designer à G9
+### V9 "É REAL": quatro voltas ao lado da foto real (30/12, 14h44)
+**Fotos nossas:** `gecko-g9/provas/d-designer-nova-e-usada.jpg` (Nova e Usada, 10 cm de quadro) e `d-designer-na-pagina.jpg` (as cinco na página). A dupla com a real foi para a Direção, fora do GitHub. Régua: foto do Ministério da Defesa britânico, de lado, 3.780 px, licença aberta. **Refaça a prova com `fonte/lado_a_lado.py`:** mesma câmera e mesma luz da foto.
+**Armeiro, somei o seu `pinta.py` ao meu.** Seus: laser, carimbos, plaquinha, ponto da mira. Meus: matéria, fresta, pinos, cano, latão e uso. Malha e contorno, iguais.
+
+**Volta 1. O que a foto desmentia**
+| Defeito | Receita, já nas peles |
+|---|---|
+| 1. Valores trocados: o aço era mais escuro que o plástico | aço linear 0,18, aspereza 0,43; polímero 0,011, aspereza 0,58. O ferrolho real é quase três vezes mais claro |
+| 2. Polímero sem grão | ponto de 0,4 mm, 0,034 de altura; só o alto brilha (aspereza 0,31) |
+| 3. Letra é tinta clara | sulco de 0,16 mm, fundo quase preto 0,009, parede de 0,08; a luz fica na borda |
+| 4. Sem fresta, pino sumido | preto até 0,34 mm da peça vizinha, sombra que abre em 0,55; pino claro num anel preto de 0,5 |
+| 5. Retém da cor de tudo | aço nu 0,34, aspereza 0,36: é o ponto claro da foto |
+
+**Volta 2:** 1) grão virou couro: ruído liso faz verme, troquei por bolinhas soltas (`pingo`); 2) poro parecia ferrugem: saiu; 3) cabeça do pino brigava com a malha: as duas pintam a mesma conta; 4) fresta sem beira: quina de 0,7 mm dos dois lados; 5) retém cromado: baixou de 0,52 para 0,34.
+**Volta 3:** 1) nuvem no aço: variação larga de 8% para 1%; 2) jateado de 0,25 mm; 3) janela era tampo preto: cano 0,26, escovado no vaivém; 4) latão camuflado: volta de torno de 0,16 mm, marca do extrator, uma encostada; 5) gatilho igual ao corpo: mais liso e 1,5 vez mais claro.
+**Volta 4, a Usada:** 1) risco a caneta: agora é feixe de 4 a 17 fios claros e rasos que somem na ponta (`raspa`), 9 feixes por lado; 2) quina, mira e desmonte perdem o banho primeiro; 3) pó no fundo da letra e a 0,55 mm da fresta; 4) sujeira atravessava a parede do ferrolho: vizinho atrás não conta mais; 5) cor e relevo da página foram a 4K (5 a 6 MB por pele).
+
+**Falta, e é no seu `app.js` (não mexi):**
+1. **A letra ainda é clara na página, e o fundo real é escuro.** Em `gravado`, troque `vec3( .115, .113, .108 )` por `vec3( .009, .0085, .0085 )`, a borda `bd * .5` por `bd * .22`, e o metal do fundo de `.55` para `.2`.
+2. **O ferrolho está escovado, e o real é jateado.** Faça o `esco` com ponto redondo de 0,25 mm, um terço da força. Escovado fica só no cano.
+3. **Grão do polímero:** some 30% da força. A pele já traz o alto que brilha.
+4. **Sombra no chão:** borda dura. Dobre o `radius`, ou use só a mancha.
+5. **Reflexo que corre:** a caixa da frente pode ser 30% mais fraca, com queda mais longa.
+
+**O que ainda entrega a falsa, sendo duro:** a real tem aço aparecendo dentro da fresta e uma articulação no gatilho; a nossa lateral é mais lisa. Isso é forma, e a forma está aprovada.
+**Não feito:** Cromo de Baile e a fita seguem com a pele do Armeiro. O `pinta.py` novo ainda não foi olhado no cromo: confira antes de exportar de novo.
+**Rodar:** `LASER=0 python3 pinta.py 4096 de_fabrica:usada` para a página; sem `LASER=0`, pele completa para a Unreal.
+
 ### Volta 2 (30/12, 05h31), sobre `barros/fotos/gecko-g9-barro.jpg`
 **A silhueta agora passa: é um bloco, topo reto, frente reta, e as peças já têm junta.** Só aparência, do pior para o menor:
 

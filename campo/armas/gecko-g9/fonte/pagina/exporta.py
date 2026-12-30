@@ -11,15 +11,16 @@ def malha():
         assert len(R) < 65536; tot += len(t); s[n] = dict(c=c.round(5).tolist(), e=round(e, 6), nv=len(R), v=b64(R.astype('<i2').tobytes()), i=b64(t.astype('<u2').tobytes()))
     open(SAI + '/malha.js', 'w').write('window.V9_MALHA=' + json.dumps(s, separators=(',', ':'))); print(tot, 'triângulos', os.path.getsize(SAI + '/malha.js') // 1024, 'KB')
 def pele(cod, L=2048):
-    nome = cod.replace(':', '_'); l = L // 2 if cod == 'fita' else L; o = {}
+    nome = cod.replace(':', '_'); o = {}
     for k, q in (('cor', 88), ('normal', 90), ('orm', 84)):
+        l = L // 2 if cod == 'fita' else L * 2 if cod.startswith('de_fabrica') and k != 'orm' else L      # a 20 cm fresta, letra e ralado têm 0,1 mm: cor e relevo precisam de 4K
         p = f'{TMP}/T_v9_{nome}_{k}.png'; im = Image.open(p if os.path.exists(p) else p[:-3] + 'jpg').convert('RGB'); b = io.BytesIO(); crom = 'cromo' in nome
         if k == 'normal': # tira o chuvisco da compressão: espelho mostra tudo
             a = np.asarray(im.resize((l, l), Image.BOX), np.float32) - 127.5; e = a[..., :2]; m = np.hypot(e[..., 0], e[..., 1])[..., None]; e = e * np.clip((m - (1.2 if crom else 1.)) / np.maximum(m, 1e-3), 0, 1); im = Image.fromarray(np.clip(np.dstack([e, a[..., 2:]]) + 128, 0, 255).astype(np.uint8))
         else: im = im.resize((l, l), Image.LANCZOS)
         if crom and k == 'normal': im.save(b, 'WEBP', lossless=True, method=5)
         elif k == 'cor': im.save(b, 'WEBP', quality=94 if crom else q, method=5)
-        else: im.save(b, 'JPEG', quality=(96 if crom else 90) if k == 'normal' else (93 if crom else 86), subsampling=0, optimize=True) # relevo e brilho sem misturar canal
+        else: im.save(b, 'JPEG', quality=(96 if crom else 84 if l > 2048 else 90) if k == 'normal' else (93 if crom else 86), subsampling=0, optimize=True) # relevo e brilho sem misturar canal
         o[k] = f'data:image/{"webp" if b.getvalue()[8:12] == b"WEBP" else "jpeg"};base64,' + b64(b.getvalue())
     f = f'{SAI}/pele_{nome}.js'; open(f, 'w').write(f'(window.V9_PELE=window.V9_PELE||{{}})["{nome}"]=' + json.dumps(o)); print(nome, os.path.getsize(f) // 1024, 'KB')
 def laser(): # as quatro gravações num quadro só, 40 pontos por mm
