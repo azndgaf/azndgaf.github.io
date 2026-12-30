@@ -7,3 +7,4 @@ Todo nome novo entra aqui antes de entrar no jogo. Quem responde é o Diretor de
 | Direção | conjunto habitacional e estação de trem (hoje Palmeiral) | seis opções, em `NOMES.md` | o Victor escolhe |
 | Direção | músicas e artistas novos: Garupa (MC Juninho Represa), Dança do Farol (MC Jô do Farol), Two Quarters (Ray Delmar), Três Pontinho (MC Lili da Vila) | já gravadas; se precisar, troca só o nome | |
 | Direção | rádios novas: Acréscimos, Paredão | | |
+| Victor | marcas de rádio japonês de carro | **Momy**, **Fujirofast** (dele); Hayaoto (Direção) | |

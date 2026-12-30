@@ -1,4 +1,6 @@
 # Cada carro, um rádio (proposta)
+
+**30/12, 11h45: três aparelhos japoneses novos, com equalizador que segue a música:** `japoneses/LEIA.md`. Entram na lista dos 50.
 Victor, 30/12, 01h45: "cada carro pode ter um rádio único pra compor o interior".
 Veja `carros.jpg`. A lista dos 50, com modelo, cor e uma linha de história, está em `carros.json`. Nenhuma dupla de modelo e cor se repete.
 
