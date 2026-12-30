@@ -1,0 +1,128 @@
+{
+ "ele": {
+  "calca": {
+   "triangulos": 5963,
+   "vertices": 3484
+  },
+  "camiseta": {
+   "triangulos": 5249,
+   "vertices": 3088
+  },
+  "tenis": {
+   "triangulos": 14604,
+   "vertices": 8024
+  },
+  "pele_que_some": {
+   "upperarm_l e _r": {
+    "some_de": -0.0,
+    "some_ate": 0.76,
+    "parte_que_some_pct": 74
+   },
+   "calf_l e _r": {
+    "some_de": 0.02,
+    "some_ate": 1.09,
+    "parte_que_some_pct": 94
+   },
+   "thigh_l e _r": {
+    "some_de": -0.35,
+    "some_ate": 0.98,
+    "parte_que_some_pct": 100
+   },
+   "foot_l e _r": {
+    "some_de": 0.01,
+    "some_ate": 1.03,
+    "parte_que_some_pct": 98
+   },
+   "pelvis": {
+    "parte_que_some_pct": 100
+   },
+   "spine_01": {
+    "parte_que_some_pct": 100
+   },
+   "spine_02": {
+    "parte_que_some_pct": 100
+   },
+   "spine_03": {
+    "parte_que_some_pct": 100
+   },
+   "spine_04": {
+    "parte_que_some_pct": 100
+   },
+   "spine_05": {
+    "parte_que_some_pct": 94
+   },
+   "clavicle_l": {
+    "parte_que_some_pct": 57
+   },
+   "neck_01": {
+    "parte_que_some_pct": 0
+   },
+   "ball_l": {
+    "parte_que_some_pct": 100
+   }
+  }
+ },
+ "ela": {
+  "calca": {
+   "triangulos": 5685,
+   "vertices": 3323
+  },
+  "regata": {
+   "triangulos": 3009,
+   "vertices": 1934
+  },
+  "tenis": {
+   "triangulos": 14584,
+   "vertices": 8024
+  },
+  "pele_que_some": {
+   "upperarm_l e _r": {
+    "some_de": null,
+    "some_ate": null,
+    "parte_que_some_pct": 0
+   },
+   "calf_l e _r": {
+    "some_de": 0.01,
+    "some_ate": 1.07,
+    "parte_que_some_pct": 94
+   },
+   "thigh_l e _r": {
+    "some_de": -0.4,
+    "some_ate": 0.97,
+    "parte_que_some_pct": 100
+   },
+   "foot_l e _r": {
+    "some_de": -0.0,
+    "some_ate": 1.0,
+    "parte_que_some_pct": 100
+   },
+   "pelvis": {
+    "parte_que_some_pct": 100
+   },
+   "spine_01": {
+    "parte_que_some_pct": 100
+   },
+   "spine_02": {
+    "parte_que_some_pct": 100
+   },
+   "spine_03": {
+    "parte_que_some_pct": 100
+   },
+   "spine_04": {
+    "parte_que_some_pct": 83
+   },
+   "spine_05": {
+    "parte_que_some_pct": 29
+   },
+   "clavicle_l": {
+    "parte_que_some_pct": 0
+   },
+   "neck_01": {
+    "parte_que_some_pct": 0
+   },
+   "ball_l": {
+    "parte_que_some_pct": 100
+   }
+  }
+ }
+}
