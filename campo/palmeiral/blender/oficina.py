@@ -1,7 +1,7 @@
 # Oficina: monta peça de várias partes, põe normal pesada por área, guarda onde cada coisa vai, simula pano. E os materiais.
 from base import *
 import bmesh, scipy.sparse as sp
-P_ = '/tmp/p/'; AC = rnd(5); FIXO, MEXE, SOLTO, LUZ = {}, {}, {}, []
+import os; P_ = os.environ.get('CASA_DIR', '/tmp/p/'); AC = rnd(5); FIXO, MEXE, SOLTO, LUZ = {}, {}, {}, []
 def normais(me, ang=50):      # normal de canto: soma das faces vizinhas pesada pela área, sem passar de quina viva
     nf, nl, nv = len(me.polygons), len(me.loops), len(me.vertices); N = np.zeros(nf * 3); me.polygons.foreach_get('normal', N); N = N.reshape(-1, 3); A = np.zeros(nf); me.polygons.foreach_get('area', A); lt = np.zeros(nf, np.int32); me.polygons.foreach_get('loop_total', lt); vi = np.zeros(nl, np.int32); me.loops.foreach_get('vertex_index', vi); fa = np.repeat(np.arange(nf), lt); o = np.argsort(vi, kind='stable'); c = np.bincount(vi, minlength=nv); ini = np.concatenate([[0], np.cumsum(c)[:-1]]); k = c[vi]
     a = np.repeat(np.arange(nl), k); d = np.arange(k.sum()) - np.repeat(np.concatenate([[0], np.cumsum(k)[:-1]]), k); b = o[np.repeat(ini[vi], k) + d]; w = np.einsum('ij,ij->i', N[fa[a]], N[fa[b]]) > math.cos(math.radians(ang)); W = N[fa[b]] * (A[fa[b]] * w)[:, None]; R = np.stack([np.bincount(a, W[:, i], nl) for i in range(3)], 1); R /= np.linalg.norm(R, axis=1, keepdims=True) + 1e-20; me.normals_split_custom_set(R.tolist())

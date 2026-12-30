@@ -1,8 +1,8 @@
 # Monta a casa. python3 casa.py foto SAIDA% LARGURA AMOSTRAS antes|depois CAMERA,CAMERA [barro]   |   python3 casa.py monta   (grava /tmp/p/casa.blend e lugares.json)
 import sys, os, json, time; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
-from tecidos import *; import fixas; from camera import *; S = bpy.context.scene; M = materiais(); fixas.tudo(M)
-import soltas, quarto; soltas.tudo(M); quarto.tudo(M)
-import sobrado; sobrado.tudo(M)
+from tecidos import *; import fixas; from camera import *; S = bpy.context.scene; M = materiais(); 
+if os.environ.get('CASA') == 'edicula': import edicula; edicula.tudo(M); fixas.ESCONDE = edicula.ESCONDE
+else: fixas.tudo(M); import soltas, quarto; soltas.tudo(M); quarto.tudo(M); import sobrado; sobrado.tudo(M)
 def gir(v): return Matrix.Rotation(math.radians(v['aberta']), 4, v['eixo'])
 if sys.argv[1] == 'foto':
     SA, LG, AM, VE, CS = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6].split(','); v = VE[0]

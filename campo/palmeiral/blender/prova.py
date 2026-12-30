@@ -1,6 +1,6 @@
 # A prova: monta no Blender só o que vai para a Unreal (glTF + casa.json). python3 prova.py SAIDA% LARGURA AMOSTRAS antes|depois CAMERA,... [barro]   (sorteio = cinco lugares de perto, na sorte)
 import sys, os, json, math; AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import bpy; from mathutils import Vector, Quaternion; from camera import *
-Q = os.environ.get('QUAL', AQ + '/../../unreal/prontos/palmeiral/'); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.load(open(Q + 'casa.json')); V = lambda p: Vector((p[0], -p[2], p[1])); SA, LG, AM, VE, CAMS = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5].split(','); barro = 'barro' in sys.argv
+Q = os.environ.get('QUAL', AQ + '/../../unreal/prontos/palmeiral/'); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; J = json.loads(open(Q + 'casa.json').read().replace('M_pn_', 'M_pm_')); V = lambda p: Vector((p[0], -p[2], p[1])); SA, LG, AM, VE, CAMS = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5].split(','); barro = 'barro' in sys.argv
 def imp(f): a = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); return [o for o in bpy.data.objects if o not in a]
 FX = [o for f in sorted(os.listdir(Q)) if f.endswith('.gltf') and 'solto' not in f for o in imp(Q + f)]
 if os.path.exists(Q + 'cima_casca.gltf'): J2 = imp(Q + '../palmeiral-frente/janela_cima.gltf'); FX += J2; [setattr(o, 'location', o.location + Vector((-.075, .15, -.1))) for o in J2 if o.parent is None]      # a janela de cima é da Obra
@@ -11,7 +11,7 @@ for s in J['soltos']:
         o = bpy.data.objects.new(s['malha'] + '_i', M[s['malha']].data); S.collection.objects.link(o); o.location = V(u['pos']); q = u['quat']; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Quaternion((q[3], q[0], -q[2], q[1])); o.scale = [u['esc']] * 3; INST.append(o)
 [setattr(o, 'hide_render', True) for o in M.values()]; [setattr(o, 'hide_viewport', True) for o in M.values()]
 for m in bpy.data.materials:
-    T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None); n = m.name.split('.')[0]
+    T = m.node_tree; b = T and next((n for n in T.nodes if n.type == 'BSDF_PRINCIPLED'), None); n = m.name.split('.')[0].replace('M_pn_', 'M_pm_')
     if not b: continue
     for vc in [n_ for n_ in T.nodes if n_.type in ('VERTEX_COLOR', 'ATTRIBUTE') and n.startswith('M_pm_')]:      # o vermelho do vértice é do tecido (preso), não é tinta
         for l_ in list(vc.outputs[0].links): mx_ = l_.to_node; tx_ = next(n_ for n_ in T.nodes if n_.type == 'TEX_IMAGE' and n_.image and '_cor' in n_.image.name); [T.links.new(tx_.outputs[0], z_.to_socket) for o_ in mx_.outputs for z_ in list(o_.links)]

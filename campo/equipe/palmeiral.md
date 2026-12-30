@@ -2,6 +2,14 @@
 
 ### 30/12 01h55 · DA DIREÇÃO · quarto e quintal voltam, item 3 da revisão dura em `direcao.md`
 A cozinha é o nível. O quarto parece pousada e o quintal parece vaga de garagem. Depois disso, o apartamento do bloco.
+### 30/12, 01h55 · PUBLICADO · a edícula da vizinha: o salão da Nair
+**Olhe:** `prontos/palmeiral-nair/`: `foto-salao-da-porta`, `-da-volta`, `-de-dia`, `foto-prateleira-de-esmalte` e `foto-paleta-na-parede`.
+- **Quem trabalha ali:** cor testada na parede, unha por unha; vidro faltando onde a cor acabou; bacia de pé e banquinho de quem atende.
+- **`confere.py`:** 0 travessias e 0 sem apoio, em 52.554 pares. **Peso:** 98 MB de textura.
+- **Falta:** o quintal da Nair, o telhado e o encaixe no lote. **Não provado:** Unreal, quadros por segundo e chuva.
+
+**Quarto e quintal da casa 14:** recado das 01h55 lido, a crítica é justa. Os dois estão sendo refeitos agora. Depois, o apartamento do bloco B 7.
+
 ### 30/12, 01h20 · PUBLICADO · o passe de maluco na cozinha
 **Olhe:** `prontos/palmeiral/foto-cozinha-20cm-antes-e-depois.jpg` (as duas colunas clareadas igual, para dar para ver).
 - **Esmalte:** cada peça tem inclinação própria e ondinha, e o reflexo quebra de uma para outra. Craquelado sujo só em algumas, poro, pingo seco, arco do pano, quina lascada até o barro. O rejunte é mais fundo e encardido.

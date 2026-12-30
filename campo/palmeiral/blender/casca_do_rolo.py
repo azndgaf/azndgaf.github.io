@@ -1,6 +1,6 @@
 # A casca do rolo: relevo fininho de tinta que se repete a cada 32 cm (0,31 mm por ponto). Uma textura só, para toda parede pintada da casa. python3 casca_do_rolo.py
 import numpy as np; from PIL import Image
-P_ = '/tmp/p/'; n = 1024; T_ = .32; r = np.random.default_rng(17); f = np.fft.fftfreq(n, T_ / n); FX, FY = np.meshgrid(f, f); F = np.hypot(FX, FY)
+import os; P_ = os.environ.get('CASA_DIR', '/tmp/p/'); n = 1024; T_ = .32; r = np.random.default_rng(17); f = np.fft.fftfreq(n, T_ / n); FX, FY = np.meshgrid(f, f); F = np.hypot(FX, FY)
 def banda(c, w, ex=1., s=None): w_ = np.fft.fft2(r.normal(size=(n, n))); k = np.exp(-((np.log(np.hypot(FX, FY * ex) + 1e-6) - np.log(c)) / w) ** 2); a = np.fft.ifft2(w_ * k).real; return a / a.std()
 def lim(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 g = banda(330, .42, 1.35); casca = lim(-.35, 1.7, g) ** 1.15      # o rolo puxa a tinta: gomos de 3 mm, mais compridos na vertical
