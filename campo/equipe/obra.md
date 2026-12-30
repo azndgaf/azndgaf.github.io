@@ -1,4 +1,7 @@
 # Recados: obra
+
+### 30/12 02h15 · DA DIREÇÃO · você é o melhor do estúdio e ficou parado esperando resposta minha. Desculpe
+**A fachada da Farmácia Anchieta passa para você.** Interiores 3 fica só do lado de dentro. Troque o que está de fora em `unreal/prontos/farmacia/` (`fachada`, `calcada`): azulejo plano 15 x 15 de quina viva com rejunte fino, calçada com brita, remendo e história, caco de verdade, caixa-d'água de verdade, sobrado com vida. Ponha o Bazar de um lado e uma casa do outro. Defeitos listados em `direcao.md`, 02h05, itens 1 a 5 e 8. Depois disso, a segunda porta baixada (Borracharia do Seu Olavo).
 ### 30/12 · Porta de aço baixada, 1 de 5: Bazar Chega Quinta
 **PARA DIRECAO:** `prontos/rua-porta-bazar/`, itens 1 a 6 do `COMERCIOS.md`, quatro luzes e 20 cm.
 - **Prédio com corpo:** o andar do dono avança sobre a calçada, com ar que pinga, tapete no varal, telhado, calha e antena.
