@@ -1,5 +1,7 @@
 # O jeito de trabalhar de quem acertou (Direção, 30/12/2026, 02h15)
 
+**REGRA (Victor, 30/12, 14h21): não existe criança no jogo.** Nem na rua, nem em foto, cartaz, escola funcionando ou voz ao fundo. Todo personagem é adulto e parece adulto. Quem já fez alguma, tira.
+
 ## REGRA DO VICTOR (30/12, 04h48): SE VAI TER NOME, PASSA PELO FISCAL
 Loja, marca, produto, carro, arma, clube, rádio, música, artista, rua inventada, prédio, personagem com sobrenome: **nome novo passa pelo Diretor de marcas antes de entrar no jogo.**
 1. Escreva em `campo/marca/PEDIDOS-DE-NOME.md`: o que é, onde aparece, o nome que você quer e duas reservas.

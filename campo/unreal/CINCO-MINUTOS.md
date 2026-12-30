@@ -8,7 +8,7 @@
 Um mapa separado e feio, **o Pátio**: asfalto, guia, um muro, um poste, uma vitrine, quatro carros, uma dúzia de pessoas adultas, uma viatura e as nossas armas. Tudo que é sistema nasce e se testa nele, com 60 quadros. Só depois de divertido no Pátio entra na rua bonita. **O Victor joga o Pátio cedo,** sem esperar a cidade.
 
 ## Onde dá para passar do GTA 6, e onde não
-Não vamos ganhar em tamanho nem em quantidade. **Ganhamos em profundidade numa quadra só:** cada batida, queda e reação vista de perto. "Melhor" aqui é a tabela abaixo passando, não opinião.
+O Victor: "dá pra ser melhor que o GTA sim, só vai levar tempo". **Começamos ganhando em profundidade numa quadra só:** cada batida, queda e reação vista de perto. "Melhor" aqui é a tabela abaixo passando, não opinião.
 
 ## As sete provas
 | # | Prova | Passa quando |
@@ -31,11 +31,11 @@ Não vamos ganhar em tamanho nem em quantidade. **Ganhamos em profundidade numa 
 - O papel de cada um nunca vem de cor, origem ou bairro: ladrão, polícia e vítima são sorteados entre todos os corpos.
 
 ## Mutilação: nível 5, só para adulto
-1. **Só quando a energia pede:** 12 de muito perto, roda de caminhão, trem, explosão, batida forte. Pistola não arranca nada.
+1. **Só quando a matéria acaba:** o membro cai quando nada mais o segura. A 12 de perto faz de uma vez; a pistola faz com vários tiros lado a lado. **Já funciona no navegador: `gelatina/ver.html`, explicado em `gelatina/LEIA.md`.**
 2. **Curto e pesado, nunca enfeite.** O som some um instante, quem está perto trava ou vomita. Não há prêmio, contagem nem close automático por isso.
-3. **Como montar:** corpo adulto com seis cortes prontos (mãos e antebraços, pernas), tampa interna modelada, roupa rasgada no mesmo ponto, sangue de `SANGUE.md`. Cabeça e tronco: ferimento, sem separar, até o Victor ver os seis primeiros.
+3. **Como montar:** sem corte pronto. Carne e osso em grade por membro, como em `gelatina/LEIA.md`, com roupa rasgada no mesmo ponto e sangue de `SANGUE.md`.
 4. **Desliga no menu.** Os níveis 1 a 4 não têm isso.
-5. **Criança nunca é alvo, nunca se fere, nunca está no Pátio.** Se o carro vai na direção dela, ela já saiu.
+5. **Não existe criança no jogo** (Victor, 14h21). Só adulto, em todo lugar.
 
 ## Como fazer, com o que a Unreal já dá (medir cada um na 2060)
 | Parte | Peça |
