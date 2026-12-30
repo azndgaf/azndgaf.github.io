@@ -4,7 +4,7 @@ KX0, KX1, KZ, KT = -12.21, -6.61, .705, 3.335; DA, DB = -9.93, -8.87      # vão
 def pedra_lisa(nome, a, b, veio): n = Nos(nome); P = n.geo('Position'); v = n.ruido(2.6, n.mapa(P, (1, 1.8, 1.8), (0, 0, 0), (.3, .5, .6)), 9, .66, .5); c = n.mist(lin(a), lin(b), n.faixa(n.mat('ABSOLUTE', n.mat('SUBTRACT', v, .5)), .016, .0, 0, .55)); s = n.ruido(4, P, 7, .6); c = n.mist(c, lin(veio), n.mat('MULTIPLY', n.faixa(s, .45, .7), .6)); c = n.mist(c, lin('1e1a15'), n.mat('MULTIPLY', n.faixa(n.fresta(.05), .85, .3), .7)); return n.fim(n.mist(c, (0, 0, 0, 1), .2), n.faixa(s, .35, .7, .22, .5), n.relevo(n.ruido(70, P, 5), .0008, .5))
 MARM = pedra_lisa('marmore', 'b5b1a6', '8b8780', '857d6d'); VCAN = esmalte('verde_cantina', '1b3a2b', '274d39', .70, '5e4128', .42); MESC = madeira('madeira_escura', '3a2212', '5c3a20', .6, .45); LATV = metal('latao_velho', '8f743c', .34, .15)
 n = Nos('xadrez'); u = n.coord('UV'); a, b = [n.mat('GREATER_THAN', n.mat('FRACT', n.mat('MULTIPLY', n.eixo(u, i), k)), .5) for i, k in ((0, 26), (1, 9))]; s_ = n.mat('MULTIPLY', n.mat('ADD', a, b), .5); c = n.mist(lin('cfc6b0'), lin('8e1c20'), s_); XAD = n.fim(n.mist(c, lin('4a4030'), n.mat('MULTIPLY', n.faixa(n.ruido(8, None, 6), .5, .75), .4)), .9, n.relevo(n.mat('SINE', n.mat('MULTIPLY', n.eixo(u, 0), 3000)), .0003, .4))
-CORT = plano('cortina_vinho', '2c0f12', .92, .0008); PALH = madeira('palha', '8a6a34', 'b8924e', .5, .8); VGAR = plano('garrafa_verde', '101c10', .08); ROLH = plano('rolha', '8a6844', .8); CERA = Nos('cera'); CERA = CERA.fim(lin('d9d2bf'), .45, None, Subsurface_Weight=.0); CEL = Nos('vidro_celofane'); CELM = CEL.fim((.9, .92, .95, 1), .08, None, Alpha=.16); VIDR = Nos('vidro_fino'); VIDR = VIDR.fim((.8, .86, .84, 1), .04, None, Alpha=.14); FLAM = Nos('aceso_chama'); FLAM.b.inputs['Emission Color'].default_value = (1, .55, .17, 1); FLAM = FLAM.fim((1, .7, .3, 1), .5, Emission_Strength=40.)
+CORT = plano('cortina_vinho', '2c0f12', .92, .0008); PALH = madeira('palha', '8a6a34', 'b8924e', .5, .8); VGAR = plano('garrafa_verde', '101c10', .08); ROLH = plano('rolha', '8a6844', .8); CERA = Nos('cera'); CERA = CERA.fim(lin('d9d2bf'), .45, None, Subsurface_Weight=.0); CEL = Nos('vidro_celofane'); CELM = CEL.fim((.9, .92, .95, 1), .08, None, Alpha=.16); VIDR = Nos('vidro_fino'); VIDR = VIDR.fim((.8, .86, .84, 1), .04, None, Alpha=.14); FLAM = Nos('aceso_chama'); FLAM.b.inputs['Emission Color'].default_value = (1, .55, .17, 1); FLAM = FLAM.fim((1, .7, .3, 1), .5, Emission_Strength=14.)
 def petala(nome, a, b): n = Nos(nome); p = n.por_peca(); c = n.mist(lin(a), lin(b), n.ruido(40, p, 4)); return n.fim(c, .55, None, Subsurface_Weight=.05, Subsurface_Scale=.002)
 PB, PA, PV = petala('petala_branca', 'd8d4c6', 'b8b29c'), petala('petala_amarela', 'c99a26', 'a87414'), petala('petala_vinho', '7a1524', '520c18'); VTAL = petala('talo_verde', '3d5a26', '2a4018')
 # ---------------- soleira de mármore, painel de tábua, caixilho e porta recuada
@@ -90,6 +90,26 @@ def vela(acesa, alt):
         lathe([(0, .002), (.027, .001), (.030, .008), (.030, .165), (.0285, .167), (.0275, .163), (.0275, .010), (0, .008)], 28, VIDG, Matrix(), c=0); lathe([(0, alt), (.018, alt - .001), (.0268, alt + .004), (.0268, .0095), (0, .0095)], 24, CERA, Matrix(), c=0); tubo([(0, 0, alt - .001), (.001, 0, alt + .006), (.003, .001, alt + .011)], .0008, PRETO, 3, 5)
     return f
 VIDG = plano('vidro_vela', '7a1f1c', .08)
+BRASA = plano('ponta_do_pavio', '7a2408', .7)
+def cera_(acesa, alt, sem, R=.0235):      # vela de cera nua: cratera em cima, borda comida, escorrido com gota, poça na base
+    def f():
+        gg = rnd(sem); D_ = [(gg.uniform(0, TAU), gg.uniform(.10, .19), alt * gg.uniform(.35, 1.02), gg.uniform(.0016, .0034)) for _ in range(7)]; dA = lambda u, a: (u - a + PI) % TAU - PI; f1, f2 = gg.uniform(0, TAU, 2)
+        borda = lambda u: alt + .0022 * np.sin(2 * u + f1) + .0014 * np.sin(5 * u + f2) - sum(.0042 * np.exp(-(dA(u, a) / (w * 1.5)) ** 2) for a, w, _, _ in D_)
+        def fora(s, t):
+            u = s * TAU; top = borda(u); z = top * t; r = R * (1 + .018 * np.sin(3 * u + f2) + .012 * np.sin(z * 260 + 2 * u)) + .0016 * np.exp(-((top - z) / .006) ** 2)
+            for a, w, L, h in D_:      # cada escorrido afina descendo e acaba numa gota
+                zf = np.maximum(alt - L, .001); q = dA(u, a + .10 * np.sin(z * 60 + a)); k = ss(zf - .003, zf + .004, z); wz = w * (.60 + .5 * np.clip((z - zf) / alt, 0, 1)); r = r + h * .75 * k * np.exp(-(q / wz) ** 2) + h * 1.15 * np.exp(-(q / (w * .95)) ** 2 - ((z - zf - .004) / .0055) ** 2)
+            return r * np.cos(u), r * np.sin(u), z
+        V, F, U = grade(104, 64, fora); poe(malha('cera_fora', V, F, CERA, U))
+        def cratera(s, t): u = s * TAU; x, y, z = fora(s, np.ones_like(t)); k = 1 - t; m = np.clip(t / .16, 0, 1); return x * k, y * k, z + .0012 * np.sin(m * PI) - (z - alt + .0085) * (m * m * (3 - 2 * m)) + .0012 * ss(.75, 1, t)
+        V, F, U = grade(104, 16, cratera); poe(malha('cera_cratera', V, F, CERA, U))
+        RP = lambda u: R + .007 + .0045 * np.sin(2 * u + f2) + .003 * np.sin(3 * u + f1) + sum(.0075 * np.exp(-(dA(u, a) / .28) ** 2) for a, w, L, h in D_ if L > alt * .75)
+        def poca(s, t): u = s * TAU; e = 1 - t; r = R * .90 + (RP(u) - R * .90) * t; return r * np.cos(u), r * np.sin(u), .0002 + .0034 * np.sqrt(np.clip(1 - t ** 5, 0, 1)) + .0035 * np.clip(1 - t * 3.2, 0, 1) ** 2
+        V, F, U = grade(104, 12, poca); poe(malha('cera_poca', V, F, CERA, U))
+        zb = alt - .0085; P_ = [(0, 0, zb - .002), (.0004, .0002, zb + .005), (.0014, .0004, zb + .010), (.0036, .0008, zb + .0135)] if acesa else [(0, 0, zb - .002), (.0006, .0004, zb + .004), (.0030, .0010, zb + .0072), (.0062, .0016, zb + .0070)]
+        tubo(P_, .00085, PRETO, 5, 8)
+        if acesa: poe(malha('brasa', *(lambda q: (q[0], q[1], BRASA, q[2]))(torno([(0, -.0010), (.0009, -.0004), (.0010, .0003), (0, .0011)], 8))), M=T(*P_[-1]))
+    return f
 def crisantemo(mt, sem):
     def f():
         gg = rnd(sem); lathe([(0, .002), (.052, 0), (.066, .11), (.071, .112), (.071, .125), (.062, .125), (.060, .112), (0, .108)], 32, plano('vaso_barro', '6b3a24', .8, .001), Matrix(), c=0)
@@ -102,9 +122,9 @@ def copo_(cheio):
     return f
 for i, (x, y, rz, mt) in enumerate(((-9.05, -8.97, 3.05, [PB, PV]), (-7.52, -9.215, 3.08, [PV, PB]), (-10.5, -9.235, -.02, [PA]))): x > -13 and SOLTO(f'buque_{i + 1}', .35, 'planta', T(0, 0, 0) @ sol(x, y, rz), buque(mt, 60 + i))
 SOLTO('crisantemo_1', 1.1, 'planta', sol(-9.745, -8.90, .3), crisantemo(PB, 71)); SOLTO('crisantemo_2', 1.1, 'planta', sol(-8.98 + .02, -9.10 + .02, 1.), crisantemo(PA, 72)) if 0 else None; SOLTO('crisantemo_2', 1.1, 'planta', chao(-8.72, -9.56, .8, .06), crisantemo(PA, 72))
-VL = [(-9.56, -8.90, 1, .120), (-9.575, -9.07, 1, .085), (-9.655, -9.13, 0, .030), (-9.13, -9.23, 1, .140), (-9.04, -9.17, 0, .055), (-9.99, -9.20, 1, .10)]
+VL = [(-9.56, -8.835, 1, .125), (-9.575, -8.93, 1, .088), (-9.60, -9.025, 1, .056), (-9.13, -9.23, 0, .044), (-9.655, -9.14, 2, .030), (-9.04, -9.17, 2, .055), (-9.99, -9.20, 2, .10)]      # 1 acesa, no recuo da porta; 0 a chuva apagou; 2 no copo vermelho, apagada
 for i, (x, y, ac, al) in enumerate(VL):
-    SOLTO(f'vela_{i + 1}', .45, 'vidro', sol(x, y, i), vela(ac, al))
-    if ac: CJ = 'aceso'; p = sol(x, y).translation; q = torno([(0, .0), (.0032, .004), (.0045, .010), (.0034, .019), (.0012, .028), (0, .033)], 12); poe(malha('chama', q[0], q[1], FLAM, q[2]), M=T(p.x + .003, p.y + .001, p.z + al + .009, .06, .05))
+    SOLTO(f'vela_{i + 1}', .45, 'vidro', sol(x, y, i), vela(0, al) if ac == 2 else cera_(ac, al, 90 + i))
+    if ac == 1: CJ = 'aceso'; p = sol(x, y).translation; q = torno([(0, .0), (.0020, .0012), (.0034, .0045), (.0037, .0080), (.0029, .0135), (.0015, .0190), (.0005, .0228), (0, .0245)], 20); poe(malha('chama', q[0], q[1], FLAM, q[2]), M=T(p.x + .0012 * math.cos(i), p.y + .0012 * math.sin(i), p.z + al - .0015, .05 * math.sin(i * 2.), .05))
 SOLTO('garrafao', 5.2, 'vidro', sol(-8.40, -9.212, .5), garrafao); SOLTO('copo_cheio', .25, 'vidro', sol(-8.20, -9.20), copo_(1), 'vidro'); SOLTO('copo_vazio', .12, 'vidro', sol(-8.62, -9.20), copo_(0), 'vidro'); SOLTO('copo_vinho', .10, 'liquido', sol(-8.20, -9.20), lambda: lathe([(0, .060), (.0288, .060), (.0225, .010), (0, .009)], 20, VIN, Matrix(), c=0)); CJ = 'papel'
 chapa3('bilhete', lambda s, t: (-9.30 + (s - .5) * .105, -9.13 + (t - .5) * .14, KZ - .012 * np.exp(-((-9.30 + (s - .5) * .105 + 9.40) / .34) ** 2) * ss_(-8.87, -9.29, -9.13 + (t - .5) * .14) + .0015 + .003 * np.sin(s * 5) * t), 8, 8, BIL); chapa3('bilhete', lambda s, t: (-8.93 + (s - .5) * .10 + .02 * t, -9.26 + (t - .5) * .13, KZ - .0045 + .0060 + .003 * np.sin(s * 6)), 8, 8, BIL); CJ = 'solto'; CAPT = None

@@ -1,4 +1,14 @@
 # Recados: interiores
+### 29/12 21h08 · PRONTO PARA CONFERIR · Cantina Tia Zuleika e ponto de ônibus · quarteirão fechado, 24 metros
+**Olhe:** `campo/unreal/prontos/rua-cantina/`: `foto-da-porta`, `foto-das-velas`, `foto-do-meio-da-rua`, `foto-da-calcada`.
+**Atenção na troca:** os `vizinho_*` de `prontos/rua/` mudaram de novo e agora são para os três trechos juntos. **Se você já pôs o hotel, puxe os `vizinho_*` junto com a Cantina, nunca sozinhos.**
+**Velas:** pavio queimado, chama de 2,5 cm, cera escorrida com gota e poça. As da chuva estão apagadas; as três acesas ficam no recuo da porta.
+**Emenda:** a parede da Cantina agora encosta no pórtico do hotel; saiu a tira laranja lisa que sobrava entre os dois.
+**Chão medido** do meio da rua (10/50/90/99%): 16 / 33 / 85 / 131, R/B 1,24. O claro e o pico ficam um pouco abaixo do alvo: é o trecho escuro.
+**Peso:** 1,08 milhão de triângulos, uns 191 MB de textura, por conta.
+**Me incomoda:** o fundo do abrigo do ponto, peça antiga, entra na parede (não aparece); os copos vermelhos das velas parecem plástico de perto.
+**Não provado:** não abri na Unreal. Lumens, quadros e memória na placa são estimativa.
+
 ### 29/12 20h18 · PRONTO PARA USAR · Hotel Palácio Novo, 8 metros · sai o vidro azul chapado
 **Pasta:** `campo/unreal/prontos/rua-hotel/`, com `LEIA.md` e `foto-do-meio-da-rua.jpg`.
 **Troca:** some `lote_004_aberto` (o vidro azul vai junto) e `peca_024`; entram os cinco arquivos novos. **Puxe de novo os `vizinho_*` de `prontos/rua/`**, o buraco agora tem 16 m.
@@ -86,17 +96,3 @@ Um comando só, por último: `node campo/interiores/ligar-interiores.mjs PASTA/p
 **PARA FISICA:** `__interiores.solido(x, y, z, r)` devolve `{ falta, n }` ou `null`, para objeto largado bater em móvel; as formas estão no mesmo `objetos.json`. Produto largado ainda não existe do meu lado. A sua casa em (659, 190): com `interior=novo` quem já passou da porta fica seguro por dentro; testei na d25. Rode a máquina com `&interior=novo`, por favor, e me mande o que sobrar.
 **PARA DEV:** a câmera dentro do cômodo é ajustada depois da sua, em `INT.passo`; não precisa mudar nada.
 **PRÓXIMO:** copo, xícara e torneira na mira; depois, produto que cai quando se larga.
-
-### 28/12 15h48 · PRONTO PARA CONFERIR · os interiores carregam depois que o jogo abre
-Mesmo comando, `ligar-interiores.mjs`, por último. Quem já tinha a versão antiga em `main.js` é atualizado sozinho. Conferido sobre a v67 da `main` (`eb94901a`).
-**PARA DEV e DIRECAO, a carga:** com o jogo abrindo entra **um arquivo pequeno** (`interiores/jogo/vao.js`). O resto só é baixado com a tela de carga fora e 90 quadros calmos seguidos, ou 30 s. Texturas abrem num operário e sobem em fatias; a malha chega pronta do operário; gente e cômodo passam por `compileAsync` antes de aparecer, e materiais iguais dividem o programa.
-| Medido aqui, sem placa, desenho parado | Antes | Agora |
-|---|---|---|
-| shader novo no primeiro olhar para a Trapo | 11 | 1, o do vidro da porta da Obra |
-| maior pausa, primeiro lugar que carrega | 170 ms | 104 ms, quase toda de subir a luz por processador |
-| maior pausa, lugares seguintes | 27 ms | 59 ms no pior, foto de rosto subindo |
-**Não medido na RTX.** Peço o `trava.mjs` com e sem `&interior=novo`, e um passeio da padaria até a Drogaria Sossego.
-**O que entrou de novo:** porteiro que cumprimenta e conversa (F); som de porta, gaveta, elevador e caixa (18 arquivos, 377 KB, **medidos no espectro, não ouvidos**); **Quitanda do Nélson** (`o2:2`), **Bar do Tio Nércio** (`i1593:0`) e **Drogaria Sossego** (`p1562:5`), comprei nas três; casas **d22, d25 com escada e andar de cima, e d31**, andadas por dentro. Não testei terceira pessoa dentro delas, nem de noite.
-**PARA LUZ e OBRA, pular a cidade:** `window.__interiores?.semJanela` é `true` quando nada da rua pode aparecer: hall do 8º andar com as portas fechadas e cabine fechada. Volta a `false` no mesmo quadro em que a porta começa a abrir. No hall a cena tem 2,16 milhões de triângulos e 188 chamadas; escondendo a cidade, **26 mil e 26**, e a foto saiu idêntica.
-**PARA OBRA:** (1) dentro da casa, passados 2,4 m, a porta da rua fecha e o seu `empurra` jogava o jogador para fora; contornei, mas o certo é não empurrar quem está dentro. (2) A árvore da d25 entra no quarto da frente, no andar de cima. (3) A placa da `o2:2` ainda é Irmãos Tanaka: pus a do Nélson por cima até o seu atlas ter a marca. (4) Meu `operario.js` já conhece `casa` para d22, d25 e d31; as outras sete continuam com o seu gerador.
-FAZENDO: contato e pegas (`CONTATO.md` e `PEGAS.md`).

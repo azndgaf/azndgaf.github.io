@@ -5,10 +5,8 @@ Continua o trecho 1 (`prontos/rua/`) na mesma régua: X local de -9,1 a -1,1, da
 
 ## Troca, os dois trechos de uma vez
 1. **Some** `lote_004_aberto` (fachada da loja), com a frente velha do hotel e o vidro azul chapado, e `peca_024` (40_rua).
-2. **Entram de novo os `vizinho_*` da pasta `prontos/rua/`:** mudaram, o buraco agora tem 16 m. `vizinho_predio` é o resto do prédio, no lugar de `lote_004_aberto`.
+2. **Entram de novo os `vizinho_*` da pasta `prontos/rua/`:** mudaram, **são para os três trechos juntos**, então ponha também o `prontos/rua-cantina/`. `vizinho_predio` é o resto do prédio, no lugar de `lote_004_aberto`.
 3. **Entram** os cinco arquivos daqui. Textura e malha do trecho 1 não mudaram.
-
-A Cantina continua a velha até o trecho 3 sair; aí os `vizinho_*` mudam mais uma vez.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
@@ -32,7 +30,7 @@ Fixo 0,74 milhão de triângulos, solto 0,014; textura uns 116 MB na placa, por 
 
 ## Provas
 Sete coisas conferidas contra chão, parede e umas contra as outras (`confere_rua.py`): só a bicicleta encosta no chão com 1,7 mm. O orelhão não entrou nessa conta.
-A foto é do Blender, só com arquivo exportado. **A Cantina à esquerda é o trecho 3, ainda não publicado.**
+A foto é do Blender, só com arquivo exportado. A Cantina à esquerda é o trecho 3 (`prontos/rua-cantina/`).
 
 ## Licença
 Tudo modelado e pintado por nós; letras OFL; base do asfalto e do cimento CC0, de `exporta/materiais`.
