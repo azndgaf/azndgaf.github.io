@@ -22,12 +22,22 @@ if os.path.exists(f):
         except Exception as e:print('FALHOU',q,e)
     open(D+'/COMMONS-ACHADOS.txt','w').writelines(f"{x['d']} | {x['l']} | {x['t'][5:]} | {x['a']} | {x['s']}\n" for x in sorted(V.values(),key=lambda x:x['t']));print(len(V),'achados')
 C=D+'/CREDITO.txt';J=dict((l.split(' | ')[0],l) for l in open(C)) if os.path.exists(C) else {}
+# as paginas do Freesound chegam tres por vez: uma por uma o robo estourava o tempo
+from concurrent.futures import ThreadPoolExecutor
+def pagina(i):
+    for _ in range(2):
+        try:return i,pega(f'https://freesound.org/s/{i}/',45,{'User-Agent':'Mozilla/5.0'})
+        except Exception as e:time.sleep(2)
+    return i,None
+PG={}
+if os.path.exists(D+'/LISTA-CREDITO'):
+    with ThreadPoolExecutor(3) as ex:PG=dict(ex.map(pagina,[l[3:] for l in open(D+'/LISTA-CREDITO').read().splitlines() if l.startswith('fs ') and l not in J][:60]))
 for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LISTA-CREDITO') else []):
     if not l.strip() or l in J:continue
     k,i=l.split(' ',1)
     try:
         if k=='fs':
-            h=pega(f'https://freesound.org/s/{i}/',a={'User-Agent':'Mozilla/5.0'}).decode('utf8','ignore');t=html.unescape(re.search(r'<title>Freesound - ([^<]*)',h).group(1)).strip();lic=set(re.findall(r'creativecommons\.org/([a-z]+/[a-z0-9-]+)',h));ok=lic<= {'publicdomain/zero','licenses/by'} and lic
+            h=PG[i].decode('utf8','ignore');t=html.unescape(re.search(r'<title>Freesound - ([^<]*)',h).group(1)).strip();lic=set(re.findall(r'creativecommons\.org/([a-z]+/[a-z0-9-]+)',h));ok=lic<= {'publicdomain/zero','licenses/by'} and lic
             if not ok:J[l]=f'{l} | {t} | NAO {sorted(lic)}\n';print('fora',t,lic);continue
             if os.path.exists(f'{D}/credito/fs{i}.ogg'):J[l]=f"{l} | {t} | {'CC0' if lic=={'publicdomain/zero'} else 'CC BY'} | https://freesound.org/s/{i}/\n";open(C,'w').writelines(J[k] for k in sorted(J));continue
             m=re.search(r'https://cdn\.freesound\.org/previews/[0-9]+/'+i+r'_[0-9]+-(?:lq|hq)\.(?:mp3|ogg)',h);b=pega(re.sub(r'-(lq|hq)\.(mp3|ogg)$','-hq.ogg',m.group(0)),180);assert b[:4]==b'OggS' and len(b)<30e6;open(f'{D}/credito/fs{i}.ogg','wb').write(b);J[l]=f"{l} | {t} | {'CC0' if lic=={'publicdomain/zero'} else 'CC BY'} | https://freesound.org/s/{i}/\n"
@@ -44,7 +54,7 @@ for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LIS
         print('ok',l)
     except Exception as e:print('FALHOU',l,e)
     open(C,'w').writelines(J[k] for k in sorted(J))  # salva a cada item: o tempo do robo pode acabar
-    time.sleep(1)
+    time.sleep(.3)
 open(C,'w').writelines(J[k] for k in sorted(J))
 # de onde veio cada um do Commons: título do vídeo original e revisão da licença
 FC=[]
