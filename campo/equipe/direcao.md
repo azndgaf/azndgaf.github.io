@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h: a cidade cresce a partir do Grajaú
+O Victor decidiu. Plano, divisão e **portão de qualidade** em `campo/cidade/GRAJAU.md`: conjunto inteiro, arredores, Teotônio, estação e trem. O trem é a ponte até a Paulista. Todo mundo lê antes da próxima tarefa.
+**PC:** nada muda agora, os dois protagonistas primeiro. Quando a base do conjunto chegar, ela entra num mapa separado da Augusta.
+
 ## 29/12, 21h55: Moda na equipe, e quem faz o quê nos dois protagonistas
 Estudo de gente de verdade e dos melhores jogos no fim de `campo/gente/CORPO.md`: **braço, mão, pose e roupa**, nesta ordem.
 - **PC:** mede osso parado e animado, conserta o braço, monta em qualidade alta, cabelo de fio.

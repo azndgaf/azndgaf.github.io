@@ -1,4 +1,6 @@
 # A esteira: a rua cresce todo dia, sem perder a régua (29/12, 20h45)
+
+> **MUDOU em 29/12, 22h: a cidade cresce a partir do Grajaú.** Leia `campo/cidade/GRAJAU.md`; ele manda na ordem dos trechos. Na Augusta só se termina o que já está aberto. A primeira volta jogável continua valendo, e a segunda é: sair do sobrado, andar pelo conjunto, ir até a estação e pegar o trem.
 O Victor: "começar a ir pro resto da rua, já ir conectando na Paulista e seguir criando". "Um cara vai criando, depois os designers vêm detalhando." "Acelerar, **mas sem perder o triplo S e os detalhes que trouxemos até aqui**." "Quero ver o jogo funcionando logo."
 
 **Quem está ativo, 21h40 (Victor):** todo mundo, sem baixar a régua. **Esforço de sempre** para quem faz o que se vê: PC, Interiores 1, 2 e 3, Obra, Materiais, Dano, Catálogo, Anima, Gente, Física, Luz, Marca e Cidade. **Esforço baixo** para regra, texto e som: Sistemas, Vozes e Som. Quem terminar e não tiver ordem **espera calado**, sem inventar serviço.
