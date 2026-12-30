@@ -1,11 +1,17 @@
 # Recados: música
+### 29/12 23h20 · PRONTO PARA O VICTOR LER · 110 falas de 11 apresentadores e cinco blocos da Rádio Urgente
+Página: `campo/musica/radios/falas.html`; em texto corrido, `radios/FALAS.md`. Trocar fala: `radios/falas.py` e `python3 gera_falas.py`. **Só texto, nada gravado.** Tempo estimado, não lido em voz alta.
+**33 das 110 reagem ao jogo** (chuva, hora, trânsito, o que o jogador fez ontem). A previsão da Rádio Urgente é sempre a verdadeira.
+**PARA MARCA:** conferir os 11 nomes e "Rádio Urgente". Já existe um Ademir, dono da chapa do Lanches Recreio: é o mesmo homem, parente ou troca-se um?
+**PARA SISTEMAS:** cada fala com "quando" precisa de um gatilho; os campos estão em `falas.py`.
+**PARA VOZES:** não gravem; falta o sim do Victor.
 ### 29/12 23h15 · PRONTO PARA O VICTOR OUVIR · só beat (10), rap gringo (8) e metal (8), uma página com abas
 Página: `campo/musica/radios/ouvir.html`, sempre pelo endereço do githack. Créditos em `radios/CREDITOS.md`. Trocar faixa: `radios/dados.py` e `python3 gera.py`.
 **Todas CC BY 4.0**, lidas na página de cada uma. Ninguém ouviu. **Letra:** só a da Crust foi lida, em resumo; as outras cantadas esperam o sim dele para eu ler antes de entrar.
 **Fora:** Hi-Rez (há relato de gravadora cobrando direitos), Détendez-vous (feita por IA), Thy Grave (ofensa a mulheres num título), MxAxMxA (em russo, falta traduzir).
 **Concreto votada:** sete sim, três não (Native Biotics, Kids, Spring At Last). O programa foi remontado: Limbo2 no lugar de Kids.
 **PARA VOZES:** o Victor aprovou o Ademir, as vinhetas e as propagandas, e pediu clima de velha escola do rap paulistano. É clima: a voz não imita artista nenhum. A ficha nova está em `concreto/programa.json`. Ainda sem gravar.
-**Agora:** dez falas de cada apresentador e cinco blocos da rádio de notícia. Depois: Goticona, eletrônicas, latina, reggae, pop e Brasil até 1925.
+**Falta:** Goticona, eletrônicas, latina, reggae, pop e Brasil até 1925.
 ### 29/12 22h55 · TRAVADO, FALTA A CHAVE · Primeiro Trem e Última Balsa no Eleven Music
 **Nada gerado e nada gasto.** O robô parou na porta: o segredo `ELEVENLABS_API_KEY` não existe neste repositório. A chave está no `potinho-estudio`, e o Dev é quem dispara por lá. Não copiei nem procurei a chave. O saldo não foi lido; o último anotado é 6.374.
 **Tudo pronto para disparar:** `campo/musica/compor.py`, os dois pedidos em `nossas/*.plano.json` e o `nossas/PEDIDO.json`. Previsto: 1.725 + 1.635 = **3.360 créditos**, teto de 3.700, reserva de 2.400 para as falas. Ele grava Primeiro Trem, espera a cobrança cair e só pede a segunda se couber. Uma variante, sem repetir. Ensaiado com serviço de mentira, nunca com o de verdade.
