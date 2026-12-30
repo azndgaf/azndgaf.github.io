@@ -1,0 +1,7 @@
+# Tor Quintal por dentro: primeira parte
+`tor-quintal-dentro.glb`: 204 mil triângulos, metros, mesma origem do `exporta/carros/tor-quintal-l0.glb` (chão, meio dos eixos). Foto: `fotos-painel-e-banco.jpg`, no Blender. **Não vi na Unreal. Lataria, roda, motor e porta-malas vêm na próxima subida, num arquivo só que substitui este.**
+
+- **Troca** no carro antigo: `painel`, `quadro`, `centro`, `console`, `volante`, `banco_*`, `cinto_*`, `chassi_*` (carpete), `teto_int*`, `tampao_*` e o forro das portas.
+- **Mexem, com o pivô no lugar:** `volante`, `ponteiro_velocidade` (gira no próprio Z, 1,5 grau por km/h, zero em 225), `ponteiro_gasolina`, `ponteiro_temperatura`, cada `difusor_lamina_*`, `cambio_haste`, `cambio_pomo`, `freio_mao`, `pedal_*`, `porta_luvas_tampa` (abre 60 graus no X), `clima_*`, `radio_volume`, `alerta`, `luz_botao`, `haste_*`, `quebra_sol_*`, `banco_*_encosto`, `retrovisor_interno`, `bola_croche`. Nas portas: `porta_*` é a dobradiça; `_macaneta` e `_manivela` são filhas.
+- **Texturas:** cor, normal (padrão glTF) e ORM, 4K, uma leva por grupo. `miudo_brilho` acende rádio e ponteiros.
+- **A dona:** Dirce, costureira. Alfineteiro no porta-copo, fita métrica e carretel verde no console, a mesma linha verde remendando o rasgo do banco, bilhete da entrega de sábado, desenho do neto, nota do armarinho no tapete, a caixa do vestido no banco de trás e a bola de crochê no retrovisor.

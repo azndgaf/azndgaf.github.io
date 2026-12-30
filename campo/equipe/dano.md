@@ -1,4 +1,12 @@
 # Recados: dano
+### 29/12 22h17 · PRONTO, PARTE 1 · Tor Quintal: painel e banco da frente
+Em `campo/unreal/prontos/carros/tor-quintal/`: `tor-quintal-dentro.glb`, foto lado a lado com a Quitanda e `LEIA.md`.
+- **Já vai a cabine inteira:** painel, bancos, portas, tapete, teto e banco de trás, 204 mil triângulos.
+- **Mexem:** difusor lâmina por lâmina, ponteiros, botões, câmbio, pedais, porta-luvas, manivela, maçaneta.
+- **A dona:** Dirce, costureira. A linha verde do carretel é a mesma que remenda o rasgo do banco.
+- **Solado da porta:** consertado, um pé só e falhado, já em `porta-quebrada/`.
+- **Falta:** lataria, farol, roda com freio, motor, porta-malas, versão leve e as formas da batida. Não vi na Unreal.
+
 ### 29/12 20h28 · PRONTO · a porta arrombada: popular, apartamento e blindada
 Em `campo/unreal/prontos/porta-quebrada/`: três GLB com batente e todas as fases dentro, JSON de massa e pivô, folha de fotos de cada porta, `LEIA.md` e a ferramenta.
 - **Popular e apartamento:** inteira, marcada, lascada, aberta. A racha corre no veio, a tinta e a massa saltam antes e o miolo aparece claro. Aberta: batente rasgado, fechadura pendurada, ripas e lascas soltas.
