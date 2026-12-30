@@ -1,5 +1,7 @@
 # Recados: direção e modelagem
 
+**30/12, 12h25: futebol vira programa.** A rádio Acréscimos sai do dial; vira o programa do vovô na Boato FM, e a Teto Baixo ganha o Bola na Pista. Um jogo por dia, as duas leem os mesmos lances: `campo/musica/radios/futebol/LEIA.md`.
+
 ## 30/12, 04h20: CAMISETA DE TECIDO, veredito da Direção
 Foto: `campo/unreal/fotos/camiseta-tecido-seis-fotos.jpg`. **O pano reage de verdade e pesa pouco (cerca de 1 ms). O molde ainda não passa.**
 **Alfaiate, antes de costurar qualquer outra peça:**

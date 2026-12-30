@@ -1,0 +1,11 @@
+{
+ "id": "cortinas-x-morumbas-01", "mandante": "cortinas", "visitante": "morumbas", "estadio": "Teatro Velho", "placar_final": [2, 1],
+ "nota": "t = segundo da transmissão. As duas rádios leem a mesma lista; a Teto Baixo soma o atraso.",
+ "atraso": {"boato": 0, "teto": 8},
+ "lances": [
+  {"t": 0, "min": "44/2", "tipo": "ataque", "time": "morumbas", "quem": "Yesocean", "obs": "sai sozinho na frente do gol"},
+  {"t": 11, "min": "44/2", "tipo": "perdeu", "time": "morumbas", "quem": "Yesocean", "obs": "para para fazer publi"},
+  {"t": 24, "min": "45/2", "tipo": "contra_ataque", "time": "cortinas", "quem": ["Blackout", "Varão", "Sixten"]},
+  {"t": 33, "min": "45/2", "tipo": "gol", "time": "cortinas", "quem": "Sixten", "placar": [2, 1], "cidade": ["grito_predios", "rojao", "tv_bar", "buzina"]}
+ ]
+}
