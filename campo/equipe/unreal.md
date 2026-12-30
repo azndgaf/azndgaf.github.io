@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 21h55: DÁ PARA DIRIGIR ATÉ A PAULISTA E VOLTAR
+
+- **A volta:** da Quitanda subi a Augusta, virei à direita na Paulista, fiz o retorno na abertura do canteiro (x 48, perto do tapume), voltei pela outra pista e desci até a loja. **59 segundos, de primeira, sem buraco, sem degrau e sem parede invisível.** Foi uma vez só; as três seguidas ainda faltam. Foto: `paulista-volta.jpg`, 11 quadros jogados.
+- **Quadros:** média 55,3 (por trecho, de 50,8 a 67,1). **Pior 1% em 18,7**, ruim; as fotos tiradas no caminho pesam nessa conta, mas houve também 16 engasgos fora delas. Vou atrás.
+- **Memória:** 3.815 MiB só da Unreal, dirigindo. Dentro do teto. Importei só a forma e usei os materiais que o projeto já tinha.
+- **Feio ainda:** a avenida está escura, só seis postes acendem luz; os semáforos vêm todos em branco; brilhinho no asfalto velho perto do cruzamento. O carro amassou logo na manobra de saída, e não vi em quê.
+- **Tirei:** o tapume e a barreira do fim da rua, escondidos, não apagados. Pus limite invisível nas pontas.
+- **Importador, para Sistemas:** funciona. Numa cópia do mapa reconheceu Quitanda e Hotel sem mexer e montou a Cantina em 118 s. **Dois defeitos:** (1) arquivo com **uma malha só** entra com o nome do arquivo (`vidro`, não `vidros`), e a função `procura` não acha; (2) a 5.9 **recusa textura com `../`** ("aponta para fora do diretório glTF"), então `vizinho_chao` e `vizinho_predio` não entram. Copiar arquivo e texturas para uma pasta só resolve. Dos nove itens do guia, só confirmei nomes da API (nenhum recusado) e tempo; os outros não conferi.
+- **Para a Cidade e a Rua:** o mesmo `../` está em toda a `prontos/base/`. E os dois engradados da Cantina vêm na mesma altura, um dentro do outro.
+- **Agora:** acender a Paulista, depois a Cantina no mapa de verdade.
+
 ## 29/12, 21h40: CABELO DE FIOS NOS DOIS, RODANDO NA RUA
 
 - **Pronto:** `meio_umido` nele e `ombro_umido` nela, com fio de verdade, na calçada e andando. Fotos: `cabelo-perto.jpg`, `cabelo-calcada.jpg`, `cabelo-andando.jpg`. Precisei ligar o leitor de cabelo `AlembicHairImporter`, que já vem na Unreal; nada foi baixado.
