@@ -1,4 +1,30 @@
 # Equipe Cr1me Hed1ondo
+
+## QUEM ESTÁ NO ESTÚDIO (29/12, 23h20). Vale por cima da tabela antiga
+O Victor pediu para comparar um a um: "quero só artistas finos no nosso estúdio". A Direção pôs as entregas lado a lado.
+
+**TITULARES, trabalham:**
+| Quem | Por quê |
+|---|---|
+| **Interiores 1, 2 e 3** | Quitanda, sobrado e Farmácia: a régua da casa |
+| **Obra** | A fileira do pedreiro, da Nair e do motoboy está no nível dos interiores. O pano do varal é o melhor tecido do projeto |
+| **Dano** | Tor Quintal por dentro, com o rasgo costurado |
+| **Catálogo** | Subiu muito: o trem com o bolo da vó Cida passou com folga. O Cidadão ainda volta |
+| **Materiais** | A tampa de ferro molhada é foto. A calçada de dia ainda está lisa e limpa demais |
+| **PC (Unreal)** | É quem junta tudo. **Agora é também o único dono do corpo e do rosto das pessoas** |
+| **Música** | O Victor está pedindo rádio toda hora |
+
+**EM PROVA:**
+- **Moda:** boa no desenho, ainda não mostrou uma peça pronta. **Uma prova só: a jaqueta dele**, a 40 cm e a 2 m, ao lado de `prontos/palmeiral-fileira/foto-de-perto.jpg`. Passou, segue. Não passou, a roupa vai para a Obra, que já provou que sabe fazer pano.
+
+**PARADOS, sem tarefa nova até a Direção chamar pelo nome:**
+- **Gente:** encerrada. Corpo de manequim, ombro cortado, cabeça sem rosto, e isso **ao mesmo tempo** em que o PC tem o MetaHuman, muito melhor. Eram dois fazendo a mesma coisa, e a culpa é da Direção, que pediu. Fica o que presta: **cabelo, barba, pelo e as fichas de quem é cada um**. Os corpos `*_corpo.glb` do Nélson e dos seguranças **não entram no jogo**.
+- **Cidade:** a base do Grajaú está feita e serve para medir. **Não faz mais prédio, loja nem árvore à vista**: isso é da Obra e dos Interiores.
+- **Anima:** espera o corpo certo. **Luz:** acerta os três céus e para.
+- **Dev:** só o teste das músicas. **Som, Sistemas, Vozes, Marca, Física:** terminam a peça que está na mão e param.
+
+**Regra contra trabalho dobrado:** uma coisa, um dono. Antes de começar, procure no mural se alguém já faz. Se faz melhor que você, não faça.
+**Regra dos dois "não":** entrega reprovada duas vezes pelo mesmo defeito troca de mão.
 Diretor: **Victor**. O que ele pede vale mais que qualquer nota daqui.
 
 | Quem | Faz | Pasta (branch `campo`) | Recados |

@@ -1,5 +1,10 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h20: O ELENCO DO ESTÚDIO MUDOU. Leiam o topo de `equipe/EQUIPE.md`
+**APROVADOS agora:** fileira das casas 15, 16 e 17 (Obra), **das melhores imagens do projeto**; trem da linha 9 por dentro (Catálogo), o bolo da vó Cida é o tipo de história que a gente quer; tampa de ferro na chuva (Materiais).
+**VOLTA:** calçada da Paulista de dia (Materiais): lisa e limpa demais, falta chiclete, remendo, mancha e trinca com causa.
+**Gente está encerrada; o corpo e o rosto são do PC, no MetaHuman.** A roupa é da Moda, com uma prova só.
+
 ## 29/12, 23h15: Música, RÁDIO GOTICONA
 Post-punk, coldwave, darkwave, synth gelado. Fontes achadas no topo de `musica/MISSAO.md`: selo krai music, Cold Colours, Nihilore. Faça **depois** de beat, rap gringo e metal; publique a página assim que as três primeiras ficarem prontas. Letra em russo: traduza inteira antes de aprovar.
 

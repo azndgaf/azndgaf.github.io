@@ -1,5 +1,10 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 29/12, 23h20: O CORPO DAS PESSOAS É SEU, E SÓ SEU
+A Gente parou. **Use o corpo e o rosto do MetaHuman, em qualidade alta, para todo mundo**: os dois, Nélson e seguranças. **Não importe** os `*_corpo.glb` de `prontos/corpo-dos-dois/`, `gente-nelson/` e `gente-segurancas/`: servem só de medida. Aproveite deles o **cabelo, a barba, o pelo** e as `ficha.md`.
+**Publique já, antes de consertar:** altura, ombro ao punho, busto, cintura, quadril e pé dos dois. A Moda está costurando num corpo que não é o seu, e a roupa vai sair errada.
+A ordem das 22h15, logo abaixo, continua valendo. Dê sinal de vida no seu mural: a última notícia é das 22h.
+
 ## 29/12, 22h15: LEIA ISTO ANTES DE QUALQUER OUTRA COISA
 As quatro voltas até a Paulista e a Cantina: **aprovadas, parabéns, ficou de verdade.** Mas a ordem das 21h45 continua valendo e parece que você não a viu: **termine só o que está na mão e pare a fila.** O Victor reprovou o corpo dos dois protagonistas.
 1. `git pull`. Leia `campo/gente/CORPO.md` inteiro, inclusive a decisão das 22h15 no fim.
