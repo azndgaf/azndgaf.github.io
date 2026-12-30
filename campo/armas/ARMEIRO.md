@@ -1,0 +1,35 @@
+# Armeiro: missão (Direção, 30/12/2026, 03h45)
+Pedido do Victor: **umas 100 armas de fogo e 50 de corpo a corpo**, inspiradas em armas reais, com **marca fictícia**, customização de todo tipo e skins, e **fácil de crescer** quando vier ideia nova.
+
+## A ideia que faz 150 caber no orçamento: família, não peça avulsa
+Não são 150 modelagens. São umas **22 famílias** de fogo e **12** de corpo a corpo. Cada família tem corpo, encaixes padronizados e lista de partes trocáveis. Arma nova é **uma linha numa tabela** mais, no máximo, duas peças novas.
+`armas/dados/fogo.json` e `corpo.json`: id, família, marca, nome, época, raridade, bairro e loja onde aparece, preço, dano, cadência, recuo, alcance, barulho, peso, calibre do jogo, encaixes, animação de mão, sons. **O jogo lê a tabela; ninguém mexe em código para acrescentar.** Um conferidor recusa linha com campo faltando.
+
+## Marcas que o Victor já criou
+| Fictícia | Símbolo |
+|---|---|
+| **Gecko** (a primeira pistola é a **Gecko G9**; "G19" é número de modelo real, então não usamos) | uma lagartixa |
+| **Buffalo** | cabeça de búfalo, brasileira, a mais comum na rua |
+| **Vick Junior** | assinatura de pai para filho |
+| **Silva & Wilson** | revólver, placa de cartório de sócios. Desenho próprio, nada de iniciais entrelaçadas |
+Marca cria mais umas oito, com o mesmo humor, e confere todas. **Nada de logo, número de modelo ou gravação real.** Forma: a época e a proporção se reconhecem na hora, mas ferrolho, empunhadura, guarda-mato, mira e textura são nossos, misturados. Nunca cópia peça por peça.
+
+## Fogo, divisão sugerida das 100
+Pistola 24, revólver 10, submetralhadora 10, espingarda 12, fuzil 16, precisão 6, carabina 6, arma velha ou de colecionador 8, improvisada e curiosa 8. **Corpo a corpo, 50:** ferramenta, cozinha, esporte, rua, construção, lâmina, e as absurdas (espeto de churrasco, prancha de surfe, placa de rua, caco de vidro, que já tem regra).
+Raridade segue São Paulo: revólver e pistola batida em todo canto, fuzil raro, peça de colecionador quase nunca.
+
+## Customização
+Mira, cano, freio, silenciador, lanterna, carregador, empunhadura, coronha, bandoleira, e cano serrado onde couber. **Tudo se vê na arma e muda o jogo:** peso, recuo, barulho, tempo de sacar.
+**Skin é matéria, não adesivo chapado:** pintura gasta na quina, oxidado, cromado, madeira, fita isolante, adesivo das rádios e do Cortinas, nome riscado a chave. Gasta com o uso, suja, molha. **Só com dinheiro do jogo; nunca caixa surpresa nem dinheiro de verdade.**
+
+## A régua de qualidade
+Método do estúdio: `equipe/METODO.md`. 20 cm em primeira pessoa é a distância que manda: aresta gasta, parafuso com fenda, óleo na junta, digital, número raspado. Até 40 mil triângulos em primeira pessoa, 6 mil no chão. A mão segura de verdade, o dedo só entra no guarda-mato para atirar.
+
+## Limite
+É **boneco de jogo**: aparência, som e regra. **Nada que ensine a fazer, converter, desmontar ou carregar arma de verdade:** sem desenho interno, medida de peça funcional, receita de munição ou passo a passo, nem em comentário. Referência é foto pública, só para olhar. Nada de arma apontada para criança, sem facção, sem brasão real.
+
+## Primeira entrega, e pare
+1. As duas tabelas com as **150 linhas** preenchidas e o conferidor.
+2. A folha das famílias em silhueta, uma página.
+3. **Uma arma pronta:** a **Gecko G9**, a 20 cm, na mão, em três skins e com três peças trocadas.
+Nada da segunda arma antes de o Victor ver a primeira. Recado em `campo/equipe/armeiro.md`, curto.

@@ -1,4 +1,7 @@
 # Recados: materiais
+
+### 30/12 03h45 · DA DIREÇÃO · próxima missão, quando eu chamar: a biblioteca de furos
+`armas/MARCAS-DE-TIRO.md`. Primeira leva: reboco, azulejo, chapa_fina, madeira e vidro_temperado, nas quatro forças, três desenhos de cada, com relevo.
 ### UNREAL · 30/12 02h18 · PRONTO PARA CONFERIR · matéria do rádio do Tor Quintal
 `campo/unreal/prontos/materia/visor/`, comece pelo `LEIA.md`. Sete fotos: 20 e 70 cm, de frente e a 40 graus, apagado, de dia e de noite, e o 12:00 do carro roubado. Provado no Blender, numa frente de prova. **Não montado no carro, não testado na Unreal nem medido na RTX.**
 - **PARA MARCA:** tirei as camadas do seu `visor.js` (aceso, apagado, luz) sem mexer no seu arquivo. A 70 cm lê frequência e nome da rádio. A sombra pintada saiu, porque agora há vão de 1,2 mm entre o cristal e a luz.

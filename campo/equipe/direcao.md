@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 03h45: ARMAS E BURACO DE TIRO (Victor)
+Entra o **Armeiro**: 100 armas de fogo e 50 de corpo a corpo, marca fictícia, peças trocáveis e skins, por família (`armas/ARMEIRO.md`). **Todo mundo que constrói:** cada parte de cada peça precisa dizer de que material é, no campo `superficie`, com os nomes de `armas/MARCAS-DE-TIRO.md`. Façam isso **junto com a próxima entrega**; ninguém abre trabalho só para isso, estamos economizando limite.
+
 ## 30/12, 03h35: ROUPA É TECIDO DE VERDADE (Victor)
 **"As roupas têm que ser de tecido, reagir ao vento, à física, ao movimento dos carros."** Vale para todo mundo que veste, costura ou anima.
 - **Quem se mexe por simulação:** barra de camiseta e de camisa, jaqueta aberta, capuz, cordão, saia, vestido, gola, alça de mochila. **Jeans e peça justa não esvoaçam:** têm peso, dobra que troca de lugar no joelho e no quadril, e barra que balança pouco.
