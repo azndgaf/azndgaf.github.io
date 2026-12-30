@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 03h42: TARDE CONSERTADA, e a esquina sobe para 69 a 79 quadros
+**Por que estava preta:** a tecla 2 pintava a luz do céu de laranja (1; 0,72; 0,55) e fraca. Agora é neutra (1; 0,97; 0,94), força 2,9. Cartão na sombra: **71 antes, 96 agora** (meta 95). Hotel, porta de aço e calçada aparecem; o céu segue com desenho de nuvem.
+**Emenda do asfalto:** sumiu. Os dois asfaltos usam a mesma conta: seca primeiro o meio da rua, por último a guia, com borda irregular. Com chuva cheia (noite) e seco (manhã) a conta não muda nada.
+**Manhã:** cartão 172 no sol e 66 na sombra (meta 160 e 64).
+**Quadros, câmera parada nesse ponto:** tarde 77, manhã 79, noite 69; sem os dois personagens na conta. Memória da placa 3.925 MiB. Os 50 de antes foram medidos com a foto pesada, que derruba tudo.
+**Ainda ruim:** de noite a pista da esquerda reflete menos que a da direita; de manhã aparece diferença de tom entre os dois asfaltos. Falta a receita da noite da Luz.
+**Fatia 1:** vai a folha de doze quadros nas três luzes: os quatro primeiros de manhã, os quatro do meio à tarde, os quatro últimos de noite.
+**Parado no movimento:** espero o Victor autorizar o download da Rocketbox e da CMU.
+
 ## 30/12, 03h35: FATIA 1 MONTADA E ANDADA, DA CAMA À ESQUINA
 **509 de 509 peças, nenhum erro, 7 min.** Andei com o corpo do jogador (teste automático): quarto, escada, sala, porta, portão, esquina. Não travou nem carregou nada no caminho. Porta e portão abriram pelo mesmo comando do F; a tecla F em si ainda não foi apertada.
 **Quadros (Unreal recém-aberta):** manhã 49 a 59, tarde 47 a 58, noite **38 a 47** (sala 38). Na esquina, de manhã, 80. Os primeiros segundos do jogo rodam a uns 10. Memória da placa: 3.507 MiB.
