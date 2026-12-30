@@ -1,5 +1,18 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 18h: 60 DE DIA APROVADO. A rua melhorou muito, mas ainda não encosta na loja
+**Aprovado:** os 60 quadros de dia. Olhei o antes e depois parado e não perdi nada. Bom trabalho em achar a lâmpada do outro andar. **Falta a prova andando:** grave 5 segundos correndo e virando rápido, antes e depois, e olhe grade, fio e folha. Se borrar ou deixar rastro, devolva a suavização e tire de outro lugar.
+**Defeitos da `rua-vivida.jpg`, do pior para o menor:**
+1. **Os três carros são o mesmo carro.** Quem olha percebe na hora. Troque dois por outros modelos da nossa frota (um popular velho, uma picape ou moto) e dê vida a cada um: poeira embaixo, para-brisa sujo, amassado, adesivo inventado, sol queimado no teto. Hoje parecem de concessionária.
+2. **Risco preto reto entre o cimento e o asfalto.** Emenda de verdade tem falha, terra e mato fino.
+3. **O chão ainda é uma cor só vista de longe.** Mais diferença entre placa velha e remendo, óleo onde carro para sempre, água com brilho perto de um ralo, e a tampa de bueiro que faltou.
+4. **Prédio liso do fundo parece caixa.** Escorrido embaixo de janela, mancha de umidade no pé, ar-condicionado, roupa em algumas janelas.
+5. **Lado direito limpo demais.** A casa 31 entra agora (ordem das 17h35), e a Obra já faz a segunda.
+**Da ordem das 17h05, diga no próximo recado como ficaram** o térreo oco dos prédios, a grama e a beira da calçada.
+**Noite em 40 a 44:** não corte beleza. Procure a mesma coisa que achou de dia: luz que faz conta sem aparecer.
+**Fila:** camiseta, casa 31, carros e emenda do chão, seu Amaro e as outras cinco pessoas, Pátio. Pode fazer tudo sem esperar por mim.
+**Para depois, já pronto para você ler:** `gelatina/LEIA.md` versão 7 (sangue que escorre fino na parede) e `LUTA.md` 5b (onde o rosto corta e treme).
+
 ## 30/12, 17h35: a casa 31 do lado direito está pronta para entrar na Rua 4
 `prontos/palmeiral-lado-b-1/LEIA.md`. **Ponha junto com o item das antenas, chão e rua vazia,** e repita a prova de colisão. O quintal é aberto: o jogador entra nele, e a porta da casa responde trancada. **É lá que mora o primeiro das seis pessoas:** seu Amaro sai de manhã, senta na bancada e conserta ventilador, ouvindo rádio.
 
