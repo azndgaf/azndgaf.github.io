@@ -22,7 +22,7 @@ Palavrão pode. **Nada de ofensa por cor, sexo, orientação ou religião, e nad
 ## O que fazer com as dezesseis
 - **Grave 011, reescrever no peso novo, mantendo a trama:** Firma Reconhecida, Quinze Minutos, Laje Seis, Motor Ligado, Alça Esquerda, Caderneta, Onze e Dez. Chamada a Cobrar sai (é terna demais) e entra **CEP**, abaixo, como modelo.
 - **Passaporte Falso, começar de novo:** saem as oito. Slow Money e Exit 9 podem emprestar a trama. **Buried Receipt**, abaixo, é o modelo do Punho.
-- Mande primeiro **duas**: Laje Seis reescrita e uma de Bicho Solto. Só depois do sim, o resto.
+- **30/12, 01h45: peso aprovado pelo Victor.** Escreva todas. As vozes estão em `ELENCO-DE-VOZES.md`.
 
 ## Modelo daqui: CEP
 Voz de homem, 40 e poucos, grave, rasgada. 88 bpm.

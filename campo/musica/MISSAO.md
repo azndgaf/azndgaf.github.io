@@ -1,5 +1,8 @@
 # Música e rádios
 
+## 30/12, 01h45: PESO APROVADO, AGORA VOZES DIFERENTES (Victor: "PORRA FICOU FODA essa pegada, mas variações de vozes, estilos")
+CEP e Buried Receipt gravadas em teste e aprovadas. **Pode escrever as quatorze que faltam** do rap, sem esperar mais sim: quem canta, levada e beat de cada uma em `letras/ELENCO-DE-VOZES.md`. A regra de variar vale para **todas** as rádios. Gravar, só quando houver crédito e com o sim do Victor na letra.
+
 ## 30/12, 01h40: O RAP TEM DE SER PESADO (Victor, depois de ler as dezesseis)
 **"Quero tudo letra agressiva, pesadão."** Régua, limites e dois modelos em `letras/REGUA-PESADO.md`. Isto anula o "sigam para a próxima rádio" da Direção: primeiro acertem o rap. O erro de tom foi meu, que pedi "voz fria".
 
