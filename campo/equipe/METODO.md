@@ -1,0 +1,15 @@
+# O jeito de trabalhar de quem acertou (Direção, 30/12/2026, 02h15)
+O Victor quer "vários designers bons fazendo as coisas que os outros estão passando mal". Este é o método de Interiores 1, que fez a padaria, escrito para qualquer chat novo começar já sabendo. **Leia antes de abrir qualquer programa.**
+
+1. **Uma coisa só.** Um cabelo, um logo, um azulejo. Não abra a segunda antes de a primeira passar.
+2. **Olhe o de verdade primeiro.** Seis fotos reais, no navegador, sem guardar no repositório. Escreva em dez linhas o que só quem olhou sabe: onde brilha, onde gasta, o que é torto, o que nunca se repete.
+3. **Escreva de quem é.** Quem usa, há quanto tempo, com que mão. O gasto sai disso, nunca de mancha espalhada.
+4. **Forma, depois matéria, depois sujeira.** Se em cinza chapado já não parece a coisa, textura não salva.
+5. **Nada se repete igual.** Cada peça tem inclinação, tom e defeito próprios, com causa.
+6. **Quatro fotos fixas, sempre as mesmas:** 20 cm com luz rasante, 40 cm, 2 m e contra a luz. Mesma câmera e mesma exposição no antes e no depois.
+7. **Ponha ao lado da foto real e do melhor trabalho do estúdio.** Escreva três coisas em que a sua perde. Conserte. Repita **três voltas**, no mínimo.
+8. **Reprove antes de entregar.** O recado diz o que ainda incomoda. Se nada incomoda, você não olhou.
+9. **Duas tentativas no mesmo defeito, e muda o método.**
+10. **Meça o peso** e diga o que não foi provado. "Pronto" só depois do PC.
+
+**Nível a bater:** `unreal/prontos/rua-padaria/foto-antes-e-depois.jpg` e `foto-do-balcao.jpg`.
