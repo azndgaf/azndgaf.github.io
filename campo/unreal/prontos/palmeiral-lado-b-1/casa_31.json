@@ -1,0 +1,979 @@
+{
+ "casa": "31",
+ "dono": "seu Amaro, conserta ventilador",
+ "classe": "B: não entra; o quintal da frente é aberto",
+ "leia": "Origem local: canto esquerdo da frente, no chão; X direita de quem olha da rua, Y cima, Z para a rua. Metros.",
+ "onde": {
+  "espaco": "planta (base/conjunto-rua-4)",
+  "pos": [
+   117.446,
+   10.5,
+   -184.648
+  ],
+  "giro": 194.0,
+  "no_lugar_de": "sobrado_077 (e da cópia de sobrado_079 que a fatia1 punha ali)",
+  "some_colisao": [
+   "UCX_sobrado_077"
+  ],
+  "vizinho": "a divisa direita desta casa substitui a divisa de sobrado_078"
+ },
+ "triangulos": {
+  "vidros_31": 616,
+  "plantas_31": 36417,
+  "panos_31": 1536,
+  "luz_31": 308,
+  "fixo_31": 115466,
+  "mexe_31": 72085
+ },
+ "total": 226428,
+ "luzes": [
+  {
+   "nome": "bulbo_da_porta",
+   "pos": [
+    1.95,
+    2.44,
+    0.4
+   ],
+   "lumens": 420,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.03
+  },
+  {
+   "nome": "tubo_da_bancada",
+   "pos": [
+    2.95,
+    2.54,
+    0.5
+   ],
+   "lumens": 760,
+   "kelvin": 5000,
+   "cor": [
+    0.94,
+    0.97,
+    1.0
+   ],
+   "raio_m": 0.08
+  },
+  {
+   "nome": "sala_31",
+   "pos": [
+    0.78,
+    1.7,
+    -0.62
+   ],
+   "lumens": 420,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.06
+  },
+  {
+   "nome": "quarto_31",
+   "pos": [
+    2.5,
+    4.5,
+    -0.7
+   ],
+   "lumens": 700,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "raio_m": 0.06
+  },
+  {
+   "nome": "tv_31_cima",
+   "pos": [
+    0.85,
+    3.7,
+    -0.7
+   ],
+   "lumens": 240,
+   "kelvin": 9000,
+   "cor": [
+    0.52,
+    0.72,
+    1.0
+   ],
+   "raio_m": 0.12
+  }
+ ],
+ "pecas": [
+  {
+   "no": "casa_31",
+   "tipo": "fixo",
+   "superficie": "reboco",
+   "arquivo": "fixo_31",
+   "triangulos": 34706,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "cortinas_31",
+   "tipo": "fixo",
+   "superficie": "tecido",
+   "arquivo": "fixo_31",
+   "triangulos": 13488,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "vidros_31",
+   "tipo": "quebra",
+   "superficie": "vidro_comum",
+   "arquivo": "vidros_31",
+   "triangulos": 572,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "janelas_31",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_31",
+   "triangulos": 14588,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "vidro_porta_31",
+   "tipo": "quebra",
+   "superficie": "vidro_comum",
+   "arquivo": "vidros_31",
+   "triangulos": 44,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "porta_31",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "pivo_eixo": "y",
+   "abre": 0,
+   "responde": "trancada: a maçaneta desce 35 graus e volta, a folha treme 3 mm; som de trinco; ventilador para por um segundo e ele grita \"tá aberto não, é no portão!\"",
+   "arquivo": "mexe_31",
+   "triangulos": 1624,
+   "pivo": [
+    1.58,
+    0.1,
+    -0.07
+   ]
+  },
+  {
+   "no": "porta_31_macaneta",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "gira_graus": 35,
+   "eixo": [
+    0,
+    0,
+    1
+   ],
+   "arquivo": "mexe_31",
+   "triangulos": 316,
+   "pivo": [
+    2.29,
+    1.12,
+    -0.048
+   ]
+  },
+  {
+   "no": "sacada_31",
+   "tipo": "fixo",
+   "superficie": "concreto",
+   "arquivo": "fixo_31",
+   "triangulos": 1216,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "guarda_31",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_31",
+   "triangulos": 5940,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "cata_vento_31",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "gira": "vento",
+   "eixo": [
+    0,
+    0,
+    1
+   ],
+   "voltas_por_segundo": [
+    0.2,
+    2.5
+   ],
+   "arquivo": "mexe_31",
+   "triangulos": 1504,
+   "pivo": [
+    3.65,
+    4.065,
+    0.9
+   ]
+  },
+  {
+   "no": "mastro_31",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_31",
+   "triangulos": 152,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "varal_31",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_31",
+   "triangulos": 1628,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "toalha_31_1",
+   "tipo": "mexe",
+   "superficie": "tecido",
+   "massa_kg": 0.28,
+   "arquivo": "panos_31",
+   "triangulos": 768,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "preso": [
+    [
+     1.436,
+     4.546,
+     0.508
+    ],
+    [
+     1.804,
+     4.54,
+     0.51
+    ]
+   ]
+  },
+  {
+   "no": "toalha_31_2",
+   "tipo": "mexe",
+   "superficie": "tecido",
+   "massa_kg": 0.28,
+   "arquivo": "panos_31",
+   "triangulos": 768,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "preso": [
+    [
+     2.06,
+     4.54,
+     0.511
+    ],
+    [
+     2.38,
+     4.543,
+     0.513
+    ]
+   ]
+  },
+  {
+   "no": "telhado_31",
+   "tipo": "quebra",
+   "superficie": "tijolo",
+   "quebra": "telha por telha, ver DESTRUIR.md",
+   "arquivo": "fixo_31",
+   "triangulos": 13284,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "calha_31",
+   "tipo": "fixo",
+   "superficie": "chapa_fina",
+   "arquivo": "fixo_31",
+   "triangulos": 1424,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "antena_31",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "nota": "balança com vento forte",
+   "arquivo": "mexe_31",
+   "triangulos": 2468,
+   "pivo": [
+    0.75,
+    6.0,
+    -1.4
+   ]
+  },
+  {
+   "no": "fios_31",
+   "tipo": "fixo",
+   "superficie": "plastico",
+   "arquivo": "fixo_31",
+   "triangulos": 1052,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "grades_penduradas_31",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "massa_kg": 0.4,
+   "nota": "cinco cestos em pregos; cada um cai com tiro ou esbarrão",
+   "arquivo": "mexe_31",
+   "triangulos": 9036,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "tabua_31",
+   "tipo": "mexe",
+   "superficie": "madeira",
+   "massa_kg": 1.1,
+   "arquivo": "mexe_31",
+   "triangulos": 6163,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "aviso_31",
+   "tipo": "mexe",
+   "superficie": "papelao",
+   "massa_kg": 0.02,
+   "arquivo": "mexe_31",
+   "triangulos": 6544,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "bancada_31",
+   "tipo": "fixo",
+   "superficie": "madeira",
+   "arquivo": "fixo_31",
+   "triangulos": 616,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "ferramentas_31",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "nota": "soltas em cima da bancada",
+   "arquivo": "mexe_31",
+   "triangulos": 3396,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "radio_31",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "massa_kg": 0.9,
+   "som": "rádio baixo: jogo à tarde, moda de viola de manhã",
+   "arquivo": "mexe_31",
+   "triangulos": 808,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "garrafa_31",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "massa_kg": 1.2,
+   "arquivo": "mexe_31",
+   "triangulos": 680,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "engradado_31",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "massa_kg": 6.0,
+   "arquivo": "mexe_31",
+   "triangulos": 5432,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "ventilador_31",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "massa_kg": 3.1,
+   "nota": "ligado o dia inteiro; é a propaganda dele",
+   "arquivo": "mexe_31",
+   "triangulos": 5866,
+   "pivo": [
+    1.16,
+    0.05,
+    0.5
+   ]
+  },
+  {
+   "no": "ventilador_31_helice",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "gira": "sempre",
+   "eixo": "a frente do ventilador",
+   "voltas_por_segundo": 9,
+   "arquivo": "mexe_31",
+   "triangulos": 1168,
+   "pivo": [
+    1.175,
+    1.17,
+    0.542
+   ]
+  },
+  {
+   "no": "banquinho_31",
+   "tipo": "mexe",
+   "superficie": "madeira",
+   "massa_kg": 2.4,
+   "arquivo": "mexe_31",
+   "triangulos": 624,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "chinelo_31",
+   "tipo": "mexe",
+   "superficie": "borracha",
+   "massa_kg": 0.15,
+   "arquivo": "mexe_31",
+   "triangulos": 888,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "plantas_31",
+   "tipo": "mexe",
+   "superficie": "folha",
+   "colisao": "só o vaso",
+   "arquivo": "plantas_31",
+   "triangulos": 34977,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "vasos_31",
+   "tipo": "mexe",
+   "superficie": "chapa_fina",
+   "massa_kg": 14.0,
+   "arquivo": "mexe_31",
+   "triangulos": 8256,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "roda_31",
+   "tipo": "mexe",
+   "superficie": "borracha",
+   "massa_kg": 1.4,
+   "arquivo": "mexe_31",
+   "triangulos": 1640,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "vassoura_31",
+   "tipo": "mexe",
+   "superficie": "madeira",
+   "massa_kg": 0.6,
+   "arquivo": "mexe_31",
+   "triangulos": 1576,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "muro_31",
+   "tipo": "fixo",
+   "superficie": "reboco",
+   "arquivo": "fixo_31",
+   "triangulos": 13336,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "gradil_ventilador_31",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "nota": "grade: mão, bala e olhar passam no vão",
+   "arquivo": "fixo_31",
+   "triangulos": 5168,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "portao_31_esq",
+   "tipo": "mexe",
+   "superficie": "chapa_fina",
+   "eixo": [
+    0,
+    1,
+    0
+   ],
+   "abre_graus": [
+    0,
+    100
+   ],
+   "comeca_graus": 80,
+   "colisao": "UCX_31_portao_esq anda junto",
+   "som": "chapa que bate e dobradiça seca",
+   "arquivo": "mexe_31",
+   "triangulos": 7100,
+   "pivo": [
+    0.78,
+    0.0,
+    2.535
+   ]
+  },
+  {
+   "no": "portao_31_dir",
+   "tipo": "mexe",
+   "superficie": "chapa_fina",
+   "eixo": [
+    0,
+    1,
+    0
+   ],
+   "abre_graus": [
+    -100,
+    0
+   ],
+   "comeca_graus": -28,
+   "colisao": "UCX_31_portao_dir anda junto",
+   "som": "chapa que bate e dobradiça seca",
+   "arquivo": "mexe_31",
+   "triangulos": 6996,
+   "pivo": [
+    2.53,
+    0.0,
+    2.535
+   ]
+  },
+  {
+   "no": "relogio_31",
+   "tipo": "fixo",
+   "superficie": "chapa_fina",
+   "arquivo": "fixo_31",
+   "triangulos": 2008,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "correio_31",
+   "tipo": "fixo",
+   "superficie": "chapa_fina",
+   "arquivo": "fixo_31",
+   "triangulos": 387,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "piso_31",
+   "tipo": "fixo",
+   "superficie": "concreto",
+   "arquivo": "fixo_31",
+   "triangulos": 2837,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "terra_31",
+   "tipo": "fixo",
+   "superficie": "terra",
+   "arquivo": "fixo_31",
+   "triangulos": 2400,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "ralo_31",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_31",
+   "triangulos": 516,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "mato_31",
+   "tipo": "fixo",
+   "superficie": "folha",
+   "colisao": false,
+   "arquivo": "plantas_31",
+   "triangulos": 1440,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "barro_do_muro_31",
+   "tipo": "fixo",
+   "superficie": "terra",
+   "colisao": false,
+   "arquivo": "fixo_31",
+   "triangulos": 720,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "aceso_31",
+   "tipo": "quebra",
+   "superficie": "vidro_comum",
+   "arquivo": "luz_31",
+   "triangulos": 308,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "colisao": [
+  {
+   "no": "UCX_31_casa_terreo",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_casa_cima",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_degrau",
+   "superficie": "concreto",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_sacada",
+   "superficie": "concreto",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_guarda_frente",
+   "superficie": "aco",
+   "tipo": "fixo",
+   "grade": true
+  },
+  {
+   "no": "UCX_31_guarda_lado_e",
+   "superficie": "aco",
+   "tipo": "fixo",
+   "grade": true
+  },
+  {
+   "no": "UCX_31_guarda_lado_d",
+   "superficie": "aco",
+   "tipo": "fixo",
+   "grade": true
+  },
+  {
+   "no": "UCX_31_muro_esq",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_muro_dir",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_gradil",
+   "superficie": "aco",
+   "tipo": "fixo",
+   "grade": true
+  },
+  {
+   "no": "UCX_31_pilar_dir",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_pilar_canto",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_pilar_esq",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_divisa_esq",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_divisa_dir",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_portao_esq",
+   "superficie": "chapa_fina",
+   "tipo": "mexe",
+   "peca": "portao_31_esq"
+  },
+  {
+   "no": "UCX_31_portao_dir",
+   "superficie": "chapa_fina",
+   "tipo": "mexe",
+   "peca": "portao_31_dir"
+  },
+  {
+   "no": "UCX_31_bancada",
+   "superficie": "madeira",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_relogio",
+   "superficie": "chapa_fina",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_calha_cano",
+   "superficie": "plastico",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_piso",
+   "superficie": "concreto",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_rampa",
+   "superficie": "concreto",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_31_ventilador",
+   "superficie": "plastico",
+   "tipo": "mexe",
+   "peca": "ventilador_31",
+   "massa_kg": 3.1
+  },
+  {
+   "no": "UCX_31_banquinho",
+   "superficie": "madeira",
+   "tipo": "mexe",
+   "peca": "banquinho_31",
+   "massa_kg": 2.4
+  },
+  {
+   "no": "UCX_31_tambor",
+   "superficie": "chapa_fina",
+   "tipo": "mexe",
+   "peca": "vasos_31",
+   "massa_kg": 14.0
+  },
+  {
+   "no": "UCX_31_lata_jiboia",
+   "superficie": "chapa_fina",
+   "tipo": "mexe",
+   "peca": "vasos_31",
+   "massa_kg": 5.0
+  },
+  {
+   "no": "UCX_31_lata_geranio",
+   "superficie": "chapa_fina",
+   "tipo": "mexe",
+   "peca": "vasos_31",
+   "massa_kg": 2.5
+  },
+  {
+   "no": "UCX_31_engradado",
+   "superficie": "plastico",
+   "tipo": "mexe",
+   "peca": "engradado_31",
+   "massa_kg": 6.0
+  },
+  {
+   "no": "UCX_31_radio",
+   "superficie": "plastico",
+   "tipo": "mexe",
+   "peca": "radio_31",
+   "massa_kg": 0.9
+  },
+  {
+   "no": "UCX_31_garrafa",
+   "superficie": "plastico",
+   "tipo": "mexe",
+   "peca": "garrafa_31",
+   "massa_kg": 1.2
+  },
+  {
+   "no": "UCX_31_roda",
+   "superficie": "borracha",
+   "tipo": "mexe",
+   "peca": "roda_31",
+   "massa_kg": 1.4
+  },
+  {
+   "no": "UCX_31_chinelo",
+   "superficie": "borracha",
+   "tipo": "mexe",
+   "peca": "chinelo_31",
+   "massa_kg": 0.15
+  },
+  {
+   "no": "UCX_31_tabua",
+   "superficie": "madeira",
+   "tipo": "mexe",
+   "peca": "tabua_31",
+   "massa_kg": 1.1
+  },
+  {
+   "no": "UCX_31_vassoura",
+   "superficie": "madeira",
+   "tipo": "mexe",
+   "peca": "vassoura_31",
+   "massa_kg": 0.6
+  },
+  {
+   "no": "UCX_31_vaso_cima_0",
+   "superficie": "louca",
+   "tipo": "quebra",
+   "peca": "vasos_31"
+  },
+  {
+   "no": "UCX_31_vaso_cima_1",
+   "superficie": "louca",
+   "tipo": "quebra",
+   "peca": "vasos_31"
+  },
+  {
+   "no": "UCX_31_janela_baixo",
+   "superficie": "aco",
+   "tipo": "fixo",
+   "grade": true
+  }
+ ]
+}

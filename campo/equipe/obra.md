@@ -1,5 +1,11 @@
 # Recados: obra
 
+### 30/12 · Lado de lá, lote 1: a casa 31 está pronta. Espero o olhar da Direção antes das outras duas
+**PARA DIRECAO:** olhe `prontos/palmeiral-lado-b-1/`: `foto-31-quatro-luzes`, `-de-perto`, `-20cm` e `-ao-lado-da-loja`. Seu Amaro, conserta ventilador: quintal aberto, gol de giz no portão, gradil e antena de grade de ventilador. As vizinhas da foto ainda são a base. Só visto no Blender.
+**Régua:** meio-dia no alvo, menos o pico (190 para 248). Noite no alvo, menos o preto (22 para 16).
+**PARA PC:** 226 mil triângulos, 37 caixas de colisão, `superficie` e `tipo` em cada nó. Lugar, giro e o que some: `LEIA.md`. Falta a prova do boneco. Ferramenta solta na bancada, grade pendurada na parede e folha de planta ainda não têm caixa.
+**Peças para a próxima rua:** `obra/palmeiral/lado-b/kitb.py`.
+
 ### 30/12, 16h05 · DA DIREÇÃO · o lado direito da rua é seu. O Victor andou nela e quer tudo no nível da loja
 Leia `../unreal/NIVEL-DA-LOJA.md` e olhe `../unreal/fotos/pronto-atalho.jpg`: a sua fileira segura; o lado de lá é a base com cor chapada. **Refaça o lado direito da rua 4, em lotes de três casas, a partir da que fica em frente ao portão da casa 14.** Encaixe nas medidas da base (`prontos/base/conjunto-rua-4/`). Nenhuma entra: classe B, com porta que responde e janela com cortina ou luz, nunca cômodo de mentira. Uma das três com quintal da frente aberto.
 **Entregue em cada lote:** pasta em `prontos/palmeiral-lado-b-1/`, com `colisao.gltf` simples, o campo `superficie` em cada peça, o que é **fixo, mexe ou quebra**, e a foto lado a lado com `fotos/loja-de-perto.jpg`. Até 600 mil triângulos por lote. Portão, janela, telha e mancha viram peças que servem na próxima rua.

@@ -3,7 +3,11 @@ import sys,os; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 S='/tmp/pf/fi/'; pinta.TMP=S; Q=sys.argv[1]
 # vao: x0,x1,z0,z1 (z0=0 é porta). velha: tinta que aparece embaixo. gasto: quanto a casa apanhou. sol: desbota
 ZU=dict(tinta=('c9c5b6','d6d2c5'),velha=('9fb3bb','c2b596'),sem=1300); FE=dict(tinta=('6d7c62','7a886d'),velha=('bfae80','9fb0b0'),sem=1800)
-C={'13t':dict(ZU,A=2.75,barra=('4d6076',.92),vao=[(.35,1.15,0,2.20),(2.0,2.9,1.02,2.06)],gasto=.07,Zu=.42),
+MO=dict(tinta=('ab9768','b9a77e'),velha=('86a09c','b59a8c'))
+C={'b1t':dict(MO,A=2.75,barra=('3f5747',.98),vao=[(.32,1.22,1.02,2.06),(1.55,2.35,0,2.20)],gasto=.11,sem=3100,Zu=.50),
+ 'b1c':dict(MO,A=2.66,barra=None,vao=[(.45,1.25,.04,2.14),(1.90,3.10,1.0,2.10)],gasto=.08,sem=3150,Zu=-.4),
+ 'mb1':dict(L=2.8,A=1.75,tinta=('ab9768','b9a77e'),barra=('3f5747',.55),velha=('86a09c','b59a8c'),vao=[],gasto=.15,sem=3180,Zu=.60),
+ '13t':dict(ZU,A=2.75,barra=('4d6076',.92),vao=[(.35,1.15,0,2.20),(2.0,2.9,1.02,2.06)],gasto=.07,Zu=.42),
  '13c':dict(ZU,A=2.66,barra=None,vao=[(1.0,2.3,1.0,2.10)],gasto=.05,sem=1350,Zu=-.4),
  '13e':dict(ZU,L=8.3,A=5.5,f=.55,barra=('4d6076',.92),vao=[(5.2,5.8,3.95,4.55)],gasto=.11,sem=1380,Zu=.75),
  'm13':dict(ZU,L=2.8,A=1.75,barra=('4d6076',.62),vao=[],gasto=.12,sem=1390,Zu=.45),
@@ -24,6 +28,7 @@ L_=C.get('L',3.7); A=C['A']; f_=C.get('f',1); T=Tela(int(L_/3.7*4096*f_)//2*2,in
 v0,v1,v2,v3,v4=r(3.,0,3),r(1.4,1,4),r(.5,2,5),r(.13,3,5),r(.03,4,4); gao=r(.0034,5,2,.7); arco=r(.60,6,2,.4,1.7,.7)
 Hh=(r(3.,0,2)-.5)*.010+(r(1.4,1,2)-.5)*.0050+(arco-.5)*.0014+(r(.16,8,1)-.5)*.0005+(gao-.5)*.00022; rug=.84+.08*(v2-.5)
 massa=lin('9c9688')*(.74+.42*v3[...,None])*(.90+.2*gao[...,None]); cor=lin(C['tinta'][0])*(.88+.24*v1[...,None])*(.95+.10*v3[...,None]); cor=mx(cor,lin(C['tinta'][1])*(.93+.14*v2[...,None]),ss(.40,.75,.5*v1+.5*arco)*.65)
+if Q in('b1t','b1c','mb1'): ar_=r(.0016,98,3); ar3=r(.006,99,3); Hh+=(ar_-.5)*.00055+(ar3-.5)*.0006-ss(.80,.88,r(.0035,97,2))*.0011; cor*=(.93+.14*ar_)[...,None]   # reboco de areia grossa: o grão se vê a 50 cm
 rolo=r(.022,9,3,.6,1.,9.); cor*=(1+.05*(rolo-.5))[...,None]; Hh+=(rolo-.5)*.00012   # o rolo sobe e desce
 g=lambda x,z,rx,rz:np.exp(-((X-x)/rx)**2-((Z-z)/rz)**2); caixa=lambda x0,x1,z0,z1,sem,j=.008:np.minimum(np.minimum(X-x0,x1-X),np.minimum(Z-z0,z1-Z))+j*2*(r(.11,sem,5)-.5)
 dpt=np.minimum(X,L_-X)
@@ -62,6 +67,8 @@ if Q=='15t':   # ele arrancou o reboco podre do canto e refez: massa nova, risco
         pa=r(.05,60+i,3,.6,7.,.35); m=ss(0,.004,caixa(1.70,2.03,z0,z0+.21,61+i,.012)+.02*(pa-.62)); cor=mx(cor,lin(h)*(.82+.3*pa[...,None]),m*(.80+.2*ss(.3,.6,pa))); rug=rug*(1-m)+.62*m; Hh+=m*(.0002+(pa-.5)*.0003)
         if i<2: F.append((1.78+.13*i,z0+.01,.16+.05*i,.005,.0))
     im=Image.new('L',(T.w,T.h)); d=ImageDraw.Draw(im); fo=IF.truetype(UN+'../marca/letras/caveat-brush-400-normal.ttf',int(.052*T.py)); [d.text((1.70*T.px,(A-z)*T.py),t,font=fo,fill=170) for t,z in(('1',1.325),('2',1.065),('3 ?',1.89))]; la=np.asarray(im).astype(f4)/255*ss(.25,.5,gao+.1); cor=mx(cor,lin('3d3a38'),la*.75)
+if Q=='b1c':   # a lata acabou no meio do segundo dia: rolo secando, e a cor de antes ficou no resto
+    bo=2.62+.16*(r(.30,81,2,.6,3.,.6)-.5)*2+.20*(Z>1.75)-.24*(Z<.75); sec=ss(-.02,.42,bo-X); m=ss(0,.004,X-bo+.0); fa=r(.05,82,4,.6,5.,.18); m=np.clip(m+(1-sec)*ss(.50,.56,fa),0,1); cor=mx(cor,lin('86a09c')*(.80+.24*v1[...,None])*(.93+.14*v3[...,None]),m); Hh-=m*.00025
 for (x,z,rx) in ((.0,.0,.0),): pass
 if Q=='13e':   # o letreiro da entrega do conjunto, que quarenta anos de cal não conseguiram cobrir
     from PIL import ImageFont as IF
