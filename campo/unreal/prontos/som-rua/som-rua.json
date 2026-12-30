@@ -30,7 +30,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1289.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-asfalto-forte.flac",
@@ -47,11 +48,12 @@
    "onda_db": 3.0,
    "fontes": [
     {
-     "nome": "fs826025",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "RAIN_Summer Rain.City Yard.Entrance Canopy.Eaves Leaking.Drops On Plants And Asphalt 3_EM by newlocknew",
+     "licenca": "CC0",
      "pagina": "https://freesound.org/s/826025/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-poca.flac",
@@ -72,7 +74,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1290.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-toldo.flac",
@@ -89,12 +92,13 @@
    "onda_db": 3.3,
    "fontes": [
     {
-     "nome": "fs164875",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "08.Rainy-Night-in-a-Tent.wav by LolitaPerdurabo",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/164875/"
     }
    ],
-   "nota": "lona de barraca de verdade"
+   "nota": "lona de barraca de verdade",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-toldo-zinco.flac",
@@ -111,11 +115,12 @@
    "onda_db": 5.2,
    "fontes": [
     {
-     "nome": "fs23087",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Rain On a Tin Roof.wav by digifishmusic",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/23087/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-carro.flac",
@@ -136,7 +141,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1293.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-carro-forte.flac",
@@ -157,7 +163,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1294.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-lata.flac",
@@ -178,28 +185,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1291.html"
     }
-   ]
-  },
-  {
-   "arquivo": "chuva/chuva-guarda-chuva.flac",
-   "grupo": "chuva",
-   "laco": true,
-   "dur": 18.0,
-   "canais": 2,
-   "ganho": -6,
-   "dist_perto_m": 0.3,
-   "dist_longe_m": 3,
-   "rms": -28.0,
-   "centro_hz": 1791,
-   "emenda": 0.04,
-   "onda_db": 4.6,
-   "fontes": [
-    {
-     "nome": "Rain Under an Umbrella, Joseph Sardin (BigSoundBank)",
-     "licenca": "CC0",
-     "pagina": "https://bigsoundbank.com/detail-2679.html"
-    }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-folha.flac",
@@ -216,11 +203,12 @@
    "onda_db": 2.8,
    "fontes": [
     {
-     "nome": "fs836064",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "RAINVege_Summer Rain.Garden.Under The Apple Tree.Drops On Leaves,Grass,Metal Roof,Barbeque 1_EM by newlocknew",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/836064/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-folha-forte.flac",
@@ -237,11 +225,12 @@
    "onda_db": 2.3,
    "fontes": [
     {
-     "nome": "fs131587",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Rain_under_tree.aif by voltae",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/131587/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-sarjeta.flac",
@@ -258,11 +247,12 @@
    "onda_db": 1.1,
    "fontes": [
     {
-     "nome": "fs258187",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Storm Drain by martialway47",
+     "licenca": "CC0",
      "pagina": "https://freesound.org/s/258187/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-calha.flac",
@@ -279,11 +269,12 @@
    "onda_db": 4.3,
    "fontes": [
     {
-     "nome": "fs787956",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "WATRDran-EXT_RAIN-Metal Drain During Heavy Rain With Umbrella Above And To The Left Just Barly Protecting Microphone__YMLT_NONE_64897977 by YouMightLikeThis",
+     "licenca": "CC0",
      "pagina": "https://freesound.org/s/787956/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/chuva-beirada.flac",
@@ -300,12 +291,13 @@
    "onda_db": 2.2,
    "fontes": [
     {
-     "nome": "fs788147",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "WTHR-MIX_RAIN-Underneath Roof Of Hawaii Capitol With Moderate Rain And Heavy Water Runoff With City Traffic And Ambulance Siren_YMLT_NONE_20546951 by YouMightLikeThis",
+     "licenca": "CC0",
      "pagina": "https://freesound.org/s/788147/"
     }
    ],
-   "nota": "agua caindo da marquise no piso"
+   "nota": "agua caindo da marquise no piso",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/garoa.flac",
@@ -322,11 +314,12 @@
    "onda_db": 2.9,
    "fontes": [
     {
-     "nome": "fs773195",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "light rain city 1028 AM 241205_0959 by klankbeeld",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/773195/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/garoa-folha.flac",
@@ -343,11 +336,12 @@
    "onda_db": 1.9,
    "fontes": [
     {
-     "nome": "fs751100",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "RAIN_Light Rain.Wind.Alleyway.At A Tall Building.Drops On An Umbrella,Trees,Asphalt_EM by newlocknew",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/751100/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-1.flac",
@@ -366,7 +360,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1384.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-2.flac",
@@ -385,7 +380,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1384.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-3.flac",
@@ -404,7 +400,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1384.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-4.flac",
@@ -423,7 +420,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1384.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-5.flac",
@@ -442,7 +440,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1384.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-6.flac",
@@ -461,7 +460,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1386.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-7.flac",
@@ -480,7 +480,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1386.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-8.flac",
@@ -499,7 +500,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1386.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-9.flac",
@@ -518,7 +520,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1386.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/goteira-10.flac",
@@ -537,7 +540,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-1386.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-longe-1.flac",
@@ -552,11 +556,12 @@
    "centro_hz": 99,
    "fontes": [
     {
-     "nome": "fs177926",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Ambi - rain on tent sail thunder with reverb from valley nearby - binaural stereo recording DPA4060 NAGRA SD - 2012 11 17 N-W florida.wav by jaap.sijben@gmail.com",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/177926/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-longe-2.flac",
@@ -571,11 +576,12 @@
    "centro_hz": 122,
    "fontes": [
     {
-     "nome": "fs177926",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Ambi - rain on tent sail thunder with reverb from valley nearby - binaural stereo recording DPA4060 NAGRA SD - 2012 11 17 N-W florida.wav by jaap.sijben@gmail.com",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/177926/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-longe-3.flac",
@@ -590,11 +596,12 @@
    "centro_hz": 92,
    "fontes": [
     {
-     "nome": "fs177926",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Ambi - rain on tent sail thunder with reverb from valley nearby - binaural stereo recording DPA4060 NAGRA SD - 2012 11 17 N-W florida.wav by jaap.sijben@gmail.com",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/177926/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-longe-4.flac",
@@ -609,11 +616,12 @@
    "centro_hz": 95,
    "fontes": [
     {
-     "nome": "fs177926",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Ambi - rain on tent sail thunder with reverb from valley nearby - binaural stereo recording DPA4060 NAGRA SD - 2012 11 17 N-W florida.wav by jaap.sijben@gmail.com",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/177926/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-longe-5.flac",
@@ -628,11 +636,12 @@
    "centro_hz": 82,
    "fontes": [
     {
-     "nome": "fs177926",
-     "licenca": "CC0 ou CC BY, a conferir",
+     "nome": "Ambi - rain on tent sail thunder with reverb from valley nearby - binaural stereo recording DPA4060 NAGRA SD - 2012 11 17 N-W florida.wav by jaap.sijben@gmail.com",
+     "licenca": "CC BY",
      "pagina": "https://freesound.org/s/177926/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-perto-1.flac",
@@ -651,7 +660,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/505113/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-perto-2.flac",
@@ -670,7 +680,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-2718.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-perto-3.flac",
@@ -689,7 +700,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-3114.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-perto-4.flac",
@@ -708,7 +720,8 @@
      "licenca": "CC0",
      "pagina": "https://bigsoundbank.com/detail-3115.html"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/trovao-perto-5.flac",
@@ -727,7 +740,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/347853/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/cama-madrugada.flac",
@@ -748,7 +762,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/590763/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/cama-noite.flac",
@@ -769,7 +784,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/817792/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/vozes-longe-noite.flac",
@@ -801,7 +817,8 @@
      "pagina": "https://bigsoundbank.com/detail-0480.html"
     }
    ],
-   "nota": "conversa sem palavra que se entenda"
+   "nota": "conversa sem palavra que se entenda",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/apito-guarda-1.flac",
@@ -821,7 +838,8 @@
      "pagina": "https://freesound.org/s/640629/"
     }
    ],
-   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+   "nota": "apito de guarda noturno, gravado em Sao Paulo",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/apito-guarda-2.flac",
@@ -841,7 +859,8 @@
      "pagina": "https://freesound.org/s/640629/"
     }
    ],
-   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+   "nota": "apito de guarda noturno, gravado em Sao Paulo",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/apito-guarda-3.flac",
@@ -861,7 +880,8 @@
      "pagina": "https://freesound.org/s/640629/"
     }
    ],
-   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+   "nota": "apito de guarda noturno, gravado em Sao Paulo",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/apito-guarda-4.flac",
@@ -881,7 +901,8 @@
      "pagina": "https://freesound.org/s/640629/"
     }
    ],
-   "nota": "apito de guarda noturno, gravado em Sao Paulo"
+   "nota": "apito de guarda noturno, gravado em Sao Paulo",
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/cachorro-longe-1.flac",
@@ -900,7 +921,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/817792/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/cachorro-longe-2.flac",
@@ -919,7 +941,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/817792/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/carro-longe-1.flac",
@@ -938,7 +961,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/877215/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/carro-longe-2.flac",
@@ -957,7 +981,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/213564/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/carro-longe-3.flac",
@@ -976,7 +1001,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/213564/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/moto-longe-1.flac",
@@ -995,7 +1021,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/118565/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/moto-longe-2.flac",
@@ -1014,7 +1041,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/536173/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/moto-longe-3.flac",
@@ -1033,7 +1061,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/484486/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/onibus-longe-1.flac",
@@ -1052,7 +1081,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/175832/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/onibus-longe-2.flac",
@@ -1071,7 +1101,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/607820/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/sirene-longe-1.flac",
@@ -1090,7 +1121,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/469411/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/pingando-rua.flac",
@@ -1111,7 +1143,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/455679/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "chuva/pingando-arvore.flac",
@@ -1132,7 +1165,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/258165/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/carro-molhado-1.flac",
@@ -1151,7 +1185,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/399822/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/carro-molhado-2.flac",
@@ -1170,7 +1205,8 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/337156/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
   },
   {
    "arquivo": "rua/carro-molhado-3.flac",
@@ -1189,7 +1225,80 @@
      "licenca": "CC0",
      "pagina": "https://freesound.org/s/258165/"
     }
-   ]
+   ],
+   "estado": "aprovado pelo Victor"
+  },
+  {
+   "arquivo": "chuva/guarda-chuva-A.flac",
+   "grupo": "opcao",
+   "laco": true,
+   "dur": 22.0,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 0.3,
+   "dist_longe_m": 3,
+   "rms": -25.4,
+   "centro_hz": 712,
+   "emenda": 0.01,
+   "onda_db": 3.3,
+   "fontes": [
+    {
+     "nome": "Rain on Umbrella (improved).wav by MWsfx",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/575402/"
+    }
+   ],
+   "nota": "pano de guarda-chuva, gota media",
+   "estado": "esperando",
+   "titulo": "Guarda-chuva A: pano, gota média"
+  },
+  {
+   "arquivo": "chuva/guarda-chuva-B.flac",
+   "grupo": "opcao",
+   "laco": true,
+   "dur": 22.0,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 0.3,
+   "dist_longe_m": 3,
+   "rms": -24.5,
+   "centro_hz": 861,
+   "emenda": 0.19,
+   "onda_db": 3.4,
+   "fontes": [
+    {
+     "nome": "AMB_RAIN_Umbrella_Close_urban_00.wav by PLukx",
+     "licenca": "CC0",
+     "pagina": "https://freesound.org/s/429689/"
+    }
+   ],
+   "nota": "guarda-chuva na cidade, microfone perto do pano",
+   "estado": "esperando",
+   "titulo": "Guarda-chuva B: microfone no pano, na cidade"
+  },
+  {
+   "arquivo": "chuva/guarda-chuva-C.flac",
+   "grupo": "opcao",
+   "laco": true,
+   "dur": 22.0,
+   "canais": 2,
+   "ganho": -6,
+   "dist_perto_m": 0.3,
+   "dist_longe_m": 3,
+   "rms": -30.2,
+   "centro_hz": 1421,
+   "emenda": 0.3,
+   "onda_db": 3.7,
+   "fontes": [
+    {
+     "nome": "08.Rainy-Night-in-a-Tent.wav by LolitaPerdurabo",
+     "licenca": "CC BY",
+     "pagina": "https://freesound.org/s/164875/"
+    }
+   ],
+   "nota": "lona de barraca esticada, gota grossa: nao e guarda-chuva",
+   "estado": "esperando",
+   "titulo": "Guarda-chuva C: lona esticada, gota grossa"
   }
  ]
 }

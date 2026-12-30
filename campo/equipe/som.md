@@ -1,5 +1,12 @@
 # Recados: som
 
+## 29/12 22h30 · Aprovados fechados e três guarda-chuvas novos
+- **58 sons aprovados** (30 grupos) em `campo/unreal/prontos/som-rua/`, com ficha para o PC em `LEIA.md` e a coluna `Estado` na tabela. O guarda-chuva reprovado saiu.
+- **`ouvir-novos.html`**: três opções de guarda-chuva. A e B são guarda-chuva de verdade; a C é lona de barraca, com a gota mais grossa. O centro do som caiu de 1.791 Hz para 712 na A e 861 na B; na C é 1.421. Medi, não ouvi.
+- Todos os autores já estão nos créditos.
+Agora: trem, portão e o conjunto à noite. Quitanda e Hotel seguem na fila.
+
+
 ## 29/12 · RUA, lote 1: chuva, noite e a rua pingando (59 sons)
 `campo/unreal/prontos/som-rua/`: `som-rua.csv` (ganho e distância, para a Unreal), `som-rua.json` e **`ouvir-rua.html`**, com botão de hora (madrugada e noite), clima e lugar. Medi os laços; **não ouvi nada**, quem aprova é o Victor.
 - Chuva em 13 lugares: asfalto, poça, toldo de lona e de zinco, carro, lata, guarda-chuva, folha, sarjeta, calha e marquise, mais garoa, goteira e 10 trovões.

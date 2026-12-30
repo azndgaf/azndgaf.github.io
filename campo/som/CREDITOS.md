@@ -1027,3 +1027,52 @@ Esticadas, filtradas e emendadas. Quais entram em cada arquivo: `motor.json`.
 - [Car Engine Contact Recording-Mini Cooper S 2019_Gear Shift.wav by TheLittleCrow](https://freesound.org/s/669623/), CC0: 1.3 (Swift): tranco, 1.5 (Mazda): tranco
 - [renault kangoo 1.6 16v onboard engine rpm ramp short interior stereo M10.wav by Soundholder](https://freesound.org/s/425655/), CC BY: 1.5 (Mazda): molde do timbre de dentro, o som em si não entra
 - [Car Acceleration Inside Car.wav by alexftw123](https://freesound.org/s/152661/), CC0: 1.3 (Swift): molde do timbre de dentro, o som em si não entra
+
+<!-- som da rua -->
+## Som da rua (`campo/unreal/prontos/som-rua/`)
+
+Cortadas, filtradas e emendadas.
+
+- [Rain on concrete, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1289.html), CC0: chuva-asfalto-media
+- [RAIN_Summer Rain.City Yard.Entrance Canopy.Eaves Leaking.Drops On Plants And Asphalt 3_EM by newlocknew](https://freesound.org/s/826025/), CC0: chuva-asfalto-forte
+- [Rain on Puddle, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1290.html), CC0: chuva-poca
+- [08.Rainy-Night-in-a-Tent.wav by LolitaPerdurabo](https://freesound.org/s/164875/), CC BY: chuva-toldo, guarda-chuva-C
+- [Rain On a Tin Roof.wav by digifishmusic](https://freesound.org/s/23087/), CC BY: chuva-toldo-zinco
+- [Rain on car roof, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1293.html), CC0: chuva-carro
+- [Big rain on car roof, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1294.html), CC0: chuva-carro-forte
+- [Rain on wheelbarrow, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1291.html), CC0: chuva-lata
+- [RAINVege_Summer Rain.Garden.Under The Apple Tree.Drops On Leaves,Grass,Metal Roof,Barbeque 1_EM by newlocknew](https://freesound.org/s/836064/), CC BY: chuva-folha
+- [Rain_under_tree.aif by voltae](https://freesound.org/s/131587/), CC BY: chuva-folha-forte
+- [Storm Drain by martialway47](https://freesound.org/s/258187/), CC0: chuva-sarjeta
+- [WATRDran-EXT_RAIN-Metal Drain During Heavy Rain With Umbrella Above And To The Left Just Barly Protecting Microphone__YMLT_NONE_64897977 by YouMightLikeThis](https://freesound.org/s/787956/), CC0: chuva-calha
+- [WTHR-MIX_RAIN-Underneath Roof Of Hawaii Capitol With Moderate Rain And Heavy Water Runoff With City Traffic And Ambulance Siren_YMLT_NONE_20546951 by YouMightLikeThis](https://freesound.org/s/788147/), CC0: chuva-beirada
+- [light rain city 1028 AM 241205_0959 by klankbeeld](https://freesound.org/s/773195/), CC BY: garoa
+- [RAIN_Light Rain.Wind.Alleyway.At A Tall Building.Drops On An Umbrella,Trees,Asphalt_EM by newlocknew](https://freesound.org/s/751100/), CC BY: garoa-folha
+- [Drops of water #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1384.html), CC0: goteira
+- [Drops of Water #3, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-1386.html), CC0: goteira
+- [Ambi - rain on tent sail thunder with reverb from valley nearby - binaural stereo recording DPA4060 NAGRA SD - 2012 11 17 N-W florida.wav by jaap.sijben@gmail.com](https://freesound.org/s/177926/), CC BY: trovao-longe
+- [Thunder, Close by Fission9](https://freesound.org/s/505113/), CC0: trovao-perto
+- [Thunder #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2718.html), CC0: trovao-perto
+- [Thunder #3, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-3114.html), CC0: trovao-perto
+- [Thunder #4, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-3115.html), CC0: trovao-perto
+- [thunder crack.wav by cognito perceptu](https://freesound.org/s/347853/), CC0: trovao-perto
+- [City Night field recording by LeoGuimaray99](https://freesound.org/s/590763/), CC0: cama-madrugada
+- [night atmo, dogs bark, distant city 01 by tferrino](https://freesound.org/s/817792/), CC0: cachorro-longe, cama-noite
+- [Pedestrian Place, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0526.html), CC0: vozes-longe-noite
+- [Outdoor Market #1, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-2728.html), CC0: vozes-longe-noite
+- [Atmosphere Bar #2, Joseph Sardin (BigSoundBank)](https://bigsoundbank.com/detail-0480.html), CC0: vozes-longe-noite
+- [São Paulo Night Guard Whistle / Apito de Guarda Noturno em São Paulo, Brasil by tferrino](https://freesound.org/s/640629/), CC0: apito-guarda
+- [Single Car Passing By - City and Nature Ambience by tonu.muzic](https://freesound.org/s/877215/), CC0: carro-longe
+- [At A Bus Stop by Woodylein](https://freesound.org/s/213564/), CC0: carro-longe
+- [Motorcycle Passing.mp3 by Antwash](https://freesound.org/s/118565/), CC0: moto-longe
+- [Motorcycle Passing By by sebnx](https://freesound.org/s/536173/), CC0: moto-longe
+- [Motorbike Passing By by JPBILLINGSLEYJR](https://freesound.org/s/484486/), CC0: moto-longe
+- [Bus stop.wav by amthomas101](https://freesound.org/s/175832/), CC0: onibus-longe
+- [bus air brakes and drive away by PostProdDog](https://freesound.org/s/607820/), CC0: onibus-longe
+- [Police siren by sofialomba](https://freesound.org/s/469411/), CC0: sirene-longe
+- [city after rain wet traffic cars buses drippy sewer drain trickle and neighbour activity Montreal, Canada.flac by kyles](https://freesound.org/s/455679/), CC0: pingando-rua
+- [Semi-quiet street in city, cars passing by, Light rain and raindrops from trees, Distant traffic noise by Pfannkuchn](https://freesound.org/s/258165/), CC0: carro-molhado, pingando-arvore
+- [Cars passing in a rainy street.WAV by BonnyOrbit](https://freesound.org/s/399822/), CC0: carro-molhado
+- [City traffic in the rain.wav by evsecrets](https://freesound.org/s/337156/), CC0: carro-molhado
+- [Rain on Umbrella (improved).wav by MWsfx](https://freesound.org/s/575402/), CC0: guarda-chuva-A
+- [AMB_RAIN_Umbrella_Close_urban_00.wav by PLukx](https://freesound.org/s/429689/), CC0: guarda-chuva-B

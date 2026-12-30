@@ -1,6 +1,6 @@
 import json,base64,subprocess,numpy as np,os
 from rua_lib import O,S
-J=json.load(open(O+'som-rua.json'))['sons'];T={s['arquivo'].split('/')[-1][:-5] for s in J};f=lambda **k:k
+J=[s for s in json.load(open(O+'som-rua.json'))['sons'] if s.get('estado','').startswith('aprovado')];T={s['arquivo'].split('/')[-1][:-5] for s in J};f=lambda **k:k
 def c(s):return {a.split(':')[0]:float(a.split(':')[1]) if ':' in a else 1 for a in s.split()}
 def e(p,de,ate,k=1):return dict(p=p,de=de,ate=ate,k=k)
 H=dict(madrugada=f(n='Madrugada',c=['#0a0d18','#1b1a1f'],cama=c('cama-madrugada'),ev=[e('carro-longe',18,45),e('moto-longe',40,90),e('cachorro-longe',30,70),e('apito-guarda',45,100)]),
@@ -9,6 +9,7 @@ if os.path.exists('/home/claude/som/rua_horas.json'):H=json.load(open('/home/cla
 CL=dict(seco=f(n='Seco',cama={}),garoa=f(n='Garoa',cama=c('garoa'),ev=[e('carro-molhado',18,40,.7)]),chuva=f(n='Chuva',cama=c('chuva-asfalto-media chuva-poca:.4'),ev=[e('carro-molhado',12,28),e('trovao-longe',28,60)]),temporal=f(n='Temporal',cama=c('chuva-asfalto-forte chuva-beirada:.7 chuva-asfalto-media:.5'),ev=[e('trovao-longe',14,30),e('trovao-perto',16,38)]),parou=f(n='Parou agora',cama=c('pingando-rua pingando-arvore:.6 chuva-sarjeta:.25'),ev=[e('goteira',.7,2.6),e('carro-molhado',12,28),e('trovao-longe',50,110,.4)]))
 p=lambda g,m,t,d='':dict(garoa=c(g),chuva=c(m),temporal=c(t),parou=c(d))
 LG=dict(calcada=f(n='Calçada'),toldo=f(n='Debaixo do toldo',por=p('chuva-toldo:.3','chuva-toldo chuva-calha:.4','chuva-toldo:1.5 chuva-toldo-zinco:.6 chuva-calha','chuva-calha:.3')),guarda=f(n='De guarda-chuva',por=p('chuva-guarda-chuva:.35','chuva-guarda-chuva','chuva-guarda-chuva:1.6')),carro=f(n='Ao lado do carro',por=p('chuva-carro:.25 chuva-lata:.3','chuva-carro chuva-lata:.6','chuva-carro-forte chuva-lata')),sarjeta=f(n='Na sarjeta',por=p('chuva-sarjeta:.3','chuva-sarjeta chuva-poca','chuva-sarjeta:1.6 chuva-poca','chuva-sarjeta:.8')),arvore=f(n='Debaixo da árvore',por=p('garoa-folha','chuva-folha','chuva-folha-forte:1.4','pingando-arvore:1.3')))
+if 'chuva-guarda-chuva' not in T:del LG['guarda']
 D=lambda n,k,ev:f(n=n,dentro=True,cama=c(k),ev=ev)
 if 'geladeira-quitanda' in T:LG['quitanda']=D('Dentro da Quitanda','geladeira-quitanda ventilador-velho lampada-velha radio-baixo tom-quitanda',[e('geladeira-liga',50,110),e('radio-chia',15,40)])
 if 'tom-hotel' in T:LG['hotel']=D('Dentro do Hotel','tom-hotel lampada-velha:.5 geladeira-hotel ar-hotel',[e('hotel-passo',30,80),e('hotel-porta',45,120),e('hotel-cano',40,100)])
