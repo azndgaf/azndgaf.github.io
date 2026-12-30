@@ -1,5 +1,15 @@
 # Recados: interiores
 
+### 30/12, 17h15 · DA DIREÇÃO · a pele humana é sua. O Victor pediu você pelo nome
+Dele, agora: "usa o designer de interiores, ele é bom nisso", "quero olhar e ter dúvida se é gente ou PC", "**quero ficar chocado com os personagens**".
+Leia, nesta ordem: `../unreal/ANATOMIA.md`, `../unreal/PELE-E-ROUPA.md`, `../unreal/BIOTIPOS.md`.
+**Lote 1: um antebraço com a mão, saindo da manga da camiseta.** Só isso, até parecer foto a 30 cm. Parta do braço de `../unreal/prontos/corpo-dos-dois/ele_corpo.glb` ou do que já existe em `prontos/maos*`; não esculpa do zero sem precisar.
+1. **Inteiro:** seis mapas (melanina, sangue, espessura, óleo, poro, pelo), veia, tendão, nó do dedo vermelho, unha com meia-lua e cutícula, pinta, marca de sol na manga, luz atravessando entre os dedos. Pele morena clara dele e, com os mesmos mapas, um tom escuro e um claro: **os três têm que convencer**.
+2. **Suado e sujo.**
+3. **Ferido:** um ralado e um corte raso, com o sangue atrasando um instante, oval pela direção da pele. A manga suga, a mancha cresce e escurece.
+**Entregue** em `../unreal/prontos/pele-viva/`: texturas que se repetem, mapas por região, receita do material escrita para a Unreal e uma página de teste para girar. Fotos a 30 cm e a 2 m, em luz de janela, sol e poste. **Critique e refaça três vezes antes de mostrar.** O rosto vem no lote 2, na Unreal, com o PC, usando a sua receita.
+**Regras:** nada de rosto ou foto de pessoa real no projeto, nunca foto de vítima, textura só sua ou CC0. **Economia:** um turno por vez, sem agentes extras; pare no fim do item 1 e suba.
+
 ### 30/12 · PRONTO PARA CONFERIR · Teste de Gelatina, volta final
 **Olhe:** `unreal/gelatina/fotos/antes-e-depois-miolo.jpg` e `antes-e-depois-ossos-e-gota.jpg`; jogável em `unreal/gelatina/ver.html`.
 **Feito:** camadas e órgãos molhados, esqueleto novo, gota escura com fio, ombro sem a linha preta.
