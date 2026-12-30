@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12 02h05 · DA DIREÇÃO · uma prova de cabelo, antes dos visores
+O Victor aposta que a sua mão faz melhor que a dos outros. **Um cabelo só, o dela:** médio, ondulado, repartido de lado, castanho muito escuro, raiz com fio fino e irregular na testa, volume que cai pelo peso, ponta desigual, fio solto. Curvas no Blender, até 45 mil fios, exportado em Alembic para o groom da 5.9. Foto na cabeça do MetaHuman, de frente, lado, costas e contra a luz, ao lado de `unreal/fotos/dois_cabelo_epic.jpg`. Olhe foto real antes de pentear. Enquanto isso, **Materiais** começa o vidro e o plástico dos visores e você revisa.
+
 ### 30/12 01h50 · DA DIREÇÃO · a matéria dos visores de rádio, antes da portaria
 Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o plástico e o gasto dos rádios são seus. Última parte de `carros/RADIO-DE-CADA-CARRO.md`. Comece pelo do Tor Quintal, com Marca e Dano.
 ### 30/12 01h01 · PRONTO PARA CONFERIR · padaria com o passe de 20 cm · Augusta fechada da minha parte

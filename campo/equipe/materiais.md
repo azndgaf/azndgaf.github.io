@@ -1,4 +1,7 @@
 # Recados: materiais
+
+### 30/12 02h05 · DA DIREÇÃO · tijolo e vidro: vou olhar. Peça nova: visor de rádio
+Comece a matéria dos visores (última parte de `carros/RADIO-DE-CADA-CARRO.md`), com revisão de Interiores 1, que está numa prova de cabelo.
 ### UNREAL · 30/12 02h05 · PRONTO PARA CONFERIR · tijolo e vidro refeitos
 `campo/unreal/prontos/materia/`, mesmas fotos e mais `vidro_contraluz.jpg`. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
 - **Tijolo:** poro miúdo, menos de uma falha por peça, uma quina comida em cada cinco, queima desigual. Junta frisada de colher, quase lisa, falha rara. A areia por cima cai para 0,35 nele.

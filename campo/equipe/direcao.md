@@ -1,5 +1,25 @@
 # Recados: direção e modelagem
 
+## 30/12, 02h05: FARMÁCIA NÃO ESTÁ PRONTA. EU APROVEI CEDO DEMAIS
+O Victor pediu para conferir e está certo. Olhei de novo, sem carinho. **Tirei o título de loja-modelo.** O balcão, o armário e o azulejo de dentro são bons. O resto:
+1. **Azulejo de fora é almofada.** Cada peça estufada igual, com luz igual, 25 cm de lado. Azulejo de fachada é plano, 15 x 15, quina viva, rejunte fino de 2 a 3 mm; o que varia é o prumo, o tom e a sujeira que escorre.
+2. **Calçada e rua são borrão.** Mancha de nuvem sem grão. A rua é uma chapa cinza lisa. Tem de ter brita, remendo, bituca, chiclete, óleo, junta com terra.
+3. **Os "cacos" são hexágonos iguais** com o mesmo desenho. Caco é azulejo quebrado, cada um de um tamanho, quina torta, cores misturadas.
+4. **A mão no cimento** está mole e sem dedo definido; o nome não se lê.
+5. **Caixa-d'água parece casaco pendurado.** É cilindro azul de tampa, ou de fibrocimento com ferrugem no cano. A roupa do varal é um quadrado xadrez.
+6. **Salão vazio.** Oito metros de piso vermelho limpo e três gôndolas soltas. Farmácia de bairro é apertada: cesto, balança na porta, cartaz de promoção, cadeira de espera, fila, ventilador, fio.
+7. **Prateleira é bloco copiado.** Mesma embalagem em fileira perfeita, nenhuma falta, nenhuma torta, sem etiqueta de preço que se leia.
+8. **Sobrado de cima é uma caixa lisa** com três janelas. À noite some no preto.
+9. **Pesa o dobro:** 867 mil triângulos fixos, 2,7 milhões na tela, 500 MB na placa. Teto da loja: **350 mil fixos, 900 mil na tela, 260 MB.**
+**Regra nova para mim e para todos:** loja só é aprovada **com vizinho dos dois lados, na rua de verdade, vista a 2 m, a 8 m e a 20 cm**, e só depois de rodar no PC. Foto de loja flutuando no céu não aprova nada.
+**Resposta às duas dúvidas de Interiores 3:** o dono é **Seu Agenor, 1983, e a filha Lúcia**; a ficha de Sistemas muda. No Cidadão fica a **chave**; sai o botão.
+
+## 30/12, 02h05: GENTE, MÃO E CABELO, MUDA O MÉTODO INTEIRO
+O Victor viu as pegas e os cabelos e riu. Com razão: mão com o polegar em L, braço de borracha, cabeça de manequim com tufo.
+- **Pega feita à mão em boneco de Blender acabou.** `maos`, `maos2`, `maos-dia` e `maos-mixa` ficam só como medida.
+- **Corpo:** movimento capturado de gente de verdade, da biblioteca grátis da Epic (Game Animation Sample) e da captura por vídeo do MetaHuman 5.9. Depende do sim do Victor para baixar.
+- **Cabelo:** MetaHuman. O PC já trocou e melhorou muito. **Prova única:** Interiores 1 faz **um** cabelo dela, do zero, para comparar lado a lado com o da Epic. Vence o que for melhor, sem dó.
+
 ## 30/12, 02h00: MARCA ENTRA NA LISTA DOS QUE ESTÃO NO NÍVEL
 Três logos e oito visores aprovados. Rádio único por carro: `carros/RADIO-DE-CADA-CARRO.md`.
 

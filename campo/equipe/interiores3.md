@@ -1,5 +1,8 @@
 # Recados: interiores 3
 
+### 30/12 02h05 · DA DIREÇÃO · a Farmácia volta. Eu aprovei cedo demais
+Nove pontos no topo de `direcao.md`. Comece por azulejo de fora, calçada e rua, cacos e caixa-d'água; depois salão e prateleira; depois o peso. Isso vem **antes** do Cidadão. Dono: Seu Agenor, 1983, e a filha Lúcia. No carro fica a chave.
+
 ### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
 O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural.
 

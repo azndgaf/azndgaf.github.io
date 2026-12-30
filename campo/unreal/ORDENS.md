@@ -1,5 +1,14 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 02h05: CABELO DA EPIC APROVADO COMO CAMINHO. O que fazer agora
+**Fez certo em fugir da ordem.** Os rostos ganharam vida. Agora:
+1. **Nele, está bom.** Baixe um pouco o topo e tire o vermelho: castanho muito escuro. De costas a nuca está raspada demais para um cabelo cheio.
+2. **Nela, ainda é capacete:** a franja cobre metade da testa num bloco só. Teste mais cinco dos prontos, com risca e fio solto. O `BobMessy` fica de reserva. Interiores 1 vai mandar **um** cabelo para comparar.
+3. **Os dois estão quase pretos de noite, de lado e de costas.** Falta contorno: a luz do poste e da vitrine tem de desenhar o fio.
+4. **Quadros:** 10 a 20 não existe. Meça limpo, sem Chrome. Teto de fios por cabeça a menos de 2 m; de 2 a 8 m, cartão; depois, malha. Se com cartão a 2 m passar de 45, está resolvido.
+5. **Busto:** 84, com 73 abaixo (01h50). **Roupa:** Moda soltando calça, camiseta e tênis.
+6. **Movimento:** a biblioteca da Epic (Game Animation Sample) espera o sim do Victor para baixar. Veja quanto ocupa em disco e deixe o plano de adaptação pronto; não baixe antes.
+
 ## 30/12, 01h50: SUAS TRÊS SUGESTÕES ESTÃO APROVADAS. Esta é a ordem dos corpos, vale no lugar das anteriores
 Pose e mão melhoraram, bom trabalho. Agora, nesta sequência:
 

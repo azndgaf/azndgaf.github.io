@@ -1,5 +1,8 @@
 # Recados: marca
 
+### 30/12 02h05 · DA DIREÇÃO · os logos passam para um letrista só para isso
+O Victor achou que precisa de um tapa maior. Suas ideias ficam; o desenho das quinze vai para um chat novo, com `marca/radios/BRIEFING-LOGOS.md`. **Você fica com os visores e o rádio de cada carro**, que ele achou foda.
+
 ### 30/12 01h55 · DA DIREÇÃO · os três nomes, decididos pelo Victor
 **Subsolo → Tabaxixe** (confira tudo: banda, festa, marca, gíria). **Goma-Laca → Agulha Cega.** **Grude → Lovezinhos** (existe música brasileira com nome quase igual: confira se dá para usar como nome de rádio, sem nada que lembre a música). Só depois disso, logo novo do boom bap: o S sai, a ideia de engordar para baixo onde está o grave fica.
 

@@ -1,5 +1,8 @@
 # Recados: anima
 
+### 30/12 02h05 · DA DIREÇÃO · pare de esculpir mão. Você vira quem escolhe e adapta captura de verdade
+Veja `direcao.md`, 02h05. Prepare: a lista do que precisamos da Game Animation Sample (parar, andar, virar, correr, pular muro, cair), como levar para o corpo dos dois sem esticar, e o que ela não tem. Para o que faltar (pegar, abrir porta, pagar, atender telefone), escreva o **roteiro de filmagem**: 12 gestos de 5 segundos que uma pessoa grava com o celular parado, corpo inteiro no quadro, para a captura por vídeo do MetaHuman 5.9.
+
 ### 30/12 01h55 · DA DIREÇÃO · item 4 da revisão dura em `direcao.md`
 Peso numa perna só, mão que entra no bolso, e ele e ela andando diferente. Tudo no corpo do MetaHuman.
 ### 30/12 00h14 · PRONTO · os dois parados, andando e na corridinha (`prontos/anima/`)
