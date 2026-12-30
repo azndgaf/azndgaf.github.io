@@ -1,0 +1,252 @@
+[
+ {
+  "voz": "estacao",
+  "sit": "chegada",
+  "texto": "Trem chegando. Espere atrás da faixa e deixe um espaço para quem vai descer."
+ },
+ {
+  "voz": "estacao",
+  "sit": "direcao",
+  "texto": "Este trem segue para o norte, pela margem do rio, com parada em Pinheiros."
+ },
+ {
+  "voz": "estacao",
+  "sit": "fim_da_linha",
+  "texto": "Este trem termina a viagem aqui, na Estação Palmeiral. Todos devem descer, por favor."
+ },
+ {
+  "voz": "estacao",
+  "sit": "nao_para",
+  "texto": "O próximo trem passa direto por esta plataforma. Fique longe da borda."
+ },
+ {
+  "voz": "estacao",
+  "sit": "atraso",
+  "texto": "O próximo trem está atrasado. Voltamos a informar em alguns minutos."
+ },
+ {
+  "voz": "estacao",
+  "sit": "atraso_longo",
+  "texto": "Os trens circulam mais devagar nesta manhã. Se puder, avise quem espera por você."
+ },
+ {
+  "voz": "estacao",
+  "sit": "normalizado",
+  "texto": "A circulação voltou ao normal. Obrigado pela paciência."
+ },
+ {
+  "voz": "estacao",
+  "sit": "chuva",
+  "texto": "O piso está molhado. Desça a escada com calma e use o corrimão."
+ },
+ {
+  "voz": "estacao",
+  "sit": "chuva_forte",
+  "texto": "Por causa da chuva forte, os trens estão com velocidade reduzida."
+ },
+ {
+  "voz": "estacao",
+  "sit": "primeiro",
+  "texto": "Bom dia. A estação está aberta, e o primeiro trem já está na plataforma."
+ },
+ {
+  "voz": "estacao",
+  "sit": "ultimo",
+  "texto": "Atenção: este é o último trem da noite. Depois dele, a estação fecha."
+ },
+ {
+  "voz": "estacao",
+  "sit": "fechando",
+  "texto": "A estação vai fechar. Se precisar de ajuda para sair, procure um funcionário."
+ },
+ {
+  "voz": "estacao",
+  "sit": "crianca",
+  "texto": "Uma criança espera pela família na sala ao lado das catracas. Ela está bem."
+ },
+ {
+  "voz": "estacao",
+  "sit": "achados",
+  "texto": "Uma sacola com um par de sapatos foi encontrada na plataforma. Retire nas catracas."
+ },
+ {
+  "voz": "estacao",
+  "sit": "elevador",
+  "texto": "O elevador está em manutenção. Quem precisar de apoio, fale com a equipe na catraca."
+ },
+ {
+  "voz": "estacao",
+  "sit": "preferencia",
+  "texto": "Tem alguém ao seu lado que precisa subir primeiro? Dê passagem."
+ },
+ {
+  "voz": "estacao",
+  "sit": "trilho",
+  "texto": "Caiu alguma coisa na via? Não desça. Chame um funcionário, que nós buscamos."
+ },
+ {
+  "voz": "estacao",
+  "sit": "passarela",
+  "texto": "A passarela liga a avenida à Rua do Conjunto. Ela fica aberta enquanto houver trem."
+ },
+ {
+  "voz": "trem",
+  "sit": "partida",
+  "texto": "Portas fechando."
+ },
+ {
+  "voz": "trem",
+  "sit": "boas_vindas",
+  "texto": "Você está na Linha Nove, Esmeralda. Este trem vai para o norte."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Grajaú."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Primavera, Interlagos."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Autódromo."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Jurubatuba."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Socorro."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Santo Amaro. Troque aqui para o metrô, Linha Cinco."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: João Dias."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Granja Julieta."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Morumbi."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Berrini."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Vila Olímpia."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Cidade Jardim."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Hebraica, Rebouças."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Pinheiros. Troque aqui para o metrô, Linha Quatro, e siga até a Paulista."
+ },
+ {
+  "voz": "trem",
+  "sit": "proxima",
+  "texto": "Próxima estação: Palmeiral. Fim da viagem."
+ },
+ {
+  "voz": "trem",
+  "sit": "porta",
+  "texto": "Não segure a porta. Outro trem vem logo atrás."
+ },
+ {
+  "voz": "trem",
+  "sit": "mochila",
+  "texto": "Trem cheio: leve a mochila na mão ou no chão, entre os pés."
+ },
+ {
+  "voz": "trem",
+  "sit": "assento",
+  "texto": "O banco azul é de quem precisa mais. Se alguém chegou, levante."
+ },
+ {
+  "voz": "trem",
+  "sit": "som",
+  "texto": "Use o fone de ouvido. Nem todo mundo quer ouvir a sua música."
+ },
+ {
+  "voz": "trem",
+  "sit": "parado",
+  "texto": "Estamos parados esperando o trem da frente. As portas continuam fechadas."
+ },
+ {
+  "voz": "trem",
+  "sit": "mal_estar",
+  "texto": "Alguém passou mal neste trem. Vamos parar um pouco mais na próxima estação para ajudar."
+ },
+ {
+  "voz": "trem",
+  "sit": "assedio",
+  "texto": "Alguém incomodou você? Fale com um funcionário em qualquer estação. A gente escuta e ajuda."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "parado",
+  "texto": "Pessoal, aqui é da cabine. Tem um trem na nossa frente. Assim que ele andar, a gente anda."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "porta",
+  "texto": "Quem está na porta do terceiro carro, dá um passinho pra dentro? Obrigado. O outro pé também."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "chuva",
+  "texto": "Tá chovendo forte aqui na frente. Vou devagar, mas a gente chega."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "fim_do_dia",
+  "texto": "Última viagem de hoje, pessoal. Confere se não ficou nada no banco. Bom descanso."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "manha",
+  "texto": "Bom dia a todos. O dia nem clareou, e já tá todo mundo de parabéns."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "vista",
+  "texto": "Quem estiver do lado do rio, olha pela janela. Hoje o sol caprichou."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "por_do_sol",
+  "texto": "Quem puder levantar a cabeça do celular, tá bonito lá fora."
+ },
+ {
+  "voz": "maquinista",
+  "sit": "domingo",
+  "texto": "Hoje é domingo, o trem tá vazio. Podem escolher o banco."
+ }
+]

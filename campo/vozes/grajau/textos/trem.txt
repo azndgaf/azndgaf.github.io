@@ -1,0 +1,50 @@
+estacao|chegada|Trem chegando. Espere atrás da faixa e deixe um espaço para quem vai descer.
+estacao|direcao|Este trem segue para o norte, pela margem do rio, com parada em Pinheiros.
+estacao|fim_da_linha|Este trem termina a viagem aqui, na Estação Palmeiral. Todos devem descer, por favor.
+estacao|nao_para|O próximo trem passa direto por esta plataforma. Fique longe da borda.
+estacao|atraso|O próximo trem está atrasado. Voltamos a informar em alguns minutos.
+estacao|atraso_longo|Os trens circulam mais devagar nesta manhã. Se puder, avise quem espera por você.
+estacao|normalizado|A circulação voltou ao normal. Obrigado pela paciência.
+estacao|chuva|O piso está molhado. Desça a escada com calma e use o corrimão.
+estacao|chuva_forte|Por causa da chuva forte, os trens estão com velocidade reduzida.
+estacao|primeiro|Bom dia. A estação está aberta, e o primeiro trem já está na plataforma.
+estacao|ultimo|Atenção: este é o último trem da noite. Depois dele, a estação fecha.
+estacao|fechando|A estação vai fechar. Se precisar de ajuda para sair, procure um funcionário.
+estacao|crianca|Uma criança espera pela família na sala ao lado das catracas. Ela está bem.
+estacao|achados|Uma sacola com um par de sapatos foi encontrada na plataforma. Retire nas catracas.
+estacao|elevador|O elevador está em manutenção. Quem precisar de apoio, fale com a equipe na catraca.
+estacao|preferencia|Tem alguém ao seu lado que precisa subir primeiro? Dê passagem.
+estacao|trilho|Caiu alguma coisa na via? Não desça. Chame um funcionário, que nós buscamos.
+estacao|passarela|A passarela liga a avenida à Rua do Conjunto. Ela fica aberta enquanto houver trem.
+trem|partida|Portas fechando.
+trem|boas_vindas|Você está na Linha Nove, Esmeralda. Este trem vai para o norte.
+trem|proxima|Próxima estação: Grajaú.
+trem|proxima|Próxima estação: Primavera, Interlagos.
+trem|proxima|Próxima estação: Autódromo.
+trem|proxima|Próxima estação: Jurubatuba.
+trem|proxima|Próxima estação: Socorro.
+trem|proxima|Próxima estação: Santo Amaro. Troque aqui para o metrô, Linha Cinco.
+trem|proxima|Próxima estação: João Dias.
+trem|proxima|Próxima estação: Granja Julieta.
+trem|proxima|Próxima estação: Morumbi.
+trem|proxima|Próxima estação: Berrini.
+trem|proxima|Próxima estação: Vila Olímpia.
+trem|proxima|Próxima estação: Cidade Jardim.
+trem|proxima|Próxima estação: Hebraica, Rebouças.
+trem|proxima|Próxima estação: Pinheiros. Troque aqui para o metrô, Linha Quatro, e siga até a Paulista.
+trem|proxima|Próxima estação: Palmeiral. Fim da viagem.
+trem|porta|Não segure a porta. Outro trem vem logo atrás.
+trem|mochila|Trem cheio: leve a mochila na mão ou no chão, entre os pés.
+trem|assento|O banco azul é de quem precisa mais. Se alguém chegou, levante.
+trem|som|Use o fone de ouvido. Nem todo mundo quer ouvir a sua música.
+trem|parado|Estamos parados esperando o trem da frente. As portas continuam fechadas.
+trem|mal_estar|Alguém passou mal neste trem. Vamos parar um pouco mais na próxima estação para ajudar.
+trem|assedio|Alguém incomodou você? Fale com um funcionário em qualquer estação. A gente escuta e ajuda.
+maquinista|parado|Pessoal, aqui é da cabine. Tem um trem na nossa frente. Assim que ele andar, a gente anda.
+maquinista|porta|Quem está na porta do terceiro carro, dá um passinho pra dentro? Obrigado. O outro pé também.
+maquinista|chuva|Tá chovendo forte aqui na frente. Vou devagar, mas a gente chega.
+maquinista|fim_do_dia|Última viagem de hoje, pessoal. Confere se não ficou nada no banco. Bom descanso.
+maquinista|manha|Bom dia a todos. O dia nem clareou, e já tá todo mundo de parabéns.
+maquinista|vista|Quem estiver do lado do rio, olha pela janela. Hoje o sol caprichou.
+maquinista|por_do_sol|Quem puder levantar a cabeça do celular, tá bonito lá fora.
+maquinista|domingo|Hoje é domingo, o trem tá vazio. Podem escolher o banco.

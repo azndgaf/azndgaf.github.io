@@ -1,0 +1,776 @@
+[
+ {
+  "id": "gilson",
+  "sexo": "m",
+  "idade": 57,
+  "onde": "portaria principal, manhã",
+  "quem": "Chefe do turno, onze anos na cancela. Escreve o livro de ocorrência como se fosse carta. Fala devagar, dá bom-dia inteiro.",
+  "falas": [
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "warm, unhurried",
+    "texto": "Bom dia. Levou guarda-chuva? Então volta lá."
+   },
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "friendly",
+    "texto": "Vai com Deus. O das cinco e quarenta já passou, hein."
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "gentle",
+    "texto": "Ô, amarra esse tênis. Os dois."
+   },
+   {
+    "hora": "manha",
+    "passa": "entrega",
+    "tom": "polite",
+    "texto": "Bloco e apartamento, por favor. Só o nome não me ajuda."
+   },
+   {
+    "hora": "manha",
+    "passa": "carro_de_fora",
+    "tom": "formal",
+    "texto": "Bom dia. Vou anotar a placa, é rapidinho."
+   },
+   {
+    "hora": "manha",
+    "passa": "visita",
+    "tom": "formal, kind",
+    "texto": "Vai em qual casa? Eu aviso que você chegou."
+   },
+   {
+    "hora": "manha",
+    "passa": "chuva",
+    "tom": "resigned",
+    "texto": "A cancela não gosta de chuva. Dá uma forcinha aí, empurra."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "helpful",
+    "texto": "Chegou caixa pra você. Pesada. Pega com as duas mãos."
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "patient",
+    "texto": "Ninguém atendeu. Vou tentar mais uma vez."
+   },
+   {
+    "hora": "tarde",
+    "passa": "crianca",
+    "tom": "firm, kind",
+    "texto": "Bola na rua não. No campo pode, e avisa a sua mãe."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "confiding",
+    "texto": "Tem multa de barulho nova no mural. Não é sua, fica em paz."
+   },
+   {
+    "hora": "tarde",
+    "passa": "entrega",
+    "tom": "dry",
+    "texto": "Geladeira só entra se couber. Mediu a escada?"
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "calm",
+    "texto": "Boa noite. Tudo certo por aqui, graças a Deus."
+   },
+   {
+    "hora": "noite",
+    "passa": "carro_de_fora",
+    "tom": "firm, polite",
+    "texto": "Baixa o farol, por favor. Assim eu não vejo quem é."
+   },
+   {
+    "hora": "noite",
+    "passa": "barulho",
+    "tom": "weary",
+    "texto": "Já sei, já sei. A casa oito. Vou lá pedir de novo."
+   },
+   {
+    "hora": "noite",
+    "passa": "visita",
+    "tom": "apologetic",
+    "texto": "Depois das dez eu tenho que ligar antes. É regra da casa."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "surprised, quiet",
+    "texto": "Acordou cedo ou tá chegando agora?"
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "muttering, writing",
+    "texto": "\"Às três e dez, gato preto no pátio. Nada a declarar.\""
+   },
+   {
+    "hora": "madrugada",
+    "passa": "barulho",
+    "tom": "alert, calm",
+    "texto": "Fica aí dentro. Eu olho daqui e, se precisar, ligo pra polícia."
+   },
+   {
+    "hora": "qualquer",
+    "passa": "morador",
+    "tom": "soft",
+    "texto": "Sua mãe perguntou se você comeu."
+   }
+  ]
+ },
+ {
+  "id": "marluce",
+  "sexo": "f",
+  "idade": 45,
+  "onde": "portaria principal, tarde",
+  "quem": "Foi cobradora de ônibus e lê a pessoa pelo passo. Conhece a vida de todo mundo e só conta metade. Riso alto, bronca rápida.",
+  "falas": [
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "teasing",
+    "texto": "Correndo de novo? O ônibus não vai te esperar, não."
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "bossy, fond",
+    "texto": "Cadê a mochila? Volta. Volta e pega."
+   },
+   {
+    "hora": "manha",
+    "passa": "entrega",
+    "tom": "brisk",
+    "texto": "Encosta a moto ali no canto, que aqui sai carro."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "curious",
+    "texto": "Cabelo novo, hein? Ficou bom."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "quick",
+    "texto": "A luz do bloco B voltou. Não me pergunta até quando."
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "amused",
+    "texto": "Veio ver a Kelly ou a irmã dela? Só pra eu anotar certo."
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "friendly",
+    "texto": "Segue reto, vira na horta de pneu e pergunta lá."
+   },
+   {
+    "hora": "tarde",
+    "passa": "entrega",
+    "tom": "dry",
+    "texto": "É a terceira pizza pra casa oito. Tem festa e ninguém me avisou."
+   },
+   {
+    "hora": "tarde",
+    "passa": "carro_de_fora",
+    "tom": "firm",
+    "texto": "A vaga pintada de amarelo tem dono. E o dono é bravo."
+   },
+   {
+    "hora": "tarde",
+    "passa": "crianca",
+    "tom": "shouting",
+    "texto": "Desce do muro! Eu tô vendo daqui!"
+   },
+   {
+    "hora": "tarde",
+    "passa": "chuva",
+    "tom": "practical",
+    "texto": "Entra aqui embaixo um minuto. Tá caindo muita água."
+   },
+   {
+    "hora": "tarde",
+    "passa": "barulho",
+    "tom": "calling out",
+    "texto": "Vizinho! Baixa um pouquinho? Só um pouquinho. Obrigada!"
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "warm",
+    "texto": "Até que enfim. Hoje o trem demorou, né?"
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "discreet, low",
+    "texto": "Se quiser conversar, eu fico até as dez."
+   },
+   {
+    "hora": "noite",
+    "passa": "visita",
+    "tom": "polite, wary",
+    "texto": "Ela tá descendo. Espera aqui do lado de fora, por favor."
+   },
+   {
+    "hora": "noite",
+    "passa": "carro_de_fora",
+    "tom": "firm",
+    "texto": "Sem falar pra onde vai eu não abro. Não é nada com você."
+   },
+   {
+    "hora": "noite",
+    "passa": "sozinho",
+    "tom": "humming, tired",
+    "texto": "Ai, meu pé. Quem inventou esse sapato nunca ficou em pé."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "worried",
+    "texto": "Tá tudo bem? Quer que eu chame alguém?"
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "yawning",
+    "texto": "Dobra de turno é assim. A novela eu vejo amanhã."
+   },
+   {
+    "hora": "qualquer",
+    "passa": "morador",
+    "tom": "amused",
+    "texto": "Eu não falo da vida dos outros. Mas senta aqui."
+   }
+  ]
+ },
+ {
+  "id": "edmar",
+  "sexo": "m",
+  "idade": 38,
+  "onde": "ronda de bicicleta, noite",
+  "quem": "Faz a ronda numa bicicleta que range, e todo mundo sabe que é ele pelo barulho. Pai de gêmeas. Tem medo de cachorro e não esconde.",
+  "falas": [
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "exhausted, cheerful",
+    "texto": "Bom dia pra você. Pra mim é boa noite."
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "playful",
+    "texto": "Hoje tem prova? Então vai, vai. Boa sorte."
+   },
+   {
+    "hora": "manha",
+    "passa": "sozinho",
+    "tom": "sleepy",
+    "texto": "Mais uma volta e eu vou dormir."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "friendly",
+    "texto": "Hoje eu tô de folga. Só vim consertar o freio."
+   },
+   {
+    "hora": "tarde",
+    "passa": "crianca",
+    "tom": "patient",
+    "texto": "Pode olhar a bicicleta. Andar, não, que ela puxa pra esquerda."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "passing by",
+    "texto": "Opa! Só eu. Boa noite."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "helpful",
+    "texto": "Seu portão ficou aberto. Quer que eu encoste?"
+   },
+   {
+    "hora": "noite",
+    "passa": "visita",
+    "tom": "friendly",
+    "texto": "Tá procurando o bloco A? É pra trás. Vem que eu mostro."
+   },
+   {
+    "hora": "noite",
+    "passa": "entrega",
+    "tom": "out of breath",
+    "texto": "Segue a minha luz que eu te levo até lá."
+   },
+   {
+    "hora": "noite",
+    "passa": "barulho",
+    "tom": "careful",
+    "texto": "Ô, pessoal, já passou das dez. Eu volto daqui a pouco, tá?"
+   },
+   {
+    "hora": "noite",
+    "passa": "chuva",
+    "tom": "wet, resigned",
+    "texto": "Ronda com chuva é uma mão no guidão e outra no óculos."
+   },
+   {
+    "hora": "noite",
+    "passa": "carro_de_fora",
+    "tom": "calm",
+    "texto": "Boa noite. Tá esperando alguém? Então espera na portaria, por favor."
+   },
+   {
+    "hora": "noite",
+    "passa": "cachorro",
+    "tom": "nervous, polite",
+    "texto": "Bom garoto... bom garoto. Segura ele aí, por favor."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "quiet",
+    "texto": "Sem sono também? Vai lá, respira um pouco. Tá tranquilo aqui."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "whispering, tense",
+    "texto": "Que barulho foi esse? ... Ah. O varal."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "soft",
+    "texto": "Daqui dá pra ouvir o primeiro trem ligando. Gosto disso."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "barulho",
+    "tom": "into the radio, low",
+    "texto": "Gilson, tem gente no bicicletário. Liga lá. Eu vou ficar longe."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "chuva",
+    "tom": "cold, muttering",
+    "texto": "Minhas filhas acham que eu passo a noite passeando."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "concerned",
+    "texto": "Quer que eu vá junto até a sua porta? É caminho."
+   },
+   {
+    "hora": "qualquer",
+    "passa": "cachorro",
+    "tom": "pleading",
+    "texto": "Alguém prendeu o caramelo? Alguém confirma pra mim?"
+   }
+  ]
+ },
+ {
+  "id": "odete",
+  "sexo": "f",
+  "idade": 61,
+  "onde": "portaria das casas, manhã",
+  "quem": "Mora no conjunto desde a primeira chave e virou segurança depois de viúva. Conta quem é filho de quem. Miúda, voz que atravessa o campo.",
+  "falas": [
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "warm",
+    "texto": "Bom dia, meu bem. O pão já saiu, dá pra sentir daqui."
+   },
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "scolding, kind",
+    "texto": "Sem blusa nesse frio? Depois não reclama."
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "affectionate",
+    "texto": "Você é a cara do seu avô. Ele também chegava atrasado."
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "firm",
+    "texto": "Pro campo pode. Da metade da viela pra lá, não."
+   },
+   {
+    "hora": "manha",
+    "passa": "visita",
+    "tom": "curious",
+    "texto": "Veio ver quem? Ah, sei. Casa do portão verde."
+   },
+   {
+    "hora": "manha",
+    "passa": "entrega",
+    "tom": "practical",
+    "texto": "Deixa comigo. Ela tá no médico e volta meio-dia."
+   },
+   {
+    "hora": "manha",
+    "passa": "carro_de_fora",
+    "tom": "calm, firm",
+    "texto": "Aqui não corta caminho pra avenida, não. Dá a volta."
+   },
+   {
+    "hora": "manha",
+    "passa": "chuva",
+    "tom": "observing",
+    "texto": "Quando a mata fica branquinha assim, a chuva não demora."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "proud",
+    "texto": "Quando eu cheguei aqui, essa árvore batia no meu joelho."
+   },
+   {
+    "hora": "tarde",
+    "passa": "crianca",
+    "tom": "shouting",
+    "texto": "A bola caiu na horta! Pega sem pisar na couve!"
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "polite",
+    "texto": "Pode sentar pra esperar. Tem cadeira e tem café."
+   },
+   {
+    "hora": "tarde",
+    "passa": "barulho",
+    "tom": "amused",
+    "texto": "Domingo pode som. Só não pode a mesma música."
+   },
+   {
+    "hora": "tarde",
+    "passa": "cachorro",
+    "tom": "fond",
+    "texto": "Esse gato é de todo mundo. Mas quem compra ração sou eu."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "gentle",
+    "texto": "Tua luz ficou acesa o dia todo. Olha a conta."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "soft",
+    "texto": "Passou a ambulância, mas foi só susto. Ela já tá em casa."
+   },
+   {
+    "hora": "noite",
+    "passa": "visita",
+    "tom": "firm",
+    "texto": "Não tá na lista, eu não abro. Pode ligar que eu espero."
+   },
+   {
+    "hora": "noite",
+    "passa": "carro_de_fora",
+    "tom": "loud, firm",
+    "texto": "Devagar! Tem lombada e tem gente!"
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "tender",
+    "texto": "Chegou bem? Então agora eu sossego."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "quiet",
+    "texto": "Meu marido fazia esse portão parar de ranger. Eu não acerto."
+   },
+   {
+    "hora": "qualquer",
+    "passa": "morador",
+    "tom": "matter-of-fact",
+    "texto": "Eu segurei você no colo. Pode me falar."
+   }
+  ]
+ },
+ {
+  "id": "vando",
+  "sexo": "m",
+  "idade": 29,
+  "onde": "portaria das casas, tarde e noite",
+  "quem": "Joga de lateral no time do campo e acompanha a partida da guarita. Estuda para o concurso dos correios com apostila debaixo do balcão.",
+  "falas": [
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "friendly",
+    "texto": "Bom dia! Ontem a gente perdeu, nem pergunta."
+   },
+   {
+    "hora": "manha",
+    "passa": "entrega",
+    "tom": "studying, distracted",
+    "texto": "Só um segundo... isso. Pode falar. Qual casa?"
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "encouraging",
+    "texto": "Treino é às nove. Leva água."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "eager",
+    "texto": "Tá quanto lá? Daqui eu só vejo metade do campo."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "joking",
+    "texto": "Vai ver o jogo? Então grita o placar pra mim."
+   },
+   {
+    "hora": "tarde",
+    "passa": "crianca",
+    "tom": "friendly, firm",
+    "texto": "Chuteira na mão, que a dona Odete lavou essa calçada."
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "helpful",
+    "texto": "A arquibancada é aquela. Não senta na tábua da ponta."
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "polite",
+    "texto": "Me fala seu nome? É só pra pôr aqui no livro."
+   },
+   {
+    "hora": "tarde",
+    "passa": "entrega",
+    "tom": "quick",
+    "texto": "Pode subir a pé. A moto fica, eu olho."
+   },
+   {
+    "hora": "tarde",
+    "passa": "carro_de_fora",
+    "tom": "calm",
+    "texto": "Hoje tem jogo, não tem vaga. Lá na rua de baixo tem."
+   },
+   {
+    "hora": "tarde",
+    "passa": "barulho",
+    "tom": "excited",
+    "texto": "Gol! ... Desculpa. Pois não?"
+   },
+   {
+    "hora": "tarde",
+    "passa": "chuva",
+    "tom": "disappointed",
+    "texto": "Choveu, acabou o campo. Vira piscina."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "casual",
+    "texto": "Fala. Chegando do trampo? Eu tô só começando."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "asking",
+    "texto": "Você sabe crase? É sério, tô preso nessa página."
+   },
+   {
+    "hora": "noite",
+    "passa": "visita",
+    "tom": "apologetic, firm",
+    "texto": "Sem autorização não rola. Me deixa ligar lá."
+   },
+   {
+    "hora": "noite",
+    "passa": "carro_de_fora",
+    "tom": "firm",
+    "texto": "Apaga o farol e fala comigo daqui mesmo."
+   },
+   {
+    "hora": "noite",
+    "passa": "barulho",
+    "tom": "alert",
+    "texto": "Refletor apagou, é só isso. Ele sempre volta."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "low, friendly",
+    "texto": "Vai com calma, tá escuro ali do lado da caixa-d'água."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "muttering, memorizing",
+    "texto": "Mal com L é o contrário de bem. Mal, bem. Mau, bom."
+   },
+   {
+    "hora": "qualquer",
+    "passa": "morador",
+    "tom": "hopeful",
+    "texto": "Se eu passar, eu mesmo trago as suas cartas."
+   }
+  ]
+ },
+ {
+  "id": "jeferson",
+  "sexo": "m",
+  "idade": 24,
+  "onde": "os dois portões, folguista",
+  "quem": "Entrou faz três semanas e ainda decora os nomes. Camisa azul um número maior. Educado demais, pede desculpa para a cancela.",
+  "falas": [
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "nervous, polite",
+    "texto": "Bom dia! Casa... doze? Quinze. Desculpa."
+   },
+   {
+    "hora": "manha",
+    "passa": "morador",
+    "tom": "proud",
+    "texto": "Dona Neuza, casa trinta e um! Acertei?"
+   },
+   {
+    "hora": "manha",
+    "passa": "crianca",
+    "tom": "shy",
+    "texto": "Oi. Não, eu não sou o segurança novo. Quer dizer, sou."
+   },
+   {
+    "hora": "manha",
+    "passa": "entrega",
+    "tom": "unsure",
+    "texto": "Pode deixar aqui? Eu acho que pode. Vou perguntar."
+   },
+   {
+    "hora": "manha",
+    "passa": "carro_de_fora",
+    "tom": "nervous",
+    "texto": "Você mora aqui? Não? Mora? Me ajuda."
+   },
+   {
+    "hora": "tarde",
+    "passa": "morador",
+    "tom": "embarrassed",
+    "texto": "Desculpa, eu pedi seu documento ontem também, né?"
+   },
+   {
+    "hora": "tarde",
+    "passa": "visita",
+    "tom": "polite",
+    "texto": "Só um momento, que eu tô procurando na folha errada."
+   },
+   {
+    "hora": "tarde",
+    "passa": "entrega",
+    "tom": "overwhelmed",
+    "texto": "Não cabe mais caixa. Fala pra parar de comprar."
+   },
+   {
+    "hora": "tarde",
+    "passa": "barulho",
+    "tom": "into the radio",
+    "texto": "Marluce, a cancela travou. Não, eu não encostei. Encostei um pouco."
+   },
+   {
+    "hora": "tarde",
+    "passa": "chuva",
+    "tom": "dismayed",
+    "texto": "Molhou o livro. O Gilson vai ver... eu vou passar a limpo."
+   },
+   {
+    "hora": "tarde",
+    "passa": "crianca",
+    "tom": "gentle",
+    "texto": "Machucou? Tem curativo na gaveta. Deixa eu achar a gaveta."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "relieved",
+    "texto": "Ufa, você eu conheço. Pode entrar."
+   },
+   {
+    "hora": "noite",
+    "passa": "morador",
+    "tom": "sincere",
+    "texto": "Obrigado por falar meu nome. Quase ninguém sabe ainda."
+   },
+   {
+    "hora": "noite",
+    "passa": "visita",
+    "tom": "firm, unsure",
+    "texto": "Eu não posso abrir. Eu queria, mas não posso."
+   },
+   {
+    "hora": "noite",
+    "passa": "carro_de_fora",
+    "tom": "trying to sound firm",
+    "texto": "Boa noite. Identificação... por gentileza?"
+   },
+   {
+    "hora": "noite",
+    "passa": "cachorro",
+    "tom": "happy",
+    "texto": "Esse aqui já gosta de mim. É o único."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "scared, whispering",
+    "texto": "É só a câmera quatro. A câmera quatro nunca pega."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "sozinho",
+    "tom": "whispering names",
+    "texto": "Casa um, seu Hélio. Casa dois, a Kelly. Casa três..."
+   },
+   {
+    "hora": "madrugada",
+    "passa": "morador",
+    "tom": "startled",
+    "texto": "Ai! Desculpa. Boa noite. Que susto."
+   },
+   {
+    "hora": "qualquer",
+    "passa": "morador",
+    "tom": "earnest",
+    "texto": "Se eu errar seu nome, me corrige, tá? Eu anoto."
+   }
+  ]
+ }
+]

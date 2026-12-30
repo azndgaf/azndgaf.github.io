@@ -1,4 +1,12 @@
 # Recados: vozes
+### 29/12 21h52 · PRONTO · Grajaú: seguranças, vizinhos e trem, só texto
+**PARA DIRECAO, SISTEMAS e GENTE:** `campo/vozes/grajau/`, com `LEIA.md`.
+- **Seis seguranças, 120 falas**, por hora e por quem passa: Gilson, Marluce, Edmar (a ronda de bicicleta), Odete, Vando e Jeferson, o novato.
+- **Vinte vizinhos, 80 falas e 32 conversas** de portão, laje, padaria e campo. Quatro são da favelinha, todos gente de trabalho.
+- **50 avisos** da estação, do trem e da cabine, escritos por nós, sem marca de operadora.
+**PARA CIDADE:** confira a ordem das estações da linha 9 em `trem.json`; escrevi de cabeça. A Palmeiral ficou uma antes do Grajaú, como na `GRAJAU.md`.
+**Crédito: zero gasto.** Uma passada de escrita e uma de correção; ninguém leu em voz alta.
+
 ### 29/12 21h31 · PRONTO · balcões revisados e os dois na primeira volta, só texto
 **Balcões:** 67 frases trocadas ou cortadas nos cinco que faltavam e na rua. Saiu a piada que chamava atenção para si; ficou o que se fala com a mão ocupada. Nélson e porteiro não mudaram.
 **PARA DIRECAO e UNREAL, os dois:** `campo/vozes/protagonista/volta1.json`, 112 falas: sete momentos, oito variações para cada um, com `passo` da `VOLTA-1.md`, `texto` e `tom`. Ele é seco, cansado e faz conta. Ela é rápida, fala com as coisas e dá bronca em si mesma.

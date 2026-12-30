@@ -1,0 +1,126 @@
+@gilson|m|57|portaria principal, manhã|Chefe do turno, onze anos na cancela. Escreve o livro de ocorrência como se fosse carta. Fala devagar, dá bom-dia inteiro.
+manha|morador|warm, unhurried|Bom dia. Levou guarda-chuva? Então volta lá.
+manha|morador|friendly|Vai com Deus. O das cinco e quarenta já passou, hein.
+manha|crianca|gentle|Ô, amarra esse tênis. Os dois.
+manha|entrega|polite|Bloco e apartamento, por favor. Só o nome não me ajuda.
+manha|carro_de_fora|formal|Bom dia. Vou anotar a placa, é rapidinho.
+manha|visita|formal, kind|Vai em qual casa? Eu aviso que você chegou.
+manha|chuva|resigned|A cancela não gosta de chuva. Dá uma forcinha aí, empurra.
+tarde|morador|helpful|Chegou caixa pra você. Pesada. Pega com as duas mãos.
+tarde|visita|patient|Ninguém atendeu. Vou tentar mais uma vez.
+tarde|crianca|firm, kind|Bola na rua não. No campo pode, e avisa a sua mãe.
+tarde|morador|confiding|Tem multa de barulho nova no mural. Não é sua, fica em paz.
+tarde|entrega|dry|Geladeira só entra se couber. Mediu a escada?
+noite|morador|calm|Boa noite. Tudo certo por aqui, graças a Deus.
+noite|carro_de_fora|firm, polite|Baixa o farol, por favor. Assim eu não vejo quem é.
+noite|barulho|weary|Já sei, já sei. A casa oito. Vou lá pedir de novo.
+noite|visita|apologetic|Depois das dez eu tenho que ligar antes. É regra da casa.
+madrugada|morador|surprised, quiet|Acordou cedo ou tá chegando agora?
+madrugada|sozinho|muttering, writing|"Às três e dez, gato preto no pátio. Nada a declarar."
+madrugada|barulho|alert, calm|Fica aí dentro. Eu olho daqui e, se precisar, ligo pra polícia.
+qualquer|morador|soft|Sua mãe perguntou se você comeu.
+@marluce|f|45|portaria principal, tarde|Foi cobradora de ônibus e lê a pessoa pelo passo. Conhece a vida de todo mundo e só conta metade. Riso alto, bronca rápida.
+manha|morador|teasing|Correndo de novo? O ônibus não vai te esperar, não.
+manha|crianca|bossy, fond|Cadê a mochila? Volta. Volta e pega.
+manha|entrega|brisk|Encosta a moto ali no canto, que aqui sai carro.
+tarde|morador|curious|Cabelo novo, hein? Ficou bom.
+tarde|morador|quick|A luz do bloco B voltou. Não me pergunta até quando.
+tarde|visita|amused|Veio ver a Kelly ou a irmã dela? Só pra eu anotar certo.
+tarde|visita|friendly|Segue reto, vira na horta de pneu e pergunta lá.
+tarde|entrega|dry|É a terceira pizza pra casa oito. Tem festa e ninguém me avisou.
+tarde|carro_de_fora|firm|A vaga pintada de amarelo tem dono. E o dono é bravo.
+tarde|crianca|shouting|Desce do muro! Eu tô vendo daqui!
+tarde|chuva|practical|Entra aqui embaixo um minuto. Tá caindo muita água.
+tarde|barulho|calling out|Vizinho! Baixa um pouquinho? Só um pouquinho. Obrigada!
+noite|morador|warm|Até que enfim. Hoje o trem demorou, né?
+noite|morador|discreet, low|Se quiser conversar, eu fico até as dez.
+noite|visita|polite, wary|Ela tá descendo. Espera aqui do lado de fora, por favor.
+noite|carro_de_fora|firm|Sem falar pra onde vai eu não abro. Não é nada com você.
+noite|sozinho|humming, tired|Ai, meu pé. Quem inventou esse sapato nunca ficou em pé.
+madrugada|morador|worried|Tá tudo bem? Quer que eu chame alguém?
+madrugada|sozinho|yawning|Dobra de turno é assim. A novela eu vejo amanhã.
+qualquer|morador|amused|Eu não falo da vida dos outros. Mas senta aqui.
+@edmar|m|38|ronda de bicicleta, noite|Faz a ronda numa bicicleta que range, e todo mundo sabe que é ele pelo barulho. Pai de gêmeas. Tem medo de cachorro e não esconde.
+manha|morador|exhausted, cheerful|Bom dia pra você. Pra mim é boa noite.
+manha|crianca|playful|Hoje tem prova? Então vai, vai. Boa sorte.
+manha|sozinho|sleepy|Mais uma volta e eu vou dormir.
+tarde|morador|friendly|Hoje eu tô de folga. Só vim consertar o freio.
+tarde|crianca|patient|Pode olhar a bicicleta. Andar, não, que ela puxa pra esquerda.
+noite|morador|passing by|Opa! Só eu. Boa noite.
+noite|morador|helpful|Seu portão ficou aberto. Quer que eu encoste?
+noite|visita|friendly|Tá procurando o bloco A? É pra trás. Vem que eu mostro.
+noite|entrega|out of breath|Segue a minha luz que eu te levo até lá.
+noite|barulho|careful|Ô, pessoal, já passou das dez. Eu volto daqui a pouco, tá?
+noite|chuva|wet, resigned|Ronda com chuva é uma mão no guidão e outra no óculos.
+noite|carro_de_fora|calm|Boa noite. Tá esperando alguém? Então espera na portaria, por favor.
+noite|cachorro|nervous, polite|Bom garoto... bom garoto. Segura ele aí, por favor.
+madrugada|morador|quiet|Sem sono também? Vai lá, respira um pouco. Tá tranquilo aqui.
+madrugada|sozinho|whispering, tense|Que barulho foi esse? ... Ah. O varal.
+madrugada|sozinho|soft|Daqui dá pra ouvir o primeiro trem ligando. Gosto disso.
+madrugada|barulho|into the radio, low|Gilson, tem gente no bicicletário. Liga lá. Eu vou ficar longe.
+madrugada|chuva|cold, muttering|Minhas filhas acham que eu passo a noite passeando.
+madrugada|morador|concerned|Quer que eu vá junto até a sua porta? É caminho.
+qualquer|cachorro|pleading|Alguém prendeu o caramelo? Alguém confirma pra mim?
+@odete|f|61|portaria das casas, manhã|Mora no conjunto desde a primeira chave e virou segurança depois de viúva. Conta quem é filho de quem. Miúda, voz que atravessa o campo.
+manha|morador|warm|Bom dia, meu bem. O pão já saiu, dá pra sentir daqui.
+manha|morador|scolding, kind|Sem blusa nesse frio? Depois não reclama.
+manha|crianca|affectionate|Você é a cara do seu avô. Ele também chegava atrasado.
+manha|crianca|firm|Pro campo pode. Da metade da viela pra lá, não.
+manha|visita|curious|Veio ver quem? Ah, sei. Casa do portão verde.
+manha|entrega|practical|Deixa comigo. Ela tá no médico e volta meio-dia.
+manha|carro_de_fora|calm, firm|Aqui não corta caminho pra avenida, não. Dá a volta.
+manha|chuva|observing|Quando a mata fica branquinha assim, a chuva não demora.
+tarde|morador|proud|Quando eu cheguei aqui, essa árvore batia no meu joelho.
+tarde|crianca|shouting|A bola caiu na horta! Pega sem pisar na couve!
+tarde|visita|polite|Pode sentar pra esperar. Tem cadeira e tem café.
+tarde|barulho|amused|Domingo pode som. Só não pode a mesma música.
+tarde|cachorro|fond|Esse gato é de todo mundo. Mas quem compra ração sou eu.
+noite|morador|gentle|Tua luz ficou acesa o dia todo. Olha a conta.
+noite|morador|soft|Passou a ambulância, mas foi só susto. Ela já tá em casa.
+noite|visita|firm|Não tá na lista, eu não abro. Pode ligar que eu espero.
+noite|carro_de_fora|loud, firm|Devagar! Tem lombada e tem gente!
+madrugada|morador|tender|Chegou bem? Então agora eu sossego.
+madrugada|sozinho|quiet|Meu marido fazia esse portão parar de ranger. Eu não acerto.
+qualquer|morador|matter-of-fact|Eu segurei você no colo. Pode me falar.
+@vando|m|29|portaria das casas, tarde e noite|Joga de lateral no time do campo e acompanha a partida da guarita. Estuda para o concurso dos correios com apostila debaixo do balcão.
+manha|morador|friendly|Bom dia! Ontem a gente perdeu, nem pergunta.
+manha|entrega|studying, distracted|Só um segundo... isso. Pode falar. Qual casa?
+manha|crianca|encouraging|Treino é às nove. Leva água.
+tarde|morador|eager|Tá quanto lá? Daqui eu só vejo metade do campo.
+tarde|morador|joking|Vai ver o jogo? Então grita o placar pra mim.
+tarde|crianca|friendly, firm|Chuteira na mão, que a dona Odete lavou essa calçada.
+tarde|visita|helpful|A arquibancada é aquela. Não senta na tábua da ponta.
+tarde|visita|polite|Me fala seu nome? É só pra pôr aqui no livro.
+tarde|entrega|quick|Pode subir a pé. A moto fica, eu olho.
+tarde|carro_de_fora|calm|Hoje tem jogo, não tem vaga. Lá na rua de baixo tem.
+tarde|barulho|excited|Gol! ... Desculpa. Pois não?
+tarde|chuva|disappointed|Choveu, acabou o campo. Vira piscina.
+noite|morador|casual|Fala. Chegando do trampo? Eu tô só começando.
+noite|morador|asking|Você sabe crase? É sério, tô preso nessa página.
+noite|visita|apologetic, firm|Sem autorização não rola. Me deixa ligar lá.
+noite|carro_de_fora|firm|Apaga o farol e fala comigo daqui mesmo.
+noite|barulho|alert|Refletor apagou, é só isso. Ele sempre volta.
+madrugada|morador|low, friendly|Vai com calma, tá escuro ali do lado da caixa-d'água.
+madrugada|sozinho|muttering, memorizing|Mal com L é o contrário de bem. Mal, bem. Mau, bom.
+qualquer|morador|hopeful|Se eu passar, eu mesmo trago as suas cartas.
+@jeferson|m|24|os dois portões, folguista|Entrou faz três semanas e ainda decora os nomes. Camisa azul um número maior. Educado demais, pede desculpa para a cancela.
+manha|morador|nervous, polite|Bom dia! Casa... doze? Quinze. Desculpa.
+manha|morador|proud|Dona Neuza, casa trinta e um! Acertei?
+manha|crianca|shy|Oi. Não, eu não sou o segurança novo. Quer dizer, sou.
+manha|entrega|unsure|Pode deixar aqui? Eu acho que pode. Vou perguntar.
+manha|carro_de_fora|nervous|Você mora aqui? Não? Mora? Me ajuda.
+tarde|morador|embarrassed|Desculpa, eu pedi seu documento ontem também, né?
+tarde|visita|polite|Só um momento, que eu tô procurando na folha errada.
+tarde|entrega|overwhelmed|Não cabe mais caixa. Fala pra parar de comprar.
+tarde|barulho|into the radio|Marluce, a cancela travou. Não, eu não encostei. Encostei um pouco.
+tarde|chuva|dismayed|Molhou o livro. O Gilson vai ver... eu vou passar a limpo.
+tarde|crianca|gentle|Machucou? Tem curativo na gaveta. Deixa eu achar a gaveta.
+noite|morador|relieved|Ufa, você eu conheço. Pode entrar.
+noite|morador|sincere|Obrigado por falar meu nome. Quase ninguém sabe ainda.
+noite|visita|firm, unsure|Eu não posso abrir. Eu queria, mas não posso.
+noite|carro_de_fora|trying to sound firm|Boa noite. Identificação... por gentileza?
+noite|cachorro|happy|Esse aqui já gosta de mim. É o único.
+madrugada|sozinho|scared, whispering|É só a câmera quatro. A câmera quatro nunca pega.
+madrugada|sozinho|whispering names|Casa um, seu Hélio. Casa dois, a Kelly. Casa três...
+madrugada|morador|startled|Ai! Desculpa. Boa noite. Que susto.
+qualquer|morador|earnest|Se eu errar seu nome, me corrige, tá? Eu anoto.
