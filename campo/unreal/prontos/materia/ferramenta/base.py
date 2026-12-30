@@ -7,7 +7,7 @@ def ruido(n,L,esc,sem,oit=4,ganho=.55,ax=1.,ay=1.,m=None):      # 0 a 1, tamanho
     for k in range(oit):
         cx=min(n,max(2,int(round(L/(esc*ax)*2**k)))); cy=min(m,max(2,int(round(L*m/n/(esc*ay)*2**k)))); q=np.pad(r.random((cy,cx)).astype(f4),3,mode='wrap'); X=((np.arange(n)+.5)/n*cx-.5+3).astype(f4); Y=((np.arange(m)+.5)/m*cy-.5+3).astype(f4); o+=w*cv2.remap(q,np.broadcast_to(X,(m,n)).copy(),np.broadcast_to(Y[:,None],(m,n)).copy(),cv2.INTER_CUBIC); t+=w; w*=ganho
     return np.clip(.5+(o/t-.5)*2.,0,1)
-def jpg(n,a,q=90): cv2.imwrite(f'{S}/{n}.jpg',a[...,::-1] if a.ndim==3 else a,[cv2.IMWRITE_JPEG_QUALITY,q])
+def jpg(n,a,q=90): cv2.imwrite(f'{S}/{n}.jpg',a[...,::-1] if a.ndim==3 else a,[cv2.IMWRITE_JPEG_QUALITY,q]+([cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444] if 'normal' in n else []))
 def textura(nome,cor,h,rug,me,px,py,ao=(.006,.006),forca=1.,q=90,emenda=False,molhar=None):      # cor linear, h em metros, seca. Normal OpenGL
     h=h.astype(f4); g=cv2.copyMakeBorder(h,40,40,40,40,cv2.BORDER_WRAP if emenda else cv2.BORDER_REPLICATE); gx=(g[40:-40,41:-39]-g[40:-40,39:-41])/2/px; gy=(g[41:-39,40:-40]-g[39:-41,40:-40])/2/py; n=np.stack([-gx*forca,gy*forca,np.ones_like(h)],-1); n/=np.linalg.norm(n,axis=-1,keepdims=True); k=max(1.5,min(12,ao[0]/px)); o=np.clip(1-np.maximum(cv2.GaussianBlur(g,(0,0),k)[40:-40,40:-40]-h,0)/ao[1],.2,1)
     jpg(f'T_{nome}_cor',u8(np.clip(cor,.002,.95)**(1/2.2)),q); jpg(f'T_{nome}_normal',u8(n*.5+.5),min(q,84)); jpg(f'T_{nome}_orm',u8(np.stack([o,np.clip(rug,.04,1)*np.ones_like(h),np.clip(me,0,1)*np.ones_like(h)],-1)),88); print(nome,h.shape,'albedo',cor.reshape(-1,3).mean(0).round(3),'rug',round(float(np.mean(rug)),2),flush=True)
@@ -51,3 +51,6 @@ def png(n,a): cv2.imwrite(f'{S}/{n}.png',a,[cv2.IMWRITE_PNG_COMPRESSION,9])
 def curva(P,n,s=1.,w=1,im=None):      # linha que repete na borda da textura (P em 0..1)
     for i in(-1,0,1):
         for j in(-1,0,1): cv2.polylines(im,[np.round((np.asarray(P)+[i,j])*n*16).astype(np.int32)],False,255,w,cv2.LINE_8,4)
+
+def grao(n,px,menor,maior,sem):      # ruído sem grade: branco filtrado entre dois tamanhos; média 0, desvio 1, repete
+    b=np.random.default_rng(sem).normal(0,1,(n,n)); f=np.hypot(*np.meshgrid(np.fft.fftfreq(n,px),np.fft.fftfreq(n,px))); q=np.fft.ifft2(np.fft.fft2(b)*np.exp(-(f*menor*.75)**2)*(1-np.exp(-(f*maior*1.1)**2))).real; return (q/q.std()).astype(f4)

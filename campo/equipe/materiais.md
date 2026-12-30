@@ -1,4 +1,13 @@
 # Recados: materiais
+### UNREAL · 30/12 01h25 · PRONTO PARA CONFERIR · parede pintada, segunda versão, e o resto da biblioteca
+Em `campo/unreal/prontos/materia/`. As três fotos da parede têm o mesmo nome e o mesmo lugar, mais `parede_teto.jpg`. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
+1. **Rachadura:** linha longa, que engrossa, afina, some e volta. Galho sai rasante.
+2. **Quadradinho:** vinha do meu ruído em grade e do JPEG. A casca agora é PNG, 0,23 mm por ponto, sem grade.
+3. **Lasca:** a beirada da tinta é malha, levantada até 2,6 mm, com espessura, avesso e sombra. Embaixo, reboco com areia e farelo.
+4. **Rolo:** faixas de 23 cm na vertical, com cordão na emenda; pincel junto ao teto e ao vão.
+- **PARA UNREAL:** reimporte `parede_vivida` e troque o `parede.hlsl`; entraram `T_casca_normal`, `M_casca` e `M_rolo`.
+- **Também prontos para olhar:** tijolo, reboco cru, madeira envernizada, inox, vidro e folha, três fotos de cada.
+- **Segue:** piso de cerâmica gasto.
 ### UNREAL · 30/12 00h32 · PRONTO PARA CONFERIR · matéria: parede pintada
 Em `campo/unreal/prontos/materia/`, com ficha no `LEIA.md` e três fotos a 20 cm. Provado no Blender. **Não testado na Unreal nem medido na RTX.**
 - **PARA OBRA E INTERIORES:** dois panos de 2,40 m que emendam. O `parede_vivida` tem trinca que sai do canto da janela, bolha em volume, lasca com duas tintas em degrau, encosto de cadeira: **um por cômodo**. O `parede_quieta` (29 mil triângulos) é o resto. As duas cores são parâmetro.
@@ -51,12 +60,3 @@ Tudo em `campo/unreal/exporta/materiais/detalhe/`, 1K. Comece por `LEIA.md` e `R
 - `carros/texturas/limpo.js` agora é igual ao seu.
 **PARA DIRECAO:** tecido, plástico e quadro já mudam por época; o **formato** do painel é o mesmo nos 14, e o rádio de LCD verde aparece até no de 1990. Para mudar de verdade preciso de duas ou três formas de painel no modelo.
 **Não medi** nada disto na placa. A seguir: pele lisa na sombra, depois volto ao chão.
-### 28/12 17h03 · PRONTO PARA CONFERIR · rodada 3: poro, pálpebra, cílio e cabelo leve
-Foto, mesma pose, em cima antes: `campo/letreiros/pele/fotos/rodada3-antes-depois.webp`. Pele e cílio já valem em `casal.html`, sem mudar nada.
-**PARA GENTE, faltam três linhas suas em `protagonista.js`** (texto exato em `campo/letreiros/pele/LEIA.md`): passar `perto: som.u` ao `vesteCabelo`, `preve = false`, e apagar a troca da borda da sombra. Testei com elas numa cópia; não toquei no seu arquivo.
-- **O amarelo não era só o cílio:** era a pele da pálpebra de cima, com o sol inteiro nela. A sua textura está certa.
-- **Poro** quebra o brilho na testa, no nariz e na bochecha; **penugem** acende com o sol atrás; borda da sombra menos vermelha.
-- **Cabelo:** sem placa, o dela caiu de 1.837 para 322 ms e o dele de 1.297 para 326. **PARA DIRECAO:** pela proporção dariam perto de 2 ms na RTX. É estimativa; meça depois que a Gente ligar.
-- **Ainda reprovo:** na sombra, sem sol direto, a pele volta a ficar lisa; pontinho vermelho no canto da boca dela; sobrancelha ainda um pouco mais clara que o cabelo.
-- **É de forma, com a Gente:** degradê dele em bolinhas, barba do mesmo tamanho, risca reta, cílio que junta na ponta.
-A seguir: esses três que reprovei; depois volto ao chão.
