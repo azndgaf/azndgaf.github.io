@@ -18,3 +18,6 @@ Palavra do Victor, 29/12, 22h37: "quero um dia vender ele, sim." **Vale para tod
 **Repositório público:** quem quiser baixa tudo. Um dia, antes de vender, é preciso decidir se o projeto passa para um lugar fechado. A decisão é do Victor.
 **Cada peça tem ficha:** autor, licença, link e data. Sem ficha, não entra no jogo.
 **Conferido em 29/12:** as buscas por NC e uso não comercial em `campo/` só acharam sons que o Som já tinha recusado. É busca por texto, não garantia.
+
+## CC BY e trava de cópia (anotado em 29/12, 23h10)
+A CC BY deixa vender com crédito, mas **proíbe pôr trava técnica que impeça os outros de usar aquela obra**. Quando houver loja e trava de cópia, as músicas e modelos CC BY podem precisar ficar em arquivo aberto, fora da trava. Guardar o original de cada um com a ficha. **Assunto para o advogado antes do lançamento.**

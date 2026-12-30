@@ -51,6 +51,14 @@ Sotaque é jeito de falar, **nunca a piada**. DJ de rádio diferente se conhece,
 - **O caminho mais certo são duas bandas nossas:** uma alemã, de metal industrial, martelo e coro, e uma dinamarquesa, rápida e melódica. Letra original em alemão e dinamarquês, engraçada para quem entende (fila de banco, elevador quebrado, café frio) e apavorante para quem não entende. Nome com a Marca, revisão por quem lê a língua. **Nada que lembre banda famosa, nem uniforme, símbolo ou estética de guerra.** Só proposta, sem gastar crédito.
 - **Etiqueta falsa de novo:** Deicide e Darkthrone aparecem lá como CC BY, subidos por terceiros. Fora.
 
+**RÁDIO GOTICONA (Victor, 23h: "meio gótica, wave, synth e tal").** Post-punk, coldwave, darkwave: baixo na frente, bateria seca de máquina, synth gelado, voz grave e longe, prédio de concreto e garoa. Ele citou uma banda como **clima, só clima**: não imitar melodia, voz, letra nem capa de ninguém. Toca no porão da Augusta, no estúdio de tatuagem, no carro na chuva e na madrugada do Centro. Apresenta **Soraia Penumbra**: gótica desde 1987, voz de velório, vende seguro de vida de dia e adora o emprego. Nome da rádio com a Marca.
+- **Selo `krai music`** (Internet Archive, subido pela conta do próprio selo), em russo: *The Room 23*, "Пусто" (`tr23pusto`, CC BY 4.0, 15 faixas) e *отсутствие радости* (`otradosti`, CC BY 3.0, 46 faixas). Ver o resto do selo.
+- **Cold Colours**, da Finlândia: EP pela Laconia Records (`laconia002_coldcolours`, "Attribution"; confirmar a versão). Começaram tocando músicas de outros: usar só as próprias.
+- **Nihilore** (nihilore.com/license, CC BY 4.0): darkwave e synthwave instrumental. Não pode mudar nem censurar o nome da faixa. Serve também à Eletrônica 2.
+- **Letra em russo se traduz inteira antes do sim:** guerra, política, morte e autolesão ficam fora. Tristeza e cidade cinza, sim.
+- **Uma nossa, em português:** proposta de letra, elevador parado, luz de emergência, linha azul vazia. Sem gastar crédito.
+- Seis a oito na primeira leva.
+
 **Pistas da Direção (busca de hoje; licença lida só na listagem, conferir cada página):**
 - **ccMixter:** tem voz de rap e reggae em CC BY para montar por cima de batida nossa: *Leaving Babylon* (i_rebel, 126 bpm, falada, reggae), *Brake Dance* e *Me Robo El Show* (andrewfranco; a segunda é latina), *Wayo Wayo* (Jhonblack, latina e reggae), *Like A Rapper* (donnieozone). Remix pronto costuma misturar vozes de licença diferente: **abrir a lista de fontes de cada um**.
 - **Free Music Archive:** gêneros Rap, Reggae - Dub, Cumbia, House, Techno, Synth Pop. Só CC BY e CC0.
