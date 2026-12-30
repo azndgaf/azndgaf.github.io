@@ -30,15 +30,15 @@ vec2 cel(vec3 p){ vec3 b=floor(p-.5); float a=9.,c=9.; for(int i=0;i<8;i++){ vec
 float veio(vec3 p,float e){ vec3 q=p*e+vec3(ru(p*e*.7),ru(p*e*.7+5.),ru(p*e*.7+11.))*1.6; float a=abs(ru(q*.55)*2.-1.),b=abs(ru(q*1.5+9.)*2.-1.),m=smoothstep(.35,.65,ru(p*e*.4+3.)); return max((1.-smoothstep(.0,.075,a))*m,(1.-smoothstep(.0,.07,b))*.55*(1.-m*.5)); }
 // a parede do buraco, da pele para dentro (pf em metros): derme, gordura em lóbulo, fáscia, músculo em feixe; filme molhado por cima
 void tecido(vec3 p,float pf,float px,float n,out vec3 cor,out float asp,out float h){ float xx=abs(p.x), f1=smoothstep(.0013,.0003,px), f2=smoothstep(.0035,.0010,px); float tr=smoothstep(.72,.90,p.y)*(1.-smoothstep(1.24,1.44,p.y))*(1.-smoothstep(.17,.22,xx)); bool memb=p.y<.9||xx>.17;
- vec3 q=p; q.xz+=(vec2(ru(p*vec3(26.,9.,26.)),ru(p*vec3(26.,9.,26.)+7.))-.5)*.010; vec3 dF=memb?vec3(1.,.085,1.):vec3(.30+.25*sin(p.y*9.),1.,.42); float fg=ru(q*dF*430.)*.6+ru(q*dF*1000.)*.4; fg=mix(.5,fg,.25+.75*f1); vec2 fx=cel(q*dF*135.); float septo=1.-smoothstep(.03,.17,fx.y);
+ vec3 q=p; q.xz+=(vec2(ru(p*vec3(26.,9.,26.)),ru(p*vec3(26.,9.,26.)+7.))-.5)*.010; vec3 dF=memb?vec3(1.,.085,1.):vec3(.30+.25*sin(p.y*9.),1.,.42); float fg=ru(q*dF*430.)*.6+ru(q*dF*1000.)*.4; fg=mix(.5,fg,.25+.75*f1); vec2 fx=cel(q*dF*135.+vec3(ru(p*85.),ru(p*85.+4.),ru(p*85.+9.))*1.1); float septo=(1.-smoothstep(.0,.26,fx.y))*smoothstep(.30,.72,ru(p*37.+6.));
  float eg=.0050+.0085*tr*(.75+.5*ru(p*26.))-.0020*smoothstep(1.50,1.60,p.y); float w1=pf+.0026*(ru(p*150.)-.5)+.0014*(ru(p*420.)-.5)*f2;
  vec2 gc=cel(p*190.+vec3(ru(p*140.),ru(p*140.+4.),ru(p*140.+9.))*1.5), g2=cel(p*430.); float bola=smoothstep(.70,.10,gc.x)*.7+smoothstep(.7,.1,g2.x)*.3*f2, div=(1.-smoothstep(.0,.24,gc.y))*(.35+.65*ru(p*75.+2.));
  vec3 derme=mix(vec3(.43,.235,.180),vec3(.55,.355,.285),ru(p*310.)); vec3 gor=mix(vec3(.40,.215,.060),vec3(.59,.415,.185),bola*.55+.45*ru(p*60.)); gor=mix(gor,vec3(.30,.075,.035),div*.38); gor=mix(gor,vec3(.22,.016,.014),veio(p,95.)*.75);
- vec3 mus=mix(vec3(.058,.0065,.0065),vec3(.205,.028,.022),smoothstep(.18,.82,fg)); mus*=.72+.50*ru(p*21.)+.10*fx.x; mus=mix(mus,vec3(.27,.105,.080),septo*.34*f2); mus=mix(mus,vec3(.36,.215,.095),smoothstep(.66,.80,ru(q*dF*48.+13.))*.26*septo);
+ vec3 mus=mix(vec3(.058,.0065,.0065),vec3(.205,.028,.022),smoothstep(.18,.82,fg)); mus*=.72+.50*ru(p*21.)+.10*fx.x; mus=mix(mus,vec3(.215,.070,.052),septo*.26*f2); mus=mix(mus,vec3(.36,.215,.095),smoothstep(.66,.80,ru(q*dF*48.+13.))*.26*septo);
  float gm=smoothstep(.0042,.0056,w1), rag=eg+.0036*(fg-.5)+.0020*(fx.x-.4), mu=smoothstep(rag-.0004,rag+.0010,w1), fas=smoothstep(rag-.0016,rag-.0004,w1)*(1.-mu);
  cor=mix(derme,gor,gm); cor=mix(cor,vec3(.47,.335,.275)*(.85+.3*fg),fas*.75); cor=mix(cor,mus,mu); float ep=1.-smoothstep(.0026,.0036,pf); cor=mix(cor,vec3(.36,.16,.115),ep*.5);
  float fun=smoothstep(.020,.044,pf)*step(.9,p.y)*step(xx,.17); cor*=1.-.52*fun; float som=smoothstep(.006,.040,pf); cor*=1.-.34*som;
- h=(bola*.00095*gm*(1.-mu)-div*.0005*gm*(1.-mu))*f2+(fg*.00055*f1-septo*.00070*f2+ru(p*62.)*.0016)*mu+(1.-gm)*ru(p*260.)*.0003*f2;
+ h=(bola*.00095*gm*(1.-mu)-div*.0005*gm*(1.-mu))*f2+(fg*.00055*f1-septo*.00034*f2+ru(p*62.)*.0016)*mu+(1.-gm)*ru(p*260.)*.0003*f2;
  // filme: junta no fundo dos sulcos e escorre; onde é grosso alisa o relevo e escurece
  float fil=smoothstep(.44,.70,ru(p*vec3(34.,17.,34.)+5.)*.62+ru(p*vec3(105.,55.,105.))*.38-h*70.*.10+.10*som); fil*=.35+.65*max(mu,.35+.4*gm); cor=mix(cor,cor*vec3(.34,.12,.11)+vec3(.022,.0010,.0010),fil*.86); h*=1.-.62*fil; asp=mix(mix(.46,.30,mu)+.14*(n-.5),.105,fil); }
 // cor, aspereza e relevo de cada órgão. d = profundidade a partir da casca (m)

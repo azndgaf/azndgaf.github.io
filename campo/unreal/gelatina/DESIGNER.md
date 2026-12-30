@@ -44,3 +44,15 @@ Fotos em `fotos/`, mesma câmera, mesma semente e mesmos tiros: `antes-e-depois-
 **Para você, na mancha do pano (`corpo.js`, não toquei):** troque o `n` da mancha por `float n2=ru(vL*31.)*.5+ru(vL*83.+3.)*.3+n*.2;` e use `smoothstep(.40,.56,vM.y+.42*(n2-.5))`. O granulado vira pano encharcando.
 **Miolo da ferida e osso:** espero o seu envio para a volta final.
 **Não provado:** os 60 quadros na RTX 2060 (aqui não há placa de vídeo) e a secagem inteira, que leva minutos: as fotos têm poucos segundos. Se pesar, corte o espelho em `sala.js`, `EL = 0`.
+
+# A volta final do Designer: miolo, osso, gota e ombro (30/12)
+Fotos em `fotos/`, mesma câmera e mesma semente: `antes-e-depois-miolo`, `antes-e-depois-ossos-e-gota`, `tres-voltas-miolo`.
+
+**Volta 1.** Esqueleto novo, camadas com lóbulo e feixe, gota com cauda e fio, cava da manga em curva única. *Crítica:* 1) osso com furo de verme; 2) mão e punho partidos na grade; 3) tudo com o mesmo brilho de plástico; 4) vaso forte demais; 5) gota ainda gorda.
+**Volta 2.** Furo por célula, punho colado, filme molhado quebrado, gota menor. *Crítica:* 1) intestino grosso com faixa de interferência; 2) dente em zigue-zague; 3) músculo e pulmão com rede de rachadura; 4) sangue no osso cor de tinta; 5) gordura parecia milho.
+**Volta 3.** Os cinco corrigidos, e a mancha do pano agora segue o fio da malha. *Ainda me incomoda:* 1) os dedos da mão se juntam em placa, porque a grade tem 9 mm e o dedo tem 8; 2) o dente é pintado, não modelado; 3) a beira da mancha no pano, de muito perto, ainda lembra couro; 4) as contas do fio de sangue estão regulares; 5) osso com sangue ainda brilha um pouco demais.
+
+**Onde está:** `ossos.js` (novo: forma e matéria do osso), `orgaos.js` (`tecido()` pinta as camadas, `teor()` pinta os 13 órgãos), `sangue.js` (gota e fio), `manequim.js` (cava). Em `corpo.js` entraram só as chamadas; em `app.js`, um argumento no jato, para o fio saber qual gota vem antes.
+**Atenção, muda o jogo um pouco:** o osso ficou mais fino e no lugar certo, então a bala acerta osso menos vezes do que antes. Não mexi na conta do tiro.
+**Conferido:** tiro de verdade, modo Gelatina e corte de membro, sem erro na página; 5,3 MB.
+**Não provado:** quadros por segundo (aqui não há placa de vídeo). O material do miolo é calculado três vezes por ponto para o relevo; se pesar, é o primeiro lugar a baratear.

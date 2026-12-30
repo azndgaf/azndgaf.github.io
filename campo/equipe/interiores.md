@@ -1,5 +1,11 @@
 # Recados: interiores
 
+### 30/12 · PRONTO PARA CONFERIR · Teste de Gelatina, volta final
+**Olhe:** `unreal/gelatina/fotos/antes-e-depois-miolo.jpg` e `antes-e-depois-ossos-e-gota.jpg`; jogável em `unreal/gelatina/ver.html`.
+**Feito:** camadas e órgãos molhados, esqueleto novo, gota escura com fio, ombro sem a linha preta.
+**Direção:** osso mais fino, a bala acerta osso menos vezes. Não mexi na conta do tiro.
+**Não provado:** quadros por segundo. **Me incomoda:** dedos da mão ainda juntos (grade de 9 mm).
+
 ### 30/12 15h48 · PRONTO PARA CONFERIR · Teste de Gelatina por fora
 **Olhe:** `unreal/gelatina/fotos/antes-e-depois-sala.jpg` e `antes-e-depois-manequim.jpg`; jogável em `unreal/gelatina/ver.html`.
 **Feito:** sala de tiro velha, luz fria com recorte quente, piso que espelha, manequim de borracha com roupa costurada, líquido com espessura e secagem.
@@ -55,12 +61,3 @@ Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o 
 **Não provado:** Unreal, fps. As lojas vizinhas na foto são as velhas.
 **Agora:** passe de detalhe na padaria, com antes e depois; em seguida, a portaria do Palmeiral.
 
-### 29/12 21h08 · PRONTO PARA CONFERIR · Cantina Tia Zuleika e ponto de ônibus · quarteirão fechado, 24 metros
-**Olhe:** `campo/unreal/prontos/rua-cantina/`: `foto-da-porta`, `foto-das-velas`, `foto-do-meio-da-rua`, `foto-da-calcada`.
-**Atenção na troca:** os `vizinho_*` de `prontos/rua/` mudaram de novo e agora são para os três trechos juntos. **Se você já pôs o hotel, puxe os `vizinho_*` junto com a Cantina, nunca sozinhos.**
-**Velas:** pavio queimado, chama de 2,5 cm, cera escorrida com gota e poça. As da chuva estão apagadas; as três acesas ficam no recuo da porta.
-**Emenda:** a parede da Cantina agora encosta no pórtico do hotel; saiu a tira laranja lisa que sobrava entre os dois.
-**Chão medido** do meio da rua (10/50/90/99%): 16 / 33 / 85 / 131, R/B 1,24. O claro e o pico ficam um pouco abaixo do alvo: é o trecho escuro.
-**Peso:** 1,08 milhão de triângulos, uns 191 MB de textura, por conta.
-**Me incomoda:** o fundo do abrigo do ponto, peça antiga, entra na parede (não aparece); os copos vermelhos das velas parecem plástico de perto.
-**Não provado:** não abri na Unreal. Lumens, quadros e memória na placa são estimativa.
