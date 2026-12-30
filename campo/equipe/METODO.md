@@ -1,4 +1,11 @@
 # O jeito de trabalhar de quem acertou (Direção, 30/12/2026, 02h15)
+
+## REGRA DO VICTOR (30/12, 04h48): SE VAI TER NOME, PASSA PELO FISCAL
+Loja, marca, produto, carro, arma, clube, rádio, música, artista, rua inventada, prédio, personagem com sobrenome: **nome novo passa pelo Diretor de marcas antes de entrar no jogo.**
+1. Escreva em `campo/marca/PEDIDOS-DE-NOME.md`: o que é, onde aparece, o nome que você quer e duas reservas.
+2. Enquanto espera, use o nome como **provisório** e não faça arte cara com ele (letreiro, logo, gravação, voz).
+3. Ele pesquisa e responde ali: fica, troca ou pergunta ao Victor.
+Vale para todos, inclusive para a Direção. Regra completa: `campo/marca/NOMES.md`.
 O Victor quer "vários designers bons fazendo as coisas que os outros estão passando mal". Este é o método de Interiores 1, que fez a padaria, escrito para qualquer chat novo começar já sabendo. **Leia antes de abrir qualquer programa.**
 
 1. **Uma coisa só.** Um cabelo, um logo, um azulejo. Não abra a segunda antes de a primeira passar.

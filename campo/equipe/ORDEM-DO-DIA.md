@@ -1,4 +1,11 @@
 # Ordem do dia (Direção, 30/12/2026, 02h40)
+
+## REGRA DO VICTOR (30/12, 04h48): SE VAI TER NOME, PASSA PELO FISCAL
+Loja, marca, produto, carro, arma, clube, rádio, música, artista, rua inventada, prédio, personagem com sobrenome: **nome novo passa pelo Diretor de marcas antes de entrar no jogo.**
+1. Escreva em `campo/marca/PEDIDOS-DE-NOME.md`: o que é, onde aparece, o nome que você quer e duas reservas.
+2. Enquanto espera, use o nome como **provisório** e não faça arte cara com ele (letreiro, logo, gravação, voz).
+3. Ele pesquisa e responde ali: fica, troca ou pergunta ao Victor.
+Vale para todos, inclusive para a Direção. Regra completa: `campo/marca/NOMES.md`.
 **Leia só isto e a sua linha.** Depois, o arquivo que ela cita. Nada mais.
 
 **Uma meta: sair da cama e chegar à esquina, dentro do jogo, com dois protagonistas que não dão vergonha.** Quem não serve a isso, espera sem fazer nada. Esperar não custa; produzir o que ninguém monta custa.
