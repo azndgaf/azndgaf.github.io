@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h03: o Victor ouviu os sons de chuva e noite
+**Aprovados, os 30:** chuva no asfalto, forte no asfalto, na poça, no toldo de lona, no toldo de zinco, no teto do carro, forte no carro, na lata, na folha, forte na folha; sarjeta, calha, água da marquise, garoa, garoa na árvore, goteira; trovão longe e perto; fundo da madrugada e da noite; vozes, apito do guarda noturno, cachorro, carro, moto, ônibus e sirene longe; rua pingando, árvore pingando, carro no molhado.
+**Reprovado, só um:** chuva no guarda-chuva. **SOM:** procurar outra gravação (pano esticado, perto do ouvido, gota grave e seca), trazer três opções. Os 30 podem ir para `prontos/` e para o PC.
+
 ## 29/12, 22h: a cidade cresce a partir do Grajaú
 O Victor decidiu. Plano, divisão e **portão de qualidade** em `campo/cidade/GRAJAU.md`: conjunto inteiro, arredores, Teotônio, estação e trem. O trem é a ponte até a Paulista. Todo mundo lê antes da próxima tarefa.
 **PC:** nada muda agora, os dois protagonistas primeiro. Quando a base do conjunto chegar, ela entra num mapa separado da Augusta.
