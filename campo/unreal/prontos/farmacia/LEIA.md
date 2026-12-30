@@ -14,6 +14,7 @@ Rua do Conjunto, lado norte, no lugar de `loja_farmacia` da base (porta em -118,
 | `casca_piso`, `casca_azulejo`, `casca_parede` | por dentro, com os fundos | Nanite. **Vertex Color vezes Base Color** em `ladrilho`, `azulejo` e `rejunte`, dentro e fora |
 | `moveis` | balcão, armário, geladeira, balança, gôndolas, estoque, cofre | Nanite. `aceso_*` brilha; `tranca_corrente` some ao destrancar |
 | `mexem` | 2 portas de aço, 1 grade, portão da escada, portas de dentro, geladeira, armário, cofre, ventilador | pivô no zero; giro ou subida em `portas` |
+| `salao` | ilha de degraus, cestões, longarina, expositor, cartazes, ventilador de teto, fita da fila, fio | Nanite. **Vertex Color vezes Base Color** em `M_fa_salao`. `pas_do_ventilador` gira no eixo vertical, em `portas` |
 | `solto_*` | pivô no centro de massa | o lugar de cada um está em `soltos` |
 
 **Vidro** (`M_fa_vidro*`, `gel`, `pet`, `fita_adesiva`): translúcido, sem Nanite. Use *Thin Translucent*.
@@ -21,6 +22,12 @@ Rua do Conjunto, lado norte, no lugar de `loja_farmacia` da base (porta em -118,
 **Brilho do azulejo:** esmalte com rugosidade de 0,05 a 0,10. *Max Roughness To Trace* tem de passar disso, senão some o reflexo.
 **Relevo fino da parede:** `T_fa_rolo_normal.jpg` entra como *Detail Normal* em `M_fa_parede` e `M_fa_fora`; números em `relevo_fino` do `loja.json`. O glTF não carrega isso sozinho.
 **Luz:** `lumens` é ponto de partida meu. O tubo do teto foi baixado para a noite não parecer meio-dia.
+
+## O salão (30/12, peça 1 da segunda mão)
+Entraram 12,7 mil triângulos fixos e um atlas só (`T_fa_salao_*`, cor 2K, resto 1K). Soltos novos em `solto_salao`: cestinha, banqueta, filtro de barro, copos, escadinha, caixa aberta, muleta, bengala. O produto do cestão caiu por física e a posição está em `soltos`. Colisão nova no fim de `colisao`.
+**Passagem:** a gôndola, a estante, o balcão, o armário e o azulejo não mudaram.
+**Refazer:** `ferramenta/arte_salao.py PASTA` e `ferramenta/dentro.py ANTES SAIDA 1`; `ANTES` é esta pasta no commit `e8b6de6`. Leve de `SAIDA` só `salao`, `solto_salao`, `T_fa_salao_*` e `loja.json`: o resto de lá é a loja velha.
+**Falta:** prateleira em bloco, parede, madeira e o peso. **Não abri na Unreal.**
 
 ## A parte de fora (Obra, 30/12)
 Luzes de fora em `fora.json`. **191 mil triângulos, já com rua, escada e sacada; a fachada e a calçada velhas somavam 258 mil.** O teto da loja inteira é 350 mil: o de dentro ainda tem uns 610 mil e precisa descer.
