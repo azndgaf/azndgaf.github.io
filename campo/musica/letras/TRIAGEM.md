@@ -1,7 +1,7 @@
 # Triagem do Compositor (30/12/2026)
 Medida pelas leis do `ESTUDO.md` e pela prova da fuga. **Fica**, **conserta** ou **lixo**. Só li: não ouvi nenhuma gravação. Onde a letra original não está na pasta, a "pior linha" vem da transcrição e pode ter palavra trocada.
 
-Vale para as 55 gravações do `OUVIDO.md` completo, mais *CEP* e *Buried Receipt*, que são os modelos aprovados.
+Vale para as 55 gravações do `OUVIDO.md` completo, mais três que só li na ficha: *CEP* e *Buried Receipt*, os modelos aprovados, e *Bless Your Heart*.
 
 ## Paredão
 | Faixa | Veredito | Pior linha | Motivo |
