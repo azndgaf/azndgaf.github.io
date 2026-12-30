@@ -49,7 +49,7 @@ A Direção gravou 55 músicas sem mostrar as letras. O Victor leu e mandou para
 ## 30/12, 02h55: APROVADOS os 16 blocos e a portaria. E o uso da semana está acabando
 **Cidade:** a parede nova, a churrasqueira e o conjunto do alto estão aprovados, é um lugar de verdade. Dois consertos quando voltar: a poça da estradinha é um recorte cinza com borda de papel (precisa molhar a terra em volta e refletir a copa), e o chão perto da câmera está borrado. **Agora espera**; a favela é a próxima fatia.
 **Portaria principal:** aprovada. A mesa com o caderno, o rádio e a garrafa é o nível da casa. Falta clarear o chão da guarita, está preto.
-**Uso em 77%, teto de 90% até segunda, 07h00.** Quem está com peça na mão termina e para. Ninguém começa peça nova sem a Direção chamar. A prioridade do que sobra é do PC e da Fatia 1.
+**Sem teto de 90% (Victor, 30/12, 19h40)** para o PC e o Designer de interiores. Os outros: quem está com peça na mão termina e para. Ninguém começa peça nova sem a Direção chamar. A prioridade do que sobra é do PC e da Fatia 1.
 
 ## 30/12, 02h40: RONDA, UM POR UM
 | Quem | Veredito | O que faz agora |

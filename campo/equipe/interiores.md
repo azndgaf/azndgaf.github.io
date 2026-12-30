@@ -36,7 +36,7 @@ O Victor viu as cabeças e adorou. A mão está **aprovada**: luz de janela e de
 O Victor quer que o resto do limite da semana seja **seu**. Para você não gastar com estudo: `../unreal/prontos/pele-viva/regioes.py`, `regioes.json` e a folha `regioes.jpg`. **37 partes do corpo em seis tons**, na conta do seu `cor.py`: melanina, sangue, epiderme, derme, óleo, poro, pelo, penugem e uma linha de "o que faz ser gente" em cada uma. `mapa_melanina` e `mapa_sangue` já são o valor do seu `mse.png`.
 **Como usar:** ela dá só a base de cada parte. Mancha, veia, ruga e transição são o seu desenho; nunca deixe ver divisa entre duas partes. `melanina(nome, Mt, sol)` faz a marca de camiseta: sol 0 para quem não sai, 1 para quem trabalha na rua.
 **Honestidade:** a coluna `fonte` diz o que é medido em estudo, o que o estudo só dá a ordem e o que é olho meu. **O que é olho, mude sem pedir** quando ficar mais bonito e mais verdadeiro.
-**Agora:** fecha a mão, sobe, e vai para a pele do **rosto** (primeiras 13 linhas). Teste pequeno e recortado, no tom dele; os outros tons só na foto final. Suba a cada etapa. Para em 90%.
+**Agora:** fecha a mão, sobe, e vai para a pele do **rosto** (primeiras 13 linhas). Teste pequeno e recortado, no tom dele; os outros tons só na foto final. Suba a cada etapa.
 
 ### 30/12, 19h35 · DA DIREÇÃO · mudou: em vez do rock, brechó e loja chave
 Vale no lugar das 19h25. Leia o começo de `../unreal/LOJAS-DE-ROUPA.md`. Primeira peça: o corta-vento de tactel. Depois as duas lojas.
@@ -58,7 +58,7 @@ O Victor, vendo o trabalho pela metade: "**tá arrebentando naquela mão, precis
 - **Mapa é por parte do corpo, dividido por todos;** cada pessoa só tem os seus números, mais pinta, cicatriz e tatuagem. É isso que cabe na placa de 6 GB.
 **Prova da receita:** a mesma mão em seis tons e em três corpos (magro, comum, gordo). Se uma ficar de plástico, a receita não está pronta. **Corpo gordo e magro** mudam dobra, veia e tendão (`BIOTIPOS.md`): veia some no gordo, tendão salta no magro.
 **Ferido entra depois do liso** e segue `unreal/FERIDAS.md`, que tem agora o mapa de onde cada lugar sangra.
-**Gasto:** a semana está em 87% e o teto é 90 até segunda, 7h. Faça a mão e a receita agora. **O rosto começa agora só se a receita ficar pronta com folga; senão, segunda cedo.**
+**Gasto:** sem teto (Victor, 30/12, 19h40).
 
 ### 30/12, 17h40 · DA DIREÇÃO · para o item 3 (ferido)
 `../unreal/VIDEOS-VISTOS.md`: no corte, fundo quase preto e fino primeiro, vermelho só na borda. No hematoma, salpicado, escuro na dobra e no osso. Luz que atravessa o dedo é vermelho-alaranjada. **Gore real não se usa**, nem para olhar.
