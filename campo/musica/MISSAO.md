@@ -1,5 +1,11 @@
 # Música e rádios
 
+## 30/12, 01h55: TRÊS NOMES TROCADOS PELO VICTOR
+**Subsolo vira Tabaxixe** (proposta dele; a Marca confere antes de fechar). **Goma-Laca vira Agulha Cega** ("O disco risca, a gente insiste"). **Grude vira Lovezinhos.** O bordão do boom bap fica: "Aqui embaixo não pega sinal. Pega grave." As falas gravadas que dizem "Subsolo" (o grito, o atende e a notícia) serão regravadas quando houver crédito.
+
+## 30/12, 01h53: RÁDIO TEM DE DURAR HORAS (Victor: "precisa ter muitas horas de rádio")
+O jogo **monta a rádio ao vivo**, não toca um arquivo. Régua e conta em `radios/HORAS.md`.
+
 ## 30/12, 01h50: ZERO A CEM MONTADA COM VOZ-GUIA, custo zero
 `radios/no-ar/zero-a-cem.mp3`. Apresentador novo: **Nildo, do Guincho Nildo**, 52 anos, o único que ganha quando você bate. Nunca corre, nunca se altera. Montagem em `nossas/beats/fonte/radio_zac.py`, texto em `falas_zac.py`.
 **Voz-guia:** Kokoro (Apache 2.0), roda aqui de graça, serve para acertar tempo e piada **antes** de gastar crédito. Nunca vai para o jogo. **Daqui para a frente toda rádio nasce assim:** texto, voz-guia, montagem, ouvido do Victor, e só então a voz de verdade.

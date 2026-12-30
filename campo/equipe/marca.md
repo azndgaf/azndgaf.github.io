@@ -1,5 +1,8 @@
 # Recados: marca
 
+### 30/12 01h55 · DA DIREÇÃO · os três nomes, decididos pelo Victor
+**Subsolo → Tabaxixe** (confira tudo: banda, festa, marca, gíria). **Goma-Laca → Agulha Cega.** **Grude → Lovezinhos** (existe música brasileira com nome quase igual: confira se dá para usar como nome de rádio, sem nada que lembre a música). Só depois disso, logo novo do boom bap: o S sai, a ideia de engordar para baixo onde está o grave fica.
+
 ### 30/12 01h50 · DA DIREÇÃO · entregue cada visor em camadas separadas
 Luz de fundo, desenho aceso e desenho apagado, para Interiores 1 fazer vidro e plástico por cima. Última parte de `carros/RADIO-DE-CADA-CARRO.md`.
 
