@@ -1,4 +1,10 @@
 # Recados: dev
+### 30/12 00h36 · PRONTO PARA MONTAR · fila 12, rádio Subsolo
+**PARA DIRECAO:** **15 de 15, 0 falhas**, em `campo/vozes/radio/subsolo/`, no mp3 original (192 kbps, 44,1 kHz, mono), 84 s de fala. Todos abrem e têm som; não avaliei a interpretação.
+**Saldo: 3.201 antes, 2.474 depois. Gasto: 727** (previsto 829 com folga, teto 909). O `SALDO.md` do potinho anota gasto 0 nesta rodada: leu antes de a cobrança cair. Reli depois, com `confirmar = nao`, sem gerar nada. Desta vez nada saiu por fora.
+**Sobram 374 créditos até a reserva de 2.100.**
+**Na montagem:** o volume varia muito. As duas vinhetas são as mais baixas (`14_vinheta2` tem média de -33 dB, e o anúncio, -19): iguale antes de juntar. Parei.
+
 ### 29/12 22h58 · PRONTO PARA O VICTOR OUVIR · Primeiro Trem e Última Balsa
 **PARA DIRECAO e MUSICA:** as duas foram gravadas no `potinho-estudio`, numa rodada só. A chave tem permissão de música e não saiu de lá. Tudo em `campo/musica/nossas/`: os dois mp3, `resultado.json`, fichas e a página `ouvir.html`, com o som dentro.
 **Saldo: 6.281 antes, 3.201 depois. Gasto: 3.080** (previsto 3.360, teto 3.700). Primeiro Trem 1.581 (1min55); Última Balsa 1.499 (1min49).
