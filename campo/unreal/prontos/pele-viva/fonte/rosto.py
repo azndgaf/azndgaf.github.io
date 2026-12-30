@@ -53,7 +53,7 @@ def fis(P):
     z_=P[:,2]; q=np.where(z_>NARIZ,(z_-NARIZ)*S1,np.where(z_>BOCA,(z_-NARIZ)*S2,np.where(z_>QUEIXO,(BOCA-NARIZ)*S2+(z_-BOCA)*S3,(BOCA-NARIZ)*S2+(QUEIXO-BOCA)*S3+(z_-QUEIXO)*SX)))+NARIZ; return np.stack([P[:,0]*SX,YN+(P[:,1]-YN)*SY,q],1).astype('f4')
 def labio(P):
     """1 dentro do vermelhão. Arco do cupido em cima, cheio embaixo"""
-    x=np.abs(P[:,0]); hw,up,dn,ca=LB; u=np.clip(x/hw,0,1.3); k=hw/3.08; linha=BOCA-.05+.10*g(x,.5*k)*min(up/.62,1.4)-ca*u**2+.03*np.sin(P[:,0]*2.1); cima=linha+(.93*up*(1-u**(2.1 if up<1 else 3.2))**(1 if up<1 else .9)+.11*up*g(x-.62*k,.32*k)-.21*up*g(x,.30*k)).clip(0); baixo=linha-(dn*np.clip(1-u**2.,0,1)**.85); d=np.minimum(cima-P[:,2],P[:,2]-baixo); return d*(u<1.02)-9*(u>=1.02),linha,u
+    x=np.abs(P[:,0]); hw,up,dn,ca=LB; u=np.clip(x/hw,0,1.3); k=hw/3.08; linha=BOCA-.05+.10*g(x,.5*k)*min(up/.62,1.4)-ca*u**2+.03*np.sin(P[:,0]*2.1); cima=linha+(.93*up*np.clip(1-u**(2.1 if up<1 else 3.2),0,1)**(1 if up<1 else .9)+.11*up*g(x-.62*k,.32*k)-.21*up*g(x,.30*k)).clip(0); baixo=linha-(dn*np.clip(1-u**2.,0,1)**.85); d=np.minimum(cima-P[:,2],P[:,2]-baixo); return d*(u<1.02)-9*(u>=1.02),linha,u
 MARCAS=[(Fr(a,b),c_,d_) for a,b,c_,d_ in FICHA['marcas']]      # pintas: ponto, raio, força
 ESP=[(Fr(a,b),c_) for a,b,c_ in FICHA['esp']]; CIC=[Fr(*p) for p in FICHA['cic']] if FICHA['cic'] else None
 def zonas(P): 
@@ -142,7 +142,7 @@ def relevo(v,H,mm):
         a=max(i-1,0); S_=H[a:i+1025]; gx=(np.roll(S_,-1,1)-np.roll(S_,1,1))/(2*mm); gy=np.gradient(S_,axis=0)/mm; q=1/np.sqrt(gx**2+gy**2+1); n=np.stack([q,-gy*q,-gx*q],-1); R_[i:i+1024]=((n*.5+.5)*255+.5).clip(0,255)[i-a:i-a+1024]
     cv2.imwrite(f'{D_}T_{PES}_{v}_n.jpg',R_,[1,91])
 def folha(v,k,cor_=True):
-    W_,H_=2048*k,4096*k; U=(projeta(X,v)*k-.5).astype('f8'); s=dict(frente=-X[:,1],esq=X[:,0],dir=-X[:,0])[v]; fz_=dict(frente=-N[:,1],esq=N[:,0],dir=-N[:,0])[v]; Tk=T[fz_[T].max(1)>.02]; ti=np.full((H_,W_),-1,np.int32); ba=np.zeros((H_,W_,2),np.float32); zb=np.full((H_,W_),-1e9,np.float32); rasterz(Tk,U,s,W_,H_,ti,ba,zb); yy,xx=np.nonzero(ti>=0); b=ba[yy,xx]; q=Tk[ti[yy,xx]]; mi=lambda V:(V[q[:,0]]*b[:,:1]+V[q[:,1]]*b[:,1:]+V[q[:,2]]*(1-b.sum(1))[:,None]).astype('f4'); Pm,Nm=mi(X),mi(N); del ba,zb,b,q; o=lote(Pm,Nm,None if cor_ else 1); del Pm,Nm; ma=(ti>=0); H=np.zeros((H_,W_),'f4'); H[yy,xx]=o[0]; H=enche(H[...,None],ma)[...,0]; mm=10/E/k
+    W_,H_=2048*k,4096*k; U=(projeta(X,v)*k-.5).astype('f8'); s=dict(frente=-X[:,1],esq=X[:,0],dir=-X[:,0])[v]; fz_=dict(frente=-N[:,1],esq=N[:,0],dir=-N[:,0])[v]; Tk=T[fz_[T].max(1)>.02]; ti=np.full((H_,W_),-1,np.int32); ba=np.zeros((H_,W_,2),np.float32); zb=np.full((H_,W_),-1e9,np.float32); rasterz(Tk,U,s,W_,H_,ti,ba,zb); yy,xx=np.nonzero(ti>=0); b=ba[yy,xx]; q=Tk[ti[yy,xx]]; mi=lambda V:(V[q[:,0]]*b[:,:1]+V[q[:,1]]*b[:,1:]+V[q[:,2]]*(1-b.sum(1))[:,None]).astype('f4'); Pm,Nm=mi(X),mi(N); del ba,zb,b,q; o=lote(Pm,Nm,None if cor_ else 1); del Pm,Nm; assert all(np.isfinite(a).all() for a in o),'conta quebrada: não grava'; ma=(ti>=0); H=np.zeros((H_,W_),'f4'); H[yy,xx]=o[0]; H=enche(H[...,None],ma)[...,0]; mm=10/E/k
     if cor_: H=None
     if H is not None: relevo(v,H,mm)
     if not cor_: return
