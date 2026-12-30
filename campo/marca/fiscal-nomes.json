@@ -629,7 +629,8 @@
    "ramo": "clube",
    "nota": "sem_busca",
    "quem_decide": "Victor",
-   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria",
+   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
   },
   {
    "id": "clube-estivadores",
@@ -645,7 +646,8 @@
    "ramo": "clube",
    "nota": "sem_busca",
    "quem_decide": "Victor",
-   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria"
+   "achei": "não apareceu clube igual numa busca com vários nomes juntos; falta a busca própria",
+   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
   },
   {
    "id": "clube-tecelao",
@@ -653,7 +655,8 @@
    "ramo": "clube",
    "nota": "sem_busca",
    "quem_decide": "Victor",
-   "achei": "ainda não pesquisado"
+   "achei": "ainda não pesquisado",
+   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
   },
   {
    "id": "ferroviarios",
@@ -662,7 +665,8 @@
    "nota": "vermelho",
    "quem_decide": "Victor",
    "achei": "Ferroviário é clube profissional em Fortaleza, e há outros com o nome em mais estados",
-   "sugestao": "Trilho do Brás (não pesquisada); o apelido já é o Trilho"
+   "sugestao": "Trilho do Brás (não pesquisada); o apelido já é o Trilho",
+   "saiu": "30/12, Victor: na capital só Cortinas, Coqueiros e Morumbas"
   },
   {
    "id": "clube-bondinho",

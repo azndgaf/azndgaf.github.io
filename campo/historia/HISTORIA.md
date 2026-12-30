@@ -1,5 +1,7 @@
 # História: o que o Victor contou, em ordem (28/12/2026)
 
+**[V] 30/12, 11h15: o Brás** vende roupa e, nos bastidores, corre negócio de droga. Clube, não: na capital só Morumbas, Cortinas e Coqueiros. Descrição em `cidade/MUNDO.md`. **[P]** Serve de primeira ponte entre o Grajaú e o centro: ele vai buscar um fardo de camiseta e descobre que o fardo pesa demais.
+
 **Victor, 30/12, 00h44:** a história do **Marcinho está aprovada** como proposta. A cidade da praia fica **Baixada**.
 
 Rascunho dele, organizado para o futuro **Roteirista**. **[V]** = ideia do Victor, não mexer sem ele. **[P]** = proposta da Direção, pode cair.
