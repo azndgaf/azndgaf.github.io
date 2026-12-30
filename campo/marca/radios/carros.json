@@ -1,0 +1,455 @@
+{
+ "aviso": "proposta da Marca; estacao de cada carro fica com Sistemas e Musica",
+ "carros": [
+  {
+   "carro": "Fofoca",
+   "modelo": "botao",
+   "cor": "ambar",
+   "historia": "AM de botão, o original. O dono nunca trocou.",
+   "id": "fofoca",
+   "ano": 1974,
+   "desenhado": false
+  },
+  {
+   "carro": "Taguatinga",
+   "modelo": "tunel",
+   "cor": "ambar",
+   "historia": "Lata de 77, rádio de 2003: o filho instalou, o pai não sabe desligar.",
+   "id": "taguatinga",
+   "ano": 1977,
+   "desenhado": true
+  },
+  {
+   "carro": "171",
+   "modelo": "ponteiro",
+   "cor": "branco",
+   "historia": "Só pega bem parado no farol.",
+   "id": "171",
+   "ano": 1979,
+   "desenhado": true
+  },
+  {
+   "carro": "Pampeiro",
+   "modelo": "ponteiro",
+   "cor": "vermelho",
+   "historia": "Luz vermelha combinando com o conta-giros.",
+   "id": "minuano",
+   "ano": 1979,
+   "desenhado": true
+  },
+  {
+   "carro": "Carbonado",
+   "modelo": "ponteiro",
+   "cor": "ambar",
+   "historia": "Restaurado até a lâmpada do rádio.",
+   "id": "turmalina-seis-bocas",
+   "ano": 1979,
+   "desenhado": true
+  },
+  {
+   "carro": "Alísio",
+   "modelo": "ponteiro",
+   "cor": "verde",
+   "historia": "Fita do filme do casamento, sem caixinha.",
+   "id": "santinho",
+   "ano": 1987,
+   "desenhado": true
+  },
+  {
+   "carro": "Diamantina",
+   "modelo": "cristal",
+   "cor": "ambar",
+   "historia": "Rádio de carro de diretor. Ainda diz as horas erradas.",
+   "id": "turmalina",
+   "ano": 1988,
+   "desenhado": true
+  },
+  {
+   "carro": "Tarumã",
+   "modelo": "ponteiro",
+   "cor": "gelo",
+   "historia": "O ponteiro empenou perto do 100.",
+   "id": "taruma",
+   "ano": 1989,
+   "desenhado": true
+  },
+  {
+   "carro": "Chaveco",
+   "modelo": "cristal",
+   "cor": "vermelho",
+   "historia": "Fita presa desde 1998.",
+   "id": "chaveco",
+   "ano": 1990,
+   "desenhado": true
+  },
+  {
+   "carro": "Vice-Rei",
+   "modelo": "cristal",
+   "cor": "branco",
+   "historia": "Todos os segmentos funcionam. Ele conta para todo mundo.",
+   "id": "vice-rei",
+   "ano": 1990,
+   "desenhado": true
+  },
+  {
+   "carro": "Viração",
+   "modelo": "cristal",
+   "cor": "gelo",
+   "historia": "Foi de outro carro da família.",
+   "id": "bate-volta",
+   "ano": 1991,
+   "desenhado": true
+  },
+  {
+   "carro": "Tor Pátio",
+   "modelo": "pontos",
+   "cor": "vermelho",
+   "historia": "O rádio vale um terço do carro.",
+   "id": "tor-caixote",
+   "ano": 1991,
+   "desenhado": true
+  },
+  {
+   "carro": "Sílex",
+   "modelo": "tunel",
+   "cor": "azul",
+   "historia": "Frente destacável, vai no bolso.",
+   "id": "recruta",
+   "ano": 1993,
+   "desenhado": true
+  },
+  {
+   "carro": "Trambolho",
+   "modelo": "cristal",
+   "cor": "azul",
+   "historia": "Um lado da caixa fala, o outro chia.",
+   "id": "trambolho",
+   "ano": 1995,
+   "desenhado": true
+  },
+  {
+   "carro": "Seixo",
+   "modelo": "pontos",
+   "cor": "verde",
+   "historia": "Instalado na rua, com um fio aparecendo.",
+   "id": "racha",
+   "ano": 1996,
+   "desenhado": true
+  },
+  {
+   "carro": "Tor Várzea",
+   "modelo": "pontos",
+   "cor": "gelo",
+   "historia": "Letra passando devagar; ninguém achou onde muda.",
+   "id": "tor-bolota",
+   "ano": 1997,
+   "desenhado": true
+  },
+  {
+   "carro": "Matinê",
+   "modelo": "bala",
+   "cor": "rosa",
+   "historia": "Escolheu o rádio antes do carro.",
+   "id": "cade",
+   "ano": 1999,
+   "desenhado": true
+  },
+  {
+   "carro": "Espigão",
+   "modelo": "tunel",
+   "cor": "violeta",
+   "historia": "A corrida da tela anda junto com a de fora.",
+   "id": "espigao",
+   "ano": 1999,
+   "desenhado": true
+  },
+  {
+   "carro": "Tor Terrão",
+   "modelo": "pontos",
+   "cor": "ambar",
+   "historia": "Pó de terra na fresta do botão.",
+   "id": "tor-terceirao",
+   "ano": 2001,
+   "desenhado": true
+  },
+  {
+   "carro": "48X",
+   "modelo": "tunel",
+   "cor": "vermelho",
+   "historia": "Tudo no carro é vermelho.",
+   "id": "48x",
+   "ano": 2003,
+   "desenhado": true
+  },
+  {
+   "carro": "Um",
+   "modelo": "buraco",
+   "cor": "sem luz",
+   "historia": "Levaram o rádio. Ficou o vão, com a fita isolante.",
+   "id": "fiasco-um",
+   "ano": 2005,
+   "desenhado": false
+  },
+  {
+   "carro": "Páreo",
+   "modelo": "pontos",
+   "cor": "branco",
+   "historia": "Relógio atrasado seis minutos, de propósito.",
+   "id": "pareo",
+   "ano": 2005,
+   "desenhado": true
+  },
+  {
+   "carro": "Balada",
+   "modelo": "bala",
+   "cor": "violeta",
+   "historia": "Adesivo de festa de 2006 na lateral.",
+   "id": "balada",
+   "ano": 2005,
+   "desenhado": true
+  },
+  {
+   "carro": "Pirita",
+   "modelo": "bala",
+   "cor": "gelo",
+   "historia": "Um dos botões é de outro rádio.",
+   "id": "druida",
+   "ano": 2008,
+   "desenhado": true
+  },
+  {
+   "carro": "Raposão",
+   "modelo": "central",
+   "cor": "azul",
+   "historia": "Central de loja, com papel de parede de praia.",
+   "id": "raposao",
+   "ano": 2009,
+   "desenhado": true
+  },
+  {
+   "carro": "Mocassim",
+   "modelo": "central",
+   "cor": "violeta",
+   "historia": "A película da tela nunca foi tirada.",
+   "id": "chinelo",
+   "ano": 2010,
+   "desenhado": true
+  },
+  {
+   "carro": "Tor Quintal",
+   "modelo": "cristal",
+   "cor": "verde",
+   "historia": "Da Dirce. Era do marido; a fita dele continua lá dentro. O verde é o da linha do carretel.",
+   "id": "tor-quintal",
+   "ano": 2010,
+   "desenhado": true
+  },
+  {
+   "carro": "Bijuteria",
+   "modelo": "fabrica",
+   "cor": "rosa",
+   "historia": "Tela limpa com o vestido.",
+   "id": "bijuteria",
+   "ano": 2014,
+   "desenhado": true
+  },
+  {
+   "carro": "421",
+   "modelo": "fabrica",
+   "cor": "branco",
+   "historia": "Marca de dedo só no botão do volume.",
+   "id": "421",
+   "ano": 2014,
+   "desenhado": true
+  },
+  {
+   "carro": "Cidadão",
+   "modelo": "fabrica",
+   "cor": "gelo",
+   "historia": "Do Everaldo. Volume no 7: o passageiro escolhe.",
+   "id": "cidadao",
+   "ano": 2018,
+   "desenhado": true
+  },
+  {
+   "carro": "Lampião",
+   "modelo": "fabrica",
+   "cor": "ambar",
+   "historia": "Tela trincada num canto.",
+   "id": "renegociado",
+   "ano": 2019,
+   "desenhado": true
+  },
+  {
+   "carro": "Maratona",
+   "modelo": "central",
+   "cor": "verde",
+   "historia": "Entrega o dia todo; o mapa cobre o rádio.",
+   "id": "maratona",
+   "ano": 2019,
+   "desenhado": true
+  },
+  {
+   "carro": "Jaleco",
+   "modelo": "central",
+   "cor": "rosa",
+   "historia": "Van escolar. Quem manda no rádio tem oito anos.",
+   "id": "recreio",
+   "ano": 2019,
+   "desenhado": true
+  },
+  {
+   "carro": "Chalana",
+   "modelo": "pontos",
+   "cor": "violeta",
+   "historia": "Cimento no botão do volume.",
+   "id": "chalana",
+   "ano": 2020,
+   "desenhado": true
+  },
+  {
+   "carro": "Carreto",
+   "modelo": "central",
+   "cor": "vermelho",
+   "historia": "Presa com cinta, porque caía na lombada.",
+   "id": "carreto",
+   "ano": 2021,
+   "desenhado": true
+  },
+  {
+   "carro": "Acauã",
+   "modelo": "fabrica",
+   "cor": "verde",
+   "historia": "Terra na borda, tela sem um risco.",
+   "id": "agroluxo",
+   "ano": 2022,
+   "desenhado": true
+  },
+  {
+   "carro": "Galocha",
+   "modelo": "celular",
+   "cor": "branco",
+   "historia": "Veio sem rádio. O celular vai no suporte.",
+   "id": "merreca",
+   "ano": 2023,
+   "desenhado": false
+  },
+  {
+   "carro": "Bússola",
+   "modelo": "fabrica",
+   "cor": "azul",
+   "historia": "Conectado no telefone de alguém que não está no carro.",
+   "id": "bussola",
+   "ano": 2023,
+   "desenhado": true
+  },
+  {
+   "carro": "Mormaço",
+   "modelo": "fabrica",
+   "cor": "vermelho",
+   "historia": "Ainda com o plástico de concessionária.",
+   "id": "bocha",
+   "ano": 2024,
+   "desenhado": true
+  },
+  {
+   "carro": "Largo",
+   "modelo": "central",
+   "cor": "ambar",
+   "historia": "Alugado: seis telefones salvos, nenhum é do motorista.",
+   "id": "largo",
+   "ano": 2024,
+   "desenhado": true
+  },
+  {
+   "carro": "Vicinal",
+   "modelo": "fabrica",
+   "cor": "violeta",
+   "historia": "Rádio de pista em carro de obra.",
+   "id": "vicinal",
+   "ano": 2025,
+   "desenhado": true
+  },
+  {
+   "carro": "Chuvisco",
+   "modelo": "cartaz",
+   "cor": "da estação",
+   "historia": "A estação toma a tela.",
+   "id": "quilo",
+   "ano": 2026,
+   "desenhado": true
+  },
+  {
+   "carro": "Balaio",
+   "modelo": "central",
+   "cor": "gelo",
+   "historia": "Caixa de som extra atrás, amarrada.",
+   "id": "trocado",
+   "ano": 2025,
+   "desenhado": true
+  },
+  {
+   "carro": "Jaçanã",
+   "modelo": "larga",
+   "cor": "gelo",
+   "historia": "Tela deitada, do volante ao porta-luvas.",
+   "id": "grisalho",
+   "ano": 2024,
+   "desenhado": false
+  },
+  {
+   "carro": "Madrugada",
+   "modelo": "larga",
+   "cor": "violeta",
+   "historia": "Só acende direito depois da meia-noite.",
+   "id": "treta",
+   "ano": 2025,
+   "desenhado": false
+  },
+  {
+   "carro": "Garoa",
+   "modelo": "larga",
+   "cor": "ambar",
+   "historia": "Gotas na tela quando chove.",
+   "id": "garoa",
+   "ano": 2025,
+   "desenhado": false
+  },
+  {
+   "carro": "Neblina",
+   "modelo": "larga",
+   "cor": "branco",
+   "historia": "Tudo no mínimo, até o volume.",
+   "id": "travessa",
+   "ano": 2025,
+   "desenhado": false
+  },
+  {
+   "carro": "Boto",
+   "modelo": "empe",
+   "cor": "branco",
+   "historia": "Tela em pé. O carro não faz barulho; o rádio sobra.",
+   "id": "boto",
+   "ano": 2025,
+   "desenhado": false
+  },
+  {
+   "carro": "Curió",
+   "modelo": "empe",
+   "cor": "verde",
+   "historia": "Tela em pé, letra grande.",
+   "id": "cruzado",
+   "ano": 2026,
+   "desenhado": false
+  },
+  {
+   "carro": "Garrote",
+   "modelo": "empe",
+   "cor": "ambar",
+   "historia": "Tela em pé, com luva suja de graxa.",
+   "id": "garrote",
+   "ano": 2025,
+   "desenhado": false
+  }
+ ]
+}

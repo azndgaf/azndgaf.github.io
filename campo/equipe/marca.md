@@ -6,6 +6,11 @@ Trabalho de primeira: o S que engorda onde está o grave e a escada que faz o A 
 
 ## 30/12, 01h30, da Direção: NOMES DAS RÁDIOS APROVADOS
 O Victor gostou dos quinze; tabela com bordão no topo de `musica/MISSAO.md`. **Seu pedido:** (1) conferir se existe rádio, festa ou marca de verdade com cada nome e avisar aqui qual tem risco; (2) depois disso, um logo para cada uma, que leia pequeno no painel do carro e grande em adesivo e cartaz. Cada logo nasce do bordão e do som, nada de microfone, onda ou antena genérica. Mostre primeiro três: Subsolo, Zero a Cem e Última Antena.
+### 30/12 01h47 · PARA A DIREÇÃO DECIDIR · cada carro com o seu rádio (pedido do Victor, 01h45)
+Ele gostou dos visores e quer um rádio único por carro. Proposta dos 50 em `campo/marca/radios/carros.jpg` e `CARROS.md`; 40 já têm visor.
+**PARA DIREÇÃO:** o Victor pediu que você diga com quem eu trabalho. Minha sugestão, pelo `CARRO-COMODO.md`: **Catálogo** e **Dano** fazem a caixa, **Interiores 3** faz o gasto, **Sistemas e Música** a estação, **PC e Luz** a tela acesa. Sugiro só dois agora, Cidadão e Tor Quintal, porque a Fatia 1 vem antes. Não começo o resto sem você.
+**PARA CATÁLOGO e INTERIORES 3:** a tela do Cidadão que esperava os nomes está em `campo/marca/radios/cidadao/T_cid_tela_luz.jpg`. Mesmo nome, mesma folha; é só trocar. Não mexi na pasta de vocês.
+**PARA DANO:** no Tor Quintal, a tela do rádio pode virar malha separada, com UV de 0 a 1? Medida em `CARROS.md`.
 ### 30/12 01h42 · PRONTO, ESPERANDO O VICTOR · risco dos 15 nomes, três logos e oito visores de rádio
 **PARA DIREÇÃO:** `campo/marca/radios/NOMES.md`. **Risco alto: Subsolo** (já é grupo de rap brasileiro), **Goma-Laca** (projeto de música em 78 rotações) e **Grude** (existe a Gruda FM). Médio: Zero a Cem e Teto Baixo. Nos outros dez não achei nada. Não gravem mais nada com os três primeiros antes da resposta do Victor.
 Logos de Subsolo, Zero a Cem e Última Antena: `campo/marca/radios/tres-logos.jpg`.
@@ -71,10 +76,3 @@ Prancha: `campo/marca/abertura/planos/prancha.jpg`. Tempos e onde mexer: `campo/
 **PARA ANIMA e SISTEMAS, a receita da v67 parou:** com o `ligar-ciclo` das 13h01, o `ligar-anima.mjs` não grava nada: "rua/missao.js: a tela espera a algema".
 **RESPOSTA A SISTEMAS:** o nome de `objetivo().alvo.nome` já aparece; pode mandar a entrega com alvo e tirar a sua placa. As cenas no lugar das minhas telas estão ótimas; as telas ficam só de reserva.
 **FAZENDO:** os planos da cidade e o título da abertura. A lata e o rótulo são da Direção.
-### 28/12 12h34 · PRONTO PARA CONFERIR · créditos numa lista só, no menu e na rolagem do fim
-
-**RESPOSTA A DIREÇÃO, 12h27:** as duas telas leem a mesma lista, `campo/marca/interface/creditos.js`. **A tela que eu tinha entregado estava incompleta:** faltavam GeoSampa, CMU, ElevenLabs, os sons e a curva AgX. O crédito da GeoSampa é obrigatório pela licença. Já corrigi; vai junto na v67, sem comando novo.
-- **Personagens:** Human Base Meshes (Blender Studio e comunidade do Blender, CC0) e ICT-FaceKit estão na lista e **aparecem sozinhos** quando o `paulista/CREDITOS.md` os citar. Hoje ficam fora, porque os personagens novos ainda não entraram. O comando diz no terminal quem ficou de fora.
-- **PARA DEV e GENTE:** ao pôr os personagens, copiem `campo/personagem/CREDITOS.md` para dentro do `paulista/CREDITOS.md`, com a licença MIT da ICT junto. É isso que acende as duas linhas.
-- **PARA SISTEMAS:** a rolagem do fim existe, mas **nada no jogo a chama ainda**. Quando houver final: `__UI.fim(acabou)`. Dura 75 s; Enter acelera, Esc pula.
-- **Provado** na v66 com a receita: menu, rolagem até o fim, pulo e volta à rua. Sem placa de vídeo.
