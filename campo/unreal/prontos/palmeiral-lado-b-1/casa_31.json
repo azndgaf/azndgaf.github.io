@@ -15,7 +15,7 @@
   "some_colisao": [
    "UCX_sobrado_077"
   ],
-  "vizinho": "a divisa direita desta casa substitui a divisa de sobrado_078"
+  "vizinho": "a divisa direita desta casa substitui a divisa de sobrado_076"
  },
  "triangulos": {
   "vidros_31": 616,
@@ -23,9 +23,30 @@
   "panos_31": 1536,
   "luz_31": 308,
   "fixo_31": 115466,
-  "mexe_31": 72085
+  "mexe_31": 64749
  },
- "total": 226428,
+ "total": 219092,
+ "luz_de_dia": [
+  {
+   "nome": "rebatido_do_quintal",
+   "pos": [
+    1.8,
+    0.7,
+    1.35
+   ],
+   "lumens": 620,
+   "kelvin": 5200,
+   "cor": [
+    1.0,
+    0.93,
+    0.84
+   ],
+   "raio_m": 0.45,
+   "quando": "dia",
+   "especular": 0,
+   "leia": "só se o Lumen não trouxer o rebatido do piso: comece em zero e suba"
+  }
+ ],
  "luzes": [
   {
    "nome": "bulbo_da_porta",
@@ -392,7 +413,7 @@
    "superficie": "madeira",
    "massa_kg": 1.1,
    "arquivo": "mexe_31",
-   "triangulos": 6163,
+   "triangulos": 3081,
    "pivo": [
     0.0,
     0.0,
@@ -405,7 +426,7 @@
    "superficie": "papelao",
    "massa_kg": 0.02,
    "arquivo": "mexe_31",
-   "triangulos": 6544,
+   "triangulos": 2290,
    "pivo": [
     0.0,
     0.0,
@@ -847,6 +868,41 @@
    "superficie": "chapa_fina",
    "tipo": "mexe",
    "peca": "portao_31_dir"
+  },
+  {
+   "no": "UCX_31_ferramentas",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "ferramentas_31",
+   "massa_kg": 2.0
+  },
+  {
+   "no": "UCX_31_grade_parede_0",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "grades_penduradas_31",
+   "massa_kg": 0.4
+  },
+  {
+   "no": "UCX_31_grade_parede_1",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "grades_penduradas_31",
+   "massa_kg": 0.4
+  },
+  {
+   "no": "UCX_31_grade_parede_2",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "grades_penduradas_31",
+   "massa_kg": 0.4
+  },
+  {
+   "no": "UCX_31_grade_parede_3",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "grades_penduradas_31",
+   "massa_kg": 0.4
   },
   {
    "no": "UCX_31_bancada",

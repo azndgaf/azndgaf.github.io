@@ -1,0 +1,19 @@
+# Canjiquinha (filete de pedra encaixado) com relevo, e piso cerâmico carijó. python3 materia2.py
+import sys,os; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQ+'/../../../interiores/blender/rua'); from pinta import *; import pinta
+S='/tmp/pf/fi/'; pinta.TMP=S; f=f4
+L_,A=3.7,1.10; T=Tela(4096,1218,L_,A); T=Tela(5920,1760,L_,A); X=T.X; Z=A-T.Y; r=lambda t,s,*a:T.ru(t,s+5100,*a); g=np.random.default_rng(51); H=np.zeros_like(X); cor=np.zeros(X.shape+(3,),f4); jun=np.ones_like(X); v1,v2,v3,v4=r(.8,1,3),r(.05,2,4),r(.012,3,4),r(.0035,4,3)
+pal=[lin(q) for q in('9a8a70','a89a80','85786a','b0a48c','8f7a5c','776c60','a08f78')]; z=0.
+while z<A:   # fiada de altura própria, filete de comprimento próprio, quebrado na talhadeira
+    h=g.uniform(.016,.044); x=-g.uniform(0,.3)
+    while x<L_:
+        w=g.uniform(.10,.42); a0,a1=[int(np.clip(q*T.px,0,T.w)) for q in(x-.004,x+w+.004)]; b0,b1=[int(np.clip((A-q)*T.py,0,T.h)) for q in(z+h+.004,z-.004)]
+        if a1>a0 and b1>b0:
+            s=(slice(b0,b1),slice(a0,a1)); ed=np.minimum(np.minimum(X[s]-x,x+w-X[s]),np.minimum(Z[s]-z,z+h-Z[s]))-.0008-.0030*(v3[s]-.35); m=ss(0,.0012,ed); alto=g.uniform(.004,.019); tz,tx=g.uniform(-.10,.10),g.uniform(-.018,.018); hh=alto+(Z[s]-z-h/2)*tz+(X[s]-x-w/2)*tx+(v2[s]-.5)*.0035+(v3[s]-.5)*.0032+(v4[s]-.5)*.0009-.0035*np.exp(-np.maximum(ed,0)/.0025); p=ss(0,.6,m)>.5; H[s]=np.where(p,np.maximum(hh,.002),H[s]); c=pal[g.integers(7)]*g.uniform(.72,1.12)*(.80+.40*v2[s][...,None])*(.86+.28*v3[s][...,None])*(.92+.16*v4[s][...,None]); cor[s]=np.where(p[...,None],c,cor[s]); jun[s]=np.where(p,0,jun[s])
+        x+=w
+    z+=h
+fu=jun*(1-0); cor=mx(cor,lin('3d352c')*(.6+.8*v3[...,None]),fu); oc=T.borra(H,.006)-H; cor*=(1-.45*ss(.0,.006,oc))[...,None]; po=np.clip(ss(.55,.0,Z+.25*(v1-.5))*(.35+.8*v2)+ss(.0,.004,-(T.borra(H,.003)-H))*0,0,1); cor=mx(cor,lin('85745a'),po*.45); esc=ss(.55,.75,r(.05,8,4,.6,.3,8.))*ss(.3,1.1,Z); cor*=(1-.30*esc)[...,None]; ver=ss(.50,.70,v2)*ss(.30,.0,Z); cor=mx(cor,lin('4d5434'),ver*.4)
+rug=np.clip(.80+.14*v3+.05*po,.5,.97); nx,nz=int(L_/.012),int(A/.012); G=cv2.resize(T.borra(H.astype(f),.008),(nx+1,nz+1),interpolation=cv2.INTER_AREA); np.save(S+'alt_b2p.npy',G); volta=cv2.resize(G,(T.w,T.h),interpolation=cv2.INTER_LINEAR); salva_n(T.normal(H-volta,1.),'T_pf_cb2p_normal.jpg',None,91); salva(l2s(np.clip(cor*1.15,0,1)),'T_pf_cb2p_cor.jpg',None,91); salva(np.stack([np.clip(1-ss(0,.008,oc)*.75,.2,1),rug,0*rug],-1),'T_pf_cb2p_orm.jpg',(T.w//2,T.h//2),89); salva(l2s(np.clip(cor*1.3,0,1)),'olha_pedra.jpg',(1000,297)); print('ok pedra',flush=True)
+# cerâmica 41 x 41, nove peças (3 x 3): granulado carijó, brilho comido no meio, quina gasta
+T=Tela(3072,3072,1.23,1.23); X,Y=T.X,T.Y; r=lambda t,s,*a:T.ru(t,s+5300,*a); i=np.floor(X/.41)+3*np.floor(Y/.41); hs=lambda k:np.abs(np.sin((i+1)*k)*4375.85)%1; u=X%.41; v=Y%.41; d=np.minimum(np.minimum(u,.41-u),np.minimum(v,.41-v)); v1,v2,v3,v4=r(.25,1,4),r(.05,2,4),r(.0035,3,2),r(.0014,4,2)
+cor=lin('a39a8a')*(.90+.12*hs(3.7)[...,None])*(.92+.16*v1[...,None]); cor=mx(cor,lin('5f5548'),ss(.60,.66,v3)*.65); cor=mx(cor,lin('cfc8b8'),ss(.64,.70,r(.0042,5,2))*.55); cor=mx(cor,lin('7d5f48'),ss(.68,.74,r(.0030,6,2))*.6); H=(v1-.5)*.0003+(v2-.5)*.00010+(v4-.5)*.000012-np.exp(-d/.0022)*.0007; ga=ss(.42,.70,.6*v2+.4*v1); rug=.16+.10*v2+.34*ga+.03*v3; ri=r(.0012,8,2,.5,60.,.5); ri=ss(.70,.80,ri)*ga; rug+=ri*.15; en=np.exp(-d/.012)*(.4+.6*v2); cor=mx(cor,lin('6d6048'),en*.45); rug+=en*.3; cor=mx(cor,lin('8d7f68'),ss(.5,.75,v2)*.22)
+salva_n(T.normal(H,1.),'T_pf_ceramica_normal.jpg',None,91); salva(l2s(np.clip(cor,0,1)),'T_pf_ceramica_cor.jpg',None,91); salva(np.stack([1-.4*np.exp(-d/.003),np.clip(rug,.1,.95),0*rug],-1),'T_pf_ceramica_orm.jpg',(1536,1536),89); salva(l2s(np.clip(cor*1.2,0,1)),'olha_ceramica.jpg',(700,700)); print('ok ceramica')

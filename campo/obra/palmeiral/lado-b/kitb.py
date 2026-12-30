@@ -1,5 +1,5 @@
 # Peças do lado B: portão de chapa, grade de ventilador, ventilador, porta de ferro com vidro, telhado leve, piso rachado, colisão. Chamou com outro número, saiu outra peça.
-import sys,os; AB=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AB+'/../fileira',AB+'/../frente']; from kit import *; from roupa import pregador,malha_molde; from shapely.geometry import Polygon,LineString,box as sbox; from shapely.ops import split as corta_l
+import sys,os; AB=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AB+'/../fileira',AB+'/../frente']; from kit import *; from roupa import pregador,malha_molde,veste,arred; from shapely.geometry import Polygon,LineString,box as sbox; from shapely.ops import split as corta_l
 ESC.update(cimento_rua=1.6,asfalto_rua=1.6,chapa_gol=1.); GER[:]=[20,2]; eixo.__defaults__=((),.030)
 d_=list(folhaj.__defaults__); d_[1:3]=[13,4]; folhaj.__defaults__=tuple(d_)   # peso de rua: parede a cada 3 cm, folha com 13 x 4
 FX=[]   # ficha de cada peça: nome, tipo (fixo|mexe|quebra), superficie, e o resto
@@ -69,3 +69,37 @@ def placa_tabua(p,x,z,w,h,rot,linhas,cor,tinta,seed=1,y=-.03,m='oleo'):   # duas
     for i in range(n): bx(p,W(q.uniform(-.012,.012),h*((i+.5)/n-.5)),(w*q.uniform(.98,1.02),.018,h/n-.006),m,lin(cor)*q.uniform(.85,1.1),.003,Ra)
     [bx(p,W(u,0,.013),(.05,.016,h*.94),'madeira','#8a7050',.003,Ra) for u in(-w*.36,w*.36)]; [tor(p,[(0,.005),(.0015,.004),(.002,0)],W(u,v,-.0095),(0,-1,0),'ferro','#6d4a34',8) for u in(-w*.36,w*.36) for v in(-h*.28,h*.28)]
     for t,v,tm,f in linhas: letra(p,t,(0,0),tm,lambda u,k:W(u,v+k,-.0102),'casca',tinta,f,gasto=.62,s=seed,passo=.03,larg=w*.92)
+# ===== lote 1, segunda casa
+ESP['poli_fume']=dict(c=(.42,.36,.30),r=.16,t=.85); ESP['aluminio']=dict(c=(.74,.74,.73),r=.24,m=1); ESP['frasco']=dict(c=(.86,.90,.90),r=.14,t=.8); ESC.update(ceramica=1.23)
+def pedra(p,x0,x1,z0,z1,y,q=.034,ox=0.,nome='b2p',vaos=()):   # canjiquinha com relevo
+    lamina(p,nome,3.7,1.10,eixo(x0,x1,[v for a in vaos for v in a],q),eixo(z0,z1,(),q*.8),lambda x,z,a:(x,y-a,z),lambda x,z:any(a<x<b for a,b in vaos),ox)
+def persiana(p,x,w,z,h,y,cor,tortas=(),passo=.045,aberto=0.):   # de enrolar: ripa de PVC encaixada; `tortas` escaparam do trilho
+    n=int((h-aberto)/passo); c=lin(cor)
+    for i in range(n):
+        zt=z+h-passo*i; k=dict(tortas).get(i,0.); q=random.Random(i*7+n); cc=c*q.uniform(.90,1.04)*(1-.10*(i%5==0)); gr(p,lambda u,v:(x+.012+(w-.024)*u,y-.007*math.sin(pi*v)-.003*(v>.9)+k*.12*u,zt-passo*v-k*u*u),3,5,'casca',cc,suja=.5); gr(p,lambda u,v:(x+w-.012-(w-.024)*u,y+.004+k*.12*(1-u),zt-passo*v-k*(1-u)**2),3,2,'casca',cc*.7,suja=.5)
+    bx(p,(x+w/2,y,z+h-passo*n-.008),(w-.02,.018,.026),'casca',c*.85,.003); [bx(p,(a,y,z+h/2),(.030,.035,h),'casca',c*.95,.003) for a in(x+.012,x+w-.012)]
+def gradil(p,x0,x1,z0,z1,y,cor,n,ponta=True,l=.020):   # tubo quadrado em pé com lança; duas travessas
+    [bx(p,((x0+x1)/2,y,z),(x1-x0,.022,.032),'ferro',cor,.002) for z in(z0+.10,z1-.16)]
+    for i in range(n+1):
+        x=x0+(x1-x0)*i/n; bx(p,(x,y-.001,(z0+z1)/2),(l,l,z1-z0),'ferro',cor,.0015)
+        if ponta: tor(p,[(0,.012),(.006,.017),(.018,.013),(.030,.020),(.085,.0)],(x,y,z1),(0,0,1),'ferro',cor,6)
+def fibro(p,x0,x1,ini,fim,cor,seed,inv=False):   # telha ondulada leve, duas faces
+    a,b=np.array(ini,float),np.array(fim,float); d=b-a; L=np.linalg.norm(d); d/=L; n=np.array([-d[1],d[0]]); n=n if n[1]>0 else -n; nu=int((x1-x0)/.177*9); c0=lin(cor); fh=1.05; k=int((x1-x0)/fh)+1
+    for lado in(1,-1):
+        vs=[];cs=[]
+        for i in range(nu+1):
+            for j in range(9):
+                x=x0+(x1-x0)*i/nu; s=L*j/8; e=.006*(int((x-x0)/fh)%2)+.004*dn((x*.7,s*.6,seed)); o=.026*math.sin(x/.177*2*pi)+e+(.0 if lado>0 else -.008); y,z=a+d*s+n*(o+.03); vs.append((x,y,z)); f_=max(0,-math.sin(x/.177*2*pi)); mu=min(1,max(0,f_*.7+.9*dn((x*3,s*2,seed))-.20)); cs.append((c0*(.86+.16*(int((x-x0)/fh)%2))*(1+.18*dn((x*5,s*1.5,1)))*(1-.62*mu)+lin('#3b3f2e')*.62*mu)*(1 if lado>0 else .7))
+        f=[(i*9+j,(i+1)*9+j,(i+1)*9+j+1,i*9+j+1) for i in range(nu) for j in range(8)]; cima=(lado>0)!=(d[0]<0); p.add(vs,f if cima else [t[::-1] for t in f],'cimento_rua',np.clip(cs,0,1),None,True,0)
+def roseta(p,c,R,cor,seed=1,n=16,sobe=.5):   # suculenta: folha gorda em espiral
+    q=random.Random(seed); c=np.array(c,float)
+    for i in range(n):
+        t=i*2.399; k=1-i/n; l=R*(.35+.75*k); w=l*.42; el=(1-k)*1.15+.15*sobe; d=np.array([math.cos(t)*math.cos(el),math.sin(t)*math.cos(el),math.sin(el)]); s=np.array([-math.sin(t),math.cos(t),0]); up=np.cross(d,s)*-1; up=up if up[2]>0 else -up; cc=lin(cor)*q.uniform(.85,1.1)
+        P=lambda u,v:c+d*l*u+s*w*(2*v-1)*math.sin(pi*min(.97,.16+.80*u))**.7+up*(.10*l*math.sin(pi*u)*(1-(2*v-1)**2)+.05*l*u*u); vs=[P(a/4,b/3) for a in range(5) for b in range(4)]; cs=[cc*(1-.0*a)+(lin('#b06a5a')*.5 if a==4 else 0) for a in range(5) for b in range(4)]; f=[(a*4+b,(a+1)*4+b,(a+1)*4+b+1,a*4+b+1) for a in range(4) for b in range(3)]; p.add(vs,f,'folha' if 0 else 'casca',np.clip(cs,0,1),None,True,0); p.add([v-up*.004 for v in vs],[t_[::-1] for t_ in f],'casca',np.clip(np.array(cs)*.7,0,1),None,True,0)
+def folha_papel(p,W,w,h,cor,seed=1,curl=.006):   # papel preso: W(u,v,d)->ponto, u e v em metros a partir do centro
+    gr(p,lambda u,v:W(w*(u-.5),h*(.5-v),.0012+curl*(abs(2*u-1)**3)*v+.001*dn((u*3,v*3,seed))),16,10,'casca',cor,suja=0); return lambda u,v:W(u,v,.0022+curl*(abs(2*u/w)**3)*(.5-v/h)+.001*dn(((u/w+.5)*3,(.5-v/h)*3,seed)))   # onde a tinta assenta
+def veste_cor(nome,mol,abre,h,pinos,LN,xc,mat,cor,p,**k):   # roupa no molde, com cor pintada por cor(u,v,costas)
+    R,pin,A=veste(nome,mol,abre,h,pinos,lambda u:LN(xc+u),lambda u,v,l:(u/.5,v/.5),p,**k); b=p.b[-1]; F=len(b[1])//2; n=len(R); tr=np.zeros(n)
+    for f in b[1][F:]: tr[list(f)]=1
+    for f in b[1][:F]: tr[list(f)]=0
+    p.b[-1]=(b[0],b[1],mat,np.array([lin(cor(*A[i],tr[i])) if isinstance(cor(*A[i],tr[i]),str) else cor(*A[i],tr[i]) for i in range(n)]))+tuple(b[4:]); return R

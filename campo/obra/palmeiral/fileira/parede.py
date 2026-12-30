@@ -4,7 +4,11 @@ S='/tmp/pf/fi/'; pinta.TMP=S; Q=sys.argv[1]
 # vao: x0,x1,z0,z1 (z0=0 é porta). velha: tinta que aparece embaixo. gasto: quanto a casa apanhou. sol: desbota
 ZU=dict(tinta=('c9c5b6','d6d2c5'),velha=('9fb3bb','c2b596'),sem=1300); FE=dict(tinta=('6d7c62','7a886d'),velha=('bfae80','9fb0b0'),sem=1800)
 MO=dict(tinta=('ab9768','b9a77e'),velha=('86a09c','b59a8c'))
-C={'b1t':dict(MO,A=2.75,barra=('3f5747',.98),vao=[(.32,1.22,1.02,2.06),(1.55,2.35,0,2.20)],gasto=.11,sem=3100,Zu=.50),
+CB=dict(tinta=('aaa69c','b7b3a8'),velha=('c2ae8a','8f9a96')); LA=dict(tinta=('85828f','94919c'),velha=('aaa69c','c2ae8a'))
+C={'b2t':dict(CB,A=2.75,barra=None,vao=[(.35,2.05,.95,2.05),(2.55,3.37,0,2.20)],gasto=.03,sem=3300,Zu=.30),
+ 'b2c':dict(LA,A=2.66,barra=None,vao=[(.55,1.75,1.0,2.10),(2.50,3.10,1.45,2.05)],gasto=.05,sem=3350,Zu=-.4),
+ 'mb2':dict(LA,L=2.8,A=1.75,barra=None,vao=[],gasto=.08,sem=3380,Zu=.45),
+ 'b1t':dict(MO,A=2.75,barra=('3f5747',.98),vao=[(.32,1.22,1.02,2.06),(1.55,2.35,0,2.20)],gasto=.11,sem=3100,Zu=.50),
  'b1c':dict(MO,A=2.66,barra=None,vao=[(.45,1.25,.04,2.14),(1.90,3.10,1.0,2.10)],gasto=.08,sem=3150,Zu=-.4),
  'mb1':dict(L=2.8,A=1.75,tinta=('ab9768','b9a77e'),barra=('3f5747',.55),velha=('86a09c','b59a8c'),vao=[],gasto=.15,sem=3180,Zu=.60),
  '13t':dict(ZU,A=2.75,barra=('4d6076',.92),vao=[(.35,1.15,0,2.20),(2.0,2.9,1.02,2.06)],gasto=.07,Zu=.42),
@@ -69,6 +73,8 @@ if Q=='15t':   # ele arrancou o reboco podre do canto e refez: massa nova, risco
     im=Image.new('L',(T.w,T.h)); d=ImageDraw.Draw(im); fo=IF.truetype(UN+'../marca/letras/caveat-brush-400-normal.ttf',int(.052*T.py)); [d.text((1.70*T.px,(A-z)*T.py),t,font=fo,fill=170) for t,z in(('1',1.325),('2',1.065),('3 ?',1.89))]; la=np.asarray(im).astype(f4)/255*ss(.25,.5,gao+.1); cor=mx(cor,lin('3d3a38'),la*.75)
 if Q=='b1c':   # a lata acabou no meio do segundo dia: rolo secando, e a cor de antes ficou no resto
     bo=2.62+.16*(r(.30,81,2,.6,3.,.6)-.5)*2+.20*(Z>1.75)-.24*(Z<.75); sec=ss(-.02,.42,bo-X); m=ss(0,.004,X-bo+.0); fa=r(.05,82,4,.6,5.,.18); m=np.clip(m+(1-sec)*ss(.50,.56,fa),0,1); cor=mx(cor,lin('86a09c')*(.80+.24*v1[...,None])*(.93+.14*v3[...,None]),m); Hh-=m*.00025
+if Q in('b2c','mb2'):   # grafiato: massa riscada na vertical com desempenadeira de plástico, areia presa no sulco
+    gf=r(.0052,95,3,.55,.42,16.); gf2=r(.0024,96,2,.5,.6,9.); su=ss(.52,.68,gf); Hh-=su*.0021; Hh+=(gf2-.5)*.0006; cor*=(1-.30*su)[...,None]; cor*=(.94+.12*gf2)[...,None]; po=ss(.45,.75,.6*v2+.4*v1)*su; cor=mx(cor,lin('8a7f6c'),po*.35); rug=np.maximum(rug,.90)
 for (x,z,rx) in ((.0,.0,.0),): pass
 if Q=='13e':   # o letreiro da entrega do conjunto, que quarenta anos de cal não conseguiram cobrir
     from PIL import ImageFont as IF
@@ -88,6 +94,10 @@ fu=ss(.16,.0,A-Z-.10*(v2-.5)-.03)*.65; cor*=(1-.50*fu)[...,None]; fulig=ss(.45,.
 if Q[:2]=='13':   # cal: brocha cruzada, camada sobre camada; escorrido de anil
     br_=r(.09,71,3,.6,4.,.22); br2=r(.09,72,3,.6,.22,4.); cor*=(1+.10*(np.where(v2>.5,br_,br2)-.5))[...,None]; Hh+=(np.where(v2>.5,br_,br2)-.5)*.0005
 sal=np.exp(-((Z-Zu-.05*(v3-.5)-.01)/.028)**2)*ss(.46,.66,v3)*ss(.3,.6,v1); cor=mx(cor,lin('b4b2a8'),sal*.35*ss(.45,.6,v4+.4*(v3-.5))); cor*=(1-.20*um)[...,None]; mus=ss(.48,.70,v3+.15*(v2-.5))*ss(.19,.0,Z-.08*(v2-.5))*(.25 if em_cima else 1); cor=mx(cor,lin('3a4627'),mus*.62)
+if Q=='mb1':   # caixa de cartas: o dedo do carteiro e o de quem espera carta. Gordura em volta da boca, dedo a dedo; poeira que senta de baixo para cima
+    ma=np.clip(1.0*g(2.06,.745,.17,.055)+.7*g(1.90,.80,.06,.09)+.9*g(2.23,.79,.07,.10)+.5*g(2.06,.88,.16,.05),0,1)*ss(.30,.66,v3+.15*(v2-.5)); cor=mx(cor,cor*np.array([.60,.55,.48],f4),np.clip(ma*1.25,0,.95)); rug-=.16*ma
+    for k in range(34): a_=rg.uniform(-.5,.5); x,z=2.06+rg.choice([-.165,.165,0])+rg.normal(0,.055),.80+rg.normal(-.02,.070); u_=(X-x)*np.cos(a_)+(Z-z)*np.sin(a_); w_=-(X-x)*np.sin(a_)+(Z-z)*np.cos(a_); d=np.sqrt((u_/.0072)**2+(w_/.0100)**2); m=ss(1.,.75,d)*(.45+.55*(np.sin(np.hypot(u_,w_*.8+.004)/.00055*6.28/1.6)>0))*rg.uniform(.3,.8); cor=mx(cor,lin('40372c'),m*.62)
+    pz=ss(.95,.05,Z+.16*(v2-.5)+.06*(v3-.5))*(.45+.75*v3); cor=mx(cor,lin('8a7657')*(.8+.4*v4[...,None]),np.clip(pz*.80,0,.8)); rug+=.08*pz
 res=np.zeros((T.h,T.w),np.uint8); ch=0 if em_cima else 1
 for x,z,R in zip(rg.random(4200)*L_,rg.exponential(.085,4200),rg.gamma(2.2,.00055,4200)): z<.55 and cv2.ellipse(res,(int(x*T.px*8),int((A-z)*T.py*8)),(max(6,int(R*T.px*8)),max(6,int(R*T.py*8*rg.uniform(1,1.8)))),0,0,360,int(rg.uniform(120,255)),-1,cv2.LINE_AA,3)
 ba=np.clip(res.astype(f4)/255+ss(.12,.0,Z+.05*(v3-.5))*.7,0,1)*ch; cor=mx(cor,lin('6e5b45')*(.7+.5*v3[...,None]),ba*.62); rug=rug*(1-ba)+.93*ba

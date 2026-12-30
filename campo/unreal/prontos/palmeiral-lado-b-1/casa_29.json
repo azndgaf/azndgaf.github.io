@@ -1,0 +1,821 @@
+{
+ "casa": "29",
+ "dono": "Marlene, técnica de enfermagem no plantão da noite",
+ "classe": "B: não entra, e o portão fica no cadeado",
+ "rotina": "o contrário da rua: dorme das 8h às 16h, sai às 18h, volta às 7h30. De dia a persiana fica fechada, o ar zumbe e a vizinhança fala baixo; de noite só há a luz do banheiro e o sensor",
+ "leia": "Origem local: canto esquerdo da frente, no chão; X direita de quem olha da rua, Y cima, Z para a rua. Metros.",
+ "onde": {
+  "espaco": "planta (base/conjunto-rua-4)",
+  "pos": [
+   121.036,
+   10.5,
+   -185.543
+  ],
+  "giro": 194.0,
+  "no_lugar_de": "sobrado_078",
+  "some_colisao": [
+   "todas as UCX_sobrado_078*"
+  ],
+  "vizinho": "a divisa da direita é a da casa 31"
+ },
+ "luz_de_dia": [],
+ "triangulos": {
+  "vidros_29": 308,
+  "plantas_29": 16272,
+  "panos_29": 6170,
+  "luz_29": 44,
+  "fixo_29": 106544,
+  "mexe_29": 18920
+ },
+ "total": 148258,
+ "luzes": [
+  {
+   "nome": "sensor_da_porta",
+   "pos": [
+    2.14,
+    2.38,
+    0.16
+   ],
+   "lumens": 900,
+   "kelvin": 5000,
+   "cor": [
+    0.94,
+    0.97,
+    1.0
+   ],
+   "raio_m": 0.04,
+   "acende": "alguém a 5 m, por 40 s"
+  },
+  {
+   "nome": "banheiro_29",
+   "pos": [
+    2.8,
+    4.72,
+    -0.38
+   ],
+   "lumens": 420,
+   "kelvin": 2900,
+   "cor": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "raio_m": 0.05
+  }
+ ],
+ "pecas": [
+  {
+   "no": "casa_29",
+   "tipo": "fixo",
+   "superficie": "reboco",
+   "arquivo": "fixo_29",
+   "triangulos": 37138,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "pedra_29",
+   "tipo": "fixo",
+   "superficie": "pedra",
+   "arquivo": "fixo_29",
+   "triangulos": 5796,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "persiana_29",
+   "tipo": "quebra",
+   "superficie": "plastico",
+   "nota": "trinca e solta ripa por ripa",
+   "arquivo": "fixo_29",
+   "triangulos": 1228,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "vidros_29",
+   "tipo": "quebra",
+   "superficie": "vidro_comum",
+   "arquivo": "vidros_29",
+   "triangulos": 308,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "janela_29",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_29",
+   "triangulos": 504,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "papel_aluminio_29",
+   "tipo": "fixo",
+   "superficie": "plastico",
+   "nota": "preso por dentro do vidro; a ponta que descolou deixa ver o escuro",
+   "arquivo": "fixo_29",
+   "triangulos": 9544,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "fundo_banheiro_29",
+   "tipo": "fixo",
+   "superficie": "azulejo",
+   "arquivo": "fixo_29",
+   "triangulos": 624,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "jardineira_29",
+   "tipo": "fixo",
+   "superficie": "concreto",
+   "arquivo": "fixo_29",
+   "triangulos": 340,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "plantas_29",
+   "tipo": "mexe",
+   "superficie": "folha",
+   "colisao": "só os vasos",
+   "arquivo": "plantas_29",
+   "triangulos": 15712,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "ar_29",
+   "tipo": "fixo",
+   "superficie": "chapa_fina",
+   "som": "zumbido do compressor das 8h às 16h; calado de noite",
+   "arquivo": "fixo_29",
+   "triangulos": 1958,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "telhado_29",
+   "tipo": "quebra",
+   "superficie": "concreto",
+   "quebra": "telha ondulada trinca sob peso",
+   "arquivo": "fixo_29",
+   "triangulos": 14304,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "aquecedor_solar_29",
+   "tipo": "quebra",
+   "superficie": "plastico",
+   "nota": "feito em casa: três placas de forro pintadas de preto",
+   "arquivo": "fixo_29",
+   "triangulos": 2044,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "cobertura_29",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_29",
+   "triangulos": 304,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "policarbonato_29",
+   "tipo": "quebra",
+   "superficie": "plastico",
+   "arquivo": "panos_29",
+   "triangulos": 32,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "porta_29",
+   "tipo": "mexe",
+   "superficie": "madeira",
+   "pivo_eixo": "y",
+   "abre": 0,
+   "responde": "trancada e com pega-ladrão. De dia: três batidas e uma voz de sono, \"tô dormindo, meu amor\". De noite: ninguém responde, só a luz do banheiro",
+   "arquivo": "mexe_29",
+   "triangulos": 580,
+   "pivo": [
+    3.355,
+    0.1,
+    -0.07
+   ]
+  },
+  {
+   "no": "macaneta_29",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "gira_graus": 30,
+   "eixo": [
+    0,
+    0,
+    1
+   ],
+   "arquivo": "mexe_29",
+   "triangulos": 328,
+   "pivo": [
+    2.625,
+    1.1,
+    -0.055
+   ]
+  },
+  {
+   "no": "campainha_29",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "nota": "fita em cima do botão: apertar não faz som nenhum",
+   "arquivo": "mexe_29",
+   "triangulos": 196,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "escala_29",
+   "tipo": "mexe",
+   "superficie": "papelao",
+   "massa_kg": 0.01,
+   "arquivo": "mexe_29",
+   "triangulos": 1855,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "tapete_29",
+   "tipo": "mexe",
+   "superficie": "tecido",
+   "massa_kg": 0.8,
+   "arquivo": "panos_29",
+   "triangulos": 936,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "jornal_29",
+   "tipo": "mexe",
+   "superficie": "papelao",
+   "massa_kg": 0.05,
+   "arquivo": "mexe_29",
+   "triangulos": 1676,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "tamanco_29",
+   "tipo": "mexe",
+   "superficie": "borracha",
+   "massa_kg": 0.25,
+   "arquivo": "mexe_29",
+   "triangulos": 2088,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "balde_29",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "massa_kg": 4.0,
+   "arquivo": "mexe_29",
+   "triangulos": 1368,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "rodo_29",
+   "tipo": "mexe",
+   "superficie": "madeira",
+   "massa_kg": 0.7,
+   "arquivo": "mexe_29",
+   "triangulos": 120,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "varal_29",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_29",
+   "triangulos": 1880,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "blusa_29",
+   "tipo": "mexe",
+   "superficie": "tecido",
+   "massa_kg": 0.22,
+   "arquivo": "panos_29",
+   "triangulos": 2846,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "calca_29",
+   "tipo": "mexe",
+   "superficie": "tecido",
+   "massa_kg": 0.3,
+   "arquivo": "panos_29",
+   "triangulos": 2356,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "muro_29",
+   "tipo": "fixo",
+   "superficie": "pedra",
+   "arquivo": "fixo_29",
+   "triangulos": 4236,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "gradil_29",
+   "tipo": "fixo",
+   "superficie": "aco",
+   "arquivo": "fixo_29",
+   "triangulos": 1836,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "portao_29",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "eixo": [
+    0,
+    1,
+    0
+   ],
+   "abre_graus": [
+    -95,
+    0
+   ],
+   "comeca_graus": 0,
+   "trancado": true,
+   "responde": "cadeado: sacode e bate ferro com ferro",
+   "colisao": "UCX_29_portao anda junto",
+   "arquivo": "mexe_29",
+   "triangulos": 1048,
+   "pivo": [
+    3.485,
+    0.0,
+    2.525
+   ]
+  },
+  {
+   "no": "cadeado_29",
+   "tipo": "mexe",
+   "superficie": "aco",
+   "massa_kg": 0.2,
+   "arquivo": "mexe_29",
+   "triangulos": 442,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "marmita_29",
+   "tipo": "mexe",
+   "superficie": "plastico",
+   "massa_kg": 0.7,
+   "nota": "some às 17h, quando ela acorda; o pote volta lavado no portão da 16 no dia seguinte",
+   "arquivo": "mexe_29",
+   "triangulos": 4142,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "aviso_29",
+   "tipo": "mexe",
+   "superficie": "papelao",
+   "massa_kg": 0.03,
+   "arquivo": "mexe_29",
+   "triangulos": 5077,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "relogio_29",
+   "tipo": "fixo",
+   "superficie": "chapa_fina",
+   "arquivo": "fixo_29",
+   "triangulos": 2242,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "soro_com_suculenta_29",
+   "tipo": "quebra",
+   "superficie": "plastico",
+   "massa_kg": 0.35,
+   "nota": "frasco de soro cortado, preso no gradil por dentro",
+   "arquivo": "fixo_29",
+   "triangulos": 4200,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "piso_29",
+   "tipo": "fixo",
+   "superficie": "azulejo",
+   "arquivo": "fixo_29",
+   "triangulos": 1212,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "terra_29",
+   "tipo": "fixo",
+   "superficie": "concreto",
+   "arquivo": "fixo_29",
+   "triangulos": 384,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "degrau_29",
+   "tipo": "fixo",
+   "superficie": "pedra",
+   "arquivo": "fixo_29",
+   "triangulos": 328,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "canteiro_29",
+   "tipo": "fixo",
+   "superficie": "terra",
+   "arquivo": "fixo_29",
+   "triangulos": 12700,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "divisa_29",
+   "tipo": "fixo",
+   "superficie": "reboco",
+   "arquivo": "fixo_29",
+   "triangulos": 2888,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "mato_29",
+   "tipo": "fixo",
+   "superficie": "folha",
+   "colisao": false,
+   "arquivo": "plantas_29",
+   "triangulos": 560,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "barro_do_muro_29",
+   "tipo": "fixo",
+   "superficie": "terra",
+   "colisao": false,
+   "arquivo": "fixo_29",
+   "triangulos": 670,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "sensor_29",
+   "tipo": "quebra",
+   "superficie": "plastico",
+   "nota": "acende quando alguém passa a 5 m, por 40 s",
+   "arquivo": "fixo_29",
+   "triangulos": 184,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "no": "aceso_29",
+   "tipo": "quebra",
+   "superficie": "vidro_comum",
+   "arquivo": "luz_29",
+   "triangulos": 44,
+   "pivo": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "colisao": [
+  {
+   "no": "UCX_29_casa_terreo",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_casa_cima",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_degrau",
+   "superficie": "pedra",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_jardineira",
+   "superficie": "concreto",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_ar",
+   "superficie": "chapa_fina",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_cobertura",
+   "superficie": "plastico",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_muro_baixo",
+   "superficie": "pedra",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_gradil",
+   "superficie": "aco",
+   "tipo": "fixo",
+   "grade": true
+  },
+  {
+   "no": "UCX_29_portao",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "portao_29",
+   "grade": true
+  },
+  {
+   "no": "UCX_29_pilar_esq",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_pilar_meio",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_pilar_dir",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_divisa_esq",
+   "superficie": "reboco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_relogio",
+   "superficie": "chapa_fina",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_piso",
+   "superficie": "azulejo",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_rampa",
+   "superficie": "concreto",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_canteiro",
+   "superficie": "terra",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_mandacaru",
+   "superficie": "folha",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_mastro_varal_esq",
+   "superficie": "aco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_mastro_varal_dir",
+   "superficie": "aco",
+   "tipo": "fixo"
+  },
+  {
+   "no": "UCX_29_balde",
+   "superficie": "plastico",
+   "tipo": "mexe",
+   "peca": "balde_29",
+   "massa_kg": 4.0
+  },
+  {
+   "no": "UCX_29_rodo",
+   "superficie": "madeira",
+   "tipo": "mexe",
+   "peca": "rodo_29",
+   "massa_kg": 0.7
+  },
+  {
+   "no": "UCX_29_tamanco",
+   "superficie": "borracha",
+   "tipo": "mexe",
+   "peca": "tamanco_29",
+   "massa_kg": 0.25
+  },
+  {
+   "no": "UCX_29_marmita",
+   "superficie": "plastico",
+   "tipo": "mexe",
+   "peca": "marmita_29",
+   "massa_kg": 0.7
+  },
+  {
+   "no": "UCX_29_aviso",
+   "superficie": "papelao",
+   "tipo": "mexe",
+   "peca": "aviso_29",
+   "massa_kg": 0.03
+  },
+  {
+   "no": "UCX_29_cadeado",
+   "superficie": "aco",
+   "tipo": "mexe",
+   "peca": "cadeado_29",
+   "massa_kg": 0.2
+  },
+  {
+   "no": "UCX_29_blusa",
+   "superficie": "tecido",
+   "tipo": "mexe",
+   "peca": "blusa_29",
+   "massa_kg": 0.22
+  },
+  {
+   "no": "UCX_29_calca",
+   "superficie": "tecido",
+   "tipo": "mexe",
+   "peca": "calca_29",
+   "massa_kg": 0.3
+  },
+  {
+   "no": "UCX_29_soro_0",
+   "superficie": "plastico",
+   "tipo": "quebra",
+   "peca": "soro_com_suculenta_29"
+  },
+  {
+   "no": "UCX_29_soro_1",
+   "superficie": "plastico",
+   "tipo": "quebra",
+   "peca": "soro_com_suculenta_29"
+  },
+  {
+   "no": "UCX_29_soro_2",
+   "superficie": "plastico",
+   "tipo": "quebra",
+   "peca": "soro_com_suculenta_29"
+  },
+  {
+   "no": "UCX_29_soro_3",
+   "superficie": "plastico",
+   "tipo": "quebra",
+   "peca": "soro_com_suculenta_29"
+  },
+  {
+   "no": "UCX_29_soro_4",
+   "superficie": "plastico",
+   "tipo": "quebra",
+   "peca": "soro_com_suculenta_29"
+  }
+ ]
+}

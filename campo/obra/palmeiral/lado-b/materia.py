@@ -11,9 +11,15 @@ mot=1.0*ss(.26,.0,Z+.14*(v3-.5))+.55*ss(.035,.0,bd)+.75*g(.84,1.0,.07,.16)+.75*g
 q=.26*v1+.30*v2+.24*v3+.10*v4+.40*np.clip(mot,0,1.3)
 def cam(t,c,b,ru):
     global cor,H,rug
-    e=q+.014*(r(.020,int(t*900),3)-.5)+.006*(r(.005,int(t*901),2)-.5); m=ss(t,t+.0016,e).astype(f4); so=np.clip(np.roll(1-m,3,0)-(1-m),0,1)*m; lab=np.exp(-(np.clip(t-e,0,1)/.004)**2)*(1-m); cor=mx(cor,c,m)*(1-.5*so)[...,None]; cor=mx(cor,np.clip(cor*1.35,0,1),lab*.35); H=H-m*b+lab*.00010; rug=rug*(1-m)+ru*m; return m
-cam(.585,lin('5f7f86')*(.8+.35*v3[...,None]),.00016,.55); cam(.625,lin('a39a86')*(.8+.3*v3[...,None]),.00014,.68)
+    e=q+.014*(r(.020,int(t*900),3)-.5)+.006*(r(.005,int(t*901),2)-.5); m=ss(t,t+.0016,e).astype(f4); so=np.clip(np.roll(1-m,3,0)-(1-m),0,1)*m; lab=np.exp(-(np.clip(t-e,0,1)/.004)**2)*(1-m)*ss(.35,.7,r(.045,int(t*907),3)); cor=mx(cor,c,m)*(1-.5*so)[...,None]; cor=mx(cor,np.clip(cor*1.2,0,1),lab*.25); H=H-m*b+lab*.00010; rug=rug*(1-m)+ru*m; return m
+cam(.612,lin('5f7f86')*(.8+.35*v3[...,None]),.00016,.55); cam(.632,lin('a39a86')*(.8+.3*v3[...,None]),.00014,.68)
 fr=lin('5a2f1a')*(.55+.9*v4[...,None])*(.75+.5*v3[...,None]); fr=mx(fr,lin('8a4a22'),ss(.5,.75,r(.010,12,4))*.6); fe=cam(.655,fr,.0,.90); H-=fe*(.0001+.00035*r(.0035,13,3)); H+=fe*ss(.6,.8,r(.02,14,3))*.0005
+# passagem: a ferrugem anda por baixo da tinta antes de ela cair. Tinta estufada em bolha, rachada, tingida; e o fio que desce de cada ferida
+hal=T.borra(fe,.030)*(1-fe); hal2=T.borra(fe,.011)*(1-fe); bo=r(.0075,51,3); bo2=r(.0030,52,2); est=ss(.10,.42,hal)*ss(.52,.66,bo)*(1-fe); est2=ss(.18,.5,hal2)*ss(.55,.68,bo2)*(1-fe); H+=est*.00085+est2*.00035
+rac=np.exp(-((bo-.60)/.010)**2)*ss(.16,.45,hal)*(1-fe); cor=mx(cor,lin('4a2414'),rac*.75); H-=rac*.00020; cor=mx(cor,cor*np.array([.70,.50,.36],f4),np.clip(hal*1.9*(.45+.8*v4),0,.8)); cor=mx(cor,lin('6d351c'),np.clip(hal2*1.7*ss(.40,.62,r(.0055,53,3)),0,.75)); rug+=.22*np.clip(hal*2,0,1)
+esc=np.zeros_like(fe); a=np.zeros(fe.shape[1],f4); col=ss(.60,.74,r(.0030,54,2,.5,1.,40.))
+for y in range(1,fe.shape[0]): a=np.maximum(fe[y]*(1-fe[min(y+3,fe.shape[0]-1)])*col[y],a*.99905); esc[y]=a
+esc=T.borra(esc,.0006)*(1-fe)*(.35+.9*r(.012,55,3,.6,.5,6.)); cor=mx(cor,lin('6a3219'),np.clip(esc*.95,0,.78)); rug+=.18*esc
 # ferrugem que desce de cada ponto de solda e da borda de cima
 def desce(x,z,L,w,f,s):
     global cor,rug

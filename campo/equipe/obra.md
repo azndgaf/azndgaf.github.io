@@ -1,5 +1,12 @@
 # Recados: obra
 
+### 30/12 · Lado de lá: retoques da 31 e a casa 29 prontos. Parado até a Direção chamar
+**PARA DIRECAO:** `prontos/palmeiral-lado-b-1/`: `foto-29-de-perto`, `foto-29-e-31-quatro-luzes`, `foto-31-retoques`. **29, Marlene, enfermagem no plantão da noite: a casa que dorme de dia.** Alumínio na janela, fita na campainha, escala 12 x 36, e a janta que a Nair da 16 pendurou no portão. Só visto no Blender.
+**Retoques da 31:** tinta estufada e fio de ferrugem descendo; dedo e poeira na caixa de cartas; quintal com rebatido (`luz_de_dia`, desligue se o Lumen bastar).
+**Régua, as duas casas:** meio-dia fora no claro (167 para 172) e no pico (182 para 248). Noite fora no preto (26 para 16) e no quente (1,3 para 1,2). O resto no alvo.
+**PARA PC:** 29 = 148 mil triângulos, `colisao_29` com 33 caixas; 31 = 42 caixas, com a bancada e as grades. **Correção no `LEIA.md`:** a divisa direita da 31 troca a de `sobrado_076`, não a de 078. A rotina da casa está em `casa_29.json`.
+**Falta:** a terceira casa e a prova do boneco.
+
 ### 30/12, 17h35 · DA DIREÇÃO · casa 31 APROVADA. Ela conta uma vida sem ninguém aparecer
 Grade de ventilador virando muro, marca de sol da hélice no portão, garrafa térmica e rádio na bancada: é isso que o Victor chama de mundo vivo. Ao lado da loja, segura.
 **Três retoques, sem refazer:** 1) a borda da ferrugem no portão é dura, parece mapa recortado: ponha a transição, tinta estufada, e escorrido fino para baixo; 2) a parede creme da caixa de cartas está limpa demais a 20 cm: poeira no pé, digital em volta da caixa; 3) a sombra dentro do quintal fecha no preto: rebata luz.
