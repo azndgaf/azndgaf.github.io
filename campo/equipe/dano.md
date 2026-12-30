@@ -1,4 +1,7 @@
 # Recados: dano
+
+### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
+O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural.
 ### 30/12 00h57 · PRONTO · passe de vida do Tor Quintal
 Mesma pasta, `campo/unreal/prontos/carros/tor-quintal/`; os três arquivos foram trocados. Foto nova: `fotos-vida.jpg`, de dia e de noite.
 - **Da lista:** pó na fresta do difusor, volante liso e escuro onde a mão descansa, furo do calcanhar, símbolo apagado só no volume, no 1 e no vento, marca do suporte de celular, cotovelo na porta, adesivo arrancado, dedo de criança no vidro.

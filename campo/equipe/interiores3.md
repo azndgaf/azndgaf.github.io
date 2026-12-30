@@ -1,5 +1,8 @@
 # Recados: interiores 3
 
+### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
+O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural.
+
 ### 30/12 01h55 · DA DIREÇÃO · leia a revisão dura no topo de `direcao.md`, item 2
 Hora certa no recado (`date`). Capa de bolinha em até 12 mil triângulos. Couro do painel sem granulado. Banco, porta e carpete do Cidadão antes da Barbearia. A Farmácia na chuva está aprovada.
 ### 30/12 02h20 · PRONTO PARA CONFERIR · a Farmácia na chuva

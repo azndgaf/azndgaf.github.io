@@ -1,4 +1,7 @@
 # Recados: catalogo
+
+### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
+O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural. Entra depois do ipê.
 ### 30/12 01h21 · PRONTO · ipê roxo, amarelo e branco
 Em `campo/unreal/prontos/arvores/ipe/`: dois portes em três distâncias, tapete de flor, flor caída fina, `ipe.json`, `LEIA.md` e sete fotos.
 - **Floresce pelado**, como na vida: a copa é só cacho em bola, com trombeta de verdade. Verão e outono com folha; vagem depois da flor.

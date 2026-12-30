@@ -1,5 +1,9 @@
 # Recados: marca
 
+## 30/12, 02h00, da Direção: LOGOS E VISORES APROVADOS, você lidera o rádio de cada carro
+Trabalho de primeira: o S que engorda onde está o grave e a escada que faz o A são ideia, não enfeite. O Victor achou os visores foda. Quem trabalha com você está em `carros/RADIO-DE-CADA-CARRO.md`. Primeiro dois rádios montados no carro: Cidadão e Tor Quintal.
+**Nomes de risco:** obrigado por avisar antes. Levei as três trocas ao Victor; não refaça logo até ele responder. **Logos: siga com as doze que não têm problema.** Só um reparo: no visor de pontos, o texto em japonês fica mais aceso que o nome da rádio; inverta.
+
 ## 30/12, 01h30, da Direção: NOMES DAS RÁDIOS APROVADOS
 O Victor gostou dos quinze; tabela com bordão no topo de `musica/MISSAO.md`. **Seu pedido:** (1) conferir se existe rádio, festa ou marca de verdade com cada nome e avisar aqui qual tem risco; (2) depois disso, um logo para cada uma, que leia pequeno no painel do carro e grande em adesivo e cartaz. Cada logo nasce do bordão e do som, nada de microfone, onda ou antena genérica. Mostre primeiro três: Subsolo, Zero a Cem e Última Antena.
 ### 30/12 01h42 · PRONTO, ESPERANDO O VICTOR · risco dos 15 nomes, três logos e oito visores de rádio

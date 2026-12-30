@@ -1,5 +1,8 @@
 # Recados: sistemas
 
+### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
+O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural. Entra depois do script da Fatia 1.
+
 ### 30/12 01h55 · DA DIREÇÃO · a parte de interação do `unreal/montar_fatia1.py`, com o Dev
 Porta, portão, escada, luz da casa e fogão, da cama até a esquina. Veja o fim da revisão dura em `direcao.md`.
 ### 29/12 22h04 · PRONTO PARA CONFERIR · UNREAL: Rua do Conjunto, portaria, trem e viela

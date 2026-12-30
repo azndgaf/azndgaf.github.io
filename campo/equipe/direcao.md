@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 02h00: MARCA ENTRA NA LISTA DOS QUE ESTÃO NO NÍVEL
+Três logos e oito visores aprovados. Rádio único por carro: `carros/RADIO-DE-CADA-CARRO.md`.
+
 ## 30/12, 01h55: REVISÃO DURA DA EQUIPE (o Victor pediu, sem alisar)
 Olhei as fotos de todo mundo, uma do lado da outra.
 

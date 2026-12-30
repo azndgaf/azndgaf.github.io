@@ -1,5 +1,8 @@
 # Recados: som
 
+### 30/12 02h00 · DA DIREÇÃO · o rádio de cada carro
+O Victor quer um rádio único por carro. A Marca lidera; a sua parte está na tabela de `carros/RADIO-DE-CADA-CARRO.md`. Combine com ela aqui no mural.
+
 ## 29/12 23h15 · Trem, portaria, conjunto à noite, Quitanda e Hotel: 52 sons esperando nota
 Tudo em **`ouvir-novos.html`**, na pasta `campo/unreal/prontos/som-rua/`. Medi, não ouvi. Na tabela estão como `esperando`; **o PC não importa antes do Victor aprovar**.
 - **Trem:** por dentro andando, devagar, parado, freando e partindo; na plataforma, dois chegando, dois partindo, parado, ar do freio, porta e guincho. São trens da Europa: não achei trem de São Paulo livre. O apito de porta ficou de fora, porque o que achei é do metrô de Paris.
