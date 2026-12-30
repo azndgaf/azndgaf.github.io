@@ -33,6 +33,12 @@ Quem faz: Obra (lugar), Luz (uma lâmpada e o resto escuro), Som (o silêncio), 
 - **A favelinha é casa de gente:** tijolo, madeira e telha, gato de luz, antena, vaso, varal, som, porta aberta, cachorro dormindo no meio da passagem, uma vendinha na janela, uma laje com festa. Dois moradores com história antes de qualquer figura do crime. Doze casas à mão e peças trocáveis para o resto; duas em que se entra.
 - **Criança joga bola no campo e não passa da metade da viela.** Nunca perto da biqueira, nunca alvo.
 
+**5. Do Victor, 21h52 a 21h54** (planta atualizada):
+- **ADM no meio do conjunto**, entre os blocos B e os A, com portaria própria.
+- **Cada portaria tem duas passagens separadas e dois guardas:** um cuida da cancela dos carros, com guarita e pista de entrada e de saída; o outro cuida do portão de pedestre, com catraca ou portinhola e interfone. Um não faz o trabalho do outro, e conversam de longe.
+- **A última rua de casas, no alto,** dá de frente para um barranco e um gramado comprido, do tamanho de um campo de futebol. No fim dele, **um muro. Depois do muro, só favela até onde a vista alcança.** É a foto mais forte do conjunto: fim de tarde, varal, luz acendendo uma por uma no morro. As casas de trás são volume com janela e luz de verdade, em três distâncias; ninguém entra nelas agora.
+- **O terreno desce.** A rua do alto é a mais alta de todas e o conjunto vai descendo **de leve, sem ladeira brava**, até os blocos A. A Cidade mede a inclinação no GeoSampa e usa a proporção de verdade. As fileiras acompanham em degraus baixos: soleira, muro e telhado de uma casa um pouco abaixo do da vizinha. Da rua do alto se vê o conjunto inteiro.
+
 ## Os quatro trechos, nesta ordem
 **G1. O Conjunto Palmeiral inteiro.** Portaria com porteiro que conhece todo mundo e cancela que empena; os sobrados geminados (já temos frente, sala e quarto); três blocos de quatro andares, quatro donos por escada; pátio, quadra com tabela torta, parquinho, caixa-d'água, bicicletário, lixeira, varal, horta de pneu, vaga pintada à mão, gato que é de todos. **Dá para andar em tudo e entrar em pelo menos seis casas.**
 **G2. Os arredores.** Ladeira, escadão, viela, casa de bloco com laje e ferro de espera, sobrado com portão e azulejo, muro com pintura nossa, poste carregado de fio. Comércio da `COMERCIOS.md` que é **daqui**: padaria, boteco, borracharia, barbearia, adega, tabacaria, farmácia, igreja de garagem, mercadinho, loja de tudo, campo de várzea. O bairro é de gente que trabalha: 5h da manhã o ponto está cheio, domingo tem churrasco e pipa.
