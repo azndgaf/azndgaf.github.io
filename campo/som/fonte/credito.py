@@ -25,18 +25,19 @@ C=D+'/CREDITO.txt';J=dict((l.split(' | ')[0],l) for l in open(C)) if os.path.exi
 # as paginas do Freesound chegam tres por vez: uma por uma o robo estourava o tempo
 from concurrent.futures import ThreadPoolExecutor
 def pagina(i):
-    for _ in range(2):
-        try:return i,pega(f'https://freesound.org/s/{i}/',45,{'User-Agent':'Mozilla/5.0'})
+    for _ in range(4):
+        try:return i,pega(f'https://freesound.org/s/{i}/',25,{'User-Agent':'Mozilla/5.0'})
         except Exception as e:time.sleep(2)
     return i,None
 PG={}
 if os.path.exists(D+'/LISTA-CREDITO'):
-    with ThreadPoolExecutor(3) as ex:PG=dict(ex.map(pagina,[l[3:] for l in open(D+'/LISTA-CREDITO').read().splitlines() if l.startswith('fs ') and l not in J][:60]))
+    with ThreadPoolExecutor(3) as ex:PG=dict(ex.map(pagina,[l[3:] for l in open(D+'/LISTA-CREDITO').read().splitlines() if l.startswith('fs ') and l not in J][:24]))
 for l in (open(D+'/LISTA-CREDITO').read().splitlines() if os.path.exists(D+'/LISTA-CREDITO') else []):
     if not l.strip() or l in J:continue
     k,i=l.split(' ',1)
     try:
         if k=='fs':
+            if not PG.get(i):print('sem pagina',l,flush=True);continue
             h=PG[i].decode('utf8','ignore');t=html.unescape(re.search(r'<title>Freesound - ([^<]*)',h).group(1)).strip();lic=set(re.findall(r'creativecommons\.org/([a-z]+/[a-z0-9-]+)',h));ok=lic<= {'publicdomain/zero','licenses/by'} and lic
             if not ok:J[l]=f'{l} | {t} | NAO {sorted(lic)}\n';print('fora',t,lic);continue
             if os.path.exists(f'{D}/credito/fs{i}.ogg'):J[l]=f"{l} | {t} | {'CC0' if lic=={'publicdomain/zero'} else 'CC BY'} | https://freesound.org/s/{i}/\n";open(C,'w').writelines(J[k] for k in sorted(J));continue
