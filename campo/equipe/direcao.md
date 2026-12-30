@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 22h55: comércio espalhado
+O Victor quer as lojas distribuídas, não amontoadas. Números novos em `campo/cidade/MUNDO.md`. **SISTEMAS e MARCA**, sem pressa: escolher 19 das 39 lojas da Augusta para mudar de bairro.
+
 ## 29/12, 22h45: o jogo vai ser vendido um dia
 Regras em `campo/VENDA.md`. Nada com licença NC ou ND, nem para testar. **VOZES:** escreva na ficha de cada fala o modelo e a data em que foi gerada; só vale o que saiu com o plano pago ativo, até 04/01.
 
@@ -7,7 +10,7 @@ Regras em `campo/VENDA.md`. Nada com licença NC ou ND, nem para testar. **VOZES
 `campo/cidade/SERRA.md`: descida com oito paradas, mata escura e vazia sem música nenhuma, onça e lobo-guará raríssimos, casarões na Cantareira e prédios tortos na orla. **Ninguém começa agora**, só o SOM pode ir juntando gravação de mata à noite quando sobrar tempo.
 
 ## 29/12, 22h20: o mapa do mundo e a Música
-**Mapa completo** em `campo/cidade/MUNDO.md`: ilha de 60 km², 17 bairros, mar, serra, praia e 632 comércios na proporção real, 129 com interior de verdade. Cidade, Sistemas e Marca: usem `comercio.json` para saber quantas lojas de cada tipo um bairro pede.
+**Mapa completo** em `campo/cidade/MUNDO.md`: ilha de 60 km², 17 bairros, mar, serra, praia e 633 comércios espalhados, 130 com interior de verdade. Cidade, Sistemas e Marca: usem `comercio.json` para saber quantas lojas de cada tipo um bairro pede.
 **Entra a MÚSICA** (`campo/musica/MISSAO.md`): rádios, uma de cada vez, só CC0, CC BY ou nossa.
 
 ## 29/12, 22h15: estações, árvores e previsão do tempo

@@ -75,6 +75,8 @@ for i,k in enumerate(ids):
     c=g.buffer(-math.sqrt(g.area)*.18); c=(max(getattr(c,'geoms',[c]),key=lambda q:q.area) if not c.is_empty else g).representative_point(); G[k]={'nome':S[k][0],'tipo':S[k][1],'contorno':[[round(a,3),round(b,3)] for a,b in list(g.simplify(.02).exterior.coords)[:-1]],'centro':[round(c.x,2),round(c.y,2)],'km2':round(((lab==i)&urb).sum()/PX**2*K*K,2)}
 RO={'grajau':(3.75,5.45),'paulista_augusta':(5.45,9.72),'ibirapuera':(5.95,8.5),'ipiranga':(9.25,8.55),'heliopolis':(8.4,8.3),'baixada':(4.0,2.3)}
 for k,c in RO.items(): G[k]['centro']=list(c)
+# mar que se navega: faixa em volta da costa que soma 20 km2
+ds=np.sort(d_out[(d_out>0)]); rlim=ds[min(len(ds)-1,int(20/K**2*PX**2))]; cs=plt.contour(X[0],Y[:,0],gf(np.where(m,0,d_out),6),[rlim]); LIM=[[[round(a,2),round(b,2)] for a,b in np.array(LineString(q).simplify(.02).coords)] for q in cs.allsegs[0] if len(q)>40]; plt.close(); print('mar navegavel ate',round(rlim/PX*K,2),'km')
 trem=liso([(4.62,5.4),(4.05,6.1),(3.6,6.9),(3.25,7.7),(2.95,8.7),(3.05,9.6),(3.0,10.4)],80,False); metro=liso([(3.0,10.4),(3.8,10.55),(4.6,10.42),(5.25,10.18)],50,False)
-json.dump({'extent':EX,'km_por_u':round(K,4),'area_km2':60,'bairros':G,'ruas':RU,'trem':trem.round(3).tolist(),'metro':metro.round(3).tolist()},open(AQ+'/geo.json','w'),ensure_ascii=False)
+json.dump({'extent':EX,'km_por_u':round(K,4),'area_km2':60,'mar_km2':20,'limite':LIM,'bairros':G,'ruas':RU,'trem':trem.round(3).tolist(),'metro':metro.round(3).tolist()},open(AQ+'/geo.json','w'),ensure_ascii=False)
 print('km/u',round(K,3),{k:g['km2'] for k,g in G.items()},'mata',round(mata.sum()/PX**2*K*K,1))

@@ -19,18 +19,20 @@ km2=lambda b:(b[2]-b[0])*110.8*(b[3]-b[1])*101.9
 PISO={'padaria':4,'restaurante':3,'lanchonete':9,'cafe':2,'boteco':14,'adega':5,'tabacaria':1.5,'mercado':10,'conveniencia':1,'loja':9,'livraria':1.5,'farmacia':4,'saude':1,'pet':2,'roupa':8,'brecho':.8,'salao':14,'tatuagem':.8,'academia':1.5,'posto':1,'oficina':6,'borracharia':2,'loterica':.6,'celular':3,'templo':8,'banca':.5}
 FATOR={'favela':1.0,'mista':.52,'media':.42} # quanto do piso vale em cada tipo de bairro
 # ENXUGADO a pedido do Victor (29/12, 22h19): a proporcao e a real, a quantidade e de jogo.
-CORTE=.14; MAIS={'grajau':.26,'paulista_augusta':.24}
-# quantas lojas abertas (toda loja aberta tem interior de verdade; o resto e porta de aco baixada)
-ENTRA={'grajau':16,'paulista_augusta':39,'centro':11,'liberdade':7,'jardins':7,'pinheiros':8,'mooca_tatuape':7,'santana':4,'ibirapuera':3,'morumbi':3,'paraisopolis':4,'heliopolis':3,'capao':4,'ipiranga':3,'santo_amaro_interlagos':4,'diadema':2,'baixada':4}
+TOTAL=632
+# Victor, 29/12, 22h41: espalhar mais, nao concentrar. O tamanho do bairro pesa 65%, o movimento de verdade 35%.
+PESO_AREA=.65
+# lojas abertas (toda loja aberta tem interior de verdade; o resto e porta de aco baixada)
+ENTRA={'grajau':16,'paulista_augusta':20,'centro':9,'liberdade':6,'jardins':7,'pinheiros':8,'mooca_tatuape':8,'santana':9,'ibirapuera':4,'morumbi':5,'paraisopolis':4,'heliopolis':3,'capao':6,'ipiranga':6,'santo_amaro_interlagos':6,'diadema':5,'baixada':8}
 BASICO=('farmacia','padaria','mercado','lanchonete','boteco')
-def dentro(g,n,eixos):
+def dentro(g,n,eixos,todos,folga):
     x0,y0,x1,y1=g.bounds; out=[]; t=0
-    while len(out)<n and t<n*400:
-        t+=1
-        if eixos and random.random()<.62:
-            L=random.choices(eixos,[e.length for e in eixos])[0]; q=L.interpolate(random.random(),normalized=True); p=Point(q.x+random.gauss(0,.035),q.y+random.gauss(0,.035))
+    while len(out)<n and t<n*900:
+        t+=1; f=folga*(1 if t<n*300 else .6 if t<n*600 else .3)
+        if eixos and random.random()<.35:
+            L=random.choices(eixos,[e.length for e in eixos])[0]; q=L.interpolate(random.random(),normalized=True); p=Point(q.x+random.gauss(0,.03),q.y+random.gauss(0,.03))
         else: p=Point(random.uniform(x0,x1),random.uniform(y0,y1))
-        if g.contains(p) and all((p.x-a)**2+(p.y-b)**2>.0009 for a,b in out[-60:]): out.append((p.x,p.y))
+        if g.contains(p) and all((p.x-a)**2+(p.y-b)**2>f*f for a,b in todos): out.append((p.x,p.y)); todos.append((p.x,p.y))
     return out
 lojas=[json.load(open(f)) for f in sorted(glob.glob(AQ+'/../../sistemas/comercio/dados/lojas/*.json'))]
 def casa(l):
@@ -42,31 +44,30 @@ def casa(l):
 nomes={k:[] for k in geo['bairros']}
 for l in lojas: nomes[casa(l)].append([l['nome'],l['ramo'].replace('_',' ')])
 vias=[LineString(v) for k,v in geo['ruas'].items() if k not in('Estrada da serra','Subida da Cantareira')]
-B={};P=[]
+B={};P=[];DEN={};EST={};todos=[]
 for k,b in geo['bairros'].items():
-    g=Polygon(b['contorno']).buffer(0); d=osm['bairros'].get(k,{}).get('c',{}); ar=km2(CX[k]); tp=b['tipo']; per=tp in FATOR
-    # eixos: avenidas que cruzam o bairro e tres ruas de comercio locais
+    d=osm['bairros'].get(k,{}).get('c',{}); ar=km2(CX[k]); tp=b['tipo']; DEN[k]={}; EST[k]=0
+    for rk,rn,fa,ch in RAMOS:
+        real=sum(d.get(c_,0) for c_ in ch.split())/ar; v=max(real,PISO.get(rk,0)*FATOR[tp]) if tp in FATOR else real
+        DEN[k][rk]=v; EST[k]+=v if v>real+.01 else 0
+mov={k:sum(v.values())*geo['bairros'][k]['km2'] for k,v in DEN.items()}; sm=sum(mov.values()); sa=sum(b['km2'] for b in geo['bairros'].values())
+for k,b in geo['bairros'].items():
+    g=Polygon(b['contorno']).buffer(0); alvo=TOTAL*(PESO_AREA*b['km2']/sa+(1-PESO_AREA)*mov[k]/sm); soma=sum(DEN[k].values())
     ei=[]
     for v in vias:
         q=v.intersection(g); ei+=[x for x in getattr(q,'geoms',[q]) if x.length>.05]
-    cx,cy=b['centro']; r=math.sqrt(g.area/math.pi)
-    for a in (.35,1.7,2.75):
-        q=LineString([(cx-math.cos(a)*r*.75,cy-math.sin(a)*r*.75),(cx+math.cos(a)*r*.75,cy+math.sin(a)*r*.75)]).intersection(g); ei+=[x for x in getattr(q,'geoms',[q]) if x.length>.05]
-    cont={}; est=0; ini=len(P)
-    for i,(rk,rn,fa,ch) in enumerate(RAMOS):
-        real=sum(d.get(c,0) for c in ch.split())/ar; dens=real
-        if per: dens=max(real,PISO.get(rk,0)*FATOR.get(tp,.9))
-        n=dens*b['km2']*MAIS.get(k,CORTE); n=int(n)+(random.random()<n%1)
-        if rk in BASICO: n=max(n,1)
-        cont[rk]=n
-        if dens>real+.01: est+=n
-        for x,y in dentro(g,n,ei if rk not in('templo',) else []): P.append([round(x,3),round(y,3),i,0])
-    # abre primeiro um de cada tipo, depois repete os mais comuns
+    q_={rk:alvo*DEN[k][rk]/soma for rk in DEN[k]}; cont={rk:int(v) for rk,v in q_.items()}
+    for rk in BASICO: cont[rk]=max(1,cont[rk])
+    for rk in sorted(q_,key=lambda r:-(q_[r]-int(q_[r]))):
+        if sum(cont.values())<round(alvo) and cont[rk]<=q_[rk]: cont[rk]+=1
+    n=sum(cont.values()); folga=.62*math.sqrt(g.area/n); pts=dentro(g,n,ei,todos,folga); random.shuffle(pts)
+    tipos=[i for i,(rk,*_) in enumerate(RAMOS) for _ in range(cont[rk])]; ini=len(P)
+    for (x,y),i in zip(pts,tipos): P.append([round(x,3),round(y,3),i,0])
     fila=P[ini:]; random.shuffle(fila); ordem=[r[0] for r in RAMOS]; visto={}
     for p in fila: visto[p[2]]=visto.get(p[2],0)+1; p.append(visto[p[2]])
     fila.sort(key=lambda p:(p[4],ordem[p[2]] not in BASICO)); q=min(ENTRA[k],len(fila))
     for p in fila[:q]: p[3]=1
     for p in fila: p.pop()
-    B[k]={'entra':q,'total':sum(cont.values()),'cont':cont,'por_km2':round(sum(cont.values())/b['km2']),'estimado':round(est/max(1,sum(cont.values())),2),'lojas':nomes[k],'contado':osm['bairros'].get(k,{}).get('n',0)}
+    B[k]={'entra':q,'total':len(pts),'cont':cont,'estimado':round(EST[k]/soma,2),'lojas':nomes[k],'contado':osm['bairros'].get(k,{}).get('n',0)}
 json.dump({'ramos':[[a,b_,c] for a,b_,c,_ in RAMOS],'bairros':B,'pontos':P},open(AQ+'/comercio.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(P),sum(p[3] for p in P)); [print(k,v['total'],v['entra'],v['estimado'],sorted(v['cont'].items(),key=lambda t:-t[1])[:6],len(v['lojas'])) for k,v in B.items()]
