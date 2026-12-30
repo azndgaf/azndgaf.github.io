@@ -103,7 +103,7 @@ return a;
 ## 8. O que muda no resto do mapa
 - **Sol:** use `sol_fora_lux`, e **não** `sol_lux`, na *Directional Light* com *Atmosphere Sun Light*. A *Sky Atmosphere* desconta o ar sozinha; com `sol_lux` o fim de tarde escurece duas vezes. `sol_lux` é o que tem de chegar na rua: confira com uma placa branca. Cor da luz em branco; o ar pinta.
 - **De noite:** `sol_fora_lux` continua alto com o sol abaixo do horizonte. É o que acende a hora azul. Desligue só a **sombra** dele.
-- **Branco de verdade:** de dia o céu sai até 1,7 vez mais claro para a câmera do que ilumina. Ponha a coluna `sky_light` na *Intensity Scale* do *Sky Light* e a rua fica no lux certo.
+- **Força do *Sky Light*:** *Intensity Scale* em **1,0**, sempre. A primeira versão pedia 0,59 de dia e endurecia a sombra: erro meu, corrigido em 30/12.
 - ***Sky Light*:** *Movable*, *Real Time Capture*, fatias ligadas (`r.SkyLight.RealTimeReflectionCapture.TimeSlice 1`).
 - **Horizonte:** a *Height Fog* não pinta malha de céu. Deixe a cor dela vir da atmosfera.
 - **Nada repete:** cada céu é uma volta inteira de 360 graus, sem ladrilho. O vento gira a casca 3 graus por hora do jogo; mude o giro inicial a cada dia e a rua vê outra nuvem.

@@ -21,11 +21,12 @@ Tudo feito por nós, em código. **Nada foi aberto na Unreal nem medido na RTX.*
 - `ceu_a`, `ceu_b`, `mistura`: os dois céus do momento e quanto do segundo. Fora da troca é um só. `giro_a` e `giro_b` já trazem o vento.
 - `ev100`: exposição alvo. Trave mínimo e máximo em `ev100` - 0,6 e + 0,6 e deixe a passagem em 1,5 s.
 - `segundos_por_minuto`: **o relógio.** Um minuto do jogo dura 2 s; no amanhecer e na hora azul, 6 s. O dia inteiro dá 53 minutos de verdade. Mude o 2 e o resto acompanha.
-- `sky_light`: *Intensity Scale* do *Sky Light*.
+- `sky_light`: *Intensity Scale* do *Sky Light*. Hoje é 1 o dia todo. **De dia o `ceu_lux` é até 1,6 vez o do `horas.json`** (24.000 às 9h36, contra 15.000): com menos, a sombra desta rua sai dura.
+- Curva, exposição e razão de sol e sombra das três teclas do jogo: `../teclas/LEIA.md`.
 - `postes`: fração acesa, só para conferir. Quem manda é `postes.csv`: acende quando `ceu_lux` cai abaixo de `acende_lux`, espera `atraso_min` do jogo e sobe em 1,5 s. Apaga em `apaga_lux`, mais alto, para nuvem não fazer piscar. O sódio velho sobe a 20% em 1,5 s e leva 90 s para esquentar, do rosa ao laranja.
 
 ## Conferido
-- Os dez pontos do `horas.json` saem da tabela: lux do sol com até 3% de diferença, o resto igual. **Duas exceções:** nublado e temporal guardam um resto de sol (uns 2.100 e 120 lux), para o número não cair a zero de um minuto para o outro; e a hora azul de 0,35 de molhado vale no dia de temporal; no dia limpo ela é seca.
+- Os dez pontos do `horas.json` saem da tabela: lux do sol com até 3% de diferença, o resto igual. **Três exceções:** o céu de dia, mais forte (acima); nublado e temporal guardam um resto de sol (uns 2.100 e 120 lux), para o número não cair a zero de um minuto para o outro; e a hora azul de 0,35 de molhado vale no dia de temporal; no dia limpo ela é seca.
 - Exposição: no dia limpo muda no máximo 0,07 por minuto; na chegada do temporal, 0,55 por minuto, em rampa.
 - Emenda das texturas: na volta dos 360 graus a diferença é da mesma ordem da de dois pontos vizinhos.
 - IES: lidos de volta, a soma da luz bate com os lumens do cabeçalho em menos de 1%.

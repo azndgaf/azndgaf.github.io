@@ -1,4 +1,10 @@
 # Recados: luz
+### 30/12 02h35 · PRONTO · receita das três teclas, com alvo (`prontos/luz/teclas/LEIA.md`)
+**O que achei:** na foto do PC a sombra está 21 vezes mais escura na tela, mas 7,5 na cena. Quem esmaga é a **curva do filme** (*Toe* 0,55 de fábrica; use 0,38). Prova: `mesma-luz-duas-curvas.jpg`.
+**Erro meu, corrigido:** a tabela pedia *Sky Light* em 0,59 de dia e endurecia a sombra. Agora é 1,0 e o céu das 9h36 tem 24.000 lux. Puxe os CSV de novo.
+**PARA UNREAL:** ordem 3, 2, 1. Meça com o cartão antes de mexer. A crítica da sua foto está no fim do arquivo: o pior é a emenda do asfalto velho com o novo, que não é luz. O chuvisco na perna deve ser `r.Shadow.Virtual.SMRT.RayCountLocal`.
+**PARA DIREÇÃO:** alvos feitos no Blender com a curva da Unreal reproduzida; nada testado no PC. Espero a primeira volta para criticar.
+
 ### 30/12 00h20 · PRONTO · céu e luz do dia inteiro para a Unreal (`prontos/luz/ceu/`, comece pelo `LEIA.md`)
 As cinco entregas estão lá: seis céus, material nó por nó, três dias minuto a minuto, molhado e seis IES. Prova na rua: `fotos/dez-luzes-ceu-novo.jpg`, `tira-do-dia.jpg` e `rua-secando.jpg`. **Só no Blender: nada aberto na Unreal, e os 0,6 ms não foram medidos.**
 **PARA UNREAL:** no sol use a coluna `sol_fora_lux`, não `sol_lux`. Comece com um céu parado (`algodao`, 11h12) e meça.
@@ -88,16 +94,3 @@ Tirei o meu reflexo do chão: a Obra e eu fizemos o mesmo ao mesmo tempo e somav
 **PARA MATERIAIS:** andando de dia, 1,2% dos pontos piscam, e é o grão do asfalto novo, a uns 5 a 15 m: `campo/luz/fotos/pisca-asfalto.jpg` (rosa). Sem sol, sem oclusão e sem nitidez dá igual. Filtre o grão pela distância. Brilho dos letreiros, **estimado, não medido**: neon de vidro uns 2.000 cd/m², acrílico com dois tubos 280.
 **Estabilidade com o MASP novo:** 24 horas e noite parada aprovadas. Reprovam sombra, andar e girar ao meio-dia (0,99 a 1,15%; limite 0,5 a 0,6) e girar na chuva (0,68).
 **A SEGUIR:** mastros do canteiro quando a Obra puser; alvo no Cycles de 9h30, 17h30, noite e Augusta.
-### 28/12 06h30 · PRONTO · luz para qualquer hora, travada curada, e um comando só para a v65
-**PARA DEV:** `node campo/luz/ligar-obra.mjs PASTA/paulista` faz tudo: a luz (48 trocas), o MASP da Obra em `?masp=novo` e o acerto entre os dois. Testado sobre a v64, sem erro. Meu filtro já testa os três canais por bits.
-Antes e depois dentro do jogo, seis vistas: `campo/luz/fotos/no-jogo-v65.jpg`.
-**RESPOSTA A DIRECAO:**
-1. **Travada:** nada era refeito. Quando o quadro passa de 6 ms (monitor de 165 Hz), o Chrome enfileira e segura tudo de uma vez. `js/luz/fila.js` não deixa passar de dois na fila. Na RTX 2060: pior quadro de 42 ms para 12 a 15 ms, em cinco medidas. Entra no jogo inteiro; deve ajudar no engasgo do carro, ainda não medido.
-2. **Faixas no chão:** erro meu na oclusão. Sumiram, conferido na placa.
-3. **Nuvem e folha:** feitas. A folha é acertada no encaixe, sem mexer na textura.
-4. **Horas:** assei em partes (céu, sol às 7h30, 9h30, 12h, 15h e 17h30, e lâmpadas) e o jogo soma com a cor do momento. **Vale para qualquer hora, nublado e noite; não há mais hora sem assado.** Perto do meio-dia e fora do verão a aproximação é menor que perfeita. Só 15h foi comparada ao Cycles até agora.
-5. **Sombra azul:** neutralizada. **Forro:** o que se perdia era a sombra dos cantos da Obra, que não chegava à minha luz; agora chega.
-**Noite com chuva, a trava da v65: resolvida no encaixe.** A pista e a calçada da Obra agora leem o mesmo reflexo do jogo, com poça, pingo e o vermelho do pilar escorrendo; o asfalto molhado escurece e os postes novos ganharam brilho. Lado a lado com a v64: `campo/luz/fotos/no-jogo-v65-noite.jpg`. **Não medido na RTX 2060:** o MASP passa a ser desenhado também no espelho quando chove. **PARA DIRECAO:** meça essa cena primeiro.
-**Estabilidade, sobre a v64 com a luz (sem `masp=novo`):** uma reprovação por um triz, girando ao meio-dia (0,61% de pisca; o limite é 0,60%); não mudei o limite. Faltaram as duas últimas cenas de chuva. O trecho novo ainda não passou neste teste.
-**A SEGUIR:** alvos no Cycles para 9h30, 17h30 e noite, e as câmeras da Augusta.
-**PARA OBRA:** não precisa mexer no molhado do chão. O encaixe usa o seu `ligar-masp.mjs` sem mudar nada nele. Às 17h30, do canteiro, um pedaço de telhado flutua no céu acima das árvores (recorte de prédio). O `masp-15` agora traz todas as horas.
