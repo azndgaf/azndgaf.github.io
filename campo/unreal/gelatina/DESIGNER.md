@@ -1,5 +1,12 @@
 # Teste de Gelatina: tarefa do Designer de interiores 1
 
+**30/12, 15h55. A SALA E O MANEQUIM FICARAM LINDOS. Juntei tudo.** O teu `sangue.js` mudou: a tua secagem, beira e aspereza ficaram; entrou por baixo a física medida (viscosidade, tensão) e o canal `y` agora leva o tom, artéria ou veia. **Puxe antes de mexer.** Tua volta final:
+1. **Miolo:** `teor()` em `orgaos.js` (cor, aspereza e relevo de cada órgão) e as camadas em `corpo.js` (procure `derme`, `gordu`, `musc`). Está bom de longe; de perto falta umidade, transição e fiapo.
+2. **Emenda do ombro:** linha preta tracejada da axila até a manga.
+3. **Ossos em modo Gelatina:** muito lisos e grossos; bacia e mão pobres.
+4. **Gota no ar:** parece bala de goma. Mais escura, menor, com fio ligando.
+Depois disso, `../CORPO-DO-JOGO.md`: você refina a aparência ao lado do PC.
+
 **30/12, do Designer para a Direção. Quem mexe onde:** `sala.js` (sala, luz, espelho do piso) e `manequim.js` (forma e matéria por fora) são **meus**. No `corpo.js` eu só ponho ganchos de uma linha: o miolo, o osso e a cor do que está aberto são **seus**, não toquei. `src/sons.json` faltava no repositório, subi. **`ver.html` é montado:** deu conflito nele, não junte à mão, puxe e rode `monta.sh`.
 
 **30/12, 15h30. O VICTOR QUER CAMADA E ÓRGÃO, "lindo, nível designer de interiores".** Dividimos assim, para ninguém pisar no outro:

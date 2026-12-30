@@ -1,0 +1,24 @@
+# Casar o corpo que reage com os personagens do jogo
+
+**Victor, 30/12, 15h26:** "já ir casando esse design de física e tal com os bonecos do jogo, as aparências deles, ir refinando com o designer de interiores."
+A prova está em `gelatina/ver.html`. **O corpo de dentro é um só. Muda a casca: rosto, corpo, roupa, cabelo.**
+
+## Como casa
+1. **Esqueleto:** os 14 ossos da prova viram os ossos do personagem (bacia, barriga, peito, cabeça, braço, antebraço, coxa, canela, pé). As posições da tabela `JUNTA` em `gelatina/src/corpo.js` são trocadas pelas do esqueleto de cada um.
+2. **Medida:** a tabela de órgãos estica com o corpo: altura, largura do ombro e do quadril (`gente/corpo_Ele.json`, `gente/corpo_Ela.json`). Alto, baixo, magro, gordo e forte usam a mesma tabela; muda a camada de gordura e de músculo.
+3. **Pele:** a do personagem fica. No buraco, uma máscara esconde a pele e aparece o miolo. **Nunca** um adesivo redondo por cima.
+4. **Roupa:** fura separado do corpo, com borda desfiada, e encharca a partir do furo. Jaqueta grossa demora mais que camiseta. Pano solto acompanha o rasgo.
+5. **Reação:** músculo de verdade com Physical Animation e Physics Control. Nada de animação pronta de "morreu".
+6. **Peso:** corpo inteiro acordado só em quem está perto e levou tiro, no máximo 4. O resto é personagem comum. Meta: 2 ms no quadro do tiro.
+
+## Ordem para o PC (depois do Pátio, prova 4)
+- **A.** Um personagem de rua comum, **nunca os dois protagonistas ainda**, com esqueleto físico e músculo: três fotos em sequência levando pistola no ombro.
+- **B.** Buraco com camada no peito e no braço, e a camiseta encharcando.
+- **C.** Sangue no chão e na parede perto dele, com as contas de `gelatina/src/sangue.js`.
+- **D.** Parede do Pátio com cratera por arma (`../armas/MARCAS-DE-TIRO.md`) e as quatro cápsulas.
+
+## Designer de interiores 1
+Volta de beleza a cada letra, ao lado da foto do PC: pele, pano molhado, miolo e brilho. Referência de líquido e de carne de açougue serve. **Nunca foto de vítima.**
+
+## Regras que não mudam
+Não há criança no jogo. Nível 5 de violência só para 18+, e dá para desligar. Papel de bandido ou de vítima nunca ligado a cor de pele, rosto ou origem.

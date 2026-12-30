@@ -1,5 +1,14 @@
 # Bala de verdade, corte de verdade, câmera da bala (Victor, 30/12, 14h17)
 
+**30/12, 15h55: TERCEIRA VERSÃO. O Victor pediu:** "todas as camadas que um humano tem, todos os órgãos, onde tem mais sangue tem mais sangue; física real; certas armas têm impacto; o que acontece na parede; como é a cápsula de cada calibre; o sangue tem que ser líquido, com a exata viscosidade do sangue; estude bem a cor e a textura."
+- **Camadas:** pele, gordura (grossa na barriga, fina no braço), músculo com fibra, osso com miolo poroso. A cor sai da fundura do buraco, não de textura colada.
+- **13 tecidos** (`src/orgaos.js`, tabela única): cérebro, coração, pulmão, fígado, estômago, baço, rim, intestino grosso e fino, bexiga, traqueia, artéria, veia. Cada um tem forma, cor por dentro e por fora, quanto sangra, tom do sangue e reação (falta de ar, dobrar de dor, perna que apaga com a coluna, queda em segundos com o coração). **São regras do jogo, não medicina.**
+- **Sangue com número de laboratório:** densidade 1055 kg/m³, viscosidade 4,8 mPa.s em fluxo rápido, tensão superficial 60 mN/m (Laan e outros, material suplementar). Na parede vale a conta do filme fino, velocidade = densidade x gravidade x espessura² / (3 x viscosidade). No chão, a poça para na espessura em que a tensão segura a borda. A tensão enche o que é côncavo e segura a ponta.
+- **Cor:** verde e azul somem em centésimos de milímetro, o vermelho atravessa mais. Fino é vermelho, fundo é quase preto. Artéria mais viva, veia mais escura, e o tom viaja junto com o líquido. Secando, vai para o marrom, primeiro na beira (feito pelo Designer).
+- **Armas** (`ARMAS` em `src/app.js`): empurrão, furo, cratera, caco, poeira e cápsula de cada uma. A doze só solta o cartucho ao puxar a telha; o revólver guarda e despeja os seis.
+- **Parede** (`src/impacto.js`): mapa de fundura em milímetros. Esmalte lasca, aparece a massa, depois o tijolo.
+- **Membro cai** quando o osso parte e metade da carne some, ou quando a fatia toda fica fina.
+
 **30/12, 15h: SEGUNDA VERSÃO. O Victor disse da primeira:** "os bonecos tão duros não, achei paia, eles precisam ter reação ao impacto; achei o sangue muito mal trabalhado; precisa do designer de interiores pra deixar as coisas lindas."
 - **Corpo com juntas e músculo** (`src/boneco.js`, motor Rapier, Apache 2.0): 14 ossos, cada junta com limite e força. Fica de pé porque os músculos seguram, não porque está pregado. O tiro empurra o osso atingido, o tronco gira para o lado do impacto, um pé sai para buscar o peso, a mão livre vai ao ferimento. Osso quebrado perde a força. Sem força, cai mole, cada vez de um jeito.
 - **Membro por um fio se rompe:** a fatia que perdeu dois terços não segura o peso. Toco sangra em pulso e a pessoa enfraquece até cair.
