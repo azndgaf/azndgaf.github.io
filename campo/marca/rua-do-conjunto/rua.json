@@ -1,0 +1,645 @@
+{
+ "unidade": "metro",
+ "origem": "meio da frente, no chão; x para a direita de quem olha da rua, y para cima, z positivo sai da parede para a rua; meio_m = [x, altura, avanço]",
+ "frente_do_estudo_m": 7.2,
+ "lei": "Cidade Limpa: 1,5 m² em frente menor que 10 m; 4 m² de 10 a 100 m",
+ "lojas": [
+  {
+   "id": "farmacia",
+   "nome": "Farmácia Anchieta",
+   "mandou": "chapa esmaltada, 1958",
+   "parede": "#EDF1EA azulejo 15 × 15",
+   "barra": "#0B4F6C azulejo, até 1,05 m",
+   "historia": "É a primeira da rede. As filiais trocaram de letreiro três vezes; nesta ninguém deixou tirar a chapa.",
+   "defeito": "Ferrugem nos furos e na borda. O escorrido desce de cada parafuso.",
+   "dono": [
+    "a balança de ficha ao lado da porta, que marca dois quilos a menos",
+    "um banco para quem espera a receita",
+    "o degrau gasto no meio, do lado em que se entra"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_farmacia",
+     "meio_m": [
+      -0.2,
+      3.36,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      3300,
+      760
+     ],
+     "tecnica": "esmalte",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      3.3,
+      0.998,
+      0.526
+     ],
+     "tris": 1984
+    }
+   ],
+   "anuncio_m2": 2.51
+  },
+  {
+   "id": "padaria",
+   "nome": "Panificadora Ponto Final",
+   "mandou": "caixa de luz de acrílico, anos 90",
+   "parede": "#F0DFB6 pintura",
+   "barra": "#8A1F14 pastilha, até 1,10 m",
+   "historia": "O ônibus fazia a volta aqui. A linha mudou, o nome ficou.",
+   "defeito": "Acrílico amarelado, queimado na ponta dos tubos, um tubo morto e outro fraco, trinca no pão, mosca no fundo da caixa.",
+   "dono": [
+    "a lista de quem encomendou bolo, colada no vidro do balcão",
+    "a garrafa de café de quem abre às 4h",
+    "a cadeira do motorista aposentado, sempre no mesmo canto"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_padaria",
+     "meio_m": [
+      -0.1,
+      3.36,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      4400,
+      820
+     ],
+     "tecnica": "acrilico",
+     "alfa": false,
+     "acende": true,
+     "medida_m": [
+      4.47,
+      0.89,
+      0.24
+     ],
+     "tris": 446
+    }
+   ],
+   "anuncio_m2": 3.61
+  },
+  {
+   "id": "barbearia",
+   "nome": "Barbearia Pezinho",
+   "mandou": "adesivo recortado, colado no vidro",
+   "parede": "#17324A pintura",
+   "barra": "#0F2233, até 0,55 m",
+   "historia": "O dono começou cortando o cabelo do prédio todo na garagem.",
+   "defeito": "Risco de raspador e lasca nas letras de baixo, onde a mão do cliente empurra.",
+   "dono": [
+    "a fila marcada com giz no batente",
+    "a foto do primeiro corte na moldura do espelho",
+    "um banco de ônibus servindo de espera"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_barbearia",
+     "meio_m": [
+      0.75,
+      1.68,
+      -0.094
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      2300,
+      1500
+     ],
+     "tecnica": "recorte",
+     "alfa": true,
+     "acende": false,
+     "medida_m": [
+      2.3,
+      1.5,
+      0.0
+     ],
+     "tris": 2
+    },
+    {
+     "malha": "rc_barbearia-placa",
+     "meio_m": [
+      -1.55,
+      3.32,
+      0.66
+     ],
+     "giro_y_graus": 90,
+     "arte_mm": [
+      900,
+      900
+     ],
+     "tecnica": "acrilico2",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      1.109,
+      0.877,
+      0.1
+     ],
+     "tris": 576
+    }
+   ],
+   "anuncio_m2": 3.45
+  },
+  {
+   "id": "salao",
+   "nome": "Salão Kelly & Mãe",
+   "mandou": "letra de PVC em chapa rosé",
+   "parede": "#E7CFC6 pintura",
+   "barra": "#B98478, até 0,80 m",
+   "historia": "A mãe faz unha, a Kelly faz escova. Dividem o ponto e a conta de luz com o açaí.",
+   "defeito": "O parafuso de baixo do último \"e\" caiu e a letra girou.",
+   "dono": [
+    "a toalha do dia secando na grade",
+    "a cadeira de criança com almofada",
+    "a tomada com três benjamins"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_salao",
+     "meio_m": [
+      -1.8,
+      3.2,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      2800,
+      620
+     ],
+     "tecnica": "acm",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      2.8,
+      0.62,
+      0.072
+     ],
+     "tris": 4876
+    }
+   ],
+   "anuncio_m2": 1.74
+  },
+  {
+   "id": "acai",
+   "nome": "Açaí Até a Borda",
+   "mandou": "adesivo impresso sobre a chapa do inquilino anterior",
+   "parede": "a mesma do salão",
+   "barra": "a mesma do salão",
+   "historia": "É do sobrinho da Kelly, na metade do ponto que sobrava.",
+   "defeito": "Canto de baixo descolado, com a cola aparecendo; emenda torta entre as três faixas.",
+   "dono": [
+    "a caixa de isopor com o número do entregador",
+    "a banana pendurada no caixa",
+    "o ventilador virado para a rua"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_acai",
+     "meio_m": [
+      1.75,
+      3.2,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      2800,
+      620
+     ],
+     "tecnica": "adesivo",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      2.8,
+      0.62,
+      0.03
+     ],
+     "tris": 10
+    },
+    {
+     "malha": "rc_acai-vidro",
+     "meio_m": [
+      1.72,
+      1.25,
+      -0.094
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      1300,
+      1000
+     ],
+     "tecnica": "vidro",
+     "alfa": true,
+     "acende": false,
+     "medida_m": [
+      1.3,
+      1.0,
+      0.0
+     ],
+     "tris": 2
+    }
+   ],
+   "anuncio_m2": 1.74
+  },
+  {
+   "id": "mercadinho",
+   "nome": "Mercadinho Dois Cunhados",
+   "mandou": "lona com ilhós e abraçadeira",
+   "parede": "#E9E2CF pintura",
+   "barra": "#1B3F8B, até 0,90 m",
+   "historia": "Dois sócios, casados com duas irmãs. A loja abre todo dia; eles se falam por bilhete.",
+   "defeito": "Remendo de outro amarelo em cima do telefone antigo; algumas abraçadeiras arrebentaram.",
+   "dono": [
+    "os bilhetes entre os dois, presos na registradora",
+    "a cadeira de praia de cada um, em pontas opostas",
+    "a balança com calço de papelão"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_mercadinho",
+     "meio_m": [
+      0,
+      3.3,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      6200,
+      1050
+     ],
+     "tecnica": "lona",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      6.28,
+      1.133,
+      0.065
+     ],
+     "tris": 4104
+    },
+    {
+     "malha": "rc_mercadinho-caixa",
+     "meio_m": [
+      -0.2,
+      2.2,
+      0.68
+     ],
+     "giro_y_graus": 90,
+     "arte_mm": [
+      900,
+      520
+     ],
+     "tecnica": "acrilico2",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      1.121,
+      0.52,
+      0.128
+     ],
+     "tris": 464
+    }
+   ],
+   "anuncio_m2": 6.51
+  },
+  {
+   "id": "tabacaria",
+   "nome": "Tabacaria Nuvem Baixa",
+   "mandou": "tubo de LED em painel de ripa preta, 2023",
+   "parede": "#24262B pintura",
+   "barra": "#1A1B1F, até 0,60 m",
+   "historia": "A mais nova da rua, e a única em que o letreiro custou mais que a reforma.",
+   "defeito": "Um tubo do \"a\" apagou; o fio sai solto pelo canto.",
+   "dono": [
+    "o sofá que veio da casa da avó",
+    "o caderno de campeonato de videogame",
+    "a vassoura atrás da porta"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_tabacaria",
+     "meio_m": [
+      0,
+      3.25,
+      0
+     ],
+     "giro_y_graus": 0,
+     "medida_m": [
+      3.6,
+      1.07,
+      0.058
+     ],
+     "tris": 9916
+    },
+    {
+     "malha": "rc_tabacaria-aviso",
+     "meio_m": [
+      -2.3,
+      1.62,
+      -0.094
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      520,
+      700
+     ],
+     "tecnica": "papel",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      0.52,
+      0.7,
+      0.0
+     ],
+     "tris": 2
+    }
+   ],
+   "anuncio_m2": 3.24
+  },
+  {
+   "id": "tatuagem",
+   "nome": "Quintal do Tição",
+   "mandou": "tábua de porta velha, pintada pelo próprio",
+   "parede": "bloco aparente",
+   "barra": "sem barra",
+   "historia": "A loja é o fundo da casa. A placa era a porta do banheiro antigo.",
+   "defeito": "Tinta gasta no veio, quatro tábuas que não alinham.",
+   "dono": [
+    "latas de tinta viradas vaso",
+    "o tanque no corredor",
+    "o portão que não fecha sem levantar"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_tatuagem",
+     "meio_m": [
+      -0.1,
+      2.98,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      2100,
+      780
+     ],
+     "tecnica": "tabua",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      2.063,
+      0.781,
+      0.053
+     ],
+     "tris": 864
+    }
+   ],
+   "anuncio_m2": 1.64
+  },
+  {
+   "id": "bazar",
+   "nome": "Bazar Chega Quinta",
+   "mandou": "lona, com a lista do que vende",
+   "parede": "#F0DDB8 pintura",
+   "barra": "#F26B21, até 0,90 m",
+   "historia": "\"Se não tem, chega quinta.\" Às vezes chega.",
+   "defeito": "Verde comido pelo sol em cima, escorrido de calha, abraçadeira faltando.",
+   "dono": [
+    "a bacia pendurada que serve de provador de altura",
+    "o caderno do que chega quinta",
+    "o gato em cima dos tapetes"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_bazar",
+     "meio_m": [
+      0,
+      3.3,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      5200,
+      1000
+     ],
+     "tecnica": "lona",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      5.28,
+      1.083,
+      0.065
+     ],
+     "tris": 3448
+    }
+   ],
+   "anuncio_m2": 5.2
+  },
+  {
+   "id": "bar",
+   "nome": "Bar Última Ficha",
+   "mandou": "pintado à mão, direto na parede",
+   "parede": "#2F5D4A pintura",
+   "barra": "#5A120E esmalte, até 1,15 m",
+   "historia": "O pintor pagou uma dívida de sinuca com a parede.",
+   "defeito": "Descascado em \"BAR\" e em \"caldo de mocotó\"; a pincelada aparece de perto.",
+   "dono": [
+    "a lista de quem ainda deve ficha",
+    "o taco quebrado que virou tranca",
+    "a mesa com calço de caixa de fósforo"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_bar",
+     "meio_m": [
+      -0.55,
+      3.29,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      4600,
+      1100
+     ],
+     "tecnica": "parede",
+     "alfa": true,
+     "acende": false,
+     "medida_m": [
+      4.6,
+      1.1,
+      0.0
+     ],
+     "tris": 2
+    },
+    {
+     "malha": "rc_bar-porta",
+     "meio_m": [
+      -0.12,
+      1.86,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      760,
+      1400
+     ],
+     "tecnica": "parede",
+     "alfa": true,
+     "acende": false,
+     "medida_m": [
+      0.76,
+      1.4,
+      0.0
+     ],
+     "tris": 2
+    }
+   ],
+   "anuncio_m2": 5.06
+  },
+  {
+   "id": "borracharia",
+   "nome": "Borracharia do Seu Olavo",
+   "mandou": "tábua pintada e pneu pintado",
+   "parede": "bloco aparente",
+   "barra": "#1E4B7A, até 1,20 m",
+   "historia": "Vinte e quatro horas por dia, menos domingo, que é o jogo da várzea.",
+   "defeito": "Tinta saindo no veio da madeira; o amarelo do pneu lascou no \"S\".",
+   "dono": [
+    "o colchonete atrás do compressor",
+    "a campainha de bicicleta para chamar de noite",
+    "a bacia de água para achar furo"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_borracharia",
+     "meio_m": [
+      0.5,
+      3.42,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      2600,
+      760
+     ],
+     "tecnica": "tabua2",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      2.543,
+      0.762,
+      0.053
+     ],
+     "tris": 702
+    },
+    {
+     "malha": "rc_pneu",
+     "meio_m": [
+      -1.75,
+      1.44,
+      0.42
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      800,
+      800
+     ],
+     "tecnica": "pneu",
+     "alfa": true,
+     "acende": false,
+     "medida_m": [
+      0.813,
+      0.813,
+      0.226
+     ],
+     "tris": 5184
+    }
+   ],
+   "anuncio_m2": 1.98
+  },
+  {
+   "id": "estacao",
+   "nome": "Estação Palmeiral",
+   "mandou": "placa pública, grafite com faixa verde",
+   "parede": "concreto",
+   "barra": "sem barra",
+   "historia": "O 9 mora dentro de uma casinha: é a linha que leva todo mundo de volta.",
+   "defeito": "Quase nenhum: poeira em cima e escorrido leve. É a única placa da rua com manutenção.",
+   "dono": [
+    "o relógio que atrasa três minutos",
+    "o papelão do vendedor de guarda-chuva, dobrado atrás da coluna",
+    "a marca de mão no corrimão"
+   ],
+   "pecas": [
+    {
+     "malha": "rc_estacao",
+     "meio_m": [
+      0,
+      4.42,
+      0.46
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      6000,
+      1000
+     ],
+     "tecnica": "placa",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      6.0,
+      1.055,
+      0.62
+     ],
+     "tris": 130
+    },
+    {
+     "malha": "rc_estacao-plataforma",
+     "meio_m": [
+      0,
+      2.9,
+      0
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      3000,
+      420
+     ],
+     "tecnica": "placa",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      3.0,
+      1.32,
+      0.1
+     ],
+     "tris": 164
+    },
+    {
+     "malha": "rc_estacao-saida",
+     "meio_m": [
+      0,
+      2.55,
+      -2.2
+     ],
+     "giro_y_graus": 0,
+     "arte_mm": [
+      2400,
+      420
+     ],
+     "tecnica": "placa",
+     "alfa": false,
+     "acende": false,
+     "medida_m": [
+      2.4,
+      1.32,
+      0.1
+     ],
+     "tris": 164
+    }
+   ],
+   "anuncio_m2": 6.0
+  }
+ ]
+}
