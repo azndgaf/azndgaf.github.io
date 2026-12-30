@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h15: Música, RÁDIO GOTICONA
+Post-punk, coldwave, darkwave, synth gelado. Fontes achadas no topo de `musica/MISSAO.md`: selo krai music, Cold Colours, Nihilore. Faça **depois** de beat, rap gringo e metal; publique a página assim que as três primeiras ficarem prontas. Letra em russo: traduza inteira antes de aprovar.
+
 ## 29/12, 23h30: Música, dois acréscimos do Victor em `musica/MISSAO.md`
 **Meta de 30 faixas por rádio** (primeira leva continua de seis a oito) e **DJ em toda rádio**, com a tabela de quem é quem. Depois das faixas, escreva dez falas de cada DJ. Sem gravar.
 
