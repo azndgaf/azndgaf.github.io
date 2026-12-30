@@ -9,10 +9,17 @@ Fotos em `fotos/` (a primeira de cada tira está no ângulo de `os-dois-escolhid
 
 Seco e úmido usam as mesmas guias: troque um pelo outro na chuva.
 
-## Pôr na cabeça
-1. Importar com rotação 0 e escala 1 (cm; x lado, y frente, z alto; origem no meio dos olhos). Grupo `cabelo` e grupo `solto` (fio fino, sem sombra se pesar).
-2. **Já:** escala do groom = largura do crânio acima da orelha dividida por **13,3 (ela)** ou **15,0 (ele)**, em cm; depois *Groom Binding*.
-3. **Exato:** rode `../cabelo-gente/mede_cranio.py` em DELA 3 e DELE 1 e ponha os `.json` em `campo/gente/`. Eu refaço os quatro sobre a medida. Testei com um crânio inventado, maior: a raiz ficou a 0,5 mm do couro, contra 3,3 mm sem o ajuste.
+## Pôr na cabeça (mudou às 21h30: já vem na medida)
+Os quatro foram refeitos sobre `campo/gente/cranio_Ele.json` e `cranio_Ela.json` e gravados **no espaço da malha do MetaHuman**, em cm.
+1. Reimporte com rotação 0 e **escala 1. Não use mais a conta de escala.** Posição 0,0,0, a mesma origem da malha da cabeça. Se sair virado para trás, gire 180 no Z: o json não diz o sinal da frente e eu supus +Y.
+2. Faça o *Groom Binding* na malha que você mediu.
+
+| | tamanho contra a minha base | raiz fora do couro medido (metade / 95% dos fios) |
+|---|---|---|
+| Ela | 1,00 largura, 1,01 altura, 0,97 fundo | 0,5 mm / 2,0 mm |
+| Ele | 1,09 largura, 1,09 altura, 1,06 fundo | 0,6 mm / 2,5 mm |
+
+O medidor chutava a altura do olho; corrigi pelo perfil do rosto. Se a linha do cabelo ficar alta ou baixa na testa, me diga quantos milímetros. As fotos são da minha base, antes desse ajuste. O teste contra a roupa também foi feito nela: confira gola e ombro.
 
 ## Material
 | | melanina | vermelho | rugosidade seco / úmido |

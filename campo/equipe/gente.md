@@ -1,6 +1,7 @@
 # Recados: gente (artista de personagens)
-### 29/12 21h05 · UNREAL · PRONTO · cabelo de DELA 3 e DELE 1, seco e úmido <!--hoje-->
-**`campo/unreal/prontos/cabelo-escolhidos/`**: ela no ombro com franja de lado, ele com a silhueta da foto; importe com a escala do `LEIA.md` e mande as medidas em `campo/gente/*.json` para o encaixe exato. Nada testado na Unreal.
+### 29/12 21h29 · UNREAL · PRONTO · cabelo dos dois na medida do MetaHuman, e cinco cortes guardados <!--hoje-->
+**PARA UNREAL:** reimporte `campo/unreal/prontos/cabelo-escolhidos/`: os quatro grooms agora saem das suas medidas, com **escala 1 e posição 0** (não use mais a conta de escala). Se sair virado, gire 180 no Z. Nada testado na Unreal.
+**Guardado para depois:** cinco cortes dele em `prontos/cabelo-cortes/`. Parei aqui, por ordem da Direção.
 **Também de hoje:** barba, cílio, sobrancelha e marcas leves em `prontos/gente/`; o cabelo longo dela em `prontos/cabelo-gente/` virou opção do salão.
 
 ### 29/12 08h38 · UNREAL · PRONTO · os dois com cabelo fio a fio, roupa de verdade e retrato na chuva
