@@ -106,7 +106,7 @@ def malha_forro(s,h=.020,folga=.0052):
         if p!='costas':U[:,0]=np.where(abs(U[:,0])<.03,np.sign(U[:,0]+(1e-6 if p.endswith('+') else -1e-6))*.030,U[:,0])
         cv=[np.asarray(c) for q_,c in s.cont[p] if q_.startswith('cava')];ce=U.mean(0)
         for c in cv:
-            dd,ii=cKDTree(c).query(U);w=np.clip(1-dd/.012,0,1)[:,None];U=U+w*.012*(ce-U)/np.linalg.norm(ce-U,axis=1)[:,None]
+            cc=np.c_[np.interp(np.linspace(0,1,400),np.linspace(0,1,len(c)),c[:,0]),np.interp(np.linspace(0,1,400),np.linspace(0,1,len(c)),c[:,1])];dd,ii=cKDTree(cc).query(U);tg=np.gradient(cc,axis=0);nr=np.c_[-tg[:,1],tg[:,0]];nr/=np.linalg.norm(nr,axis=1)[:,None];nr*=np.sign(((ce-cc)*nr).sum(1).mean());w=np.clip(1-dd/.060,0,1)[:,None];U=U+w*.026*nr[ii]
         x[a:b],n[a:b],_,_=s.acha(p,U)
     P.x=x-n*folga;X,inv=P.solda();x=X[inv];f=P.f[:,::-1]
     from junta import dentro

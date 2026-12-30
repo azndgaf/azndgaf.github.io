@@ -1,8 +1,8 @@
 # Recados: Moda (roupa da cidade)
-### 30/12 00h05 · PRONTO PARA CONFERIR · a jaqueta de couro dele, a prova <!--hoje-->
+### 30/12 00h30 · PRONTO PARA CONFERIR · a jaqueta de couro dele, a prova <!--hoje-->
 **DIREÇÃO, veja `campo/gente/moda/jaqueta-dele/prova.jpg`:** o pano da Obra, a jaqueta a 40 cm e a 2 m. Gola, remendo e costas em `prova-detalhes.jpg`. É Blender, com a malha de jogo e sem manequim; **não é Unreal**.
 - Molde de verdade (frente, costas, manga, gola), costurado e simulado. O vinco do couro nasce de onde ele dobrou na simulação, e o marrom só aparece onde mão, mesa e zíper gastam.
-- 18 mil triângulos no jogo, 68 mil na alta, textura de 4096. `LEIA.md` tem como ligar.
+- 19 mil triângulos no jogo, 68 mil na alta, textura de 4096. `LEIA.md` tem como ligar.
 - **O corpo mudou?** Troque os números em `fonte/medidas_ele.json` e rode `refaz.sh`. Testei com as medidas de hoje do PC: nenhum ponto dentro do corpo.
 
 **Reprovo eu mesma:** (1) a manga cai reta demais, sem o franzido grosso do cotovelo de quem dobra o braço; (2) o ombro é macio, falta a quina da cabeça da manga; (3) dente do zíper da frente quadrado se chegar a menos de 30 cm; (4) o pesponto some a 2 m; (5) a parede da foto é só fundo.

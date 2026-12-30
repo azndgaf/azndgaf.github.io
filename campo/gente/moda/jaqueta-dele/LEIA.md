@@ -6,7 +6,7 @@
 ## Arquivos
 | Arquivo | O que é |
 |---|---|
-| `jaqueta_jogo.glb` | 18 mil triângulos: couro 10,8, forro 3,4, zíper e puxadores 4,1 |
+| `jaqueta_jogo.glb` | 19 mil triângulos: couro 10,8, forro 3,7, zíper e puxadores 4,1 |
 | `jaqueta_alta.glb` | 68 mil, a malha da simulação; para Nanite ou cena de perto |
 | `jaqueta_cor`, `_orm`, `_normal` | 4096. `_normal` é da malha de jogo; `_normal_alta`, da alta |
 | `jaqueta_mascara` | vermelho = gasto, verde = poeira no vinco, azul = onde a chuva pega primeiro |
@@ -25,7 +25,7 @@
 Troque os números em `fonte/medidas_ele.json` (centímetros, nomes do criador do MetaHuman) e rode `bash fonte/refaz.sh`. Ele ajusta o corpo de base, corta o molde, costura, simula, pinta e exporta por cima. Menos de 2 minutos com textura de 1024; em 4096 demora mais. Testei a costura com as medidas de hoje do PC (182 cm, braço de 57,7): nenhum ponto dentro do corpo.
 
 ## Conferido
-- Nenhum ponto da jaqueta dentro do corpo de medida, parado. Forro testado contra as duas malhas: o que furava saiu.
+- Nenhum ponto da jaqueta dentro do corpo de medida, parado. Forro testado com raio contra as duas malhas: nada fura na cava. Sobram 49 de 3.661 triângulos que o teste acusa, quase todos na beira da frente, onde o raio passa ao lado do zíper; nas fotos não aparece furo.
 - O GLB reabre no Blender com as cinco texturas.
 
 ## Ainda não

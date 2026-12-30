@@ -19,9 +19,12 @@ def fora(X,F):
                     if s>-.0008:bad[i]=1
     return bad
 F2=inv[np.asarray(r['f'])[ok]];F2=F2[(F2[:,0]!=F2[:,1])&(F2[:,1]!=F2[:,2])&(F2[:,0]!=F2[:,2])];print('antes',fora(X,F2).sum(),'de',len(F2))
-for k in range(8):
-    X,_=dentro(X,Sx,Sf,.0042,alc=.03);X,_=dentro(X,Hx,Hf,.0042,alc=.03);b=fora(X,F2)
-    if not b.any():break
-    n=normais(X,F2);v=np.unique(F2[b]);X[v]+=n[v]*.0025   # normal do forro aponta para dentro
-b=fora(X,F2);print('depois',b.sum());x=X[inv];ff=np.asarray(r['f'])[ok]
-keep=~fora(x,ff);print('triangulos tirados',(~keep).sum());r['x']=x;r['f']=ff[keep];r['n']=normais(X,F2)[inv];D['forro']=r;pickle.dump(D,open('ele_jaqueta_m.pkl','wb'))
+x=np.asarray(r['x']);ff=np.asarray(r['f']);dc=cKDTree(cv).query(m[ff].mean(1))[0]
+def escapa(x,F):
+    """raio do forro para fora tem de bater no couro; se nao bate, o forro esta do lado de fora"""
+    n=-np.cross(x[F[:,1]]-x[F[:,0]],x[F[:,2]]-x[F[:,0]]);n/=np.linalg.norm(n,axis=1)[:,None]+1e-12;c=x[F].mean(1);e=np.zeros(len(F),bool)
+    for t in arv:
+        for i in range(len(F)):
+            if t.ray_cast(Vector(c[i]),Vector(n[i]),.06)[0] is None:e[i]=1
+    return e
+e=escapa(x,ff);print('fura antes',int(e.sum()),'a menos de 60 mm da cava',int((e&(dc<.06)).sum()));keep=~(e&(dc<.06));ff=ff[keep];e=escapa(x,ff);c_=m[ff].mean(1);print('fura depois',int(e.sum()),'onde',np.round(c_[e][:12],3).tolist(),'restam',len(ff));r['f']=ff;D['forro']=r;pickle.dump(D,open('ele_jaqueta_m.pkl','wb'))
