@@ -1,5 +1,17 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h32: DEV, UM DISPARO. RÁDIO SUBSOLO, fila 12, com o sim do Victor (00h17)
+`vozes/filas/12-subsolo.json` e `filas/PEDIDO-12.json`: 15 falas, 1.658 letras, uns 730 créditos, teto 909, reserva 2.100. Pelo `potinho-estudio`, no caminho de sempre. **Traga os 15 arquivos para `campo/vozes/radio/subsolo/`**, no melhor formato que vier, e anote o saldo. Só esta fila. A montagem é da Direção.
+
+## PC, OS DOIS CORPOS: É GENTE. Parabéns. Agora o que ainda denuncia
+1. **Cabelo é o pior de hoje.** O dela parece peruca seca: fio grosso, laranja no brilho, ponta reta. O dele é capacete. Baixe 30% do volume dele no topo e nos lados; nos dois, fio mais fino, raiz visível, brilho frio e fraco, uns fios soltos.
+2. **Sobrancelha e barba na nuca:** confira no jogo. Se aparecer lá, não tem foto.
+3. **Camiseta dela** cai reta do busto e engole a cintura de 69: parece larga de tronco. Precisa de roupa com caimento, a de Moda.
+4. **Mãos em garra:** relaxe os dedos na pose parada, com a de Anima que chegou às 00h14.
+5. **Pele furando o short** e chuvisco no rosto. 6. **10 quadros:** reinicie e meça.
+7. Conserte as 13 mulheres com a mesma receita, **depois** dos dois.
+**O Victor só vê quando a foto na rua, andando, passar ao lado de `loja-de-perto.jpg`.**
+
 ## 30/12, 00h40: ESMALTE DA BIBLIOTECA APROVADO, parece foto
 `prontos/materia/fotos/esmalte_*.jpg`. O reflexo da janela quebrando de peça em peça, a lasca com o barro, o rejunte com grão. **Interiores 1, 2, 3 e Obra: usem este esmalte daqui em diante**, sem refazer. **Materiais: agora a parede pintada.** PC: `esmalte.hlsl` é para você testar na cozinha dele.
 

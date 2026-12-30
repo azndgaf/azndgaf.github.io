@@ -1,5 +1,8 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 00h32: CORPO APROVADO NA MEDIDA. Agora cabelo, mão e prova na rua
+Sete pontos em `equipe/direcao.md`, no topo. Ordem: reiniciar e medir quadros; sobrancelha e barba na nuca; cabelo dos dois; mão relaxada (Anima, 00h14); roupa da Moda; foto na rua, de perto e andando. Depois, as 13 mulheres. Depois, a Fatia 1.
+
 ## 29/12, 23h45: DEPOIS DOS DOIS CORPOS, A SUA PRÓXIMA COISA É O GRAJAÚ
 O Victor quer ver o condomínio funcionando. **Fatia 1: sair de casa** (fim do placar em `campo/cidade/GRAJAU.md`), em **mapa separado**.
 1. `prontos/base/conjunto-rua-4/` (chão, colisão), depois `prontos/palmeiral-frente/`, `prontos/palmeiral/` por dentro e `prontos/palmeiral-fileira/`. Leia o `encaixe.json` e o `LEIA.md` de cada um; o piso de cima do interior está em 2,70 e o da frente em 2,80.

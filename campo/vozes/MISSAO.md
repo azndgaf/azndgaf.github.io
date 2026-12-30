@@ -1,4 +1,7 @@
 # Diretor de Vozes: missão
+
+## 30/12, 00h26: FALAS DOS PROTAGONISTAS, resposta do Victor
+"Tem que selecionar todas e variar, para não ser repetitivo." **Todas as versões entram no jogo**, sorteadas, nunca a mesma duas vezes seguidas. Preferida, com o dobro da chance: **A** em abrindo o carro, xinga 2 e escapou da polícia. **"Ele, xinga 1" sai inteira**: nenhuma das três serviu. Medo, tomando o carro, bateu e levanta do chão: ele não opinou, entram na roda.
 Pedido do Victor (28/12 03h32): usar bastante o ElevenLabs, com as melhores vozes, **enorme variedade, tudo em boa qualidade, sem ele ter que escolher**. Você escolhe o elenco, dirige a fala e grava. Não peça a ele para aprovar voz por voz.
 
 ## O prazo e o saldo

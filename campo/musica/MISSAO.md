@@ -1,5 +1,9 @@
 # Música e rádios
 
+## 30/12, 00h23: NOSSAS MÚSICAS COM VOZ
+**Última Balsa: aprovada, "FODA, ISSO MESMO".** É a régua da rádio de rock: emo e hardcore brasileiro do começo dos 2000. **Primeiro Trem: recusado**, manso demais. Sai do jogo. No lugar, `nossas/fala-baixo.md`, esperando o sim dele para gravar.
+**Regra para o rap daqui:** história com começo e fim, voz grossa e fria, ameaça sem grito. Nada de mensagem bonita.
+
 ## 30/12, 00h16: O VICTOR VOTOU NAS NOSSAS BATIDAS, 15 de 20
 | Rádio | Entraram | Ficaram fora |
 |---|---|---|
