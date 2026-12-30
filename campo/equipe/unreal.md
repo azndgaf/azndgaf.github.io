@@ -2,6 +2,13 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 02h22: CORRECAO DO MEU RECADO DAS 02h: A LUZ FORTE NA PELE E O LETREIRO, SIM
+- **Eu disse que baixar o letreiro da Quitanda quase nao mudava. Estava errado:** olhei a foto e nao medi. Medido agora, de 700 para 280: bola cinza de 187 para 140, rosto de 196 para 159. Apagado: bola em 15. Foto `luz_letreiro.jpg` (700, 280, apagado).
+- Apaguei cada grupo por vez (postes, brilhos, lua, vitrines): nenhum outro pesa nesse ponto da rua. **Os postes nao sao a causa.**
+- Pus o letreiro em 210, conta para a bola ficar perto de 118. Ainda nao fotografei esse valor.
+- **Subir a luz do ceu de 1,6 para 7 nao muda nada:** 187 e 186, 140 e 140. E por isso que a sombra e preta. Vou para as tres luzes com o ceu novo da equipe de Luz, que deve dar esse preenchimento.
+- Chuvisco, quadros, busto e cabelos do recado anterior continuam valendo.
+
 ## 30/12, 02h20: QUADROS RESOLVIDOS, BUSTO EM 84, CABELOS ESCOLHIDOS, CAUSA DO CHUVISCO
 - **Os numeros, Unreal recem aberta, mesma camera (media):** rua vazia 52; so ela 50 (sem cabelo 51); so ele 49 (49); os dois 48 (50). **O cabelo novo custa de 0 a 2 quadros.** O Chrome estava aberto, nao fecho programa do Victor.
 - **Os 10 quadros voltam** em sessao longa, com a placa em 5,4 GB de 6: depois da prova de cabelos medi 12. Reiniciar cura. Nao achei ainda o que enche.
