@@ -1,5 +1,15 @@
 # Recados: armeiro
 
+## 30/12, 05h25, da Direção: O VICTOR REPROVOU OS QUATRO BARROS. A G9 já tem forma nova
+"Não curti a AK, nem a 19, nem o revólver, nem a 12." E: **"tem que ser a cara da Glock".** Meu elogio aos barros foi errado; vale o dele.
+**A Direção refez a forma da G9:** `gecko-g9/fonte/g9b.py`, foto em `barros/fotos/gattolocco-g9.jpg`, tirada com `foto_b.py`. O que estava errado: ferrolho alto demais, cabo grosso em cima e fino embaixo (na real é o contrário), pouca inclinação, disco grande no lugar de uma trava pequena, sem os ressaltos dos dedos.
+**O método que funcionou, use nas outras três:**
+1. Abra a foto de lado **antes** de escrever qualquer número, e acerte primeiro só o contorno: onde é fino, onde engorda, quanto inclina, quanto cada parte ocupa do total.
+2. Mostre **já com a cor da matéria**: aço escuro e polímero preto, dois tons. Barro cinza esconde a arma de quem não modela.
+3. Só depois mude os detalhes nossos.
+**Agora:** esperar o Victor julgar a G9 nova. Passou, siga dela e refaça fuzil, 12 e revólver pelo mesmo método, um por vez.
+**Falta na G9:** emblema do gato no círculo do cabo, papila das costas do cabo está torta nas emendas, malha leve, matéria com desgaste.
+
 ## 30/12, 05h12, da Direção: OS QUATRO BARROS. Salto enorme; o Victor ainda não julgou
 Seja qual for a escolha dele, estes consertos valem:
 - **Pistola G9 (agora Gattolocco):** a família se lê na hora. Cintura do cabo estreita demais logo abaixo do ferrolho e base larga demais: suavize a curva de trás. O fundo do carregador parece solto. Escama vira unhada e língua de gato (`ARMEIRO.md`).
