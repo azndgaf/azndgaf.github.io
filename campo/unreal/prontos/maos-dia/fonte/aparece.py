@@ -39,7 +39,7 @@ def fina(M):
     f=lambda e,s:np.sin(V[:,0]*e+s)*np.sin(V[:,1]*e*1.1+2*s)*np.sin(V[:,2]*e*.93+3*s); m_=f(170,1)*.05+f(410,2)*.035+f(900,3)*.02; cor=cor*(1+m_[:,None]*np.array([.6,1,1])); cor*=(1+np.clip(ru,-1,0)*.16)[:,None]
     un_=un_[:,None]; cu=t1*np.array([1.12,1.12,1.10]); cor=cor*(1-un_)+cu*un_; M.fi=dict(V=V,W=W,F=F,n=n,cor=np.clip(cor,0,1),mascara=np.concatenate([un_,un_*0,palma[:,None]],1),ruga=ru); return M.fi
 def amassa(V,F,mV,mF,folga=.00006):
-    lo,hi=V.min(0)-.01,V.max(0)+.01; d,_,cp=igl.signed_distance(V.astype(float),np.asarray(mV,float),np.asarray(mF,np.int64),sign_type=igl.SIGNED_DISTANCE_TYPE_FAST_WINDING_NUMBER)[:3]; d=np.asarray(d);cp=np.asarray(cp); s=d<folga; U=V.copy(); g=(cp-V)/np.where(abs(d)<1e-9,1,abs(d))[:,None]*np.where(d<0,1,-1)[:,None]; U[s]=cp[s]+g[s]*folga; return U,d
+    lo,hi=V.min(0)-.01,V.max(0)+.01; d,_,cp=igl.signed_distance(V.astype(float),np.asarray(mV,float),np.asarray(mF,np.int64),sign_type=igl.SIGNED_DISTANCE_TYPE_FAST_WINDING_NUMBER)[:3]; d=np.asarray(d);cp=np.asarray(cp); s=d<folga; U=V.copy(); L_=np.linalg.norm(cp-V,axis=1); g=(cp-V)/np.maximum(L_,1e-9)[:,None]*np.where(d<0,1,-1)[:,None]; g[L_<2e-5]=0; U[s]=cp[s]+g[s]*folga; return U,d
 def salva(f,M,x,c,info,malha,espelho=False,mostra=True):
     fi=fina(M); P,R,O,p,El,fal=posa(M,x,c,fi['V'],fi['W']); U,d=amassa(P,fi['F'],*malha); np.savez(f,maos=1,V0=U,F0=fi['F'],cor0=fi['cor'],mascara0=fi['mascara'],repouso0=fi['V'],ruga0=fi['ruga'],info=json.dumps(info)); return P,d,p
 import json

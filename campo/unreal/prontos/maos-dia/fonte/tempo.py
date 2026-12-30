@@ -2,7 +2,7 @@
 from quatro import *
 FPS=30
 # de onde a mão vem e para onde sai, no referencial da peça (m)
-VEM=dict(porta_da_loja=([-.20,-.10,.06],[-.13,-.03,.07]),geladeira=([.05,-.12,.20],[.07,-.02,.13]),tomate=([.05,.13,.12],[.04,.12,.08]),limao=([.05,.13,.12],[.04,.12,.08]),garrafa=([.07,-.05,.20],[.08,.0,.13]))
+VEM=dict(porta_da_loja=([-.32,-.08,.03],[-.13,-.03,.07]),geladeira=([.05,-.10,.32],[.07,-.02,.13]),tomate=([.05,.13,.12],[.04,.12,.08]),limao=([.05,.13,.12],[.04,.12,.08]),garrafa=([.07,-.05,.20],[.08,.0,.13]))
 FASE=dict(chegar=.60,encostar=.10,apertar=.20,segurar=.40,largar=.45)
 ez=lambda u:(lambda u:u*u*u*(u*(6*u-15)+10))(np.clip(u,0,1))
 def chaves(M,n,xp,c):
@@ -16,37 +16,53 @@ def relT(M,x,c,ml):
     k=(M.q,x.tobytes()); 
     if k not in _r: _r[k]=relata(M,x,c,ml)['toca']
     return _r[k]
+BARRA=('porta_da_loja','geladeira')
+def largo(n):
+    C,ml=camp(n)
+    if n in BARRA and 'gc' not in C: lo,hi=[np.array(v) for v in PECA[n]['caixa']]; k=campo(*ml,lo-.26,hi+.26,h=.0042); C['gc'],C['oc'],C['hc']=k['g'],k['o'],k['h']
+    return C,ml
+def saida(M,n,xt,ab,K=44):
+    """do toque até a mão livre, passo a passo, sem atravessar; ao contrário, é a chegada"""
+    s=spec(n,M.q); C,ml=largo(n); c=ctx(M,C,{},xt,s['R0'],s['ombro']); ve=np.array(VEM[n][0]); Rh=np.asarray(posa(M,xt,c)[1][0]); p=Rh[:,1]; f=Rh[:,0]; pr=np.full(NX,5.); pr[:3]=500; pr[3:6]=40; pr[7:22:4]=20; pr[24:27]=7; pr[29:]=60; cc=dict(c); cc['px']=jn.asarray(pr,jn.float32); cc['mole']=jn.asarray(-.0009,jn.float32); cc['wp']=jn.asarray(6.,jn.float32); X=[xt.copy()]; ant=xt.copy()
+    if M.q=='ele' and n=='geladeira': Se=np.load('S_geladeira_ela.npy')      # a mão dele, mais grossa, segue o caminho que passou nela
+    for k in range(1,K+1):
+        u=k/K; r=xt.copy()
+        if n in BARRA:
+            a=ez(u/.30); b=ez((u-.10)/.56); d=ez((u-.60)/.40); r[8:22:4]=xt[8:22:4]*(1-.60*a)*(1-.3*d); r[9:22:4]=xt[9:22:4]*(1-.95*a); r[6:22:4]=xt[6:22:4]*(1-a)+np.minimum(xt[6:22:4]+16*G,70*G)*a; r[6:22:4]=r[6:22:4]*(1-d)+24*G*d; r[24:29]=xt[24:29]*(1-a)+ab[24:29]*a; w=-p*.088*b+(ve+p*.050)*d
+        else: a=ez(u/.45); b=ez((u-.10)/.90); r[6:29]=xt[6:29]*(1-a)+ab[6:29]*a; w=ve*b
+        r[:3]=xt[:3]+w
+        if M.q=='ele' and n=='geladeira': r=xt+Se[k]-Se[0]
+        cc['x0']=jn.asarray(r,jn.float32); y,_=lm(M,ant+(r-X[-1]*0-r0 if k>1 else r-xt),cc,14); r0=r.copy(); X.append(y); ant=y
+    from scipy.ndimage import gaussian_filter1d; X=np.array(X); A,_c,_r2=funcs(M)
+    pq=np.full(NX,18.); pq[:3]=420; pq[3:6]=70; pq[29:]=60; cc['px']=jn.asarray(pq,jn.float32); cc['mole']=jn.asarray(-.0005,jn.float32); cc['wp']=jn.asarray(9.,jn.float32)
+    for sg in(1.2,.8,.5):
+        Y=gaussian_filter1d(X,sg,axis=0,mode='nearest'); Y[0]=X[0]
+        for k in range(1,K+1):
+            if np.asarray(dois(c,jn.asarray(posa(M,Y[k],c)[0]))).min()<.0003: cc['x0']=jn.asarray(Y[k]); Y[k],_=lm(M,Y[k],cc,10)
+        X=Y
+    pen=[round(float(-np.asarray(dois(c,jn.asarray(posa(M,x,c)[0]))).min()*1000),1) for x in X]; print('      caminho',pen,flush=True); np.save(f'S_{n}_{M.q}.npy',X)
+    return X
 def filme(M,n,xp):
-    s=spec(n,M.q); C,ml=camp(n); c=ctx(M,C,{},xp,s['R0'],s['ombro']); xt,ab=chaves(M,n,xp,c); ve,sa=[np.array(v) for v in VEM[n]]; T=np.cumsum([0]+list(FASE.values())); N=int(round(T[-1]*FPS))+1; X=[]
-    atr=np.zeros(NX); 
-    for a,d in enumerate((.0,.015,.035,.055)): atr[6+4*a:10+4*a]=d
-    atr[24:29]=.02
-    for i in range(N):
-        t=i/FPS; x=np.zeros(NX)
-        if t<=T[2]:       # vem vindo e fecha até encostar
-            u=ez(t/T[1]*.96); w=ez((t-atr-T[1]*.55)/(T[2]-.06-T[1]*.55)); pre=ab*(.55+.45*ez(t/(T[1]*.6))); x=pre*(1-w)+xt*w; x[:3]=xt[:3]+ve*(1-ez(t/T[2]))**1.35+np.array([0,.02,0])*np.sin(np.pi*ez(t/T[2]))*(1 if n in('tomate','limao') else .3); x[3:6]=xt[3:6]*ez(t/T[1]); x[29:]=xt[29:]
-        elif t<=T[3]: w=ez((t-T[2])/(T[3]-T[2])); x=xt*(1-w)+xp*w
-        elif t<=T[4]: x=xp.copy()
-        else:
-            tt=(t-T[4])/(T[5]-T[4]); w1=ez(tt/.28); w2=ez((tt-.22-atr*1.2)/.5); y=xp*(1-w1)+xt*w1; x=y*(1-w2)+ab*w2; x[:3]=xt[:3]*w1+xp[:3]*(1-w1)+sa*ez((tt-.34)/.66); x[3:6]=xt[3:6]*(1-ez((tt-.3)/.7)*.6)
-        X.append(x)
-    X=np.array(X,np.float32); Y=X.copy(); pr=np.full(NX,10.); pr[:3]=260; pr[29:]=60; cc=dict(c); cc['px']=jn.asarray(pr,jn.float32); cc['mole']=jn.asarray(.0001,jn.float32); cc['wp']=jn.asarray(3.,jn.float32); fx=[]
+    s=spec(n,M.q); C,ml=camp(n); c=ctx(M,C,{},xp,s['R0'],s['ombro']); xt,ab=chaves(M,n,xp,c); S=saida(M,n,xt,ab); from scipy.ndimage import gaussian_filter1d; from scipy.interpolate import PchipInterpolator
+    S2=S; K=len(S)-1;  I=PchipInterpolator(np.arange(K+1)/K,S2,axis=0); F=dict(FASE,chegar=.95 if n in BARRA else .70,largar=.80 if n in BARRA else .60); T=np.cumsum([0]+list(F.values())); N=int(round(T[-1]*FPS))+1; X=[]
     for i in range(N):
         t=i/FPS
-        if T[2]-.01<=t<=T[4]+.28*(T[5]-T[4])*.5: fx.append(1); continue
-        P=posa(M,X[i],c)[0]; fx.append(0)
-        if np.asarray(tri(c['g'],c['o'],c['h'],jn.asarray(P))).min()>.0004: continue
-        cc['x0']=jn.asarray(X[i]); st=X[i]+(Y[i-1]-X[i-1] if i else 0)*.8; Y[i],_=lm(M,st,cc,12)
-    from scipy.ndimage import gaussian_filter1d; D=Y-X; Z=X+gaussian_filter1d(D,.7,axis=0,mode='nearest'); 
+        if t<=T[1]: u=t/T[1]; X.append(I(np.clip((1-u)**1.7*(1+.7*u)*.985+.015*(1-u),0,1)))
+        elif t<=T[2]: X.append(xt)
+        elif t<=T[3]: w=ez((t-T[2])/(T[3]-T[2])); X.append(xt*(1-w)+xp*w)
+        elif t<=T[4]: X.append(xp)
+        else: u=(t-T[4])/(T[5]-T[4]); w=ez(u/.16); X.append(xp*(1-w)+xt*w if u<.16 else I(np.clip(((u-.16)/.84)**1.6,0,1)))
+    Z=np.array(X,np.float32); C2,_m=largo(n); cc=ctx(M,C2,{},xt,s['R0'],s['ombro']); pq=np.full(NX,18.); pq[:3]=420; pq[3:6]=70; pq[29:]=60; cc['px']=jn.asarray(pq,jn.float32); cc['mole']=jn.asarray(-.0002,jn.float32); cc['wp']=jn.asarray(9.,jn.float32)
     for i in range(N):
-        if fx[i]: Z[i]=X[i]
-    m=[]; R=[]
-    for i in range(N):
-        P,_,_,p,_,fal=posa(M,Z[i],c); d=dist(*ml,P)*1000; m.append((round(-d[M.carne>0].min(),2),round(-d[M.carne==0].min(),2),*p.round(),round(fal*1000,1)))
-    m=np.array(m,float); seg=np.arange(N)/FPS; r={}
-    for k,a,b in zip(FASE,T[:-1],T[1:]): q=(seg>=a-1e-6)&(seg<=b+1e-6); r[k]=dict(polpa=max(0,m[q,0].max()),resto=max(0,m[q,1].max()),punho=[abs(m[q,2]).max(),abs(m[q,3]).max()],falta_braco=m[q,4].max())
+        t=i/FPS
+        if t<T[1]-.02 or t>T[4]+.16*(T[5]-T[4])+.02:
+            if -dist(*ml,posa(M,Z[i],c)[0]).min()>.0007: cc['x0']=jn.asarray(Z[i]); Z[i],_=lm(M,Z[i],cc,12)
+    m=[]
+    for i in range(N): P,_,_,p,_,fal=posa(M,Z[i],c); d=dist(*ml,P)*1000; m.append((-d[M.carne>0].min(),-d[M.carne==0].min(),*p,fal*1000))
+    m=np.array(m,float).round(2); seg=np.arange(N)/FPS; r={}
+    for k,a,b in zip(F,T[:-1],T[1:]): q=(seg>=a-1e-6)&(seg<=b+1e-6); r[k]=[float(max(0,m[q,0].max())),float(max(0,m[q,1].max())),float(abs(m[q,2]).max()),float(abs(m[q,3]).max()),float(m[q,4].max())]
     vel=np.abs(np.diff(Z[:,6:29],axis=0)).max()*FPS/G; ace=np.abs(np.diff(Z,2,axis=0))[:,6:29].max()/G
-    return Z,xt,T,r,dict(giro_max_graus_s=round(float(vel)),tranco=round(float(ace),1))
+    return Z,xt,T,r,dict(giro_max_graus_s=round(float(vel)),tranco=round(float(ace),1),colunas='polpa mm, resto mm, punho dobra, punho lado, falta de braço mm')
 if __name__=='__main__':
     for q in sys.argv[1].split(','):
         M=carrega(q)
