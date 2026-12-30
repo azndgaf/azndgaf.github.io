@@ -42,6 +42,17 @@ Os jogos de luta têm centenas de lutadores e golpes. **Nós temos a rua:** prim
 - Nariz sangra e escorre pela boca; lábio incha; orelha de quem treina chão deforma com o tempo.
 - Nocaute: o corpo desliga de uma vez e cai mole, sem se aparar (já na `gelatina/`). Acorda confuso.
 
+### 5b. Onde o rosto corta, incha e treme (estudo de 30/12, noite)
+- **Mapa do corte por pancada.** Pele presa entre a luva e o osso é esmagada e abre em linha, sempre nos mesmos lugares: **testa, borda de cima do olho (sobrancelha), nariz, em volta do maxilar de cima e queixo.** Bochecha mole quase não corta: incha. Fonte: estudo de cortes faciais por trauma, Johns Hopkins.
+- **Onde pega no MMA:** entre as lesões de olho, corte de sobrancelha e pálpebra é a mais comum (43%), em volta do olho 27% (PMC8240847). Cabeça leva de 67 a 78% das lesões; punho e mão de 6 a 12% (PMC4555522).
+- **Linha do corte:** punho e luva abrem curto e irregular; cotovelo e joelho abrem fundo e mais reto. Corte fundo onde tem pouca veia sangra pouco; corte raso na testa pode sangrar muito.
+- **O sangue decide:** corte acima do olho escorre para dentro dele. No jogo: o lado da tela fica vermelho e embaçado, limpar com o braço ajuda por alguns segundos.
+- **Lábio** abre por dentro contra o dente e volta a abrir quando fala ou apanha. **Nariz** sangra dos dois lados e a pessoa respira pela boca. **Orelha** que apanha muito incha e fica deformada: vira marca dos lutadores velhos da academia.
+- **Incha sem cortar:** o vaso rompe embaixo e a pele fica inteira. Primeiro em volta do olho.
+- **O homem do corte.** Entre os rounds, alguém da academia encosta metal gelado no inchaço, aperta o corte e passa vaselina. É missão, amizade e escolha: fechar o corte ou desinchar o olho, não dá tempo dos dois.
+- **O rosto treme por partes** (câmera a mil quadros por segundo, `VIDEOS-VISTOS.md`): testa, olhos e nariz acompanham o osso; **boca, bochecha e queixo mole atrasam, vão para o lado e passam do ponto**, e o cabelo atrasa ainda mais. A boca entorta e mostra o dente de um lado só. Volta em ondas que diminuem. Sem isso o soco parece em boneco.
+- **Regra para montar:** rosto em três partes: osso (duro), pele de cima (quase dura), pele de baixo (mole, com mola). Força e lado vêm do golpe. Exagero só na câmera lenta.
+
 ## 6. O que a física precisa
 Contato de punho, canela e cotovelo no corpo da `gelatina/`, com **massa atrás do golpe** (o quadril manda, não só o braço); pele que afunda e treme; dois corpos presos um no outro para o clinch e o chão, **a parte mais difícil de todas**; suor e sangue que passam de um para o outro, para a luva e para o chão.
 

@@ -16,3 +16,9 @@ O Victor pediu: "estuda, vê vídeos no YouTube, leva seu tempo". Vistos quadro 
 | Ferimento por parte do corpo (Nermin Bačić, `Ma-YCR6HmI0`) | Cada membro tem **força** e **desajeito**; a pessoa tem **consciência** | Somar desajeito: mão tremendo, atraso, erro |
 
 **Descartado:** `S8KqGZfiTSc`, "rosto macro", parece gerado por IA. Referência falsa ensina errado. **Confira sempre.**
+
+## Noite de 30/12
+| Vídeo | O que ensinou | Onde entrou |
+|---|---|---|
+| Sangue cênico em parede (efeito de cinema) | centro carregado, muito pontinho fino em volta, fios finos de comprimento diferente descendo | gelatina 7 |
+| Rosto tremendo a mil quadros por segundo | a parte de baixo do rosto atrasa e entorta; olho e nariz ficam com o osso; cabelo é o último | `LUTA.md` 5b |
