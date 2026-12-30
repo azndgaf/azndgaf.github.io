@@ -2,7 +2,7 @@
 
 ## 30/12, 17h07, decisão do Victor: o corpo do teste de tiro é a BASE de todos os bonecos do jogo
 Um corpo só para todo mundo: protagonista, quem passa na rua, ladrão e polícia. Muda altura, peso, idade, roupa e rosto; o esqueleto, as juntas, os músculos e a resposta ao tiro são os mesmos. A `gelatina/` é o laboratório: a regra se acerta lá e depois passa para a Unreal. **Refino sem pressa, uma volta de cada vez, nesta ordem:**
-1. **Esqueleto:** clavícula (o ombro sobe com o braço), dedos que fecham e soltam, coluna em mais partes, pescoço e cabeça de gente. Corpos diferentes: alto, baixo, magro, pesado, idoso.
+1. **Esqueleto:** clavícula (o ombro sobe com o braço), dedos que fecham e soltam, coluna em mais partes, pescoço e cabeça de gente. Corpos diferentes: alto, baixo, magro, pesado, idoso, conforme `BIOTIPOS.md`.
 2. **Caminho da bala:** velocidade, queda com a distância e desvio; perde força no que atravessa, muda de rumo no osso, ricocheteia em ângulo raso, e o que sai do outro lado ainda acerta quem está atrás. O risco no ar aparece pouco e só em munição que tem isso. Números do jogo, não de arma real.
 3. **Física da reação:** correndo, sentado, na escada, encostado na parede, dentro do carro. Tropeça, se segura no que estiver perto, rasteja, perde a força aos poucos.
 4. **Roupa:** o furo rasga e desfia, o pano puxa com o corpo e encharca.
