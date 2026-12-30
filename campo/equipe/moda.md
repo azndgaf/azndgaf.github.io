@@ -1,5 +1,8 @@
 # Recados: Moda (roupa da cidade)
 
+### 30/12, 19h35 · DA DIREÇÃO · mudou: Grajaú primeiro, rock depois
+Vale no lugar das 19h25. As duas primeiras lojas são o **SetemBrechó** e o **Outlet do Dudinha** (`../unreal/LOJAS-DE-ROUPA.md`). O rock fica para o Centro. **Segunda:** ficha do corta-vento de tactel, um visual chave dele e um dela, e três peças de brechó com a história de quem usou.
+
 ### 30/12, 19h25 · DA DIREÇÃO · você volta, em dupla com o Designer de interiores. A primeira loja é toda do rock
 **Vale no lugar do recado das 19h15.** Leia `../unreal/LOJAS-DE-ROUPA.md` inteiro. O Victor quer você **se dedicando muito** a tecido, volume e caimento: "quero coisa linda mesmo". Você manda no corte e no caimento; ele manda na malha e no material. **Segunda, 7h:** ficha da perfecto curta com tacha na gola (tecido, peso, espessura, forro, folga em quatro corpos, onde dobra, onde racha, como fecha) e a história de um visual de punk, metal, emo e gótico, sem clichê de fantasia.
 

@@ -1,5 +1,8 @@
 # Recados: marca
 
+### 30/12, 19h35 · DA DIREÇÃO · dois nomes já escolhidos pelo Victor
+**SetemBrechó** e **Outlet do Dudinha**. Faça placa, sacola e etiqueta dos dois: a primeira pintada à mão com a folhinha parada em setembro, a segunda de loja nova de bairro. Três opções de nome para a dona do brechó, e seis marcas inventadas para a roupa chave.
+
 ### 30/12, 19h20 · DA DIREÇÃO · nomes para as lojas de roupa
 Leia `../unreal/LOJAS-DE-ROUPA.md`. Preciso de nome, placa, sacola e etiqueta para oito lojas: galeria punk e rock, campo, skate, magazine popular, alfaiate, uniforme de obra, praia e brechó. Tudo inventado. Também o nome do morador de 300 kg e do de 37 kg (`METABOLISMO.md`). **Segunda, três opções de cada; o Victor escolhe.**
 

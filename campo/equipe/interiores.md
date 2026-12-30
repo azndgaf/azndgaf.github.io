@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 19h35 · DA DIREÇÃO · mudou: em vez do rock, brechó e loja chave
+Vale no lugar das 19h25. Leia o começo de `../unreal/LOJAS-DE-ROUPA.md`. Primeira peça: o corta-vento de tactel. Depois as duas lojas.
+
 ### 30/12, 19h25 · DA DIREÇÃO · depois da receita da pele: a loja do rock, em dupla com a Estilista
 Pedido do Victor. Leia `../unreal/LOJAS-DE-ROUPA.md`. **Segunda.** Primeiro só uma jaqueta, no nível da sua mão. A ordem é: receita da pele, rosto, jaqueta, loja. Se o rosto e a jaqueta brigarem por tempo, me avise.
 
