@@ -1,0 +1,130 @@
+{
+ "trecho": 1,
+ "nome": "Cruzamento da Augusta com a Paulista",
+ "parte": "1 de 3: asfalto, faixas e tampas",
+ "x_local": [
+  -46,
+  56
+ ],
+ "z_local": [
+  -47.2,
+  4
+ ],
+ "versao": "29/12",
+ "origem_no_jogo": [
+  570,
+  0,
+  20
+ ],
+ "troca": {
+  "some": {
+   "chao.gltf": [
+    "tatil_006",
+    "tatil_007",
+    "chao_16_-1",
+    "chao_17_-4",
+    "chao_17_-3",
+    "chao_17_-2",
+    "chao_17_-1",
+    "chao_18_-4",
+    "chao_18_-3",
+    "chao_18_-2",
+    "chao_18_-1",
+    "chao_19_-2",
+    "chao_19_-1",
+    "chao_16_-1_pixo",
+    "chao_17_-4_pixo",
+    "chao_17_-3_pixo",
+    "chao_17_-2_pixo",
+    "chao_17_-1_pixo",
+    "chao_18_-4_pixo",
+    "chao_18_-3_pixo",
+    "chao_18_-2_pixo",
+    "chao_18_-1_pixo",
+    "chao_19_-2_pixo",
+    "chao_19_-1_pixo",
+    "canteiro_000",
+    "canteiro_001",
+    "canteiro_002",
+    "canteiro_003",
+    "tatil_004",
+    "tatil_005",
+    "chao_16_0",
+    "chao_17_0",
+    "chao_18_0",
+    "chao_19_0",
+    "chao_16_0_pixo",
+    "chao_17_0_pixo",
+    "chao_18_0_pixo",
+    "chao_19_0_pixo",
+    "chao_13_0",
+    "chao_14_0",
+    "chao_15_0",
+    "chao_20_0",
+    "chao_21_0",
+    "chao_22_0",
+    "chao_23_0",
+    "chao_20_-1",
+    "chao_21_-1",
+    "chao_22_-1",
+    "chao_23_-1",
+    "chao_13_-1",
+    "chao_14_-1",
+    "chao_15_-1",
+    "chao_24_-1",
+    "chao_24_0",
+    "ponta_canteiro_000",
+    "ponta_canteiro_001",
+    "ponta_canteiro_002",
+    "ponta_canteiro_003"
+   ],
+   "pintura.gltf": [
+    "faixas"
+   ]
+  },
+  "some_de": "prontos/base/cruzamento/",
+  "entra": [
+   "chao",
+   "tampas"
+  ],
+  "vizinho": [
+   "vizinho_chao",
+   "vizinho_pintura"
+  ]
+ },
+ "material": {
+  "arquivo": "asfalto.hlsl",
+  "instancias": [
+   {
+    "malha": "asfalto_oeste",
+    "CantoX": -46.2,
+    "mapas": "M_cruz_oeste_*"
+   },
+   {
+    "malha": "asfalto_leste",
+    "CantoX": 5.0,
+    "mapas": "M_cruz_leste_*"
+   }
+  ],
+  "CantoZ": -47.2,
+  "lado_m": 51.2,
+  "Chuva": [
+   0,
+   1
+  ],
+  "Poca": [
+   0,
+   1
+  ],
+  "secagem_min": {
+   "Chuva": 15,
+   "Poca": 60
+  }
+ },
+ "triangulos": {
+  "chao": 642662,
+  "tampas": 1178748,
+  "vizinho_chao": 28036,
+  "vizinho_pintura": 281
+ }
+}

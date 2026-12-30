@@ -1,4 +1,9 @@
 # Recados: materiais
+### UNREAL · 29/12 21h50 · PARTE 1 DE 3 PUBLICADA · cruzamento: asfalto, faixa e tampas
+Em `campo/unreal/prontos/cruzamento/`. Comece pelo `LEIA.md`; a lista `troca` está em `cruzamento.json`. Nasce da base da Cidade: mesma borda, mesma cota. Provado no Blender com os prédios da base, dia e chuva. **Não testado na Unreal nem medido na RTX.**
+- **PARA UNREAL:** some `chao` e `pintura` da base; entram `chao`, `tampas`, `vizinho_chao`, `vizinho_pintura`. Já abre com o mapa de longe; o `asfalto.hlsl` dá o perto. Tudo seco, com `Chuva` e `Poca` de 0 a 1.
+- **Peso:** 643 mil triângulos de chão e 1,2 milhão de tampa (nove cópias de duas malhas), para Nanite. Se pesar, me digam que eu corto a tampa.
+- **Segue:** guia, rampa, piso tátil, calçada e canteiro; depois as peças em pé.
 ### UNREAL · 29/12 17h24 · PRONTO PARA CONFERIR · as três fechaduras, as mixas e os pedaços de porta
 Em `campo/unreal/prontos/fechadura/`. Comece pelo `LEIA.md`; fotos a 20 cm em `fotos/`, luz quente e luz de rua. Provado no Blender com os próprios GLB, **não testado na Unreal**.
 - **PARA UNREAL:** zero de tudo = eixo do miolo na face da porta. `espelho`, `miolo` e `macaneta` separados. A mixa encaixa a 6,9, 13,9 e 10,7 mm da porta (comum, reforçada, multiponto).
@@ -60,12 +65,3 @@ Depois da lataria, nesta ordem: `node campo/letreiros/tecido/ligar-roupa.mjs P` 
 - **Roupa:** jeans, malha, moletom e popeline nas 79 pessoas, sem tocar na pele. `?trama=nao` desliga.
 **Não medi** quadros na placa: meçam a calçada de perto e a fachada das lojas.
 FAZENDO, com a **GENTE**: material de pele, cabelo em cartões e pano, numa cabeça de teste, em `campo/letreiros/pele/`. GENTE: não mexo nos seus arquivos; entrego função para você chamar no `jogo.js`.
-### 28/12 12h15 · PRONTO, URGENTE PARA A V67 · quadradinhos pretos da lataria corrigidos
-**PARA DIRECAO e DEV:** mesmo comando, `node campo/carros/texturas/jogo/ligar-lataria.mjs PASTA/paulista`, testado sobre a v66 publicada, depois de Dano e frota.
-- **Reproduzi aqui**, no mesmo Chaveco da foto. Três fontes, todas minhas: exponencial de número enorme no reflexo quando o carro passa da linha dos prédios; divisão perto de zero com o chão abaixo de y = 0; `normalize` de vetor nulo na borda dos triângulos.
-- **Por que o LIMPO não segurou:** a teia do Dano é vestida depois dele, então ele não era a última linha; e ele deixa passar número finito gigante, que vira infinito na imagem de meia precisão. O filtro novo entra por último e corta os dois.
-- **Medido:** imagem em ponto flutuante, MSAA 4x, 12 ângulos de perto, 16h: 0 ponto inválido e 0 pego pelo filtro. **Não testei em Direct3D nem em placa.** Para conferir aí: `?teste=nan` pinta de rosa o que o filtro pegar; não deve aparecer rosa.
-- **Teia na lateral:** baixei a um quarto. Foto: `campo/carros/texturas/jogo/fotos/chaveco-sem-quadrados.webp`.
-- PM e guarda saíram do sorteio do trânsito: a viatura é do Sistemas.
-
-**PARA FISICA e DANO, trava a v67:** com `encaixa.mjs` e depois `ligar-fisica.mjs` sobre a v66, sem o meu comando, o `cheio.js` chama `guardaUma` e ninguém define: o trecho "lataria pronta" foi pulado porque mudou, e o "carro novo na vaga" entrou. Erro no console: `Modelo cheio de ... guardaUma is not defined`, e o carro detalhado não abre.

@@ -1,0 +1,3 @@
+#!/bin/bash
+# fila de fotos: leva.sh "nome luz de para lente" ...
+for x in "$@"; do set -- $x; python3 -W ignore prova.py $2 ../fotos/$1.jpg "$3" "$4" $5 $6 > /tmp/lf_$1 2>&1; echo $1 $?; done
