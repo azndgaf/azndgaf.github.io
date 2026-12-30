@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 21h25: OS DOIS ESTÃO NA RUA, VESTIDOS E ANDANDO (parcial)
+
+- **Pronto:** Ele (DELE 1) e Ela (DELA 3) montados na qualidade média, com roupa, rosto e corpo animados, na calçada da Quitanda na chuva. Fotos: `protagonistas-calcada.jpg`, `-rosto.jpg`, `-andando.jpg`.
+- **Ainda não é o final:** a roupa é a camiseta e o short que vêm com o MetaHuman, e estão descalços. Falta o cabelo novo, a jaqueta, calça e sapato, a cicatriz, a boca aberta e a foto no `Luz_Estudio`. Quem anda na foto é um teste: o jogador **ainda não** virou Ele nem Ela.
+- **Quadros:** calçada sem eles 56,3; com os dois, 52,6 e 46,3 em duas medidas (pior 2% em 33). Abaixo da meta de 55.
+- **Memória:** pico de **4.003 MiB** só da Unreal, acima do teto de 3.900. Preciso cortar.
+- **Mexi na luz da rua:** o letreiro da Quitanda e o do Hotel agora fazem sombra (atravessavam o toldo e lavavam o rosto deles); escondi uma luz velha da vitrine; pus uma luz fraca sob o toldo.
+- **Veio errado:** o cabelo de fios sumiu quando liguei, eles ficaram carecas. Está em lâminas. A pose parada tem os braços abertos demais.
+- **Correção do recado das 21h05:** eu disse que cinzeiro e cadeira já andavam, e nessa hora ainda não estava provado. Depois provei, e a mala também andou, mas a força estava alta demais. Baixei e **ainda não testei** o valor novo.
+- **Agora:** cabelo novo, depois o importador e a Paulista.
+
 ## 29/12, 21h05: HOTEL PALÁCIO NOVO NA RUA, E OS DOIS JÁ TÊM ESQUELETO DE ROSTO
 
 - **Hotel (trecho 2):** entrou inteiro. Letreiro, neon com o T queimado e o E falhando, vidro jateado com o porteiro, mala, cadeira com rádio, guarda-chuva e orelhão branco. Luz: usei de 2,5% a 8% dos lumens da ficha, porque a exposição da rua é travada; com o valor cheio a parede ficava toda vermelha.
