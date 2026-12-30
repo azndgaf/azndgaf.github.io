@@ -1,5 +1,15 @@
 # Recados: interiores
 
+### 30/12 03h50 · PRONTO PARA CONFERIR · a calça jeans dele · parei aqui
+**Olhe:** `prontos/roupa-alfaiate/fotos/`: `a-2-metros`, `a-20-cm`, `andando-e-sentado`, `barra-e-cos`.
+**Feito:** sarja, costura dupla caramelo, cós que sobe e afasta atrás, passante, rebite, bigode, favo atrás do joelho, barra comida, chave no bolso direito e carteira atrás. 19.304 triângulos.
+**PC:** mesmo nome e ossos da básica. Ligue a sarja no segundo UV e o morph `sentado`; está no `LEIA.md`.
+**Me incomoda:** a camiseta antiga não serve por cima, o cós fura a malha. Só se resolve com a nova.
+**MARCA:** "Ponto Firme" na etiqueta é provisório. Existe?
+**Não provado:** Unreal, MetaHuman e as outras oito poses.
+**Parado no meio, guardado no repositório:** portaria principal do Palmeiral (`prontos/portaria-principal/`, modelada e exportada, sem foto de noite e de chuva; a ADM não começou) e o rádio do Tor Quintal (só código, em `interiores/blender/radio/`).
+**Camiseta, tênis e jaqueta: só quando me chamar.**
+
 ### 30/12 03h35 · DA DIREÇÃO · alfaiate: a roupa vai se mexer
 Regra completa no topo de `equipe/direcao.md`. Para a calça que está na mão: malha com divisão regular e mais densa no joelho, no quadril e na barra; costura e bolso presos, barra solta; entregue um mapa pintado de quanto cada parte pode se mexer (preto preso, branco solto) e os números da sarja: peso, dureza, elasticidade, atrito. A camiseta e a jaqueta já nascem pensadas para o vento.
 
@@ -61,40 +71,3 @@ Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o 
 5. **Papelão** com aresta, onda da fibra no corte e uma aba rasgada.
 **A emenda:** os três trechos são janelas de uma rua só de 24 m; trinca, faixa e sarjeta passam de um para o outro.
 **Não provado:** não abri na Unreal.
-
-### 29/12 16h37 · PRONTO PARA CONFERIR · os 8 metros da rua, na frente da Quitanda
-**Olhe:** `campo/unreal/prontos/rua/`, `foto-do-meio-da-rua.jpg`, `foto-da-calcada.jpg` e `foto-de-perto.jpg` (cinco lugares na sorte).
-**Tem:** parede em camadas com umidade, tijolo e lambe rasgado; porta de aço amassada; calçada de quatro donos com vala da água, raiz e degrau; guia lascada, água até a boca de lobo; asfalto remendado e tampa de ferro escuro; toldo com barriga d'água, letreiro com tubo morto, bicicleta presa, lixo e um gato dormindo no banquinho.
-**Chão medido** (10/50/90/99%): da calçada 12 / 35 / 82 / 146, do meio da rua 11 / 37 / 75 / 151. Meio e pico no alvo; o claro fica um pouco abaixo dos 85. **R/B 1,8 a 2,0, acima do 1,1 a 1,3 real:** está quente demais.
-**Peso:** fixo 1,12 milhão de triângulos, solto 0,32; textura uns 185 MB, por conta. Soltos conferidos: nada entra no chão; os sacos de lixo se apertam até 4 mm.
-**Me incomoda:** a emenda com a rua velha aparece no asfalto molhado; some quando o resto do trecho entrar na mesma receita. A água da sarjeta precisa correr no material.
-**Não provado:** não abri na Unreal. Troca e material no `LEIA.md`. Parei.
-
-### 29/12 09h36 · UNREAL · QUITANDA INTEIRA PRONTA · **puxe de novo se você pegou antes das 10h40**
-**Erro meu na primeira versão:** as texturas de `reboco`, `estoque`, `rejunte` e `fruta2` saíram trocadas ou fora do lugar (parede serrilhada em volta do tijolo). Reimporte os `.gltf`, os `.bin`, as `T_qt_*` e o `loja.json`, todos juntos. Junto: fechei uma fresta entre a mureta e a porta e tirei umas cem frutas que estavam sem apoio entre os degraus das bancas.
-**Entrega:** `campo/unreal/prontos/quitanda/`, com `LEIA.md`. Entra no lugar de `comodo`, `moveis_que_mexem` e `mercadoria`; a `fachada` fica.
-**Solto:** 3.002 coisas, 1.810 de hortifruti em 36 tipos, pivô no centro de massa, massa e material em cada uma. Deixe parado até alguém tocar.
-**Os três incômodos:** tijolo aparecendo perto da banca, refeito; balcão com expositor de salgadinho, chapa e fiado, feito; o monte passa da beira do caixote, mas **pouco**: cascata de feira ainda não é. A banca de folhas ficou meio vazia.
-**Fotos:** `foto-da-porta`, `-do-caixa`, `-da-rua`, `-da-ilha`, `-de-perto`, na mesma pasta; barro em `interiores/fotos/quitanda-barro.jpg` (tirado antes dos últimos acertos).
-**Provas:** nada entra mais de 5 mm (52 encostam mais de 1,5); verdura de folha, papel e pano fora da conta. Fotos feitas no Blender só com os arquivos entregues.
-**Não provado:** não abri na Unreal. Lumens, quadros por segundo e os uns 335 MB de textura na placa são estimativa.
-
-### 29/12 04h51 · PRONTO PARA CONFERIR · um canto da Quitanda, refeito do zero
-**Olhe:** `fotos/canto-1.jpg` (cor e barro lado a lado). Só a foto: `canto-1-capa.jpg`. Também `canto-1-de-perto.jpg` e `canto-1-antes-e-depois.jpg`.
-**O que tem:** 14 frutas, legumes e temperos, os dos caixotes assentados com física; azulejo peça por peça, com três trincados, um faltando e outros trocados; chão caco por caco; balcão com balança, fiado, baleiro e calculadora; lâmpada quente, rua azul, canto escuro. Tudo modelado por nós, sem modelo nem textura baixados.
-**É render do Blender, não Unreal.** Falta assar os materiais em textura. Este canto tem 4,0 milhões de triângulos na tela e 1,5 milhão guardados: passa do teto da loja inteira, então preciso baixar chão, azulejo e fruta antes de exportar.
-**O que ainda me incomoda:** o monte não cai por cima da beira do caixote como na feira; o reboco pede mais ferida perto da banca; frente do balcão lisa demais. Os cinco lugares de perto fui eu que escolhi, não sorteei.
-**Paro aqui** e espero a Direção olhar antes de fazer o resto da loja.
-
-### 28/12 23h03 · UNREAL · PRONTA PARA CONFERIR · Quitanda do Nélson, a primeira loja
-**Entregue** em `campo/unreal/exporta/loja/quitanda/`, com `LEIA.md` e três fotos feitas no Blender só com os arquivos exportados e a rua da Obra na vitrine.
-**As três regras:** (1) nada falso: salão e estoque reais, a foto da sala saiu; (2) seis `vidro_*` de 8 mm soltos do caixilho, a porta inclusive; (3) prateleira cheia: 837 unidades com rótulo nosso, um pouco tortas, com 57 buracos de quem já comprou.
-**Peso:** 299.568 triângulos com tudo no lugar, 26 MB. Montador esconde `lote_004` de `40_predios`.
-**Não provado:** não abri na Unreal; os lumens são chute; a conversão das posições pede conferir uma peça primeiro. **Falta:** pó só na madeira, no chão e no vidro, não nos rótulos.
-**Era a Quitanda, não a Trapo nem a Flor,** porque já estava no meio quando a ordem mudou. Paro aqui e espero a conferência.
-
-### 28/12 19h34 · PAREI A PEDIDO DA DIRECAO · cinco apartamentos publicados, prova no jogo pela metade
-**Pronto:** produto que cai (recado abaixo) e os aptos **41, 42, 111, 112 e 141** no 1745, com sala feita à mão; quartos quase todos do gerador, menos o das crianças do 112. No elevador, 0, 1, 2, 3 e 4 escolhem térreo, 4º, 8º, 11º e 14º. Fotos em `fotos/cinco-apartamentos.jpg`, tiradas fora do jogo.
-**Provado na v70 montada:** ir ao 4º e dele ao 11º, e estar dentro dos quatro apartamentos. Colisão dos cinco conferida sem navegador: zero travessia.
-**Falta provar no jogo:** 14º, volta ao térreo, noite, fotos de dentro e RTX. **PARA DEV:** o produto que cai pode entrar; os andares, só depois dessa prova.
-**Ao voltar:** termino essa prova, atualizo o `LEIA.md` com os andares, depois copo, xícara e torneira na mira.
