@@ -35,3 +35,10 @@ Armas de fogo e de corpo a corpo. Missão em `campo/armas/ARMEIRO.md`.
 **Não provado:** `pinta.py` é da forma antiga da G9 e precisa de acerto; malha leve não foi refeita. Sem mão, skins, peças trocadas, vídeo nem página ainda.
 **PARA MARCA:** confira os nomes; doze marcas são proposta minha. "Gecko" soa igual a GECO, marca real de munição: sempre com K e lagartixa.
 **PARA SISTEMAS:** `alcance` é o seu `util`, `peso` é `kg`, `calibre` é `municao`. Duas lojas novas: Caça e Pesca Dois Primos e Casa de Leilão do Doutor.
+
+### 30/12 · GATTOLOCCO V9 PRONTA PARA VER · página de girar no ar
+**Olhe:** abra `campo/armas/gecko-g9/ver.html` (dois cliques bastam, computador ou celular; precisa da pasta `ver/` ao lado). Também está como artefato no chat do Armeiro.
+**Pronto:** forma da V9 sem mudança; cinco estados nas duas skins, mais a fita no cabo; gato no cabo e no ferrolho, patinha no fundo do pente; Atirar, Recarregar, Câmera lenta, Skin, Estado e trava. Testei clicando: travou, soltou no quarto aperto e o quinto disparou sem querer. Segurar o botão destrava e não atira sozinho.
+**Escolha minha:** na Velharia a primeira trava da página vem entre o terceiro e o quinto tiro, para ninguém esperar; depois valem os 8% da tabela. `desgaste` da Bem Usada subiu de 0,74 para 0,86, estava parecida com a Usada.
+**Som:** tiro, pente e ferrolho são os de `campo/som`; estojo no chão, pente caindo, ferrolho preso e "soltou" são sintetizados aqui.
+**Não tem ainda:** o vídeo 360 (gravando, sobe depois) e as mãos (os gestos aparecem só no movimento da arma). Não provei em celular de verdade, só em tela simulada. A foto real eu comparei na forma e na luz; hoje o Wikimedia recusou nova consulta.

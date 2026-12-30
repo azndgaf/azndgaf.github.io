@@ -1,8 +1,8 @@
 """Malha leve do jogo: reduz cada forma, abre a UV e guarda em /tmp/g9 (ou G9_TMP). Rodar com o Python que tem o bpy."""
-import os, numpy as np, bpy, fast_simplification as fs, formas as f
+import os, numpy as np, bpy, fast_simplification as fs, v9 as f
 TMP = os.environ.get('G9_TMP', '/tmp/g9'); os.makedirs(TMP, exist_ok=True)
-GRUPO = {'arma': dict(ferrolho=8200, cano=2200, haste=260, corpo=12500, gatilho=900, trava_gatilho=360, carregador=3400, trava_ferrolho=700, botao=420, desmonte=360, pinos=720, plaqueta=120, mira_tras=760, mira_frente=300, fibra=120, estojo=620, latao=420, ponta=240),
-         'pecas': dict(ponto_vermelho=3600, silenciador=4200, carregador_longo=4600, fita=5200)}
+GRUPO = {'arma': dict(ferrolho=8800, cano=3400, haste=240, corpo=13500, gatilho=1300, carregador=3600, retem=460, botao=460, desmonte=420, pinos=560, mira_tras=520, mira_frente=260, estojo=620, latao=420, ponta=240),
+         'fita': dict(fita=6400)}
 def monta(nome, alvo):
     v, t = f.malha(nome, False); m = bpy.data.meshes.new(nome)
     if len(t) > alvo * 12: v, t = fs.simplify(v.astype(np.float32), t.astype(np.int32), target_count=alvo * 6, agg=2)

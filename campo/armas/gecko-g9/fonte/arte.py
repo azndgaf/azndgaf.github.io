@@ -10,33 +10,44 @@ def curva(p, n=40):
         a, b, c, d = map(np.array, p[i-1:i+3])
         for t in np.linspace(0, 1, n, endpoint=False): o.append(.5 * (2*b + (c-a)*t + (2*a-5*b+4*c-d)*t*t + (3*b-a-3*c+d)*t**3))
     return np.array(o + [p[-2]])
-def lagartixa(S=1200): # vista de cima, corpo em S, dedo redondo, rabo enrolado
-    im = Image.new('L', (S, S), 0); d = ImageDraw.Draw(im); k = S / 100
-    def traco(p, w): 
-        q = curva(p); W = np.interp(np.linspace(0, 1, len(q)), np.linspace(0, 1, len(w)), w)
-        for (x, y), r in zip(q, W): d.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=255)
-    traco([(61, 14), (57, 26), (47, 38), (46, 50), (54, 61), (55, 70), (46, 80), (33, 84), (22, 78), (20, 67), (27, 60), (34, 63), (34, 69)], [5.4, 4.6, 6.6, 7.2, 6.8, 5.2, 3.8, 3.1, 2.6, 2.1, 1.7, 1.3, 1.0])
-    d.polygon([(x * k, y * k) for x, y in curva([(55, 21), (53.5, 13), (57, 6.5), (63.5, 3.5), (69, 7.5), (69.5, 14), (65.5, 21), (60, 25), (55, 21)], 12)], fill=255)
-    for p, m in (([(53, 31), (68, 30), (75, 38)], (75, 38, 60)), ([(48, 35), (34, 29), (27, 20)], (27, 20, 235)), ([(55, 57), (69, 60), (72, 71)], (72, 71, 75)), ([(47, 55), (33, 50), (25, 43)], (25, 43, 200))):
-        traco(p, [3.4, 2.7, 2.1]); x, y, a = m
-        for j in range(-2, 3):
-            t = math.radians(a + j * 33); ex, ey = x + 7.4 * math.cos(t), y + 7.4 * math.sin(t); traco([(x, y), ((x + ex) / 2, (y + ey) / 2), (ex, ey)], [1.5, 1.0, 1.1]); r = 1.95; d.ellipse([(ex - r) * k, (ey - r) * k, (ex + r) * k, (ey + r) * k], fill=255)
-    for x, y in ((57.3, 12), (66.2, 12.6)): d.ellipse([(x - 1.5) * k, (y - 1.5) * k, (x + 1.5) * k, (y + 1.5) * k], fill=0)
-    return im
+def gato(S=1200, esp=1.0): # gato de rua doido, a traço de quina viva: orelha rasgada, um olho arregalado e o outro cortado de cicatriz, sorriso torto com presa
+    from shapely.geometry import Polygon, LineString, Point; from shapely.ops import unary_union
+    w = 5.0 * esp; L = lambda *p, w=w: LineString(p).buffer(w / 2, join_style=2, cap_style=2, mitre_limit=2.6); g = []
+    cara = Polygon([(25, 37), (15, 7), (40.5, 23), (50, 21.5), (59.5, 23), (85, 7), (81.6, 17.2), (74.4, 18.6), (79.6, 24.6), (75, 37), (81, 48), (95.5, 52.5), (83.5, 58), (92, 67), (78.5, 68.5), (70, 82), (58.5, 90.5), (50, 93), (41.5, 90.5), (30, 82), (21.5, 68.5), (8, 67), (16.5, 58), (4.5, 52.5), (19, 48)])
+    g.append(cara.difference(cara.buffer(-w, join_style=2, mitre_limit=3)))
+    c = Point(36.4, 50).buffer(12.4, 48); g += [c.difference(c.buffer(-3.9 * esp, 48)), Point(38.6, 47.8).buffer(3.6 * esp, 32)]
+    o = Polygon([(55.5, 46.4), (76, 42.6), (73.6, 53.0), (66, 57.2), (58.4, 54.6)]); g += [o.difference(o.buffer(-3.3 * esp, join_style=2)), Point(65.6, 49.4).buffer(2.5 * esp, 24), L((62.6, 31.5), (65.2, 38.2), w=3.4 * esp), L((70.8, 60.4), (73.4, 66.6), w=3.4 * esp)]
+    g.append(Polygon([(45.4, 63.2), (55, 63.2), (50.2, 69)]))
+    b = Polygon([(31.5, 70.4), (40.5, 74.6), (50.2, 73.8), (60, 74.6), (69.6, 69), (64.6, 78), (56, 83.2), (44.4, 83.2), (36.6, 79)]); g += [b.difference(b.buffer(-2.6 * esp, join_style=2, mitre_limit=2)), L((44.8, 74), (44.8, 83), w=2.2 * esp), L((55.2, 74), (55.2, 83), w=2.2 * esp), Polygon([(58.6, 74.2), (65.8, 71), (62.6, 84.6)])]
+    g = unary_union(g); Q = 4 if S < 700 else 2; im = Image.new('L', (S * Q, S * Q), 0); d = ImageDraw.Draw(im); k = S * Q / 100
+    for p in getattr(g, 'geoms', [g]):
+        d.polygon([(x * k, y * k) for x, y in p.exterior.coords], fill=255)
+    for p in getattr(g, 'geoms', [g]):
+        for r in p.interiors:
+            d.polygon([(x * k, y * k) for x, y in r.coords], fill=0)
+            for q in getattr(g, 'geoms', [g]):
+                if q is not p and Polygon(r).contains(q): d.polygon([(x * k, y * k) for x, y in q.exterior.coords], fill=255); [d.polygon([(x * k, y * k) for x, y in s.coords], fill=0) for s in q.interiors]
+    return im.resize((S, S), Image.LANCZOS)
+def pata(S=900): # patinha do fundo do carregador
+    im = Image.new('L', (S * 2, S * 2), 0); d = ImageDraw.Draw(im); k = S * 2 / 50
+    p = curva([(25, 25.5), (31.5, 28), (36, 34.5), (34, 40.5), (28.5, 40.2), (25, 38.8), (21.5, 40.2), (16, 40.5), (14, 34.5), (18.5, 28), (25, 25.5)], 20); d.polygon([(x * k, y * k) for x, y in p], fill=255)
+    for x, y, a in ((11, 24, -24), (20, 15.5, -8), (30, 15.5, 8), (39, 24, 24)):
+        t = Image.new('L', (int(14 * k), int(14 * k)), 0); ImageDraw.Draw(t).ellipse([3.6 * k, 2 * k, 10.4 * k, 12 * k], fill=255); t = t.rotate(-a, resample=3); im.paste(255, (int((x - 7) * k), int((y - 7) * k)), t)
+    return im.resize((S, S), Image.LANCZOS)
 def texto(linhas, w, h, esc=30): # linhas: (texto, fonte, altura mm, x, y do topo) em mm
     im = Image.new('L', (int(w * esc), int(h * esc)), 0); d = ImageDraw.Draw(im)
     for t, f, s, x, y in linhas: d.text((x * esc, y * esc), t, font=fonte(f, int(s * esc)), fill=255)
     return im
-def letreiro(): # gravação a laser, pequena: lagartixa, GECKO G9
-    im = texto([('GECKO G9', 'goldman-700', 4.6, 8.6, .55)], 40, 7, 64); l = lagartixa(1200).rotate(38, resample=3).resize((448, 448), 3); im.paste(l, (0, 0), l); return im
-def letreiro_dir(): return texto([('INDÚSTRIA PAULISTANA', 'barlow-condensed-700', 2.3, .3, .1), ('SÃO PAULO  BRASIL', 'barlow-condensed-700', 2.3, .3, 2.7)], 22, 6, 64)
-def plaqueta(raspada=True):
-    im = texto([('SP 40918 C', 'electrolize', 3.0, 1.6, -.1)], 21, 3.6, 60); a = np.asarray(im, np.float32) / 255; rng = random.Random(9); r = Image.new('L', im.size, 0); d = ImageDraw.Draw(r)
-    for i in range(150): x = rng.gauss(780, 210); y = rng.uniform(-20, 240); L = rng.uniform(80, 420); t = rng.gauss(.10, .10) + (.5 if i % 9 == 0 else 0); d.line([(x - L/2 * math.cos(t), y - L/2 * math.sin(t)), (x + L/2 * math.cos(t), y + L/2 * math.sin(t))], fill=rng.randint(90, 255), width=rng.randint(1, 6))
-    r = np.asarray(r.filter(ImageFilter.GaussianBlur(.7)), np.float32) / 255; return a * (1 - np.clip(np.asarray(Image.fromarray((r * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(9)), np.float32) / 255 * 1.9, 0, .93)) , r
+MARCA = 'chakra-petch-600'
+def letreiro(): # lado esquerdo do ferrolho, a laser: gato de 6 mm, GATTOLOCCO, V9. Janela de 66 x 8 mm
+    e = 64; im = Image.new('L', (66 * e, 8 * e), 0); d = ImageDraw.Draw(im); g = gato(int(6.8 * e), 1.12); im.paste(g, (int(.3 * e), int(.5 * e)), g); f = fonte(MARCA, int(5.2 * e)); x = 9.6 * e
+    for c in 'GATTOLOCCO': d.text((x, 4.0 * e), c, font=f, fill=255, anchor='lm'); x += f.getlength(c) + .42 * e
+    x += 7.2 * e
+    for c in 'V9': d.text((x, 4.0 * e), c, font=f, fill=255, anchor='lm'); x += f.getlength(c) + .42 * e
+    return im
+def letreiro_dir(): e = 64; im = Image.new('L', (42 * e, 5 * e), 0); ImageDraw.Draw(im).text((21 * e, 2.5 * e), '9 mm  ·  FEITA PARA CORRER', font=fonte(MARCA, int(2.5 * e)), fill=255, anchor='mm'); return im
 def digital(S=512, seed=1): # presilha: crista de dedo
     rng = np.random.default_rng(seed); y, x = np.mgrid[-1:1:S*1j, -1:1:S*1j]; cx, cy = .12, .1
     a = np.arctan2(y - cy, x - cx); f = np.hypot((x - cx) * 1.25, (y - cy) * .92) + .10 * np.sin(a * 2 + .6) + .16 * np.exp(-((x + .45) ** 2 + (y - .6) ** 2) * 6)
     n = np.asarray(Image.fromarray((rng.random((9, 9)) * 255).astype('uint8')).resize((S, S), 3), np.float32) / 255
     r = .5 + .5 * np.cos((f + .05 * n) * 2 * np.pi * 13.5); m = np.clip((1 - np.hypot(x / .78, y / .98)) * 5, 0, 1); q = np.clip(n * 2.1 - .35, 0, 1); return (np.clip(r * 1.6 - .5, 0, 1) * m * q).astype(np.float32)
-def svg(p, w): return Image.open(io.BytesIO(subprocess.run(['rsvg-convert', '-w', str(w), str(R / p)], capture_output=True, check=True).stdout)).convert('RGBA')
