@@ -1,5 +1,7 @@
 # Ordens da Direção para o Claude da Unreal
 
+**Antes de tudo, leia `SOZINHO.md`:** o Victor não vai ficar no PC. Não pare para perguntar; travou, anote e vá para o próximo item.
+
 ## 30/12, 15h: O PC VOLTOU. A FILA DE HOJE, NESTA ORDEM
 1. **Os quatro itens do PRONTO** (blocos de 03h55 e 04h13, abaixo). Escreva PRONTO no mural.
 2. **Claro sob controle e primeira pessoa** (bloco de 04h02). É a parte de que o Victor mais gosta.
