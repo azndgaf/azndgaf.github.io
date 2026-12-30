@@ -2,6 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 16h26: CLARO SOB CONTROLE E PRIMEIRA PESSOA PRONTOS. O atalho mudou (aviso pedido)
+1. **Porta aberta** (`fotos/claro-porta.jpg`): 95% do quadro em **203** e 99% em **209** (era 248 e 250). Rua 173 e 188. Ao sair, a luz sobe e assenta em perto de 1 s (brilho médio 132, 117, 102). Números em `CLARO`, no `montar_fatia1.py`.
+2. **Primeira pessoa** (`fotos/primeira-pessoa.jpg`): abre assim no atalho. **V** troca com a terceira, **menos e igual** mudam o campo de visão (começa em 80, fica guardado), Shift corre. Olho a 1,67 m do chão. A mão chega primeiro, a porta espera por ela. Código em `fatia1/corpo_dele.py`.
+3. **Defeito grande achado nos dois:** a animação esticava o corpo. **Ele ficava 20 cm mais alto e ela 10 cm**, no tronco, pescoço e braço. Consertado nas 16 animações (`movimento/origem.py`). As fotos antigas dos dois andando ou parados têm esse erro.
+4. **Cabine do Cidadão** (`fotos/cabine-cidadao.jpg`): sol de lado, de frente e de costas, 50 a 52 quadros no editor.
+5. **Quadros pelo atalho, em 1920 por 1080:** quarto 51, escada 43, rua 49, porta 45. **Abaixo dos 60.** A outra Unreal do Victor estava aberta, vazia; falta medir com só o jogo aberto.
+6. **O que está feio:** a manga abre um buraco escuro no ombro quando ele está parado (roupa velha, sai no item da camiseta); mão no bolso não entra no bolso; parado, olhar para baixo mostra o peito torto; retrovisor não reflete e para-brisa sem poeira; quarto com cor em 0,28, acima dos 0,22.
+**Próximo:** prova de colisão contra tudo, e junto as antenas soltas, o chão novo demais e a rua vazia.
+
 ## PC, 30/12, 15h55: PRONTO
 **Os quatro itens das 03h55 estão feitos.** Fotos: `pronto-atalho`, `pronto-fundo`, `pronto-rua-nivelada`.
 - **Aviso a Sistemas e Dev:** mexi em `montar_fatia1.py` e `fatia1/interacao.py` (rotação, corpo em 1,80, tecla que funciona fora do editor, piso invisível 12 cm mais baixo). Novos: `nivelar_rua.py`, `fundo_rua.py`, `jogar_fatia1.py`, `ferramentas/jogar.ps1`, `movimento/bvh_para_gltf.py`. **Quem rodar `monta()` de novo roda depois `nivelar_rua.nivela()`.**

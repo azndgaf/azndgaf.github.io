@@ -11,8 +11,8 @@ try: AQUI = os.path.dirname(os.path.abspath(__file__))
 except NameError: AQUI = os.path.dirname(os.path.abspath(sys.argv[0]))
 for _d in ('ferramentas', 'fatia1'):
     if os.path.join(AQUI, _d) not in sys.path: sys.path.insert(0, os.path.join(AQUI, _d))
-if unreal: [sys.modules.pop(m, None) for m in ('importa_trecho', 'interacao')]      # depois de um git pull vale o arquivo novo, não o que o editor guardou
-import importa_trecho as I, interacao as X
+if unreal: [sys.modules.pop(m, None) for m in ('importa_trecho', 'interacao', 'corpo_dele')]      # depois de um git pull vale o arquivo novo, não o que o editor guardou
+import importa_trecho as I, interacao as X, corpo_dele as CD
 PRONTOS = os.path.join(AQUI, 'prontos'); JOGO = '/Game/Fatia1'; MAPA = JOGO+'/Fatia1'; TRECHO = 'fatia1'
 BASE = 'base/conjunto-rua-4'
 
@@ -499,12 +499,15 @@ def ceu(M):
     for c in (cs, cf, ck): c.set_mobility(unreal.ComponentMobility.MOVABLE)
     I.poe(cs, 'atmosphere_sun_light', True); I.poe(cs, 'light_source_angle', .53); I.poe(cs, 'use_temperature', True); I.poe(cs, 'temperature', 5900.); I.poe(ck, 'real_time_capture', True)
     I.poe(cf, 'atmosphere_sun_light', False); I.poe(cf, 'cast_shadows', False); I.poe(cf, 'use_temperature', True); I.poe(cf, 'temperature', 4200.); f.set_actor_rotation(unreal.Rotator(roll=0, pitch=-90, yaw=0), False); I.poe(pp, 'unbound', True)
+# claro sob controle (AULA-01): 95% do quadro abaixo de 210 e 99% abaixo de 240. O corte negativo do filme é o teto do branco; a exposição local segura o quintal visto de dentro
+CLARO = {True: dict(auto_exposure_bias=.15, film_shoulder=.4, film_white_clip=-.3, color_saturation=(1, 1, 1, .8), local_exposure_highlight_contrast_scale=.22, local_exposure_shadow_contrast_scale=.78, local_exposure_blurred_luminance_blend=.4),
+         False: dict(auto_exposure_bias=1., film_shoulder=.26, film_white_clip=-.1, color_saturation=(1, 1, 1, .6), local_exposure_highlight_contrast_scale=.6, local_exposure_shadow_contrast_scale=.8, local_exposure_blurred_luminance_blend=.6)}
 def aplica_luz(n, quem, mundo=None, col=None):           # quem: {chave: ator}. Serve no editor e no meio do jogo
     global LUZ; LUZ = n; d = luz_do_dia(n); cs, cf = (quem[k].get_component_by_class(unreal.DirectionalLightComponent) for k in ('ceu/sol', 'ceu/cidade')); quem['ceu/sol'].set_actor_rotation(unreal.Rotator(roll=0, pitch=d['pitch'] if d['sol'] else -30., yaw=d['yaw']), False)
     cs.set_intensity(d['sol']); cs.set_visibility(d['sol'] > 0); cf.set_intensity(min(d['ceu']['lux'], 1.) if not d['sol'] else 0.); quem['ceu/nevoa'].get_component_by_class(unreal.ExponentialHeightFogComponent).set_fog_density(d['nevoa'])
     s = quem['ceu/exposicao'].get_editor_property('settings'); dia = d['sol'] > 0
-    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_HISTOGRAM, auto_exposure_min_brightness=6.5 if dia else 3.2, auto_exposure_max_brightness=float(d['ev'][1]), auto_exposure_speed_up=1.5, auto_exposure_speed_down=.8, motion_blur_amount=.25).items():
-        try: s.set_editor_property('override_'+k, True); s.set_editor_property(k, v)
+    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_HISTOGRAM, auto_exposure_min_brightness=6.5 if dia else 3.2, auto_exposure_max_brightness=13.5 if dia else float(d['ev'][1]), auto_exposure_speed_up=3. if dia else 1.5, auto_exposure_speed_down=.8, motion_blur_amount=.25, **CLARO[dia]).items():
+        try: s.set_editor_property('override_'+k, True); s.set_editor_property(k, unreal.Vector4(*v) if isinstance(v, tuple) else v)
         except Exception as e: R.api.append('exposição, %s: %s' % (k, str(e)[:80]))
     quem['ceu/exposicao'].set_editor_property('settings', s)
     for ch, a in quem.items():
@@ -610,6 +613,8 @@ class Partida(X.Partida):
             d = pc.is_input_key_down(k)
             if d and i not in s.antes: aplica_luz(i, s.quem, s.w, s.col)
             (s.antes.add if d else s.antes.discard)(i)
+        if not hasattr(s, 'corpo'): s.corpo = CD.Corpo(s.w, p, pc)
+        s.corpo.passo(dt, s)
 def jogar():
     global LUZ; e = estado(); usa_receita(escolha(e, 'versao')); LUZ = escolha(e, 'luz'); X.Partida = Partida; velho = getattr(unreal, '_fatia1', None)
     if velho and velho is not X: velho.para()            # o script foi recarregado: solta o relógio antigo, senão são dois
