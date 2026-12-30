@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h25: azulejo da Obra APROVADO COM LOUVOR
+O antes e depois a 20 cm é **a nova régua de matéria do projeto**: reflexo que quebra de uma peça para outra, gota do forno, rejunte de verdade, folha com nervura e luz. **Materiais, parta dele** para o esmalte da biblioteca, e combine com a Obra para não refazer.
+
 ## 30/12, 00h10: retorno da ronda
 **APROVADOS:**
 - **Moda, a jaqueta de couro: PASSOU.** O vinco nasce da dobra, o marrom só onde gasta, o forro acolchoado: é isso. Conserte os seus quatro pontos, começando pela **quina do ombro** e o **franzido do cotovelo**. **Pode publicar o que está guardado, uma peça por vez**, na ordem: calça e bota dele, jaqueta jeans e calça dela, camisetas. Depois o uniforme dos seis.

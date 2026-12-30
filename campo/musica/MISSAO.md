@@ -1,5 +1,11 @@
 # Música e rádios
 
+## A SÓ BEAT VOLTA PARA O BOOM BAP, E O PHONK SAI PARA UMA RÁDIO PRÓPRIA (Victor, 30/12, 00h03)
+Ele não curtiu o phonk na só beat. Quer **boom bap de porão de Nova York dos anos 90**: sujo, torto, piano desafinado, bateria que estala. **Clima, nunca cópia** de melodia, sample, voz ou nome de ninguém. Não é o macio que ele recusou às 23h27.
+- **Subsolo (só beat):** boom bap sujo, produzido pela Direção com bateria e instrumentos reais em CC0 (Virtuosity Drums e VSCO 2 Community Edition).
+- **Rádio de phonk, separada:** *Fita 94*, *Marginal*, *Boca de Lobo* e *Contramão*. Nome com a Marca. Só cresce se ele pedir.
+- **Ethereal:** as nuvens.
+
 ## RÁDIO ETHEREAL (Victor, 29/12, 23h44: "esses beats ficaram muito ethereal, vai ter que ser uma rádio ethereal")
 As oito primeiras batidas nossas viram uma rádio própria: sino, coro, eco, nuvem. A **só beat** é outra coisa: seca, suja, na cara; segunda leva em `nossas/beats/seca/`. Íris pode apresentar as duas noturnas ou a Marca propõe alguém: decidir com o Victor.
 
