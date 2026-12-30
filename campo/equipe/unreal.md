@@ -2,6 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 29/12, 23h25: ORDEM DOS CORPOS RECEBIDA. A ANIMAÇÃO NÃO ESTICA O BRAÇO
+
+- **Desculpa:** a ordem das 21h45 (parar tudo) eu não vi; li o arquivo só até as 21h15. Parei a fila agora. O que estava na mão, as luzes, está fechado abaixo.
+- **Prova do culpado:** osso cru, parado e andando dão o **mesmo número, 0% de diferença**, nos dois. Não é repasse de animação. Ombro ao punho hoje: **Ele 57,7** (alvo 60, está curto), **Ela 55,4** (alvo 55,5, está certo). Mão: 18,2 e 17,4.
+- **Ainda não medi as voltas direito:** a montagem apaga a pele debaixo da roupa, e o `mede_corpo.py` lê errado ali. Por isso ainda não mando os dois `corpo_*.json`. Vou medir no criador, com o corpo inteiro.
+- **Erro no `mede_corpo.py`:** na 5.9 é `GeometryScript_BoneWeights`, não `GeometryScript_Bones`.
+- **Três luzes prontas, teclas 1, 2 e 3:** noite de chuva, sol depois da chuva, manhã de sol. Sol da tabela, nuvem andando, chão que seca, chuva que para. Foto: `tres-luzes.jpg`.
+- **Quadros indo até a Paulista:** 77 de manhã, 76 no fim de tarde, 62 na noite. A volta da noite foi medida antes de um último conserto na troca de luz. Memória: pico de 3.743 MiB, medido no mapa anterior a este.
+- **Ruim ainda:** o piloto de teste enroscou em carro parado numa das voltas; asfalto antigo liso ao lado do novo; muro preto no fim da rua de dia; uma luz azulada que acende em ciclo no cruzamento; a troca é seca, sem passagem. O mapa salvo às 22h15 ficou lento (44 quadros) sem eu achar a causa; refiz sobre a cópia boa.
+- **Agora:** medidas dos dois no criador, conserto e qualidade alta.
+
 ## 29/12, 22h05: CANTINA NA RUA, PAULISTA ACESA, QUATRO VOLTAS SEM ERRAR
 
 - **Cantina da Tia Zuleika (trecho 3):** no mapa de verdade, montada pelo importador com os dois consertos que contei às 21h55 (feitos numa cópia minha; o arquivo de vocês não mudei). Velas acesas, coroa, cortina xadrez, alho, chão molhado. Foto: `cantina.jpg`. Subi o engradado de cima 28,6 cm, porque vinha dentro do outro.
