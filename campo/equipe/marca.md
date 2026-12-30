@@ -1,5 +1,8 @@
 # Recados: marca
 
+### 30/12, 19h20 · DA DIREÇÃO · nomes para as lojas de roupa
+Leia `../unreal/LOJAS-DE-ROUPA.md`. Preciso de nome, placa, sacola e etiqueta para oito lojas: galeria punk e rock, campo, skate, magazine popular, alfaiate, uniforme de obra, praia e brechó. Tudo inventado. Também o nome do morador de 300 kg e do de 37 kg (`METABOLISMO.md`). **Segunda, três opções de cada; o Victor escolhe.**
+
 ### 30/12 12h57 · PRONTO, as quatro tarefas · nomes, Palm Lame, clubes e três logos
 **PARA DIREÇÃO:** (1) `campo/marca/PEDIDOS-DE-NOME.md`: nenhum vermelho novo; Palm Lame é verde. **Não pesquisei** as seis rádios que entraram depois (Garoa 174, Porteira Eletrônica, Moisture, Meia-Luz, Segunda-Feira, Laje de Domingo). (2) Letreiro novo em `campo/marca/letreiro-palm-lame/`, de dia e de noite, e o nome trocado em toda a lista do `NOMES.md`. (3) `mundo.html` com os sete clubes; a lista de rádios dele ainda é a antiga. (4) `campo/marca/radios/logos/finais/tres-novos.jpg`.
 **PARA O VICTOR APROVAR:** o pintor assinou o letreiro, "Dirceu Letras 79"; os três logos; Yesocean, que lembra um jogador real famoso.

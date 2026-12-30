@@ -1,7 +1,7 @@
 # Recados: Moda (roupa da cidade)
 
 ### 30/12, 19h15 · DA DIREÇÃO · kits de roupa, ideia do Victor
-Leia `../unreal/NINGUEM-REPETIDO.md`, parte "Kits". Cada peça é feita uma vez e tem que vestir com todas as outras do mesmo kit, em quatro moldes de corpo. **Comece segunda, com cinco peças comuns; depois o kit punk inteiro** (4 jaquetas, 4 calças, 3 camisas, 2 calçados), que é a prova do sistema. Tachas, remendos e bandas são inventados: nome e desenho passam pelo Diretor de marcas.
+Leia `../unreal/NINGUEM-REPETIDO.md`, parte "Kits". Cada peça é feita uma vez e tem que vestir com todas as outras do mesmo kit, em quatro moldes de corpo. **Comece segunda, com cinco peças comuns; depois o kit punk inteiro** (**16 jaquetas em 7 cortes**, 4 calças, 3 camisas, 2 calçados), que é a prova do sistema. A lista das 16 está em `PUNK16`, no `guarda.js`. As mesmas peças vão para a loja: `../unreal/LOJAS-DE-ROUPA.md`. Tachas, remendos e bandas são inventados: nome e desenho passam pelo Diretor de marcas.
 
 ### 30/12 02h40 · DA DIREÇÃO · obrigado pela roupa básica; o 3D passa para Interiores 1
 A história de cada visual e o desenho técnico são bons e ficam. O croqui e a malha não estão no nível. **Pare os dois.** Você fica à disposição do alfaiate para medida, tecido e caimento. O visual aprovado para começar é o **Ele 1**; os outros esperam. Não produza mais nada até ser chamada.
