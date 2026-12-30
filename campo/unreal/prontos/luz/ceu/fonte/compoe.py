@@ -13,10 +13,10 @@ def le(A,d,giro=0.):
     v=np.clip(v,0,H-1.001); i=np.floor(v).astype(int); j=np.floor(u).astype(int); a=(v-i)[...,None]; b=(u-j)[...,None]; j0=j%W; j1=(j+1)%W
     return (A[i,j0]*(1-b)+A[i,j1]*b)*(1-a)+(A[i+1,j0]*(1-b)+A[i+1,j1]*b)*a
 def cinza(c,k): l=(c@[.2126,.7152,.0722])[...,None]; return l+(c-l)*k
-def hazul(alt): t=sm(-.5,-4.,alt); q=sm(14.,4.,alt)*(1-t); return (1-t+t*np.array([.42,.95,1.55]))*(1+q*np.array([.05,-.08,.0]))     # a conta de fabrica sai roxa na hora azul
+def hazul(alt): t=sm(3.,-4.,alt); q=sm(14.,4.,alt)*(1-t); return (1-t+t*np.array([.42,.95,1.55]))*(1+q*np.array([.05,-.08,.0]))     # a conta de fabrica sai roxa na hora azul
 def cores(tipo,phi,alt,cidade=0.):
     """as tres cores que o material recebe prontas (nits): S = sol na nuvem, B = ceu na nuvem, G = luz que vem de baixo (chao claro de dia, cidade de noite)"""
-    gs,gc,ct,km,hn=P[tipo]; S=AR.sol(max(alt,-3),hn+.6)*(1 if alt>-1.5 else max(0,(alt+3)/1.5)); S=cinza(S,.15 if tipo=='chumbo' else .95 if tipo=='fogo' else .74); q=0 if tipo=='chumbo' else sm(6.,-1.,alt); S=S*(1-q)+q*S.max()*1.45*np.array([1.,.34,.19])     # sol rasante: laranja, nao magenta
+    gs,gc,ct,km,hn=P[tipo]; S=AR.sol(max(alt,-3),hn+.6)*(1 if alt>-1.5 else max(0,(alt+3)/1.5)); S=cinza(S,.15 if tipo=='chumbo' else .95 if tipo=='fogo' else .74); q=0 if tipo=='chumbo' else sm(24. if tipo=='fogo' else 6.,-1.,alt); S=S*(1-q)+q*S.max()*1.25*np.array([1.,.42,.27])     # sol rasante: laranja, nao magenta
     med=np.array([[0,0,1.],[.8,0,.6],[-.8,0,.6],[0,.8,.6],[0,-.8,.6]]); S=S*np.array([.93,1.,1.07]) if tipo=='chumbo' else S; amb=cinza(AR.ceu(alt,med,16).mean(0)*hazul(alt),.25 if tipo in('nublado','chumbo','noite') else .62+.38*(1-sm(-3.5,0.,alt)))
     chao=S*E0*max(np.sin(np.radians(alt)),0)*{'nublado':.0,'chumbo':.0,'noite':.0}.get(tipo,.058)
     return S*E0*gs/np.pi,amb*E0*1.15*gc,chao+cidade*CID
