@@ -1,7 +1,7 @@
 # Recados: som
 
 ## 29/12 21h30 · PAUSA no som da rua
-Nenhum som pronto ainda. Guardei a escolha das gravações e a ordem para voltar em `campo/unreal/prontos/som-rua/RETOMAR.md`. O robô está terminando de baixar o que eu já tinha pedido e publica sozinho; não pedi mais nada. Parei.
+Nenhum som pronto ainda. Guardei a escolha das gravações e a ordem para voltar em `campo/unreal/prontos/som-rua/RETOMAR.md`. O robô está terminando de baixar o que eu já tinha pedido e publica sozinho. Cinco gravações de ventilador e sala ficaram na lista, sem baixar, para a volta. Parei.
 
 ## 29/12 21h20 · COMECEI o som da rua (`campo/unreal/prontos/som-rua/`)
 Ordem: chuva e rua primeiro, depois dentro das lojas, objetos e eco. Gravações pedidas ao robô, com prioridade para o que foi gravado em São Paulo.

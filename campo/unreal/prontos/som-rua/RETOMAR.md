@@ -24,7 +24,7 @@ Asfalto 1289; poça 1290; lata 1291; teto de carro 1293 e 1294; para-brisa 1295;
 - **Objetos:** fruta caindo 545478; cadeira de plástico 104348.
 
 ## Falta achar
-Ventilador velho (tentar 839882, 583052, 400577), farmácia, corredor de hotel, eco de avenida larga, mala caindo, caixa molhada.
+Ventilador velho (839882, 583052, 400577, 269384 e 459595 já estão na lista do robô, mas não baixados), farmácia, corredor de hotel, eco de avenida larga, mala caindo, caixa molhada.
 
 ## Ordem ao voltar
 1. Conferir as licenças e tirar as que não servem. 2. Chuva e rua. 3. Dentro das lojas e a porta que abafa. 4. Objetos. 5. Eco. 6. Tabela com volume e distância, e a página com botão de hora e de clima.
