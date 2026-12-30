@@ -31,3 +31,21 @@ O Victor viu a foto da calçada: **"a qualidade dos bonecos tá podre, braços d
 
 ## A prova
 Uma folha: **corpo inteiro de frente, de lado e de costas**, os dois, na `Luz_Estudio`; os mesmos na calçada da Quitanda; e quatro quadros andando. Ao lado, `fotos/protagonistas.jpg` e `fotos/loja-de-perto.jpg`. A pergunta é uma só: **parecem ter saído do mesmo jogo que a loja?** Se a resposta demorar, é não.
+
+# O que a Direção viu olhando (29/12, 21h50): gente de verdade, GTA 6 e os nossos, lado a lado
+Só para comparar. Nenhuma foto foi salva, nada é copiado, nenhum rosto ou roupa de lá entra aqui.
+
+| | Gente e GTA 6 | Os nossos hoje | Conserto |
+|---|---|---|---|
+| **Antebraço** | cheio perto do cotovelo, afina só no punho; o dela tem músculo | um cano fino do cotovelo à mão | volta da tabela lá em cima; o volume fica nos dois terços de cima |
+| **Comprimento** | punho na virilha | uns 10% a mais, pela nossa foto | tabela |
+| **Mão** | sempre **fazendo** alguma coisa: bolso, cós, celular, braço cruzado, mão dada | aberta, mole, apontando para baixo | seis poses paradas com mão ocupada, sorteadas |
+| **Peso** | uma perna segura o corpo, a outra descansa; quadril e ombro inclinam ao contrário | reto como boneco de medida | pose parada com quadril de 5 a 8 graus |
+| **Olhar** | em alguém, ou longe | no chão | alvo de olhar sempre ligado |
+| **Roupa** | **camada sobre camada**, com volume próprio: camisa aberta sobre regata, jaqueta, calça que dobra no joelho e amontoa no tornozelo, meia e tênis | duas peças coladas na pele | quem resolve é a **Moda** (`MODA.md`) |
+| **Coisas** | boné, óculos, corrente, relógio, brinco, tatuagem, cinto, mochila | nada | três coisas em cada um, no mínimo |
+| **Pele** | mais vermelha na junta, no ombro e no nariz; suor; pelo no braço; marca de sol | uma cor só do ombro ao dedo | mapa de cor da Gente, pelo curto no antebraço |
+| **Cabelo** | preso, trançado, molhado, com fio fugindo | um bloco | fio de verdade |
+| **Encontro com o chão** | sombra escura e macia no pé | parece colado na foto | sombra de contato nos dois |
+
+**A conclusão:** rosto bonito nós já temos. O que entrega que é boneco é **braço, mão, pose e roupa**, nesta ordem. Corpo parado, reto e de camiseta lisa parece podre em qualquer jogo, até no melhor.

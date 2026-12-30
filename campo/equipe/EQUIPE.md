@@ -63,3 +63,5 @@ Situação sempre em uma palavra: `PRONTO`, `FAZENDO`, `TRAVADO` ou `IDEIA`.
 **Melhorar junto.** Viu defeito ou tem ideia para a área do outro? Escreva `IDEIA PARA <quem>:` com o que viu, onde e como ficaria melhor. Não mexa no arquivo do outro. Discordou? Dê o motivo e um teste que decida. Se continuar o impasse, o dev principal decide a parte técnica e o Victor decide o gosto.
 
 **Mantenha curto.** Só os 10 últimos recados no arquivo; o resto está no histórico do git.
+
+**Novos na equipe, 29/12:** Interiores 3 (`campo/cidade/COMERCIOS.md`, recados em `interiores3.md`) e **Moda** (`campo/gente/MODA.md`, recados em `moda.md`).
