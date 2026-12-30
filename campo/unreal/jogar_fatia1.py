@@ -15,6 +15,7 @@ if os.environ.get('FATIA1_PROVA'):
         s = X.PARTIDA
         if not s: return
         P['t'] += dt; P['q'].append(dt); n, d = CENAS[P['i']]
+        if os.environ.get('FATIA1_CONTA') and P['t'] > d-3 and P.get('conta') != n: P['conta'] = n; unreal.log('CONTA '+n); [unreal.SystemLibrary.execute_console_command(s.w, c) for c in ('r.ProfileGPU.ShowUI 0', 'ProfileGPU')]      # quem gasta, em milissegundos: sai no log
         if P['t'] > d-.6 and not P.get('foto'): P['foto'] = 1; unreal.SystemLibrary.execute_console_command(s.w, 'Shot')
         if P['t'] < d: return
         z = sorted(P['q'][-120:]); pw = unreal.GameplayStatics.get_player_pawn(s.w, 0); l = pw.get_actor_location(); P['r'][n] = dict(fps=round(len(z)/sum(z), 1), pior=round(1/z[-3], 1), onde=[round(l.x), round(l.y), round(l.z)], portas=len(s.pecas), abertas=[m.id for m in s.g.moveis if m.alvo > .5], olho=round(s.corpo.cam.get_world_location().z-(l.z-s.corpo.cap.get_scaled_capsule_half_height())) if getattr(s, 'corpo', None) and s.corpo.ok else None, visao=dict(s.corpo.v) if getattr(s, 'corpo', None) else None); P['i'] += 1; open(os.path.join(P['dir'], 'cena.txt'), 'w').write(str(P['i'])); P['t'] = 0.; P['q'] = []; P['foto'] = 0

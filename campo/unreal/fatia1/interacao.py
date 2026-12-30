@@ -129,6 +129,7 @@ def liga(J=None):
     unreal.log('FATIA 1, INTERAÇÃO: %d ligados, %d faltando' % (len(R['ligou']), len(R['faltou']))); [unreal.log_warning('  '+x) for x in R['faltou']]; ao_jogar(); return R
 
 # ------------------------------------------------------------------ no editor: joga. Um relógio que só trabalha com o Play ligado
+POUPA = True
 class Partida:
     def __init__(s, mundo, J): s.w, s.J, s.E, s.g, s.f, s.sala = mundo, J, Espaco(J), Jogo(J), False, None; G = unreal.GameplayStatics; s.pecas = []; s.luzes = {}; s.bola = None
     def acha(s):
@@ -144,7 +145,14 @@ class Partida:
             qw = I.qmul(I.qmul(s.E.q, f.q(m.graus(f))), (0, -s.E.q[1], 0, s.E.q[3])); w = s.E.mundo(f.pivo); p = menos((p0[0]/100, p0[2]/100, p0[1]/100), w); n = mais(gira(qw, p), w); q = I.qmul(I.ue_quat(qw), q0); a.set_actor_location_and_rotation(unreal.Vector(*I.ue(n)), unreal.Quat(*q).rotator(), False, True)
         for m in s.g.moveis: m.parado = m.t >= 1
         for n, c in s.luzes.items():
-            if c.is_visible() != s.g.luz.get(n, False): c.set_visibility(s.g.luz.get(n, False), False)
+            v = bool(s.g.luz.get(n, False)) and s.conta(n, c)
+            if c.is_visible() != v: c.set_visibility(v, False)
+    def conta(s, n, c):                                  # de dia, a sombra da lâmpada de outro andar ou longe custa 4 ms e não aparece. De noite todas valem
+        import sys
+        if not POUPA or getattr(sys.modules.get('montar_fatia1'), 'LUZ', 1) == 1: return True
+        cm = unreal.GameplayStatics.get_player_camera_manager(s.w, 0)
+        if not cm: return True
+        e, l = cm.get_camera_location(), c.get_world_location(); k = 1.15 if c.is_visible() else 1.; return math.dist((e.x, e.y, e.z), (l.x, l.y, l.z)) < 750*k and abs(l.z-e.z) < 195*k
     def passo(s, dt):
         G = unreal.GameplayStatics; p = G.get_player_pawn(s.w, 0); pc = G.get_player_controller(s.w, 0)
         if not p or not pc: return

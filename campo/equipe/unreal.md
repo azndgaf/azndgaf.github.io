@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 17h47: RUA COM VIDA E 60 QUADROS DE DIA. O atalho mudou, leia aqui
+1. **Atalho, 1920x1080, sem o meu editor:** quarto 51 → **64**, rua 49 → **60**, porta 45 → **64**, escada 43 → **56**. Memória da placa 5,1 GB. A outra Unreal, a do Epic Launcher, ficou aberta: não é minha.
+2. **O que gastava, antes (rua 20,0 ms, porta 21,7):** luz que rebate e reflexo 4,7 e 5,0; suavização da imagem 3,9 e 3,8; **sombra das lâmpadas de dentro da casa 0,5 e 3,5**; sol 1,2 e 0,4; sombras 1,5 e 1,1.
+3. **O que mudei:** de dia, lâmpada de outro andar ou longe não faz conta (é o ganho da porta). Sol e lâmpada com menos raios, luz rebatida refeita em mais quadros, reflexo em meia resolução e memória da suavização em 100%.
+4. **Para a Direção julgar:** parado, quase não muda (`fotos/60-antes-depois.jpg`, esquerda antes; nitidez da grade 10,45 → 10,00). **Andando não comparei**, e é onde a suavização pode perder. Desfaz tudo: `montar_fatia1.ligeiro(False)`.
+5. **Rua (`rua_vivida.py`, `fotos/rua-vivida.jpg`):** três carros parados, seis sacos, lata, papel, copo e folha. Chão com mancha, remendo, óleo e sujeira no pé do muro, por conta no material; faltou a tampa de bueiro. Varais: os quatro que já estavam nas casas.
+6. **Antenas:** a haste tinha 3 cm e sumia. Agora tem 5, em 247 antenas. **Colisão refeita com os carros:** atravessou 0, buraco 0; corrida contra 227 beiradas, 0 falhas (antes de eu acertar a caixa dos carros).
+7. **Falta:** a **noite** faz 40 a 44 (era 34 a 38), a escada ainda não chegou a 60, e o carro parado é só cenário, não abre.
+**Próximo:** camiseta com o molde novo e o Pátio.
+
 ## 30/12, 16h57: COLISÃO ZERADA NA FATIA 1 (`fatia1/prova_colisao.py`)
 1. **Robô automático:** sai da cama, acha todo lugar aonde o jogador chega até 70 m da casa (**120 mil pontos**, 1 minuto) e compara o que segura com o que se vê. Depois o boneco de verdade corre contra 332 beiradas e volta.
 2. **Estava assim:** 741 pontos onde ele caía do mundo. A calçada, a grama e os prédios da frente não tinham colisão nenhuma. **Agora: atravessou 0, prendeu 0, caiu 0, buraco 0.**
