@@ -55,7 +55,7 @@ def pinta(V):
     fam=np.zeros(m,'f4')
     for sg,ss in((1,50),(-1,51)): q=np.stack([(lo*np.cos(.87)+sg*fi*np.sin(.87)+nw)*9.5,(-sg*lo*np.sin(.87)+fi*np.cos(.87))*1.1,np.full(m,ss*1.)],1).astype('f4'); fam=np.maximum(fam,1-sm(0,.16,np.abs(ruido(q,1.,1,ss))))
     fz=.55+.45*sm(-.5,.5,n2+.5*lar)
-    h=do*(-(.044-.004*am)*s1*fz-.017*s2+.010*(c1-.5)-.018*fam*am*fz)
+    h=do*(-(.062-.008*am)*s1*fz-.025*s2+.014*(c1-.5)-.026*fam*am*fz)
     # ondulação larga: sem ela o brilho corre liso como em plástico
     h=h+.055*ruido(P,3.1,2,60)*(.6+.4*do)+.030*ruido(P,7.5,2,61)
     # ---- dobra do nó: linhas que se abrem no meio do dedo e se fecham dos lados
@@ -74,10 +74,10 @@ def pinta(V):
         # ---- unha, direto na posição
         Q=P[i]-D[k,0]; hx=-(Q@D[k,1]); r=Q+hx[:,None]*D[k,1]; a=np.degrees(np.arctan2(r@D[k,3],r@D[k,2])); t0,t1,hw,inc=UT[k]; xx=a/hw; ok=(np.abs(xx)<1.25)&(hx<2.4)&(hx>-.1); xx=np.clip(xx,-1.25,1.25); hh=hx-inc*xx; rr=np.sqrt(np.clip(1-np.abs(xx)**2.5,0,1)); tm=t0+.55*(t1-t0); lb=tm+(t1-tm)*rr; la=t0+.16*np.abs(xx)**3
         dbo=np.minimum(np.minimum(lb-hh,hh-la),(1-np.abs(xx))*np.radians(hw)*.75); un[i]=np.maximum(un[i],ok*sm(-.012,.012,dbo)); fun=np.minimum(lb-hh,(1-np.abs(xx))*np.radians(hw)*.75)
-        lm=t1-(.30 if k==0 else .19 if k<3 else .13 if k==3 else .0)+.10*(xx**2)*(k<4); lua[i]=np.maximum(lua[i],ok*sm(-.03,.03,hh-lm)*sm(0,.03,dbo)*(k<4)*(.85 if k==0 else .65)); liv[i]=np.maximum(liv[i],ok*sm(.105,.080,hh-la+.012*n3[i]-.03*xx**2)*sm(-.01,.02,dbo))
-        cut[i]=np.maximum(cut[i],ok*(g(fun+.045,.040)*sm(.03,-.02,dbo)*sm(-.02,.1,hh-la)))
-        bor[i]=np.maximum(bor[i],ok*g(fun,.10)*(1-sm(-.012,.012,dbo)))
-        q=np.stack([xx*hw/9.,hh*.35,np.full(len(i),k*3.)],1).astype('f4'); ri=ruido(q,1.,2,120); h[i]=h[i]*(1-un[i])+un[i]*(.012*ri+.004*n3[i]); h[i]+=-.10*ok*g(fun+.004,.014)*sm(.0,.1,hh-la)+.035*cut[i]*ruido(P[i],24.,2,140)-.06*ok*g(hh-la,.014)*un[i]
+        lm=t1-(.30 if k==0 else .19 if k<3 else .13 if k==3 else .0)+.10*(xx**2)*(k<4); lua[i]=np.maximum(lua[i],ok*sm(-.03,.03,hh-lm)*sm(0,.03,dbo)*(k<4)*(.80 if k==0 else .55)); liv[i]=np.maximum(liv[i],ok*sm(.075,.045,hh-la+.018*n3[i]-.02*xx**2)*sm(-.01,.02,dbo))
+        cut[i]=np.maximum(cut[i],ok*(g(fun+.045,.040)*sm(.03,-.02,dbo)*sm(tm-.15,tm+.15,hh)))
+        bor[i]=np.maximum(bor[i],ok*g(fun,.10)*(1-sm(-.012,.012,dbo))*sm(tm-.4,tm+.1,hh))
+        q=np.stack([xx*hw/9.,hh*.35,np.full(len(i),k*3.)],1).astype('f4'); ri=ruido(q,1.,2,120); h[i]=h[i]*(1-un[i])+un[i]*(.012*ri+.004*n3[i]); h[i]+=-.09*ok*g(fun+.004,.016)*sm(.0,.25,hh-la)+.035*cut[i]*ruido(P[i],24.,2,140)-.06*ok*g(hh-la,.014)*un[i]
     # ---- nó da mão (a dobra larga, em rede)
     kn=np.zeros(m,'f4')
     for k in range(5): kn=np.maximum(kn,np.exp(-(np.linalg.norm(P-MCP[k],axis=1)/(.95 if k else .85))**2)*sm(.0,.6,dor)*(1-wd*.3))
@@ -96,12 +96,12 @@ def pinta(V):
     # ================ os mapas
     ds,isp=ks.query(P,k=3,workers=2); sar=(SA[isp]*(1-sm(.45,1.05,ds/SR[isp]+.22*n3[:,None]))).sum(1)
     sol=sm(-1.05,.85,am*da+(1-am)*(dor*.9+.15)); manga=sm(120.6,119.0,z_+.35*n2)       # acima daqui a camiseta cobriu: marca de sol
-    mel=(.42+.36*sol)*(.58+.42*manga)*(1+.10*n1+.085*n2+.05*n3)+.10*no*do+.06*kn+.07*est+.05*sar*sol+.022*s1*do; mel*=1-palma*.74; mel*=1-un*.93; mel=np.where(sar>1.2,np.maximum(mel,.62+.22*(sar-1.2)),mel)
+    mel=(.42+.36*sol)*(.58+.42*manga)*(1+.10*n1+.085*n2+.05*n3)+.10*no*do+.06*kn+.07*est+.05*sar*sol+.022*s1*do; mel*=1-palma*.74; mel=mel*(1-un)+un*(.16+.03*n2); mel=np.where(sar>1.2,np.maximum(mel,.62+.22*(sar-1.2)),mel)
     a=CIC[0];b=CIC[1]; q=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); dc=np.linalg.norm(P-a-q[:,None]*(b-a)+.02*n3[:,None],axis=1); ci=g(dc,.042); mel*=1-.50*ci; h=h*(1-.7*ci)+.05*ci
     ponta=np.zeros(m,'f4')
     for k in range(5): ponta=np.maximum(ponta,w[:,k]*sm(2.3,.7,tt[:,k]))
     moq=.5+.5*np.clip(ruido(P,2.6,3,200)*1.5,-1,1); moq2=np.clip(ruido(P,9.,2,201)*1.4,0,1)
-    san=.105+.055*moq*moq+.030*moq2+.20*no*(.75+.5*moq)+.115*kn*(.6+.8*moq)+.13*ponta+.085*palma*(.6+.8*moq)+.16*bor+.05*poro*do+.03*am*sm(.0,-.8,da); san=san*(1-.45*est*(1-un))*(1-.55*ci); san=san*(1-un)+un*(.40*(1-.62*lua)*(1-.80*liv)*(.92+.16*moq)); san*=1-.45*cut
+    san=.105+.055*moq*moq+.030*moq2+.20*no*(.75+.5*moq)+.115*kn*(.6+.8*moq)+.13*ponta+.085*palma*(.6+.8*moq)+.16*bor+.05*poro*do+.03*am*sm(.0,-.8,da); san=san*(1-.45*est*(1-un))*(1-.55*ci); san=san*(1-un)+un*(.275*(1-.40*lua)*(1-.80*liv)*(.90+.20*moq)); san*=1-.45*cut
     ole=.36+.10*n1+.07*n2+.10*no+.06*kn-.16*palma-.06*am; ole=ole*(1-.22*s1*do); ole=ole*(1-un)+un*(.80-.12*n3); ole-=.24*cut+.10*ci*-1
     por=np.clip(poro*do*(1-un),0,1); cav=np.clip(.55*s1*do*fz+.9*est+.35*s2*do,0,1)
     pel=np.clip(dens(P,Nn,w,tt,co)/27,0,1)
@@ -120,4 +120,4 @@ if __name__=='__main__':
             for a in M: aa=cv2.blur(a.astype('f4')*ma[...,None],(3,3)); a[no]=(aa[no]/s[no][:,None]).clip(0,255)
             ma=nm
         cv2.imwrite(O+nome+'_relevo.png',((H+1)/2*65535).clip(0,65535).astype('u2'))      # 0,5 = pele lisa; 1 unidade = 2 mm
-        for a,s in zip(M,('mse','opp','vul','ccl')): cv2.imwrite(f'{O}{nome}_{s}.png',a[...,::-1])
+        for a,s in zip(M,('mse','opp','vul','ccl')): cv2.imwrite(f'{O}{nome}_{s}.png',cv2.resize(a,(4096,4096),interpolation=cv2.INTER_AREA)[...,::-1] if r>4096 else a[...,::-1])

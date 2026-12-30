@@ -1,0 +1,3 @@
+"""pos.py entrada saida: o que toda câmera faz. Um pouco mais de cor (o AgX lava), canto mais escuro, grão. Nada é pintado aqui."""
+import numpy as np,cv2,sys
+a=cv2.imread(sys.argv[1],-1)[...,:3].astype('f4')/65535; h,w=a.shape[:2]; l=(a@np.array([.0722,.7152,.2126],'f4'))[...,None]; a=l+(a-l)*1.24; y,x=np.mgrid[0:h,0:w]; r=((x/w-.5)**2+(y/h-.5)**2*(h/w)**2)*4; a*=(1-.16*r**1.3)[...,None]; rn=np.random.default_rng(1); g=cv2.GaussianBlur(rn.normal(0,1,(h,w,1)).astype('f4'),(0,0),.6)[...,None]*1.7; c=cv2.GaussianBlur(rn.normal(0,1,(h,w,3)).astype('f4'),(0,0),.9)*1.3; a+=(.008*g+.0025*c)*(1.15-l); cv2.imwrite(sys.argv[2],(a.clip(0,1)*255+.5).astype('u1'),[1,94])
