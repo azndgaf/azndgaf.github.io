@@ -8,9 +8,11 @@ PES=os.environ.get('PESSOA','molde')
 FICHA=dict(
  molde=dict(tom=.164,desl=0.,verm=1.,oleo=1.,olheira=1.,barba=dict(bigode=1.,queixo=1.,mandibula=1.,pescoco=1.),falha=.25,couro=0.,poro=1.,sarda=1.,marcas=[(-4.9,152.6,.10,2.2),(2.1,148.6,.075,2.)],esp=[(-3.6,149.,.17),(4.4,149.6,.14),(1.2,161.6,.15),(-5.6,153.4,.13)],cic=None,labio=(1.,1.)),
  # ELE 2: moreno escuro, cabeça raspada, bigode e cavanhaque, pele de quem trabalha no sol
- ele2=dict(tom=.232,desl=41.3,verm=.75,pelo=.965,oleo=1.22,olheira=.55,barba=dict(bigode=1.35,queixo=1.25,mandibula=.80,pescoco=.55),falha=.62,couro=1.,poro=1.10,sarda=.8,marcas=[(5.2,154.6,.11,2.0),(-2.2,149.4,.07,1.8),(3.0,162.6,.08,1.9)],esp=[(-4.8,150.6,.16),(-4.1,151.9,.12),(5.0,150.2,.13)],cic=((-3.0,148.3),(-3.9,147.2)),labio=(1.34,.82)),
+ ele2=dict(tom=.275,desl=41.3,verm=.75,pelo=.965,oleo=1.22,olheira=.55,barba=dict(bigode=1.35,queixo=1.25,mandibula=.80,pescoco=.55),falha=.62,couro=1.,poro=1.10,sarda=.8,marcas=[(5.2,154.6,.11,2.0),(-2.2,149.4,.07,1.8),(3.0,162.6,.08,1.9)],esp=[(-4.8,150.6,.16),(-4.1,151.9,.12),(5.0,150.2,.13)],cic=((-3.0,148.3),(-3.9,147.2)),labio=(1.34,.82)),
  # ELE 3: claro, bochecha cheia que cora, barba cerrada
  ele3=dict(tom=.108,desl=87.9,verm=.62,pelo=.95,oleo=.95,olheira=.70,barba=dict(bigode=1.,queixo=1.2,mandibula=1.15,pescoco=.9),falha=.35,couro=.0,poro=1.15,sarda=.7,marcas=[(-5.4,151.2,.12,1.9),(4.2,156.1-1.4,.07,1.7),(1.1,146.9,.08,1.8)],esp=[(3.9,151.0,.15),(-1.8,162.4,.13),(-4.6,149.2,.14),(5.3,152.7,.11)],cic=((1.9,159.9),(2.7,160.5)),labio=(1.,1.)))[PES]
+# medidas do PC (equipe/unreal.md, 30/12 20h16) e das fotos limpas, em cm: alturas, distância das pupilas, ponta do nariz e orelha na profundidade; boca = meia largura, lábio de cima, de baixo, quanto o canto cai
+MED=dict(ele2=dict(olho=171.85,nariz=166.78,boca=164.65,queixo=160.3,pup=6.57,ponta=13.04,orelha=.94,labios=(2.5,1.28,1.0,.22)),ele3=dict(olho=165.74,nariz=160.73,boca=159.2,queixo=152.9,pup=6.50,ponta=13.27,orelha=-.5,labios=(2.80,.62,.66,-.10))).get(PES) if os.environ.get('ALVO','1')=='1' else None
 _r0=ruido
 def ruido(P,f,o,s): return _r0((np.asarray(P,'f4')+np.float32(FICHA['desl'])),f,o,s)      # cada pessoa cai noutro pedaço do ruído: nenhuma mancha se repete
 def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
@@ -42,9 +44,16 @@ def ponto(P,s):
                     if d<a: a=d;c=((h>>7)&255)/255.
         D[q]=np.sqrt(a); I[q]=c
     return D,I
+YN=float(Fr(0,154.1)[1]); YO=-4.1      # ponta do nariz e orelha (terço da frente)
+if MED: _s=lambda a,b,c,d:(MED[a]-MED[b])/(c-d); S1,S2,S3=_s('olho','nariz',OLHO,NARIZ),_s('nariz','boca',NARIZ,BOCA),_s('boca','queixo',BOCA,QUEIXO); SX=MED['pup']/PUP; SY=(MED['ponta']-MED['orelha'])/(YO-YN); LB=(MED['labios'][0]/SX,MED['labios'][1]/S2,MED['labios'][2]/S3,MED['labios'][3]/S3); print('escala dele:',np.round([S1,S2,S3,SX,SY],2),'boca',np.round(LB,2))
+else: LB=(3.08,.62,.92,.06)
+def fis(P):
+    """do molde para os centímetros de verdade da pessoa: poro e mancha não esticam"""
+    if not MED: return P
+    z_=P[:,2]; q=np.where(z_>NARIZ,(z_-NARIZ)*S1,np.where(z_>BOCA,(z_-NARIZ)*S2,np.where(z_>QUEIXO,(BOCA-NARIZ)*S2+(z_-BOCA)*S3,(BOCA-NARIZ)*S2+(QUEIXO-BOCA)*S3+(z_-QUEIXO)*SX)))+NARIZ; return np.stack([P[:,0]*SX,YN+(P[:,1]-YN)*SY,q],1).astype('f4')
 def labio(P):
     """1 dentro do vermelhão. Arco do cupido em cima, cheio embaixo"""
-    x=np.abs(P[:,0]); u=np.clip(x/3.08,0,1.3); linha=BOCA-.05+.10*g(x,.5)-.06*u**2+.03*np.sin(P[:,0]*2.1); cima=linha+(.60*(1-u**2.1)+.07*g(x-.62,.32)-.13*g(x,.30)).clip(0); baixo=linha-(.92*(1-u**2.0)**.85 if False else .92*np.clip(1-u**2.,0,1)**.85); d=np.minimum(cima-P[:,2],P[:,2]-baixo); fr=sm(-.2,-.5,P[:,1]*0+-.6); return d*(u<1.02)-9*(u>=1.02),linha,u
+    x=np.abs(P[:,0]); hw,up,dn,ca=LB; u=np.clip(x/hw,0,1.3); k=hw/3.08; linha=BOCA-.05+.10*g(x,.5*k)*min(up/.62,1.4)-ca*u**2+.03*np.sin(P[:,0]*2.1); cima=linha+(.93*up*(1-u**(2.1 if up<1 else 3.2))**(1 if up<1 else .9)+.11*up*g(x-.62*k,.32*k)-.21*up*g(x,.30*k)).clip(0); baixo=linha-(dn*np.clip(1-u**2.,0,1)**.85); d=np.minimum(cima-P[:,2],P[:,2]-baixo); return d*(u<1.02)-9*(u>=1.02),linha,u
 MARCAS=[(Fr(a,b),c_,d_) for a,b,c_,d_ in FICHA['marcas']]      # pintas: ponto, raio, força
 ESP=[(Fr(a,b),c_) for a,b,c_ in FICHA['esp']]; CIC=[Fr(*p) for p in FICHA['cic']] if FICHA['cic'] else None
 def zonas(P): 
@@ -52,20 +61,20 @@ def zonas(P):
     for _,_,p in R: W.append(sum(np.exp(-(((q-c)**2).sum(1)/s**2)) for c,s in p)+1e-6*sum(1/(1+((q-c)**2).sum(1)) for c,s in p))
     W=np.stack(W,1); W=W/W.sum(1,keepdims=True); return W
 def pinta(P,Nn):
-    P=P.astype('f4'); m=len(P); W=zonas(P); v=lambda c:sum(W[:,i]*r[c] for i,(k,r,_) in enumerate(R)); w={k:W[:,i] for i,(k,_,_) in enumerate(R)}; ze=np.zeros(m,'f4'); pe=w.get(pega('pescoco_frente','pescoco'),ze)
-    n1,n2,n3,n4=ruido(P,.55,3,1),ruido(P,1.7,3,5),ruido(P,6.,2,9),ruido(P,3.2,3,7); x=P[:,0]; ax=np.abs(x); zz=P[:,2]; dl,lin,u=labio(P); frente=sm(.1,-.3,Nn[:,1])*(P[:,1]<-7); lb=sm(-.055,.055,dl+.030*n3)*frente
-    na,bo,te,ol,pa=[w[k] for k in('nariz','bochecha','testa','olheira','palpebra')]; fb=FICHA['barba']; barba=sum(w.get(k,ze)*q for k,q in(('bigode',1.2*fb['bigode']),('queixo',fb['queixo']),('mandibula',.92*fb['mandibula']),('pescoco_frente',.34*fb['pescoco']*sm(140.5,145.5,zz))))*(1-lb)*sm(1.1,-1.1,zz-152.6-.35*ax-.7*n2-.5*n1); fl=ruido(P,.62,2,350)+.45*ruido(P,1.9,2,351); barba=np.clip(barba,0,1.2)*(1-FICHA['falha']*sm(.05,.75,fl)); couro=FICHA['couro']*sm(.25,.85,w['couro_']+.10*n2+.12*n3+.05*n1)
+    P=P.astype('f4'); m=len(P); W=zonas(P); Pf=fis(P); zf=Pf[:,2]; xf=Pf[:,0]; v=lambda c:sum(W[:,i]*r[c] for i,(k,r,_) in enumerate(R)); w={k:W[:,i] for i,(k,_,_) in enumerate(R)}; ze=np.zeros(m,'f4'); pe=w.get(pega('pescoco_frente','pescoco'),ze)
+    n1,n2,n3,n4=ruido(Pf,.55,3,1),ruido(Pf,1.7,3,5),ruido(Pf,6.,2,9),ruido(Pf,3.2,3,7); x=P[:,0]; ax=np.abs(x); zz=P[:,2]; dl,lin,u=labio(P); frente=sm(.1,-.3,Nn[:,1])*(P[:,1]<-7); lb=sm(-.055,.055,dl+.030*n3)*frente
+    na,bo,te,ol,pa=[w[k] for k in('nariz','bochecha','testa','olheira','palpebra')]; fb=FICHA['barba']; barba=sum(w.get(k,ze)*q for k,q in(('bigode',1.2*fb['bigode']),('queixo',fb['queixo']),('mandibula',.92*fb['mandibula']),('pescoco_frente',.34*fb['pescoco']*sm(140.5,145.5,zz))))*(1-lb)*sm(1.1,-1.1,zz-152.6-.35*ax-.7*n2-.5*n1); fl=ruido(Pf,.62,2,350)+.45*ruido(Pf,1.9,2,351); barba=np.clip(barba,0,1.2)*(1-FICHA['falha']*sm(.05,.75,fl)); couro=FICHA['couro']*sm(.25,.85,w['couro_']+.10*n2+.12*n3+.05*n1)
     # ---- poro: cada lugar tem o seu tamanho, forma e direção
-    por=v('poro')*FICHA['poro']; wp=np.stack([ruido(P,8.,2,31+i) for i in range(3)],1)*.03; q=P+wp; q1=q.copy(); q1[:,2]-=.24*bo*(zz-152.8); q1[:,2]+=.30*te*(zz-162.); q1[:,0]*=1-.18*te
+    por=v('poro')*FICHA['poro']; wp=np.stack([ruido(Pf,8.,2,31+i) for i in range(3)],1)*.03; q=Pf+wp; q1=q.copy(); q1[:,2]-=.24*bo*(zz-152.8); q1[:,2]+=.30*te*(zz-162.); q1[:,0]*=1-.18*te
     d1,i1=ponto((q1*8.6).astype('f4'),11); d2,i2=ponto((q*15.).astype('f4'),12); r1=.10+.20*por*(.55+.9*i1); r2=.12+.12*por*i2; p1=1-sm(r1*.35,r1*1.15,d1); p2=1-sm(r2*.3,r2*1.2,d2); lig=(1-lb)
     h=-lig*(p1*(.030+.120*por)*(.5+.8*i1)+p2*(.014+.036*por)*i2)
     # ---- malha fina entre os poros
     a1,c1=celula((q*np.array([13.,13.,13.+5*0],'f4')).astype('f4'),3); s1=1-sm(0,.30,a1); a2,c2=celula((q*27.).astype('f4'),4); s2=1-sm(0,.32,a2); fz=.5+.5*sm(-.6,.6,n4)
-    h+=lig*(-(.024+.012*pe+.010*pa)*s1*fz-.014*s2+.010*(c1-.5))+.045*ruido(P,2.6,2,60)*lig*(1-.6*na)+.028*n3*lig
+    h+=lig*(-(.024+.012*pe+.010*pa)*s1*fz-.014*s2+.010*(c1-.5))+.045*ruido(Pf,2.6,2,60)*lig*(1-.6*na)+.028*n3*lig
     # testa: linha fina e deitada, quase nada em repouso
-    h-=te*.030*lig*(1-sm(0,.24,a2))*fz; t1=ruido(np.stack([x*.28,zz*2.1+.30*n1+.05*ax,ze],1).astype('f4'),1.,2,70); h-=te*.045*(1-sm(0,.10,np.abs(t1))); t2=ruido(np.stack([x*.9,zz*9.,ze],1).astype('f4'),1.,2,71); h-=te*.014*(1-sm(0,.25,np.abs(t2)))
+    h-=te*.030*lig*(1-sm(0,.24,a2))*fz; t1=ruido(np.stack([xf*.28,zf*2.1+.30*n1+.05*ax,ze],1).astype('f4'),1.,2,70); h-=te*.045*(1-sm(0,.10,np.abs(t1))); t2=ruido(np.stack([xf*.9,zf*9.,ze],1).astype('f4'),1.,2,71); h-=te*.014*(1-sm(0,.25,np.abs(t2)))
     # pé de galinha e pálpebra: linhas que saem do canto do olho
-    cx,cz=ax-5.0,zz-157.0; rr=np.hypot(cx,cz); an=np.arctan2(cz,cx); pg=sm(.1,.5,rr)*sm(2.3,.9,rr)*sm(1.5,.9,np.abs(an)); l1=ruido(np.stack([an*3.1,rr*.35,ze+3],1).astype('f4'),1.,2,72); h-=pg*.055*(1-sm(0,.16,np.abs(l1))); l2=ruido(np.stack([ax*1.1+zz*.4,zz*9.,ze+5],1).astype('f4'),1.,2,73); h-=(ol*.75+pa)*.030*(1-sm(0,.28,np.abs(l2)))
+    cx,cz=ax-5.0,zz-157.0; rr=np.hypot(cx,cz); an=np.arctan2(cz,cx); pg=sm(.1,.5,rr)*sm(2.3,.9,rr)*sm(1.5,.9,np.abs(an)); l1=ruido(np.stack([an*3.1,rr*.35,ze+3],1).astype('f4'),1.,2,72); h-=pg*.055*(1-sm(0,.16,np.abs(l1))); l2=ruido(np.stack([ax*1.1+zf*.4,zf*9.,ze+5],1).astype('f4'),1.,2,73); h-=(ol*.75+pa)*.030*(1-sm(0,.28,np.abs(l2)))
     # lábio: risco em pé, fundo, que abre em leque; meio seco
     vx=x*(1-.10*np.sign(zz-lin)*0); l3=ruido(np.stack([vx*5.2+.35*n2,(zz-lin)*.9,ze+7],1).astype('f4'),1.,2,74); l4=ruido(np.stack([vx*12.+.3*n2,(zz-lin)*1.6,ze+9],1).astype('f4'),1.,2,75); s3=1-sm(0,.20,np.abs(l3)); s4=1-sm(0,.30,np.abs(l4)); seco=lb*sm(-.1,.5,n4+.35*g(ax,1.4)-.2)*sm(.08,.35,np.abs(zz-lin))
     h+=lb*(-.085*s3*(.35+.65*fz)-.034*s4+.03*n3)+seco*.030*(c2>.62)*(1-s2); h+=.05*g(dl-.02,.055)*frente*(1-.5*lb)      # a beira do vermelhão sobe
@@ -76,10 +85,10 @@ def pinta(P,Nn):
     # ================ mapas
     mel=v('mapa_melanina'); mel=.72*mel+.28*.76; san=v('mapa_sangue'); ole=v('oleo')*FICHA['oleo']
     moq=np.clip(n4*1.3,-1,1); mel=mel*(1+.09*n1+.075*n2+.045*n3)+.020*s1*lig+.05*na*p1+.05*te*n2
-    sar=ruido(P,5.,2,320); mel+=.07*FICHA['sarda']*(bo+na)*sm(.35,.8,sar)*lig      # sarda de sol, miúda
+    sar=ruido(Pf,5.,2,320); mel+=.07*FICHA['sarda']*(bo+na)*sm(.35,.8,sar)*lig      # sarda de sol, miúda
     mel+=.09*FICHA['olheira']*ol*(.6+.4*n2)+.02*pa
     # sangue: mancha irregular, vaso fino, asa do nariz, pálpebra
-    asa=g(np.hypot(ax-1.75,(zz-153.4)*.8),.55)*frente; ves=(1-sm(0,.055,np.abs(ruido(P+wp*3,2.4,3,330))))*sm(.1,.6,ruido(P,1.1,2,331)+.35)*np.clip(bo*.8+asa+na*.5,0,1)
+    asa=g(np.hypot(ax-1.75,(zz-153.4)*.8),.55)*frente; ves=(1-sm(0,.055,np.abs(ruido(Pf+wp*3,2.4,3,330))))*sm(.1,.6,ruido(Pf,1.1,2,331)+.35)*np.clip(bo*.8+asa+na*.5,0,1)
     san=san*(1-(bo+.55*na+.3*asa)*(1-FICHA['verm'])*.55)*(1+.13*moq*(bo+na*.6+.5)+.07*n3+.10*n2)+.10*asa*(.8+.3*n2)*FICHA['verm']+.022*ves+.055*FICHA['verm']*bo*sm(.0,.7,n1*.6+.6*n2+.5*n4)+.03*g(dl+.12,.14)*frente
     lp=np.where(zz>lin,1,0); ml=RG['labio_cima']['mapa_melanina']*lp+RG['labio_baixo']['mapa_melanina']*(1-lp); sl=RG['labio_cima']['mapa_sangue']*lp+RG['labio_baixo']['mapa_sangue']*(1-lp)
     mel=mel*(1-lb)+lb*(ml*(np.where(zz>lin,FICHA['labio'][0],1+(FICHA['labio'][0]-1)*.9)-(1-FICHA['labio'][1])*g(ax,1.3)*g(zz-lin+.45,.42)*1.1)*(1+.14*n2+.06*n3)+.17*g(dl,.12)*(FICHA['labio'][0]**1.5)); san=san*(1-lb)+lb*(sl*.92*(1+.14*moq)+.012*s3-.07*seco); ole=ole*(1-lb)+lb*(.30+.55*g(zz-lin,.16)-.22*seco)
@@ -87,7 +96,7 @@ def pinta(P,Nn):
     for c,r,f in MARCAS: d=np.linalg.norm(P-c,axis=1)*(1+.18*n3); k=1-sm(.65,1.05,d/r); mel=mel*(1-k)+k*(.62+.24*(f-1)); h+=k*.05
     for c,r in ESP: d=np.linalg.norm(P-c,axis=1)+.03*n3; k=g(d,r); san+=.13*k; mel+=.10*k; h=h*(1-.6*k)-.035*k
     som=np.clip(den,0,1)**1.6; vei=np.clip(.22*FICHA['olheira']*ol*(.6+.5*moq)+.10*pa+.17*som*(1+.35*n2)+.38*fio*(den>0),0,1)
-    if 'tempora' in w: tv=ruido(P,.75,2,340); vei+=.20*w['tempora']*(1-sm(0,.045,np.abs(tv)))
+    if 'tempora' in w: tv=ruido(Pf,.75,2,340); vei+=.20*w['tempora']*(1-sm(0,.045,np.abs(tv)))
     # sol: acima da gola queimou, embaixo não. A divisa é larga e torta
     gola=sm(132.8,138.6,zz+.9*n1+.035*ax*ax*.6-.5*np.abs(n2)); mel*=np.where(lb>.5,1,.84+.16*gola)
     if CIC: a,b=CIC; q_=np.clip((P-a)@(b-a)/((b-a)@(b-a)),0,1); dc=np.linalg.norm(P-a-q_[:,None]*(b-a)+.03*n3[:,None],axis=1); k=g(dc,.06); mel*=1-.38*k; fio=fio*(1-sm(.13,.07,dc)); vei*=1-.7*k; h=h*(1-.8*k)-.03*k
@@ -107,9 +116,9 @@ def grava(nome,r,yy,xx,o):
     for a,s in zip(M,('mse','opp','vul','ccl')): cv2.imwrite(f'{O}{nome}_{s}.png',a[...,::-1])
     return H,M
 # ---- folhas projetadas. Frente: a mesma régua de prontos/gente/pele, só que mais comprida, até o peito
-YN=float(Fr(0,154.1)[1]); YO=-4.8; E=640/PUP      # ponta do nariz, frente da orelha; 96 px por cm
-def reguaZ(zz): return np.where(zz>NARIZ,1000+(OLHO-zz)/(OLHO-NARIZ)*450,np.where(zz>BOCA,1450+(NARIZ-zz)/(NARIZ-BOCA)*210,np.where(zz>QUEIXO,1660+(BOCA-zz)/(BOCA-QUEIXO)*440,2100+(QUEIXO-zz)*E)))
-def projeta(P,vista): return np.stack([1024+P[:,0]*E if vista=='frente' else 300+(P[:,1]-YN)*1100/(YO-YN),reguaZ(P[:,2])],1)
+E=640/PUP      # ponta do nariz, frente da orelha; 96 px por cm
+def reguaZ(zz): return 200+np.where(zz>NARIZ,1000+(OLHO-zz)/(OLHO-NARIZ)*450,np.where(zz>BOCA,1450+(NARIZ-zz)/(NARIZ-BOCA)*210,np.where(zz>QUEIXO,1660+(BOCA-zz)/(BOCA-QUEIXO)*440,2100+(QUEIXO-zz)*E)))
+def projeta(P,vista): return np.stack([1024+P[:,0]*E if vista=='frente' else 200+(P[:,1]-YN)*930/(YO-YN),reguaZ(P[:,2])],1)
 @njit(fastmath=True)
 def rasterz(T,U,Z,W,H,ti,ba,zb):
     for t in range(len(T)):
@@ -140,7 +149,7 @@ def folha(v,k,cor_=True):
     o[1][:,2]=o[3][:,0]      # no rosto a espessura é da Unreal (mapa próprio dela); o azul do mse leva a veia
     for a,nm in zip((o[1],o[2],o[4]),('mse','opp','ccl')): A_=np.zeros((H_,W_,3),'f4'); A_[yy,xx]=a; A_=enche(A_,ma); A_=cv2.resize(A_,(2048,4096),interpolation=3) if k>1 else A_; cv2.imwrite(f'{D_}T_{PES}_{v}_{nm}.jpg',(A_*255+.5).clip(0,255).astype('u1')[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,93,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
     print(v,len(yy),flush=True)
-D_=A+f'/../{PES}/'
+D_=A+f'/../{PES}/' if MED or PES=='molde' else f'/tmp/pv/r/prova_{PES}/'
 if __name__=='__main__' and sys.argv[1]=='folhas':
     os.makedirs(D_,exist_ok=True); folha('frente',1); folha('frente',2,False); [(folha(l_,1),folha(l_,2,False)) for l_ in('esq','dir')]
 elif __name__=='__main__':

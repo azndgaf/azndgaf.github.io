@@ -1,8 +1,9 @@
 """Assa as folhas no UV de qualquer cabeça ou corpo. Roda fora da Unreal: pip install numpy opencv-python numba
   python assa_no_metahuman.py cabeca.obj ele2 pontos.json saida [4096] [melanina]
 cabeca.obj: exportado da Unreal na pose de referência, em triângulos ou quadrados, com UV. Rode de novo com o corpo e os MESMOS pontos.
-pontos.json, em cm, medidos no obj: {"lado":[1,0,0],"cima":[0,0,1],"frente":[0,-1,0],"olho":..,"nariz":..,"boca":..,"queixo":..,"pup":..,"meio":..,"ponta_nariz":..,"frente_orelha":..}
-  lado = para a esquerda DELE. olho, nariz (base), boca e queixo = altura. meio = no eixo do lado. ponta_nariz e frente_orelha = no eixo da frente (a ponta é o número maior).
+pontos.json, em cm, medidos no obj: {"lado":[1,0,0],"cima":[0,0,1],"frente":[0,-1,0],"olho":..,"nariz":..,"boca":..,"queixo":..,"pup":..,"meio":..,"ponta_nariz":..,"orelha":..}
+  lado = para a esquerda DELE. olho, nariz (base), boca e queixo = altura. meio = no eixo do lado. ponta_nariz e orelha = no eixo da frente (a ponta é o número maior).
+Já há um pontos.json pronto em ele2/ e ele3/, com as medidas do PC.
 Sai: _cor.png (sRGB, pronta), _orm.png (R fundo do sulco, G roughness, B brilho de óleo), _normal.png (DirectX, tangente do UV), _pelo.png (R barba e raspado, G lábio, B raiz)."""
 import numpy as np,cv2,json,sys,os; from numba import njit
 A=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,A)
@@ -34,13 +35,13 @@ def assa(V,T,F,G,quem,k,saida,R=4096,Mel=None):
     n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); N=np.zeros_like(V); [np.add.at(N,F[:,i],n) for i in range(3)]; N=nor(N); c=V.mean(0)
     pn=V[(V@D).argmax()]; s=np.sign(N[(V@D).argmax()]@D); N*=s if s else 1      # se o obj veio do avesso, desvira
     x,z,f=V@L-k['meio'],V@C,V@D; E=640/k['pup']; O,Na,Bo,Q=k['olho'],k['nariz'],k['boca'],k['queixo']
-    v=np.where(z>Na,1000+(O-z)/(O-Na)*450,np.where(z>Bo,1450+(Na-z)/(Na-Bo)*210,np.where(z>Q,1660+(Bo-z)/(Bo-Q)*440,2100+(Q-z)*E))); uf=1024+x*E; ul=300+(k['ponta_nariz']-f)*1100/(k['ponta_nariz']-k['frente_orelha'])
+    v=200+np.where(z>Na,1000+(O-z)/(O-Na)*450,np.where(z>Bo,1450+(Na-z)/(Na-Bo)*210,np.where(z>Q,1660+(Bo-z)/(Bo-Q)*440,2100+(Q-z)*E))); uf=1024+x*E; ul=200+(k['ponta_nariz']-f)*930/(k['ponta_nariz']-k['orelha'])
     U=T[G]; U=np.stack([(U[...,0]%1.0000001)*R-.5,(1-U[...,1]%1.0000001)*R-.5],-1); ti=np.full((R,R),-1,np.int32); ba=np.zeros((R,R,2),np.float32); raster(U,R,ti,ba); yy,xx=np.nonzero(ti>=0); t=ti[yy,xx]; b=np.c_[ba[yy,xx],1-ba[yy,xx].sum(1)]; mi=lambda a:(a[F[t]]*(b if a.ndim==1 else b[...,None])).sum(1)
     X_=np.stack([mi(uf),mi(ul),mi(v)],1).astype('f4'); Nn=nor(mi(N)); wf=sm(.12,.62,Nn@D)[:,None]; wl=sm(-.6,.6,mi(x))[:,None]; q=4096//2048
     def le(sf):
         o=[]
         for vi,co in(('frente',0),('esq',1),('dir',1)):
-            i=cv2.imread(A+f'/../{quem}/T_{quem}_{vi}_{sf}.jpg').astype('f4'); e=i.shape[1]/2048; H=len(X_); W=4096; m=np.zeros((-(-H//W),W,2),'f4'); m.reshape(-1,2)[:H]=X_[:,[co,2]]*e; o.append(cv2.remap(i,m[...,0],m[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).reshape(-1,3)[:H][:,::-1]/255)
+            i=cv2.imread(A+f'/../{quem}/T_{quem}_{vi}_{sf}.jpg').astype('f4'); e=i.shape[1]/2048; bl=cv2.GaussianBlur(cv2.resize(i,(128,256),interpolation=3),(0,0),7); H=len(X_); W=4096; m=np.zeros((-(-H//W),W,2),'f4'); m.reshape(-1,2)[:H]=X_[:,[co,2]]*e; s_=cv2.remap(i,m[...,0],m[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).reshape(-1,3)[:H]; ex=m.reshape(-1,2)[:H]/e; fo=np.maximum(np.maximum(sm(90,20,ex[:,0]),sm(1958,2028,ex[:,0])),np.maximum(sm(60,8,ex[:,1]),sm(4030,4088,ex[:,1])))[:,None]; s2=cv2.remap(bl,m[...,0]/e/16,m[...,1]/e/16,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).reshape(-1,3)[:H]; o.append((s_*(1-fo)+s2*fo)[:,::-1]/255)      # fora da folha (ombro): a cor de perto, sem riscar
         return o[0]*wf+(o[1]*wl+o[2]*(1-wl))*(1-wf),o
     m,_=le('mse'); op,_=le('opp'); cc,_=le('ccl'); m,op,cc=[a.clip(0,1) for a in(m,op,cc)]
     c_=cor.le(cor.lut(),Mel*(m[:,0]/.78)**.85,.0094*(np.maximum(m[:,1],.02)/.135)**1.45); c_*=1-m[:,2:]*np.array([.24,.115,.035]); c_*=1-cc[:,:1]*np.array([.17,.24,.27]); c_*=1-cc[:,2:]*np.array([.46,.44,.38]); sr=np.where(c_<=.0031308,c_*12.92,1.055*np.maximum(c_,1e-6)**(1/2.4)-.055)

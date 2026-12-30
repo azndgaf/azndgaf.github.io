@@ -12,16 +12,22 @@ Três vistas: `frente`, `esq` (o lado esquerdo **dele**), `dir`. **Os dois lados
 Tudo **sem sRGB**. A cor nasce de `mapas/T_pele_lut.png`, como na mão: leia o `LEIA.md` ao lado.
 
 ## Onde a folha cai no rosto
-Meça nele, na pose de referência, em cm: `Olho`, `Nariz` (base), `Boca`, `Queixo` (alturas), `Pup` (distância entre as pupilas), `Meio`, `PontaNariz` e `FrenteOrelha` (profundidade). Posição **antes do osso** (*Pre-Skinned Local Position*), senão a pele escorrega quando ele fala.
+Meça nele, na pose de referência, em cm: `Olho`, `Nariz` (base), `Boca`, `Queixo` (alturas), `Pup` (distância entre as pupilas), `Meio`, `PontaNariz` e `Orelha` (profundidade). Posição **antes do osso** (*Pre-Skinned Local Position*), senão a pele escorrega quando ele fala.
 ```hlsl
 float E = 640/Pup;
-float v = P.z>Nariz ? lerp(1000,1450,(Olho-P.z)/(Olho-Nariz)) : P.z>Boca ? lerp(1450,1660,(Nariz-P.z)/(Nariz-Boca))
-        : P.z>Queixo ? lerp(1660,2100,(Boca-P.z)/(Boca-Queixo)) : 2100+(Queixo-P.z)*E;
+float v = 200 + (P.z>Nariz ? lerp(1000,1450,(Olho-P.z)/(Olho-Nariz)) : P.z>Boca ? lerp(1450,1660,(Nariz-P.z)/(Nariz-Boca))
+        : P.z>Queixo ? lerp(1660,2100,(Boca-P.z)/(Boca-Queixo)) : 2100+(Queixo-P.z)*E);
 float2 uvFrente = float2(1024+(P.x-Meio)*E, v)/float2(2048,4096);        // x cresce para a esquerda dele
-float2 uvLado   = float2(300+(P.f-PontaNariz)*1100/(FrenteOrelha-PontaNariz), v)/float2(2048,4096);   // P.f = profundidade
+float2 uvLado   = float2(200+(P.f-PontaNariz)*930/(Orelha-PontaNariz), v)/float2(2048,4096);   // P.f = profundidade
 float wFrente = smoothstep(.12,.62, dot(Npre,FrenteDoRosto));            // o resto é lado; esq ou dir pelo sinal de P.x-Meio
 ```
-É a régua de `prontos/gente/pele`, só que mais comprida: desce até a regata. **Rosto e corpo usam as mesmas folhas e o mesmo material:** é isso que acaba com a divisa no pescoço. Na malha do corpo, use os mesmos números medidos na cabeça.
+**Já medido:** `ele2/pontos.json` e `ele3/pontos.json`. É a régua de `prontos/gente/pele`, 200 px mais baixa e mais comprida: vai do alto da cabeça até a regata. **Rosto e corpo usam as mesmas folhas e o mesmo material:** é isso que acaba com a divisa no pescoço. Na malha do corpo, use os mesmos números medidos na cabeça.
+
+## O jeito mais rápido: assar no UV dele
+1. Exporte da Unreal a cabeça (e depois o corpo) em OBJ, na pose de referência.
+2. `python fonte/assa_no_metahuman.py cabeca.obj ele2 ele2/pontos.json saida 4096`. Leva segundos.
+3. Saem `saida_cor`, `_normal`, `_orm` e `_pelo`, já no UV dele. Corpo e mão: mesmo comando, mesmos pontos, **mesma melanina** (`ficha.json`).
+Testado aqui em OBJ do molde. Se o eixo do seu OBJ for outro (y para cima, por exemplo), mude `lado`, `cima` e `frente` no `pontos.json`.
 
 ## Material
 O mesmo *Custom* da mão, com três trocas: `vul.r` vira `mse.b`; some meia-lua e unha; no fim, a raiz do pelo:
