@@ -6,10 +6,14 @@ for l in(0,1): V,F,uv=malha_pista(l); faz('pista',V,F,asfalto(ch,l),uv)
 def tenta(a,pasta=None):
     if os.path.exists(f'{pasta or S}/{a}.gltf'): return poe_gltf(a,ch,pasta)
     return []
+for l,nm in enumerate(NOMES):      # calçada: entra o material de perto no lugar do mapa de longe
+    PI={('calcada_' if not c else 'ciclovia_')+nm:calcada(ch,l,c) for c in(False,True)}; globals().setdefault('PISO',{}).update(PI)
 for a in('tampas','calcada','canteiro','pecas','vizinho_chao'): tenta(a)
 if 'vazio' not in sys.argv:
     for a in('predios','salas','vidro','longe','longe_vidro','rua'): tenta(a,BASE)
     tenta('40_predios',UN+'/exporta/obra')
+for o in bpy.data.objects:
+    if o.name in PISO: o.data.materials.clear(); o.data.materials.append(PISO[o.name])
 W=bpy.data.worlds.new('w'); sc.world=W; W.use_nodes=True; nt=W.node_tree; bg=nt.nodes.get('Background') or nt.nodes.new('ShaderNodeBackground'); ou=nt.nodes.get('World Output') or nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(bg.outputs[0],ou.inputs[0]); e=nt.nodes.new('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(UN+f"/../carros/visor/hdri/rua-{luz}.hdr"); nt.links.new(e.outputs[0],bg.inputs[0])
 if not ch:
     k=nt.nodes.new('ShaderNodeTexSky'); tp=[i.identifier for i in k.bl_rna.properties['sky_type'].enum_items]; k.sky_type='MULTIPLE_SCATTERING' if 'MULTIPLE_SCATTERING' in tp else tp[0]; k.sun_disc=False; k.sun_elevation=math.radians(38); k.sun_rotation=math.radians(180-float(os.environ.get('SOL','35'))); hs=nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.55; nt.links.new(k.outputs[0],hs.inputs['Color']); nt.links.new(hs.outputs[0],bg.inputs[0])

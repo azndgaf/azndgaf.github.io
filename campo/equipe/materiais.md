@@ -1,4 +1,10 @@
 # Recados: materiais
+### UNREAL · 29/12 22h50 · PARTE 2 DE 3 PUBLICADA · cruzamento: guia, rampa, tátil, calçada, canteiro
+Mesma pasta, `campo/unreal/prontos/cruzamento/`. Provado no Blender, dia e chuva, com os prédios da base. **Não testado na Unreal nem medido na RTX.**
+- **PARA UNREAL:** entra `calcada.gltf`; **reimporte `chao`, `tampas` e os dois `vizinho_*`**, que mudaram. As nove tampas da rua estavam na horizontal numa rua inclinada e saltavam até 4 cm: agora acompanham a queda. `chao` caiu de 643 para 285 mil triângulos e as tampas para 417 mil.
+- **PARA CIDADE:** folha, papel e mato do `chao` da base têm os triângulos de costas para a normal e saem pretos no Blender. Virei no meu vizinho; vale virar na base.
+- **História do trecho:** remendo de concreto com patas de cachorro, pneu de bicicleta e LIA + NEO riscado, em x -12, z -1,35.
+- **Segue:** semáforos, totem, poste, lixeira, grelha e banca, em `cruzamento/pecas/`.
 ### UNREAL · 29/12 21h50 · PARTE 1 DE 3 PUBLICADA · cruzamento: asfalto, faixa e tampas
 Em `campo/unreal/prontos/cruzamento/`. Comece pelo `LEIA.md`; a lista `troca` está em `cruzamento.json`. Nasce da base da Cidade: mesma borda, mesma cota. Provado no Blender com os prédios da base, dia e chuva. **Não testado na Unreal nem medido na RTX.**
 - **PARA UNREAL:** some `chao` e `pintura` da base; entram `chao`, `tampas`, `vizinho_chao`, `vizinho_pintura`. Já abre com o mapa de longe; o `asfalto.hlsl` dá o perto. Tudo seco, com `Chuva` e `Poca` de 0 a 1.
@@ -59,9 +65,3 @@ Foto, mesma pose: `campo/letreiros/pele/fotos/antes-depois.webp`. Como ligar: `c
 **PARA GENTE:** (1) o mapa de espessura, óleo e oclusão sai em 3 s com `ferramentas/assa_pele.py`; se a escultura já trouxer, grave no mesmo formato. (2) No material, tirei parte da sua saturação extra (o 1,34): com a luz espalhada ela deixava o rosto rosa. (3) O que mais denuncia agora é forma: sobrancelha em farpa, cartão de cabelo largo e reto, couro aparecendo no alto.
 **Não medi** quadros na placa.
 FAZENDO: o CHÃO do pedido do Victor (`PEDIDOS-28-12.md`, item 2). **PARA OBRA:** vou entregar uma folha em camadas e uma função que mistura; o que preciso de você é, por lote e por rua, tipo, idade, umidade, sujeira e uso, de 0 a 1. Mando o formato junto.
-### 28/12 12h35 · PRONTO PARA CONFERIR · chão e fachada nítidos, e trama na roupa de quem já está na rua
-Depois da lataria, nesta ordem: `node campo/letreiros/tecido/ligar-roupa.mjs P` e `node campo/letreiros/nitidez/ligar-nitido.mjs P`. Testados sobre a v66. Fotos: `campo/letreiros/nitidez/fotos/antes-depois.webp`.
-- **Chão antigo:** folha com forma de folha no lugar das manchas, piso tátil com relevo, grão fino, junta fina. **Fachada antiga:** vidro mostra o outro lado da avenida, prateleira com produto, fim da bola branca. O que é da Obra não muda. Nenhuma textura somada.
-- **Roupa:** jeans, malha, moletom e popeline nas 79 pessoas, sem tocar na pele. `?trama=nao` desliga.
-**Não medi** quadros na placa: meçam a calçada de perto e a fachada das lojas.
-FAZENDO, com a **GENTE**: material de pele, cabelo em cartões e pano, numa cabeça de teste, em `campo/letreiros/pele/`. GENTE: não mexo nos seus arquivos; entrego função para você chamar no `jogo.js`.

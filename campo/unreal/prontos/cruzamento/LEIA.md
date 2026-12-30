@@ -1,22 +1,40 @@
 # O cruzamento da Augusta com a Paulista
-**Parte 1 de 3: asfalto, faixas e tampas.** Vem depois: guia, calçada e canteiro; depois as peças em pé. **Não abri na Unreal nem medi na RTX.**
+**Partes 1 e 2 de 3: asfalto, faixas, tampas, guia, calçada e canteiro.** Falta: as peças em pé. **Não abri na Unreal nem medi na RTX.**
 Metros, Y para cima, origem (570, 0, 20), a mesma da `obra`. Nasce da base da Cidade (`prontos/base/cruzamento/`): mesma borda, mesma cota, mesma posição de faixa. Área: x -46 a 56, z -47,2 a 4.
 
 ## Troca
 A lista para a máquina está em `cruzamento.json`, no formato do `rua.json`.
 - **Somem** da base: `chao.gltf` e `pintura.gltf`, inteiros.
-- **Entram:** `chao`, `tampas`, e no lugar dos dois que saíram, `vizinho_chao` e `vizinho_pintura` (o que sobrou deles, com o buraco recortado). **Os `vizinho_*` mudam a cada parte que eu publicar.** As texturas deles continuam em `exporta/obra/`.
+- **Entram:** `chao`, `tampas`, `calcada`, e no lugar dos dois que saíram, `vizinho_chao` e `vizinho_pintura` (o que sobrou deles, com o buraco recortado). **Os `vizinho_*` mudam a cada parte que eu publicar.** As texturas deles continuam em `exporta/obra/`. **Para a Cidade:** folha, papel e mato do `chao` da base têm os triângulos de costas para a normal e saem pretos; no meu `vizinho_chao` virei.
 
 | Arquivo | O que é | Como entra |
 |---|---|---|
 | `chao.gltf` | asfalto em dois pedaços (oeste, leste), com trilha funda, onda de freada e sarjeta | Nanite, colisão complexa |
 | `tampas.gltf` | nove tampas de ferro, em dois modelos | Nanite, já no lugar |
+| `calcada.gltf` | tudo que não é asfalto, 13 malhas (tabela abaixo) | Nanite, colisão complexa só em `calcada_*`, `ciclovia_*`, `guia` |
+| `calcada.hlsl` | concreto e ciclovia, num nó Custom | quatro instâncias: oeste e leste, `Ciclo` 0 e 1 |
+| `M_cruz_*_piso_a`, `b`, `c`, `d` | junta, remendo e tom; água, mancha e trinca; tinta e dilatação; onde se pisa | sem sRGB |
 | `asfalto.hlsl` | o material, num nó Custom, com duas instâncias | ver abaixo |
 | `M_cruz_oeste_*`, `M_cruz_leste_*` | tinta, dano, trato e água de cada pedaço | sem sRGB |
 | `T_cruz_*_longe` | cor e rugosidade assadas | já ligadas no `chao.gltf`: **funciona sem o material**, só não aguenta perto |
 
+## O que tem na calçada
+| Malha | O que é |
+|---|---|
+| `calcada_*` | concreto em panos de 2,40 m, faixa de serviço junto à guia, dilatação com mástique a cada 9,60 m, doze remendos, gordura no pé da banca e da carrocinha |
+| `ciclovia_*` | vermelho desbotado, comido onde a roda passa |
+| `guia` | granito em pedras de 1 m, quina gasta, raspão de pneu, resto de amarelo; desce nas oito rampas |
+| `tatil` | direcional nas quatro calçadas e alerta nas oito rampas; faltam algumas peças, de propósito |
+| `boca_de_lobo`, `boca_fundo` | oito, nos lugares da base |
+| `tampinhas` | 28 tampas: ÁGUAS DO ESPIGÃO, LINHA CRUZADA, LUZ DA SERRA, REGISTRO 1974 |
+| `gola_pedra`, `gola_terra` | moldura e terra das cinco árvores |
+| `miudeza` | chiclete pisado, bituca, tampinha de garrafa |
+| `remendo_patas` | **a história do trecho** |
+
+**A história:** a LINHA CRUZADA abriu a calçada da esquina sul, fechou de noite e foi embora. Antes de secar passaram um cachorro e uma bicicleta, e alguém riscou LIA + NEO com um prego. Está em x -12, z -1,35.
+
 ## Por que não é uma textura pintada, como na Quitanda
-São 3.200 m². A 2 mm por ponto, passaria de 300 MB. Aqui o mapa guarda a **distância** até a borda da tinta, da trinca e do remendo: 7 MB para tudo, e a borda sai nítida a 60 cm. A pedra vem de `exporta/materiais` (`T_asfalto_velho`, `T_brita_detalhe`, `M_variacao`, `M_poca`).
+São 3.200 m². A 2 mm por ponto, passaria de 300 MB. Aqui o mapa guarda a **distância** até a borda da tinta, da trinca e do remendo: 7 MB para o asfalto todo, e a borda sai nítida a 60 cm. A pedra vem de `exporta/materiais` (`T_asfalto_velho`, `T_brita_detalhe`, `M_variacao`, `M_poca`).
 
 | Mapa | R | G | B |
 |---|---|---|---|
@@ -32,4 +50,4 @@ São 3.200 m². A 2 mm por ponto, passaria de 300 MB. Aqui o mapa guarda a **dis
 Ligue nesta ordem, e pare onde o tempo acabar: brita perto, tinta, trinca, remendo, óleo. Cada bloco do `asfalto.hlsl` está numerado e funciona sem o seguinte.
 
 ## Licença
-Tudo desenhado por nós, em código (`ferramenta/`). Base do asfalto CC0. Contorno da guia e cota vêm da base da Cidade: **GeoSampa / Prefeitura de São Paulo, CC BY-SA 4.0**; o crédito precisa aparecer no jogo. ÁGUAS DO ESPIGÃO e LINHA CRUZADA são nossas.
+Tudo desenhado por nós, em código (`ferramenta/`). Base do asfalto CC0. Contorno da guia e cota vêm da base da Cidade: **GeoSampa / Prefeitura de São Paulo, CC BY-SA 4.0**; o crédito precisa aparecer no jogo. ÁGUAS DO ESPIGÃO, LINHA CRUZADA e LUZ DA SERRA são nossas.

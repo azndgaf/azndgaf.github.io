@@ -1,7 +1,7 @@
 {
  "trecho": 1,
  "nome": "Cruzamento da Augusta com a Paulista",
- "parte": "1 de 3: asfalto, faixas e tampas",
+ "parte": "1 e 2 de 3: asfalto, faixas, tampas, guia, calçada e canteiro",
  "x_local": [
   -46,
   56
@@ -85,7 +85,8 @@
   "some_de": "prontos/base/cruzamento/",
   "entra": [
    "chao",
-   "tampas"
+   "tampas",
+   "calcada"
   ],
   "vizinho": [
    "vizinho_chao",
@@ -93,19 +94,50 @@
   ]
  },
  "material": {
-  "arquivo": "asfalto.hlsl",
-  "instancias": [
-   {
-    "malha": "asfalto_oeste",
-    "CantoX": -46.2,
-    "mapas": "M_cruz_oeste_*"
-   },
-   {
-    "malha": "asfalto_leste",
-    "CantoX": 5.0,
-    "mapas": "M_cruz_leste_*"
-   }
-  ],
+  "asfalto": {
+   "arquivo": "asfalto.hlsl",
+   "instancias": [
+    {
+     "malha": "asfalto_oeste",
+     "CantoX": -46.2,
+     "mapas": "M_cruz_oeste_*"
+    },
+    {
+     "malha": "asfalto_leste",
+     "CantoX": 5.0,
+     "mapas": "M_cruz_leste_*"
+    }
+   ]
+  },
+  "calcada": {
+   "arquivo": "calcada.hlsl",
+   "instancias": [
+    {
+     "malha": "calcada_oeste",
+     "CantoX": -46.2,
+     "Ciclo": 0,
+     "mapas": "M_cruz_oeste_piso_*"
+    },
+    {
+     "malha": "ciclovia_oeste",
+     "CantoX": -46.2,
+     "Ciclo": 1,
+     "mapas": "M_cruz_oeste_piso_*"
+    },
+    {
+     "malha": "calcada_leste",
+     "CantoX": 5.0,
+     "Ciclo": 0,
+     "mapas": "M_cruz_leste_piso_*"
+    },
+    {
+     "malha": "ciclovia_leste",
+     "CantoX": 5.0,
+     "Ciclo": 1,
+     "mapas": "M_cruz_leste_piso_*"
+    }
+   ]
+  },
   "CantoZ": -47.2,
   "lado_m": 51.2,
   "Chuva": [
@@ -122,9 +154,10 @@
   }
  },
  "triangulos": {
-  "chao": 642662,
-  "tampas": 1178748,
-  "vizinho_chao": 28036,
+  "chao": 285898,
+  "tampas": 417816,
+  "calcada": 556098,
+  "vizinho_chao": 17379,
   "vizinho_pintura": 281
  }
 }

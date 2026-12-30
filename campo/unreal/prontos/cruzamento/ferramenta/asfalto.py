@@ -2,7 +2,7 @@
 from planta import *; from PIL import Image,ImageDraw,ImageFont; from scipy.spatial import Voronoi
 S=os.path.join(AQ,'..'); N=8192; u8=lambda a:(np.clip(a,0,1)*255+.5).astype(np.uint8); red=lambda a,n=4096:cv2.resize(a.astype(f4),(n,n),interpolation=cv2.INTER_AREA); sg=lambda d:u8(.5+d/.16); png=lambda n,a:cv2.imwrite(f'{S}/{n}.png',a,[cv2.IMWRITE_PNG_COMPRESSION,9])
 BR,AM,CI=[deitado(triangulos('pintura',(m,)))[:,:,[0,2]] for m in('M_pintura_branca','M_pintura_amarela','M_pintura_ciclovia')]
-L=[]; pich=[]; r=np.random.default_rng(5)
+deg=lambda a,k:(np.round(u8(a)/k)*k).astype(np.uint8); L=[]; pich=[]; r=np.random.default_rng(5)
 for k,(a,b,t,g) in enumerate([((-46,-13.9),(-9.5,-15.6),.09,8),((-9.6,-10.4),(9.8,-13.2),.07,7),((10.5,-16.2),(56,-14.2),.07,10),((-46,-30.6),(-3,-30.7),.07,9),((-2.5,-27.6),(16,-28.9),.08,7),((17,-33.9),(56,-33.6),.06,9),((-4.6,4),(-3.7,-9.4),.09,4),((6.9,4),(6.1,-11.8),.08,5),((-.2,-47.3),(-1.6,-36.6),.10,4),((5.6,-47.3),(5.4,-37.4),.10,4),((-.3,-20.4),(-1.6,-35.6),.08,6),((12.5,-10.0),(11.2,-20.4),.14,4),((-19.6,-9.9),(-18.4,-21.0),.15,4),((13.4,-25.4),(14.8,-36.4),.14,5),((-34.2,-10.2),(-33.1,-21.3),.13,4),((-29.6,-26.),(-28.8,-37.2),.12,4),((28.6,-9.),(29.9,-20.4),.14,4),((36.9,-24.4),(36.1,-35.9),.13,4),((44.3,-9),(44.9,-20.),.12,3),((-8.8,-24.9),(8.8,-19.8),.12,6)]):
     q=anda(a,b,1+k,t,int(40+np.hypot(b[0]-a[0],b[1]-a[1])*3),g); L+=q
     if k in(0,3,8,11,16): pich.append(q[0])
@@ -50,4 +50,4 @@ for a,b,c,e,gi,t,h in REMENDOS: m=Mapa(2048,QX[0],0,LADO*2); m.caixa(a,b,c,e,255
 for cx,cz,a,b in(JACARE[0],JACARE[1],JACARE[5],JACARE[6]): e=np.exp(-((X-cx)/(a*1.25))**2-((Z-cz)/1.0)**2); hh+=e*(9*np.sin((X-cx)*2*np.pi/.95+1.5*(a2-.5)))      # asfalto empurrado pelo ônibus
 for t in TAMPAS: hh*=1-.85*np.exp(-(np.hypot(X-t['x'],Z-t['z'])/.75)**4)
 bo=np.minimum.reduce([X-QX[0]-.2+0*Z,XF-.2-X+0*Z,Z-Z0-.0+0*X,ZF-Z+0*X]); hh*=ss(0,.8,bo); np.save(f'{GUARDA}/relevo.npy',hh.astype(f4)); liso=cv2.GaussianBlur(hh,(0,0),.9*M.e); raso=cv2.GaussianBlur(hh,(0,0),.06*M.e); fundo=np.clip((liso-raso-1.0)/14.,0,1)*(sdp<.05); sarj=ss(-.42,-.02,sdp+.10*(a2-.5))*(sdp<.05)
-for i,nome in enumerate(('oeste','leste')): c=slice(i*2048,(i+1)*2048); png(f'M_cruz_{nome}_trato',np.dstack([u8(velho),u8(ol),u8(tr)])[:,c]); png(f'M_cruz_{nome}_agua',np.dstack([u8(.5+hh/60.),u8(sarj),u8(np.maximum(fundo,sarj*.9))])[:,c])
+for i,nome in enumerate(('oeste','leste')): c=slice(i*2048,(i+1)*2048); png(f'M_cruz_{nome}_trato',np.dstack([deg(velho,2),deg(ol,3),deg(tr,3)])[:,c]); png(f'M_cruz_{nome}_agua',np.dstack([deg(.5+hh/60.,1),deg(sarj,4),deg(np.maximum(fundo,sarj*.9),4)])[:,c])

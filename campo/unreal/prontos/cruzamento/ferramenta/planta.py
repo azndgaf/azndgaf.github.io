@@ -27,7 +27,7 @@ def enche(t,campo,x0=QX[0],z0=Z0,e=PPM):      # altura dos triângulos numa grad
         u=((q[1,1]-q[2,1])*(X-q[2,0])+(q[2,0]-q[1,0])*(Y-q[2,1]))/D; v=((q[2,1]-q[0,1])*(X-q[2,0])+(q[0,0]-q[2,0])*(Y-q[2,1]))/D; m=(u>=-1e-3)&(v>=-1e-3)&(u+v<=1.001); campo[Y[m],X[m]]=(u*a[0,1]+v*a[1,1]+(1-u-v)*a[2,1])[m]
 def recalcula():
     from scipy.ndimage import distance_transform_edt
-    P=deitado(triangulos('chao',('M_pista',))); C=deitado(triangulos('chao',('M_calcada',))); e=100; W,H=int((XF-QX[0])*e),int((ZF-Z0)*e); M=200; m=np.zeros((H+2*M,W+2*M),np.uint8)
+    P=deitado(triangulos('chao',('M_pista',))); C=deitado(triangulos('chao',('M_calcada','M_asfalto'))); e=100; W,H=int((XF-QX[0])*e),int((ZF-Z0)*e); M=200; m=np.zeros((H+2*M,W+2*M),np.uint8)
     for t in P: cv2.fillPoly(m,[np.round(((t[:,[0,2]]-[QX[0],Z0])*e+M-.5)*16).astype(np.int32)],255,cv2.LINE_8,4)
     m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)); sd=(cv2.distanceTransform((m==0).astype(np.uint8),cv2.DIST_L2,5)-cv2.distanceTransform((m>0).astype(np.uint8),cv2.DIST_L2,5))/e; sd=cv2.GaussianBlur(sd,(0,0),2.)[M:-M,M:-M]; sd=cv2.resize(sd,NG[::-1],interpolation=cv2.INTER_AREA)
     R=[]
@@ -48,6 +48,7 @@ class Mapa:      # tela em metros; a borda da vizinha entra por fora
     def sinal(s): a=s.m>127; return s.corta(cv2.distanceTransform(a.astype(np.uint8),cv2.DIST_L2,5)-cv2.distanceTransform((~a).astype(np.uint8),cv2.DIST_L2,5))/s.e
     def dist(s): return s.corta(cv2.distanceTransform((s.m<128).astype(np.uint8),cv2.DIST_L2,5))/s.e
 def nuvem(X,Z,esc,sem,oit=4,g=.55,ax=1.,az=1.):      # ruído liso no mundo, 0 a 1: o mesmo nos dois quadrados
+    if np.ndim(X+Z)<2: X,Z=np.broadcast_arrays(np.asarray(X,f4),np.asarray(Z,f4)); s=X.shape; n=X.size; m=-(-n//4096)*4096; q=lambda a:np.pad(a.ravel(),(0,m-n)).reshape(-1,4096); return nuvem(q(X),q(Z),esc,sem,oit,g,ax,az).ravel()[:n].reshape(s)
     o=0.; t=0.; w=1.
     for k in range(oit):
         ex,ez=esc*ax/2**k,esc*az/2**k; q=np.random.default_rng([sem,k]).random((256,256)).astype(f4); U=((X+100)/ex)%250+2; V=((Z+100)/ez)%250+2; U,V=[a.astype(f4) for a in np.broadcast_arrays(U,V)]; q[:,250:]=q[:,:6]; q[250:]=q[:6]; o=o+w*cv2.remap(q,U.copy(),V.copy(),cv2.INTER_CUBIC); t+=w; w*=g

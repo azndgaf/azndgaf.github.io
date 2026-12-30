@@ -49,6 +49,26 @@ def asfalto(chuva,lado):
         pp=k.ad(.5,k.mu(.72,k.su(k.ad(k.sep(k.img(MT+'M_poca.jpg',k.esc(k.P,1/12.)))[0],k.sep(k.img(MT+'M_poca.jpg',k.esc(k.rot(k.P,37),1/17.3)))[0]),1.))); a=k.ss(.42,.72,k.ad(k.mu(.95,ag[0]),k.mu(.55,k.su(pp,.5)),k.mu(.20,k.su(.5,hb2)),k.mu(.45,fr),k.mu(-.18,tt)))
         c=k.esc(c,k.mf(k.mf(.50,.66,tt),.42,a)); r=k.M('MAXIMUM',k.mu(r,k.mf(.17,.42,tt)),.09); n=k.V('MULTIPLY',n,k.com(k.mf(2.2,1.2,tt),k.mf(2.2,1.2,tt),1.)); n=k.mix(n,(0,0,1),k.mu(a,.97)); n=pingo(k,n,k.ad(.05,k.mu(.5,a)),1.); r=k.mf(r,.035,a); H=k.mu(H,k.um(k.mu(a,.9)))
     bu=k.n('ShaderNodeBump'); bu.inputs['Distance'].default_value=1.; k.l(H,bu.inputs['Height']); k.l(k.V('NORMALIZE',n),bu.inputs['Normal']); k.l(bu.outputs[0],k.b.inputs['Normal']); k.l(c,k.b.inputs['Base Color']); k.l(k.M('MINIMUM',r,1.),k.b.inputs['Roughness']); return k.m
+def calcada(chuva,lado,ciclo=False):      # concreto da Paulista; no canteiro, o mesmo com a tinta vermelha por cima
+    X0=QX[lado]; k=K(('ciclovia_' if ciclo else 'calcada_')+NOMES[lado]); x,y,_=k.sep(k.P); uv=k.com(k.M('DIVIDE',k.su(x,X0),LADO),k.M('DIVIDE',k.ad(y,Z0+LADO),LADO)); L=lambda f:k.sep(k.img(f'{S}/M_cruz_{NOMES[lado]}_piso_{f}.png',uv,cub=True)); a_,b_,c_=L('a'),L('b'),L('c'); pe=L('d')[0]
+    v3=k.var(.9,1); v4=k.var(.37,0,(.3,.1)); v5=k.var(2.7,1,(.6,.2)); t=k.ss(.45,.55,k.var(7.1,1)); A=k.esc(k.P,.5); B=k.V('ADD',k.esc(k.rot(k.P,37),.5),(.37,.61,0)); I=lambda q,c=False:(k.img(f'{S}/T_cruz_concreto_{q}.jpg',A,c),k.img(f'{S}/T_cruz_concreto_{q}.jpg',B,c)); n1,n2=I('normal'); c=k.mix(*I('cor',True),t); n=k.mix(k.dec(n1),k.rot(k.dec(n2),-37),t); r=k.sep(k.mix(*I('orm'),t))[1]; hb=k.sep(k.mix(*I('altura'),t))[0]
+    tom,dJ,ma=a_[2],k.M('ABSOLUTE',k.mu(k.su(a_[0],.5),.16)),b_[1]; dR=k.mu(k.su(a_[1],.5),.16); dT=k.mu(k.um(b_[2]),.06); ag=b_[0]; dD=k.M('ABSOLUTE',k.mu(k.su(c_[2],.5),.16)); dY=k.mu(k.su(c_[1],.5),.16); dW=k.mu(k.su(c_[0],.5),.16)
+    c=k.esc(c,k.mu(k.mf(.62,1.34,tom),k.mf(.82,1.14,k.var(17.,1)))); c=k.mix(c,k.V('MULTIPLY',c,(.70,.685,.66)),k.mu(k.ss(.42,.80,k.ad(k.mu(.6,v5),k.mu(.4,v4))),k.mf(.9,.35,pe))); r=k.su(r,k.mu(.12,pe))
+    bR=k.mu(k.M('EXPONENT',k.mu(-1.,k.M('POWER',k.M('DIVIDE',dR,.0045),2.))),k.ss(.30,.5,v4)); c=k.esc(c,k.um(k.mu(.55,bR)))      # risca em volta do remendo
+    H=k.ad(k.mu(bR,-.0022),0.); tt=0.
+    if ciclo:
+        ga=k.ad(.13,k.mu(.70,pe),k.mu(.85,k.su(v3,.5)),k.mu(.75,k.su(v5,.5)))
+        def pinta(cc,m0,ex,cc0,suja): fica=k.ss(-.13,.13,k.su(k.mu(1.05,k.um(k.ad(ga,ex))),k.mu(.75,hb))); m=k.mu(m0,fica); return m,k.mix(cc,k.V('MULTIPLY',cc,(.50,.49,.48)),k.M('MINIMUM',k.ad(k.mu(.40,pe),k.mu(suja,v4)),1.))
+        d3=lambda d:k.ss(-.0015,.0020,k.su(d,k.mu(.004,hb))); m,cc=pinta(k.mix((.205,.062,.045),(.305,.160,.125),k.mu(.85,k.ss(.15,.95,v5))),1.,-.06,0,.75); c=k.mix(c,k.esc(cc,k.mf(.84,1.12,hb)),m); tt=m
+        for d,cc0 in((dY,(.52,.315,.045)),(dW,(.58,.57,.53))): m,cc=pinta(cc0,d3(d),.02,0,.5); c=k.mix(c,k.esc(cc,k.mf(.86,1.10,hb)),m); tt=k.M('MAXIMUM',tt,m)
+        r=k.mf(r,.60,tt); n=k.mix(n,k.V('MULTIPLY',n,(.7,.7,1)),tt)
+    lj=k.ad(.0040,k.mu(.0012,k.su(v4,.5)),k.mu(.0022,k.su(hb,.5))); fj=k.um(k.ss(k.mu(lj,.7),k.mu(lj,1.35),dJ)); hj=k.um(k.ss(.002,.045,dJ)); c=k.esc(c,k.mf(1.,.50,k.mu(hj,k.mf(.45,1.,v3)))); terra=k.mix((.020,.017,.014),(.075,.060,.044),k.ss(.35,.7,v3)); c=k.mix(c,terra,k.mu(fj,.94)); r=k.mf(r,.95,fj); H=k.ad(H,k.mu(fj,-.0035))      # junta serrada, com terra dentro
+    pi=k.um(k.ss(.0085,.0110,k.ad(dD,k.mu(.006,k.su(v4,.5)),k.mu(.003,k.su(hb,.5))))); c=k.mix(c,(.014,.0135,.0135),k.mu(pi,.95)); r=k.mf(r,k.mf(.42,.62,v3),pi); H=k.ad(H,k.mu(pi,.0022)); n=k.mix(n,k.V('MULTIPLY',n,(.3,.3,1)),pi)      # dilatação com mástique
+    lar=k.ad(.0008,k.mu(.0040,k.ss(.25,.85,v3))); dt=k.ad(dT,k.mu(.0022,k.su(hb,.5))); fr=k.mu(k.um(k.ss(k.mu(lar,.5),k.mu(lar,1.2),dt)),k.ss(.12,.34,v5)); c=k.esc(c,k.mf(1.,.72,k.mu(k.um(k.ss(0.,.016,dT)),v4))); c=k.mix(c,(.012,.010,.009),k.mu(fr,.92)); H=k.ad(H,k.mu(fr,-.004))
+    mm=k.ss(.22,.70,k.ad(ma,k.mu(.35,k.su(v4,.5),ma))); c=k.mix(c,k.V('MULTIPLY',c,(.34,.31,.27)),k.mu(mm,.85)); r=k.mf(r,.52,k.mu(mm,.7))
+    if chuva:
+        pp=k.ad(.5,k.mu(.72,k.su(k.ad(k.sep(k.img(MT+'M_poca.jpg',k.esc(k.P,1/12.)))[0],k.sep(k.img(MT+'M_poca.jpg',k.esc(k.rot(k.P,37),1/17.3)))[0]),1.))); a=k.ss(.44,.70,k.ad(k.mu(.95,ag),k.mu(.50,k.su(pp,.5)),k.mu(.16,k.su(.5,hb)),k.mu(.40,k.M('MAXIMUM',fr,fj)))); c=k.esc(c,k.mf(.52,.44,a)); r=k.M('MAXIMUM',k.mu(r,k.mf(.30,.42,tt) if ciclo else .30),.12); n=k.V('MULTIPLY',n,(1.5,1.5,1)); n=k.mix(n,(0,0,1),k.mu(a,.97)); n=pingo(k,n,k.ad(.05,k.mu(.5,a)),1.); r=k.mf(r,.035,a); H=k.mu(H,k.um(k.mu(a,.9)))
+    bu=k.n('ShaderNodeBump'); bu.inputs['Distance'].default_value=1.; k.l(H,bu.inputs['Height']); k.l(k.V('NORMALIZE',n),bu.inputs['Normal']); k.l(bu.outputs[0],k.b.inputs['Normal']); k.l(c,k.b.inputs['Base Color']); k.l(k.M('MINIMUM',r,1.),k.b.inputs['Roughness']); return k.m
 def liso(nome,cor,r=.6,m=0,em=0):
     k=K(nome); k.b.inputs['Base Color'].default_value=(*cor,1); k.b.inputs['Roughness'].default_value=r; k.b.inputs['Metallic'].default_value=m
     if em: k.b.inputs['Emission Color'].default_value=(*cor,1); k.b.inputs['Emission Strength'].default_value=em
@@ -64,7 +84,7 @@ def relevo(x,z):
     if 'rel' not in _C: _C['rel']=np.load(f'{GUARDA}/relevo.npy')
     return campo('rel',x,z)/1000
 cota=lambda x,z:campo('yp',x,z)+relevo(x,z)      # altura do asfalto, em metros
-def malha_pista(lado,passo=.10):
+def malha_pista(lado,passo=.15):
     xs=np.linspace(max(QX[lado],-46),min(QX[lado]+LADO,56),int(round((min(QX[lado]+LADO,56)-max(QX[lado],-46))/passo))+1); zs=np.linspace(Z0,ZF,int(round((ZF-Z0)/passo))+1); X,Z=[a.copy() for a in np.meshgrid(xs,zs)]; d=sd_pista(X,Z); e=.03; gx=(sd_pista(X+e,Z)-sd_pista(X-e,Z))/2/e; gz=(sd_pista(X,Z+e)-sd_pista(X,Z-e))/2/e; q=np.maximum(np.hypot(gx,gz),.5); gx/=q; gz/=q; D=d<0; c=D[:-1,:-1]|D[1:,:-1]|D[:-1,1:]|D[1:,1:]; f=np.where(d>.04,d-.04,0); f=np.minimum(f,.2); bx=(X>xs[0])&(X<xs[-1]); bz=(Z>zs[0])&(Z<zs[-1]); X-=f*gx*bx; Z-=f*gz*bz      # a beirada entra 4 cm debaixo da guia
     y=cota(X,Z); I=np.arange(X.size).reshape(X.shape); F=np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1)[c]; us,inv=np.unique(F,return_inverse=True); V=np.stack([X,-Z,y],-1).reshape(-1,3)[us]; uv=np.stack([(X-QX[lado])/LADO,1-(Z-Z0)/LADO],-1).reshape(-1,2)[us]; return V,inv.reshape(F.shape),uv
 def poe_gltf(arq,chuva=False,pasta=None):      # traz a peça como ela foi entregue e troca o material por um que molha

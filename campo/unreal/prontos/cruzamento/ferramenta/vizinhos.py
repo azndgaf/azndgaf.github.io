@@ -1,6 +1,6 @@
 # O que sobra do chao e da pintura da base depois de tirar o que esta pasta refez. python3 vizinhos.py
 from planta import *; from sai import S
-FORA={'chao':os.environ.get('FORA','M_pista').split(','),'pintura':['M_pintura_branca','M_pintura_amarela','M_pintura_ciclovia']}
+FORA={'chao':os.environ.get('FORA','M_pista,M_calcada,M_granito,M_asfalto,M_concreto,M_metal_r1_met,M_cimento,M_reboco').split(','),'pintura':['M_pintura_branca','M_pintura_amarela','M_pintura_ciclovia']}
 def corta(P,at,t):      # guarda só o lado z < Z0 do triângulo, interpolando tudo
     v=[{k:a[i].astype(float) for k,a in at.items()} for i in t]; O=[]
     for a,b in zip(v,v[1:]+v[:1]):
@@ -17,7 +17,9 @@ def faz(arq):
         A.append(d); return len(A)-1
     ms={}
     for n,p,j,ac in le_base(arq):
-        J=j; mt=j['materials'][p['material']]['name']; T=np.array(n.get('translation',[0,0,0])); at={k:ac(i) for k,i in p['attributes'].items()}; I=ac(p['indices']).reshape(-1,3).astype(int); W=at['POSITION']+T; at['z']=W[:,2:3]
+        J=j
+        if 'M_asfalto' in FORA['chao'] and n['name'].startswith(('canteiro','ponta_','tatil')): continue
+        mt=j['materials'][p['material']]['name']; T=np.array(n.get('translation',[0,0,0])); at={k:ac(i) for k,i in p['attributes'].items()}; I=ac(p['indices']).reshape(-1,3).astype(int); W=at['POSITION']+T; at['z']=W[:,2:3]
         if mt in FORA[arq]:
             z=W[I][:,:,2]; fica=(z<=Z0+1e-4).all(1); meio=~fica&(z<Z0-1e-4).any(1); nv=[]; K=[]; b=len(W)
             for t in I[meio]:
@@ -26,6 +28,7 @@ def faz(arq):
             if nv: at={k:np.concatenate([a,np.array([q[k] for q in nv]).astype(a.dtype)]) for k,a in at.items()}
             I=np.concatenate([I[fica],np.array(K,int).reshape(-1,3)])
         if not len(I): continue
+        if mt=='M_recorte_2': c=np.cross(W[I[:,1]]-W[I[:,0]],W[I[:,2]]-W[I[:,0]]) if len(W)==len(at['POSITION']) else None; v=(c*at['NORMAL'][I[:,0]]).sum(1)<0; I[v]=I[v][:,::-1]      # decalque da base vem de costas para a normal: fica preto
         us,inv=np.unique(I,return_inverse=True); tp={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4'}; pr=dict(attributes={k:poe(np.ascontiguousarray(a[us]),tp[a.shape[1]],{'f':5126,'u':5123}[a.dtype.kind],k=='POSITION') for k,a in at.items() if k!='z'},indices=poe(inv.astype('<u4').ravel(),'SCALAR',5125),material=p['material']); 
         for k,i in p['attributes'].items():
             if 'normalized' in j['accessors'][i]: A[pr['attributes'][k]]['normalized']=True
