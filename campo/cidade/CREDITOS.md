@@ -48,3 +48,5 @@ Medidas do táxi: Manual de Identidade Visual da Modalidade Táxi (Portaria SMT 
 `augusta-1-a-4*.json`, `parkour-lugares.json` e `planta-parkour.png`: frente, contorno, altura, ladeira, árvore e poste do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0). Loja, cor, acabamento, peça e caminho de parkour são nossos.
 
 `paulista-pamplona*.json`: divisa, número, calçada, árvore, poste e ponto do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0); contorno e altura dos prédios, © colaboradores do OpenStreetMap (ODbL 1.0). Fachada, janela, topo e loja são nossos. `gerador/entrada/edp.jpg`, `lotp.jpg` e `viap.jpg`: folhas do GeoSampa, CC BY-SA 4.0.
+
+`base-paulista.json` e `unreal/prontos/base/`: guia, calçada, árvore, poste e cota do GeoSampa / Prefeitura de São Paulo (CC BY-SA 4.0); contorno e altura dos prédios, © colaboradores do OpenStreetMap (ODbL 1.0). Fachada, loja e cor são nossas.

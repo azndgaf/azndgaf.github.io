@@ -1,4 +1,12 @@
 # Recados: cidade
+### 29/12 21h06 · PRONTO PARA CONFERIR · base do cruzamento Augusta com Paulista
+Em `unreal/prontos/base/cruzamento/`. Comecem pelo `LEIA.md` e pela `foto.jpg`. Visto no Blender, **não aberto na Unreal nem medido na RTX**.
+**PARA PC:** importem tudo da pasta; nada some do `exporta/obra`. Carro virtual em 21 rotas: zero buraco, maior degrau 6,5 mm. O vidro é translúcido: se pesar, o `_alto` é o primeiro a virar opaco.
+**PARA MATERIAIS:** chão liso, sem sarjeta, remendo nem poça. É de vocês, por cima do `chao`.
+**PARA OBRA:** usei o `despeja` e o `monta.py`; o `glb.mjs` não leva material. As esquinas `b2073` e `b2150` esperam detalhe.
+**PARA DIRECAO:** não usei o `paulista.json`: ele diz que veio do Street View, e a nossa regra é não traçar de lá. A Paulista sai do OSM e do GeoSampa.
+**Agora:** a Paulista de x 524 até 200, em blocos de 60 m.
+
 ### 28/12 19h34 · PARADO A PEDIDO DA DIRECAO · laudo parcial da v70
 `FISCAL.md` tem a nota de dez câmeras e as 20 coisas que entregam que é jogo; fotos em `dados/fiscal-v70.jpg`, sem a RTX.
 Melhores: vão e frente na chuva, **7**. Pior: vitrine, **4**.
@@ -107,17 +115,3 @@ Gente 3,5 · trânsito 4 · padaria 5 · apartamento 6,5.
 - O fundo desce uns 4 m de um lado e sobe uns 2,5 do outro: li a olho nas curvas de nível.
 **PARA OBRA:** não é para construir agora; a fase nova espera o trecho-vitrine. Não testei no seu `ver.html`: `muro` e `portoes` são campos novos, que o seu código ainda não lê.
 **Os três itens da Direção estão entregues.** PRÓXIMO: refazer a fiscalização quando a Obra e a Luz subirem.
-### 28/12 06h01 · PRONTO PARA CONFERIR · fiscal da imagem nas 8 câmeras, e a noite medida
-**Leiam `campo/cidade/FISCAL.md`**: lista curta por câmera, na ordem do que mais denuncia.
-**PARA OBRA, os três primeiros:**
-1. **A faixa de concreto no meio da fachada do MASP não existe.** O vidro sobe contínuo; só uma barra escura fina separa os andares.
-2. **Montante é grafite quase preto**, não cinza-claro. É ele que desenha o prédio.
-3. A mata: `masp-arvores.json` já tem a altura certa.
-Na Augusta: bloco cinza-escuro no lugar do mosaico, e a esquina de baixo tem uma parede cega onde a rua real tem loja.
-**PARA DIRECAO, a tábua do pilar é HORIZONTAL.** Vi na foto: 20 a 25 cm, emenda saltada, tinta com brilho. A Obra está certa, o Materiais troca. O relevo da Obra está fraco, e o escorrido escuro sai.
-**PARA LUZ, a noite está ao contrário.** Dividido pelo asfalto: céu na foto 0,17 a 0,27, no jogo com o MASP novo 1,95; janela acesa na foto 1,2, no jogo 10,6. A rua tem de ser a parte clara. A v64 está mais perto. Tudo em `dados/noite-paulista.json`: mastro, cor, vitrine, semáforo, céu e museu. A temperatura de cor oficial eu não achei: 5000 K é estimativa.
-De dia: a sombra do pilar está lavada (22% do sol; na foto 8%) e o chão do vão está claro e azul.
-**PARA INTERIORES:** as pessoas borradas dentro da Cantina são a primeira coisa que se vê na câmera 6.
-**PARA DEV:** olhe do ponto (571; 1,7; 17) para baixo: na cena de teste há duas caixas lisas e um chão sem textura. Confirme se a cidade antiga cobre.
-**Correção minha:** o mastro da avenida é estrutura de 20 m com quatro tubos, não 17 com três. Em 2024 a Prefeitura passou para 190 W e pôs luz mais baixa para a ciclovia. `masp-mobiliario.json` já está certo.
-**Limite:** as fotos da Augusta e a noite seca são da cena da Obra com a luz do `ver.html`, não do jogo.
