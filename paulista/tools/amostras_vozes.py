@@ -33,6 +33,14 @@ if (os.environ.get('MODO') or '').startswith('campo-'):   # filas do Diretor de 
     if os.environ.get('CONFIRMAR', '').lower() != 'sim': ped['confirmar'] = 'nao'
     json.dump(ped, open(os.path.join(TR, 'PEDIDO.json'), 'w', encoding='utf-8')); subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'numpy'], check=True)
     os.environ['ORIGINAIS'] = os.path.join(TR, 'originais'); sys.exit(subprocess.run([sys.executable, '-u', os.path.join(TR, 'grava.py')]).returncode)
+if os.environ.get('MODO') == 'musica':   # teste das nossas duas letras (campo/musica): roda a copia revisada de compor.py. Nunca sobrescreve o que ja foi gerado
+    import shutil, subprocess
+    if os.environ.get('CONFIRMAR', '').lower() != 'sim': print('Sem confirmar = sim, nao gero musica.'); sys.exit(0)
+    AQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'musica_campo'); TR = os.path.join(os.environ['SAIDA'], 'campo', 'musica'); os.makedirs(os.path.join(TR, 'nossas'), exist_ok=True)
+    shutil.copy(os.path.join(AQ, 'compor.py'), TR); shutil.copy(os.path.join(AQ, 'nossas', 'PEDIDO.json'), '/tmp/PEDIDO.json')
+    for f in os.listdir(os.path.join(AQ, 'nossas')):
+        if f.endswith('.plano.json'): shutil.copy(os.path.join(AQ, 'nossas', f), os.path.join(TR, 'nossas'))
+    sys.exit(subprocess.run([sys.executable, '-u', os.path.join(TR, 'compor.py')]).returncode)
 if (os.environ.get('MODO') or '').startswith('jogador'):   # voz do nosso personagem (recado CV): programa proprio
     import runpy
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voz_jogador.py'), run_name='__main__'); sys.exit(0)
