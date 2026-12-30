@@ -1,5 +1,18 @@
 # Música e rádios
 
+## O GOSTO DO VICTOR (votos de 29/12, 23h27). Leia antes de procurar qualquer faixa
+| Rádio | Sim | Não |
+|---|---|---|
+| **Só beat** | nenhuma | as dez: Soul Run, Bap Boom, Hazy, Momentum, Kimura, Contra, Snow White, can u rap that, nighvision, La Maquina |
+| **Rap gringo** | *cold* (Vincent Augustus com Hailey Good), *Suave Girls* (Def Manic com Keonna Evans) | Shine, Low, Snakes Remix, GEEKIN 2 Cobie, Ruggles, Merging Currents |
+| **Metal** | *Eyesplit* (Shane Ivers) | Crust (3), Illegal Ones (2), Pressor, Heavenscape |
+
+**O que isso diz:**
+- **Beat:** boom bap macio e lo-fi de estudo **não é a dele**. Ele pediu com todas as letras: phonk de Memphis com cowbell, trap sombrio de porão com 808 estourado, trap emo de guitarra limpa, melódico triste. **A Direção está produzindo esses, originais.** Música: não procure mais beat.
+- **Rap gringo:** os dois "sim" têm **voz feminina no refrão** e melodia. Procure por aí: melódico, noturno, bem gravado. Rap duro e mal mixado, não.
+- **Metal:** rápido, palhetada seca, bumbo duplo, solo, produção limpa: **thrash e metal moderno**. Doom, sludge e lama arrastada, **fora**. Procure mais de Shane Ivers e parecidos.
+- **Regra nova:** antes de montar página, corte você mesma metade do que achou. Melhor quatro certeiras do que oito para ele recusar sete.
+
 ## A GRADE DO VICTOR (29/12, 22h52 e 22h53). Vale por cima da tabela antiga
 Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "coisa fina"**, **latina**, **reggae**, **duas rádios diferentes de eletrônica**, **pop, k-pop "etc. e tals"**.
 
