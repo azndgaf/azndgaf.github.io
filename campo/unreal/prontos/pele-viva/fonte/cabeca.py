@@ -1,7 +1,7 @@
 import numpy as np,cv2,sys; sys.path.insert(0,'/home/claude/azndgaf.github.io/campo/unreal/prontos/pele-viva/fonte')
 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
 z=np.load('/tmp/pv/corpo.npz'); X=z['X'].astype(float)*100; F=z['F']; uv=z['uv']; cx=-226.43769; X[:,0]-=cx
-k=(X[:,2]>138)&(abs(X[:,0])<17); f=k[F].all(1); Fk=F[f]; us=np.unique(Fk); nv=-np.ones(len(X),int); nv[us]=np.arange(len(us)); Y=X[us]; Fk=nv[Fk]; U=uv[f]
+k=(X[:,2]>121)&(abs(X[:,0])<21)&~((abs(X[:,0])>15.5)&(X[:,2]<131)); f=k[F].all(1); Fk=F[f]; us=np.unique(Fk); nv=-np.ones(len(X),int); nv[us]=np.arange(len(us)); Y=X[us]; Fk=nv[Fk]; U=uv[f]
 e=np.r_[Fk[:,[0,1]],Fk[:,[1,2]],Fk[:,[2,3]]]; n,l=connected_components(coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(len(Y),)*2)); q,c=np.unique(l,return_counts=True); print('peças',n,sorted(c)[-6:])
 for i in q[np.argsort(-c)][:6]: P=Y[l==i]; print(i,len(P),P.min(0).round(1),P.max(0).round(1))
 t=np.floor(U.mean(1)).astype(int); a,b=np.unique(t,axis=0,return_counts=True); print(np.c_[a,b]); N=np.zeros_like(Y); m=np.cross(Y[Fk[:,2]]-Y[Fk[:,0]],Y[Fk[:,3]]-Y[Fk[:,1]]); [np.add.at(N,Fk[:,i],m) for i in range(4)]; N/=np.linalg.norm(N,axis=1,keepdims=True)

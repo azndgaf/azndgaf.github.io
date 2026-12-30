@@ -1,0 +1,37 @@
+# Pele do rosto, pescoço e peito, em folhas projetadas
+Uma pasta por pessoa: `ele2/`, `ele3/`. **Provado só no molde** (cabeça neutra CC0), com estas mesmas folhas. No MetaHuman: **não provado**.
+
+## O que há em cada pasta
+Três vistas: `frente`, `esq` (o lado esquerdo **dele**), `dir`. **Os dois lados são diferentes de propósito: não espelhe.**
+| Arquivo | R | G | B |
+|---|---|---|---|
+| `T_*_mse` | melanina | sangue | veia, olheira e sombra da barba |
+| `T_*_opp` | óleo | poro | quanto pelo nasce ali (barba e raspado) |
+| `T_*_ccl` | fundo do sulco | lábio | ponto de cada raiz de pelo |
+| `T_*_n` | normal DirectX, a da frente em 4096 x 8192 | | |
+Tudo **sem sRGB**. A cor nasce de `mapas/T_pele_lut.png`, como na mão: leia o `LEIA.md` ao lado.
+
+## Onde a folha cai no rosto
+Meça nele, na pose de referência, em cm: `Olho`, `Nariz` (base), `Boca`, `Queixo` (alturas), `Pup` (distância entre as pupilas), `Meio`, `PontaNariz` e `FrenteOrelha` (profundidade). Posição **antes do osso** (*Pre-Skinned Local Position*), senão a pele escorrega quando ele fala.
+```hlsl
+float E = 640/Pup;
+float v = P.z>Nariz ? lerp(1000,1450,(Olho-P.z)/(Olho-Nariz)) : P.z>Boca ? lerp(1450,1660,(Nariz-P.z)/(Nariz-Boca))
+        : P.z>Queixo ? lerp(1660,2100,(Boca-P.z)/(Boca-Queixo)) : 2100+(Queixo-P.z)*E;
+float2 uvFrente = float2(1024+(P.x-Meio)*E, v)/float2(2048,4096);        // x cresce para a esquerda dele
+float2 uvLado   = float2(300+(P.f-PontaNariz)*1100/(FrenteOrelha-PontaNariz), v)/float2(2048,4096);   // P.f = profundidade
+float wFrente = smoothstep(.12,.62, dot(Npre,FrenteDoRosto));            // o resto é lado; esq ou dir pelo sinal de P.x-Meio
+```
+É a régua de `prontos/gente/pele`, só que mais comprida: desce até a regata. **Rosto e corpo usam as mesmas folhas e o mesmo material:** é isso que acaba com a divisa no pescoço. Na malha do corpo, use os mesmos números medidos na cabeça.
+
+## Material
+O mesmo *Custom* da mão, com três trocas: `vul.r` vira `mse.b`; some meia-lua e unha; no fim, a raiz do pelo:
+```hlsl
+c *= 1 - ccl.b*float3(.46,.44,.38);
+```
+Roughness `.63-.25*opp.r`; o resto igual. **Forca 1:** estas folhas **substituem** a cor do MetaHuman, não multiplicam. A normal **soma** à dele com força 0,7, para não perder a forma.
+
+## Olho
+- **O branco nunca é branco:** cor base linear (0,56; 0,47; 0,41), mais rosa no canto de dentro (0,55; 0,30; 0,26) e mais escuro embaixo da pálpebra de cima: multiplique por 0,55 numa faixa de 2 mm que esfuma em 3.
+- **Linha d'água:** faixa de 0,7 mm, cor (0,50; 0,24; 0,20), roughness 0,08.
+- **Vasinho:** `olho/T_olho_branco.png`, força 0,5. Mais no canto; quase nada junto da íris.
+
