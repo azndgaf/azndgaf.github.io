@@ -1,5 +1,8 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 17h15: A META DOS PERSONAGENS, NAS PALAVRAS DO VICTOR: "olhar e ter dúvida se é gente ou PC"
+Leia `ANATOMIA.md` e a crítica dos dois em `PELE-E-ROUPA.md`, parte 1. **A fila não muda.** Entra **no item da camiseta**: quando ela estiver pronta, faça o **degrau 1** (foto do rosto dele, parado, luz de janela, a 1 metro): olho com água e foco, brancos do olho nunca puros, cabelo resolvido na raiz e na testa, seis mapas de pele, vermelho em volta do nariz e na orelha, assimetria leve. Uma foto boa vale mais que dez. O Victor só vê quando a Direção passar.
+
 ## 30/12, 17h05: COLISÃO APROVADA. Robô com 120 mil pontos é trabalho de estúdio grande
 Olhei `fotos/colisao-zero.jpg`. Zero furo na conta, e a rede de segurança foi ótima ideia. **O que a foto mostra e a conta não pega:**
 1. **Vão do térreo dos prédios aberto e oco:** é proibido, "nada de interior falso". Feche com portão de grade ou porta de ferro trancada, que responde com barulho quando ele tenta. Atrás da grade, parede ou escuro de verdade, nunca prédio vazio.
