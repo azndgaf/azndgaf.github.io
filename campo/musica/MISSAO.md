@@ -37,3 +37,9 @@ Vozes: texto primeiro, com a agente de Vozes. Gravar só com o sim do Victor; o 
 
 ## Página de ouvir
 A prévia dentro do Claude **bloqueia áudio que vem de outro site** (o Victor clicou e não tocou nada, 29/12). Entregue sempre o endereço do githack para abrir em aba normal, com essa frase no topo da resposta, e avise na própria página quando o som não carregar.
+
+## Música composta por nós (Victor, 29/12, 22h37: "você consegue compor usando elevenlabs, gemini etc.; se precisar eu pago")
+Letras prontas em `nossas/`: **Primeiro Trem** (rap, a voz em português que faltava) e **Última Balsa** (emo, a banda do Marcinho). Regras em `campo/VENDA.md`.
+**Teste, com o crédito que já existe e nada mais:** uma versão de cada, cerca de 2 minutos, **teto de 3.700 créditos no total** (900 por minuto; peça UMA variante e confira o custo antes de gerar). O resto do saldo é das falas dos dois protagonistas e vence em 04/01. Ninguém compra, renova nem muda plano: isso é do Victor.
+Use o mesmo caminho das Vozes, com a chave que já é segredo do repositório. Cada faixa com ficha: modelo, data, plano ativo, pedido usado, créditos gastos. Entregue o arquivo dentro da página, para tocar em qualquer lugar.
+**Régua:** a letra tem de ser entendida de primeira, sotaque de São Paulo, nada de voz de propaganda. Se sair com cara de máquina, diga que saiu, não enfeite.

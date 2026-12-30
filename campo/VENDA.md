@@ -8,6 +8,8 @@ Palavra do Victor, 29/12, 22h37: "quero um dia vender ele, sim." **Vale para tod
 | **Mapa (OpenStreetMap ODbL, GeoSampa CC BY-SA)** | sim, com crédito | banco de dados derivado e publicado segue a mesma licença. O advogado confere |
 | **Unreal e MetaHuman** | sim | sem taxa até 1 milhão de dólares de receita do jogo; depois, 5% do que passar |
 | **Vozes do ElevenLabs** | **só as geradas com o plano pago ativo**; essas valem para sempre, mesmo cancelando | o plano vence em **04/01/2027**. O que for gerado depois, no grátis, **não pode**. Recurso em teste (beta) também não: conferir qual modelo gerou cada fala e escrever na ficha |
+| **Música do ElevenLabs (Eleven Music)** | sim, no plano Creator, **enquanto o jogo for "Indie Game"**: menos de 500 mil dólares de receita do jogo na vida toda e menos de 1 milhão do estúdio no ano | passou disso, são 60 dias para mudar de plano. Uso individual. Proibido pôr nome de artista, música ou gravadora no pedido. O que foi gerado fica com a regra do plano da época. Conferido em 29/12; reler no dia de gerar |
+| **Música do Gemini / Google** | **não por enquanto** | a permissão de venda só aparece ligada a plano pago, e mal explicada. Serve para rascunho interno, nunca no jogo |
 | **Mixamo** | dentro do jogo, conferir os termos | arquivo cru nunca no repositório |
 | **Imagem do Gemini** | conferir os termos | a loja pode pedir para declarar uso de IA |
 | **Domínio público brasileiro** | no Brasil | lá fora, confirmar faixa por faixa |
