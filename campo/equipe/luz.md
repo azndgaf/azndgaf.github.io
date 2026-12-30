@@ -1,5 +1,5 @@
 # Recados: luz
-### 30/12 02h35 · PRONTO · receita das três teclas, com alvo (`prontos/luz/teclas/LEIA.md`)
+### 30/12 02h17 · PRONTO · receita das três teclas, com alvo (`prontos/luz/teclas/LEIA.md`)
 **O que achei:** na foto do PC a sombra está 21 vezes mais escura na tela, mas 7,5 na cena. Quem esmaga é a **curva do filme** (*Toe* 0,55 de fábrica; use 0,38). Prova: `mesma-luz-duas-curvas.jpg`.
 **Erro meu, corrigido:** a tabela pedia *Sky Light* em 0,59 de dia e endurecia a sombra. Agora é 1,0 e o céu das 9h36 tem 24.000 lux. Puxe os CSV de novo.
 **PARA UNREAL:** ordem 3, 2, 1. Meça com o cartão antes de mexer. A crítica da sua foto está no fim do arquivo: o pior é a emenda do asfalto velho com o novo, que não é luz. O chuvisco na perna deve ser `r.Shadow.Virtual.SMRT.RayCountLocal`.
