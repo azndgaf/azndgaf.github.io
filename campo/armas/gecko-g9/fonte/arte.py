@@ -46,6 +46,9 @@ def letreiro(): # lado esquerdo do ferrolho, a laser: gato de 6 mm, GATTOLOCCO, 
     for c in 'V9': d.text((x, 4.0 * e), c, font=f, fill=255, anchor='lm'); x += f.getlength(c) + .42 * e
     return im
 def letreiro_dir(): e = 64; im = Image.new('L', (42 * e, 5 * e), 0); ImageDraw.Draw(im).text((21 * e, 2.5 * e), '9 mm  ·  FEITA PARA CORRER', font=fonte(MARCA, int(2.5 * e)), fill=255, anchor='mm'); return im
+def placa(): e = 64; im = Image.new('L', (17 * e, 4.6.__trunc__() * e + 38), 0); d = ImageDraw.Draw(im); d.text((8.5 * e, 1.55 * e), 'GL  V9 · 040918', font=fonte(MARCA, int(1.75 * e)), fill=255, anchor='mm'); d.text((8.5 * e, 3.35 * e), 'SÃO PAULO  BRASIL', font=fonte(MARCA, int(1.0 * e)), fill=255, anchor='mm'); return im   # número de série
+def provas(): # carimbos de fábrica no cano: patinha, círculo do gato, lote
+    e = 64; im = Image.new('L', (13 * e, 3 * e), 0); d = ImageDraw.Draw(im); a = pata(int(2.3 * e)); im.paste(a, (int(.3 * e), int(.35 * e)), a); d.ellipse((3.3 * e, .4 * e, 5.5 * e, 2.6 * e), outline=255, width=9); d.text((4.4 * e, 1.5 * e), 'GL', font=fonte(MARCA, int(1.05 * e)), fill=255, anchor='mm'); d.text((9.5 * e, 1.5 * e), '9 mm  26', font=fonte(MARCA, int(1.5 * e)), fill=255, anchor='mm'); return im
 def digital(S=512, seed=1): # presilha: crista de dedo
     rng = np.random.default_rng(seed); y, x = np.mgrid[-1:1:S*1j, -1:1:S*1j]; cx, cy = .12, .1
     a = np.arctan2(y - cy, x - cx); f = np.hypot((x - cx) * 1.25, (y - cy) * .92) + .10 * np.sin(a * 2 + .6) + .16 * np.exp(-((x + .45) ** 2 + (y - .6) ** 2) * 6)

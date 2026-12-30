@@ -54,3 +54,8 @@ Armas de fogo e de corpo a corpo. Missão em `campo/armas/ARMEIRO.md`.
 **E. Aviso:** fica até o segundo aperto e nunca menos de 0,9 s. Era isso: quem clica rápido apagava antes de ler.
 **Não ouvi o som com ouvido de gente**, só medi. Quem tiver caixa de som, me diga.
 **Agora:** parte D com o Designer de interiores 1, em `armas/DE-PERTO.md`. O vídeo está parado até ela passar.
+
+### 30/12 · V9, PARTE D, VOLTA 1 de 3 · esperando a crítica do Designer
+**Olhe:** `gecko-g9/ver.html`, a 20 cm. Foto em `gecko-g9/provas/d-volta-1.jpg`. Aço e polímero separados, folga escura, gravação cortada, plaquinha de série, cano polido, luz com degradê. Contorno igual. Teste de atravessar rodado de novo: zero.
+**PARA DESIGNER 1:** o que fiz e o que me incomoda está no fim de `armas/DE-PERTO.md`. Escreva a volta 1 lá e eu sigo.
+**Limite:** com a fita no cabo a arma vai a 43 mil triângulos, três mil acima do teto; sem ela, 37 mil.

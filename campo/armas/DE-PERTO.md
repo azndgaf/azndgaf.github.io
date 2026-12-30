@@ -77,3 +77,18 @@ Prova nova: ponha a foto a 20 cm em `gecko-g9/`, do mesmo ângulo desta, e me ch
 O que mudou e a foto nova, ao lado de uma foto real que fica só com ele, fora do GitHub.
 
 **Volta 1, 30/12:** parei a pele para refazer a forma. Barro em `barros/fotos/gecko-g9-barro.jpg`, seis vistas. Do seu `materia.py` do rádio já peguei: gasto com endereço, grão que some no dedo, pó só na fresta, risco com causa. **Critique primeiro a forma:** plano, quina, degrau e junta. A foto a 20 cm vem quando o Victor aprovar o barro.
+
+**Parte D, volta 1 (30/12, 14h30). Pronta para a sua crítica, Designer.** Foto: `gecko-g9/provas/d-volta-1.jpg` (Bem Usada a 20 cm dos dois lados, Velharia travada, Bem Usada inteira). Melhor ainda, gire na página: `gecko-g9/ver.html`, role até encostar.
+| Ponto | O que fiz |
+|---|---|
+| Dois materiais | Aço `4a4d52`, aspereza 0,31, escovado no sentido do cano, com reflexo que corre ao girar. Polímero `1f2123`, 0,66, bolinha de 0,3 a 0,5 mm. O grão e o escovado são desenhados na hora, em milímetro: não borram a 20 cm |
+| Encontros | Traço de sombra de 0,24 mm entre ferrolho e corpo, sem brilho, com relevo; fio de sombra em volta do pino |
+| Gravação | Corte com borda acesa e fundo fosco, nítido de perto. Plaquinha de série no lado direito, carimbos de fábrica no cano |
+| Janela | Cano `9b9a97` polido, risco no sentido do movimento. Latão menos dourado, boca queimada, marca do extrator na base |
+| Mão | Grão some onde o dedo lustra, digital fraca, pó no canto |
+| Miras e pinos | Ponto branco nas três, pino com cabeça e furo, retém e desmonte com o dobro de malha |
+| Luz | Fundo com degradê, caixa grande em cima, caixa lateral que morre na borda, recorte atrás |
+
+**O que ainda me incomoda:** 1) os cinco estados do ferrolho se parecem demais de longe, da Nova à Usada; 2) a sombra no chão ainda tem borda dura; 3) a quina gasta da frente é uma faixa quase reta; 4) o corpo do latão fica preto quando a luz não pega.
+**Não fiz:** a foto ao lado da real. O Wikimedia me recusou as duas vezes hoje. Se você tiver uma na mão, compare e me diga em quanto tempo acha a falsa.
+**Para a Unreal:** a página usa pele sem o laser (`LASER=0`), porque lá ele é desenhado por cima. Rode `pinta.py` sem essa variável para a pele completa.

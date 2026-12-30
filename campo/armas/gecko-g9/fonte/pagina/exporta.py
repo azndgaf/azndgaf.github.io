@@ -22,6 +22,10 @@ def pele(cod, L=2048):
         else: im.save(b, 'JPEG', quality=(96 if crom else 90) if k == 'normal' else (93 if crom else 86), subsampling=0, optimize=True) # relevo e brilho sem misturar canal
         o[k] = f'data:image/{"webp" if b.getvalue()[8:12] == b"WEBP" else "jpeg"};base64,' + b64(b.getvalue())
     f = f'{SAI}/pele_{nome}.js'; open(f, 'w').write(f'(window.V9_PELE=window.V9_PELE||{{}})["{nome}"]=' + json.dumps(o)); print(nome, os.path.getsize(f) // 1024, 'KB')
+def laser(): # as quatro gravações num quadro só, 40 pontos por mm
+    sys.path.insert(0, AQUI + '/..'); import arte; from PIL import ImageFilter; q = Image.new('L', (2688, 672), 0)
+    for im, x, y, l, a in ((arte.letreiro(), 0, 0, 2640, 320), (arte.letreiro_dir(), 0, 336, 1680, 200), (arte.placa(), 1728, 336, 680, 184), (arte.provas(), 1728, 536, 520, 120)): q.paste(im.resize((l, a), Image.LANCZOS), (x, y))
+    b = io.BytesIO(); q.filter(ImageFilter.GaussianBlur(1.6)).convert('RGB').save(b, 'WEBP', quality=86, method=6); open(SAI + '/laser.js', 'w').write('window.V9_LASER="data:image/webp;base64,' + b64(b.getvalue()) + '"'); print('laser', len(b.getvalue()) // 1024, 'KB')
 def sons(): # tudo gravado, do campo/som (créditos em campo/som/CREDITOS.md); aqui só corto e misturo
     from scipy.signal import butter, sosfiltfilt; SR = 44100; A = CAMPO + '/som/arquivos/'; o = {}
     def le(n): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + n + '.flac', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
@@ -43,4 +47,5 @@ if __name__ == '__main__':
     os.makedirs(SAI, exist_ok=True)
     if sys.argv[1] == 'malha': malha()
     elif sys.argv[1] == 'sons': sons()
+    elif sys.argv[1] == 'laser': laser()
     else: [pele(c) for c in sys.argv[2:]]

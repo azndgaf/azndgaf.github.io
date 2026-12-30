@@ -66,7 +66,7 @@ RIS = riscos(n=700, L=(15, 120)); IMG = {}
 def img(k):
     if k not in IMG: 
         g = lambda im, s: gaussian_filter(nit(im), s)
-        IMG[k] = dict(letra=lambda: g(arte.letreiro(), 1.1), letra_d=lambda: g(arte.letreiro_dir(), .9), lag=lambda: g(arte.gato(900, 1.05), 2.5), pata=lambda: g(arte.pata(700), 3), dig=lambda: arte.digital(), dig2=lambda: arte.digital(seed=5)[:, ::-1].copy())[k]()
+        IMG[k] = dict(letra=lambda: g(arte.letreiro(), 1.1), letra_d=lambda: g(arte.letreiro_dir(), .9), lag=lambda: g(arte.gato(900, 1.05), 2.5), pata=lambda: g(arte.pata(700), 3), placa=lambda: g(arte.placa(), .8), provas=lambda: g(arte.provas(), .8), dig=lambda: arte.digital(), dig2=lambda: arte.digital(seed=5)[:, ::-1].copy())[k]()
     return IMG[k]
 FIA = None
 def tripl(im, P, N, mm): # folha ladrilhada na face que o texel olha
@@ -124,6 +124,8 @@ FERRUGEM, PO, AREIA = np.array([.115, .047, .021], np.float32), np.array([.150, 
 METAL = {'ferrolho', 'cano', 'haste', 'retem', 'desmonte', 'pinos', 'mira_tras', 'mira_frente'}; CARR = {'carregador'}
 ESTADOS = dict(nova_na_caixa=0., seminova=.18, usada=.42, bem_usada=.86, velharia=1.07)
 lim = lambda x: np.clip(x, 0, 1)
+smin4 = lambda a, b: np.minimum(a, b)
+LASER = os.environ.get('LASER', '1') == '1'   # na página o laser é desenhado na hora (pagina/app.js), sai daqui
 def pinta(q, skin, D, sem):
     """D: desgaste de 0 a 1 (o estado). sem: semente do exemplar, muda risco, lasca e queda de lugar. Devolve também as três máscaras de limiar."""
     P, N, n = q.P, q.N0, q.nome; X, Y, Z = P.T; ya = np.abs(Y); M = len(P); z = np.zeros(M, np.float32); um = z + 1; u, v = f.eixo(X, Z); S0 = P + np.float32(sem % 997) * np.array([1.31, .77, 2.03], np.float32)
@@ -158,13 +160,13 @@ def pinta(q, skin, D, sem):
         for k in range(3 if D < .9 else 9): x0, y0, z0 = base[(k + sem) % len(base)]; qd.append((x0 + rng.normal(0, 3), y0, z0 + rng.normal(0, 1), rng.uniform(1.3, 2.6)))
     def queda(Q): 
         o = z
-        for x0, y0, z0, r0 in qd: d = np.sqrt((Q[:, 0] - x0) ** 2 + (Q[:, 1] - y0) ** 2 + (Q[:, 2] - z0) ** 2) + .45 * ruido(Q, 1.1, 1.1, 1.1, 2, 77); o = np.maximum(o, sv(1 - d / r0, 0, .5))
+        for x0, y0, z0, r0 in qd: d = np.sqrt((Q[:, 0] - x0) ** 2 + (Q[:, 1] - y0) ** 2 + (Q[:, 2] - z0) ** 2) + 1.1 * ruido(Q, .9, .9, .9, 3, 77); o = np.maximum(o, sv(1 - d / r0, 0, .5))
         return o
     qm = queda(P) if qd else z
     junta = np.exp(-np.abs(Z + 5.4) / 1.0) * (n in ('ferrolho', 'corpo')) * sv(ya, 9, 11); oleo = lim(junta * (.7 + .6 * g1)) * (.55 + .45 * novo); dg = lim(sum(decal(k, P, N, l, x, zz, 15, 19, a) for k, l, x, zz, a in (('dig', 1, 12, 14, .5), ('dig2', 1, -20, 13, .25), ('dig2', -1, 34, 13.5, .6), ('dig', -1, -36, 13, -.4)))) * (.25 + .75 * usado) * gav * (.4 if skin == 'cromo_baile' else 1) if n == 'ferrolho' else z
     grav = z
-    if n == 'ferrolho': 
-        G = lambda Q: decal('letra', Q, N, 1, 90.4, 8.4, 66, 8) + decal('letra_d', Q, N, -1, 35, 7.0, 42, 5); grav = lim(G(P)); alt.append(lambda Q: -.028 * G(Q))
+    if n == 'ferrolho' and LASER: 
+        G = lambda Q: decal('letra', Q, N, 1, 90.4, 8.4, 66, 8) + decal('letra_d', Q, N, -1, 35, 7.0, 42, 5); grav = lim(G(P)); alt.append(lambda Q: -(.028 if skin == 'cromo_baile' else .11) * G(Q))
     if n == 'corpo':
         def LG(Q):
             uu, vv = f.eixo(Q[:, 0], Q[:, 2]); s = np.sign(Q[:, 1]); m = (np.hypot(uu + 8.6, vv + 15.5) < 6.6) & (np.abs(N[:, 1]) > .5); r = np.zeros(M, np.float32); r[m] = amostra(img('lag'), (.5 + -(uu + 8.6) * s / 12.4)[m], (.5 - (vv + 15.5) / 12.4)[m]); return r
@@ -176,24 +178,24 @@ def pinta(q, skin, D, sem):
     cor = np.zeros((M, 3), np.float32); r = z + .5; met = z.copy(); usa_liso = z.copy()
     crom = skin == 'cromo_baile' and n not in ('estojo', 'latao', 'ponta', 'fita')
     if metal: # ---- aço oxidado fosco (ou cromo)
-        if not crom: c = np.array([.050, .051, .055], np.float32) * (1 + .08 * g3 + .04 * g1)[:, None]; r = .39 + .03 * g1 + .03 * g3 + .025 * fino - .06 * novo
+        if not crom: esco = ruido(S0, 9., .16, .16, 2, 88); c = np.array([.070, .075, .084], np.float32) * (1 + .07 * g3 + .04 * g1 + .05 * esco)[:, None]; r = .315 + .025 * g1 + .03 * g3 + .045 * esco - .04 * novo
         else: c = np.array([.79, .80, .82], np.float32) * np.ones((M, 1), np.float32); r = .06 + .02 * g1 * usado + .015 * fino + .10 * lim(ris * 1.4 - .4) * (.2 + .8 * usado) + .05 * lim(g3) * usado
         c = mist(c, ACO * .30 if not crom else c * .93, lustra * .45); r = r - (.11 * lustra if not crom else 0) + (.05 if not crom else .15) * dg
         roc = lim(col * 1.3 - .5 + .5 * ruido(S0, 30, 1.1, 1.1, 3, 71)) * usado * (n == 'ferrolho'); c = mist(c, ACO * .55, roc * .30 * (not crom)); r = r - .05 * roc * (not crom) + .10 * roc * crom
         sob = np.array([.52, .44, .33], np.float32) if crom else ACO * .78
-        cam = np.maximum.reduce([nu, lim(tr * (.35 + .45 * D)), qm * .9]); c = mist(mist(c, sob * .40, lim(cam * 2.2)), sob * (.86 + .14 * g2 + .05 * fino)[:, None], cam ** 1.7); r = r * (1 - cam) + (.31 + .06 * g2) * cam
+        cam = np.maximum.reduce([nu, lim(tr * (.35 + .45 * D)), qm * .6]); c = mist(mist(c, sob * .40, lim(cam * 2.2)), sob * (.86 + .14 * g2 + .05 * fino)[:, None], cam ** 1.7); r = r * (1 - cam) + (.31 + .06 * g2) * cam
         halo = lim(sv(D * 1.06 - limiar, -.42, .05) - cam * .7); fer = lim((halo * .75 + vinco * .55 + .45 * g1 + .30 * g2 + (.30 * fino + .34 * ruido(S0, .55, .55, .55, 2, 91)) * sv(halo + .5 * g1, .0, .5) - .53) * 1.9) * vet * (1 - .7 * lim(pux * .8 + lustra)) * (.7 if crom else 1); c = mist(c, mist(np.array([.026, .017, .013], np.float32) * np.ones((M, 1), np.float32), FERRUGEM * .80, lim(fer * 1.5 - .35 + .35 * g2)), lim(fer * 1.25)); r = r + .42 * fer
         c *= (1 - .3 * oleo * (1 - cam))[:, None]; r = r - .13 * oleo * (not crom)
         if n == 'ferrolho':
-            fum = onde(P, (-1, 21, 10, 5, 6, .8), (0, 97, 3, 3, 9, .5)) * (.5 + .5 * g1) * gav; c *= (1 - .45 * lim(fum))[:, None]; r += .12 * lim(fum); c = mist(c, LATAO * .6, lim(onde(P, (-1, -10.6, 9, 1.5, 4, 1.)) * (.6 + g2) - .35) * .5 * usado)
-            c = mist(c, (np.array([.21, .207, .20], np.float32) if not crom else np.array([.10, .095, .09], np.float32)), grav * .92); r = r * (1 - grav) + .58 * grav      # laser: fundo fosco, limpo
+            fum = onde(P, (-1, 21, 10, 5, 6, .8), (0, 97, 3, 3, 9, .5)) * (.5 + .5 * g1) * gav; c *= (1 - .45 * lim(fum))[:, None]; r += .12 * lim(fum); c = mist(c, LATAO * .5, lim(onde(P, (-1, -10.6, 9, 1.5, 4, 1.)) * (.6 + g2) - .35) * .5 * usado)
+            bd = lim(grav * (1 - grav) * 4); c = mist(c, (np.array([.13, .128, .122], np.float32) if not crom else np.array([.10, .095, .09], np.float32)), grav * .95); c = mist(c, ACO * .62, bd * .55 * (not crom)); r = r * (1 - grav) + .66 * grav      # laser: fundo fosco, limpo
         po = lim(vinco * .8 - .3 + .4 * g1) * (1 - oleo) * (.55 * gav + .25 * bem) + fia * .30 * gav; c = mist(c, PO * .9, lim(po)); r = r * (1 - lim(po)) + .85 * lim(po); met = (1 - lim(po)) * (1 - .9 * fer) * (1 - .5 * grav); cor = c
-        alt.append(lambda Q: .0035 * ruido(Q, .22, .22, .22, 2, 5) * (not crom) - .004 * tripl(RIS, Q + S0 - P, N, 60) * usado - .05 * fr(Q) - .32 * (queda(Q) if qd else 0) + .02 * ruido(Q, .6, .6, .6, 2, 78) * fer - .02 * nu)
-        if n == 'cano': b = sv(-X, -27, -25.5); esc = lim(.35 + .5 * g1 + .3 * ruido(P, 14, 1.2, 1.2, 3, 9)) * (.15 + .85 * usado); cor = mist(mist(ACO * .72 * np.ones((M, 1), np.float32), np.array([.085, .086, .09], np.float32), b * (1 - .55 * nu)), np.array([.06, .057, .054], np.float32), lim(b * esc * .45 + sv(4.7 - np.hypot(Y, Z - f.ALMA), 0, .4))); r = .24 + .06 * g2 + .08 * ris * usado + .16 * b * esc; fu = sv(X, 97, 100.4) * (.6 + .4 * g1) * gav; cor *= (1 - .6 * lim(fu))[:, None]; r += .2 * lim(fu); met = um; alt[-1] = lambda Q: .005 * ruido(Q, .16, 6., 6., 2, 5) - .005 * tripl(RIS, Q, N, 60)
+        alt.append(lambda Q: .0035 * ruido(Q, .22, .22, .22, 2, 5) * (not crom) - .004 * tripl(RIS, Q + S0 - P, N, 60) * usado - .05 * fr(Q) - .15 * (queda(Q) if qd else 0) + .02 * ruido(Q, .6, .6, .6, 2, 78) * fer - .02 * nu)
+        if n == 'cano': b = sv(-X, -27, -25.5); esc = lim(.35 + .5 * g1 + .3 * ruido(P, 14, 1.2, 1.2, 3, 9)) * (.15 + .85 * usado); cor = mist(mist(ACO * .72 * np.ones((M, 1), np.float32), np.array([.33, .325, .315], np.float32), b * (1 - .3 * nu)), np.array([.06, .057, .054], np.float32), lim(b * esc * .45 + sv(4.7 - np.hypot(Y, Z - f.ALMA), 0, .4))); r = .23 + .06 * g2 + .08 * ris * usado + .13 * b * esc + .05 * ruido(P, 9., .14, .14, 2, 31); PV = lambda Q: decal('provas', Q, N, -1, -5.5, 11.2, 13, 3); pv = lim(PV(P)) * LASER; cor = mist(cor, np.array([.05, .048, .045], np.float32), pv * .85); r += .25 * pv; fu = sv(X, 97, 100.4) * (.6 + .4 * g1) * gav; cor *= (1 - .6 * lim(fu))[:, None]; r += .2 * lim(fu); met = um; alt[-1] = lambda Q: .004 * ruido(Q, 9., .14, .14, 2, 31) - .006 * tripl(RIS, Q, N, 60) - .09 * LASER * PV(Q)
         if n == 'haste': cor = mist(cor, ACO * .75, um * .75); r = .30 + .08 * g2
     if poli or sapata.any(): # ---- polímero fosco, granulado; o dedo apaga o grão e lustra
         s = sapata if n in CARR else np.ones(M, bool); troca = vet > .5 and n in CARR and skin != 'cromo_baile'
-        c = (AREIA if troca else np.array([.0172, .0172, .0174], np.float32)) * (1 + .10 * g3 + .05 * g1)[:, None]; rr = .57 + .03 * fino + .03 * g1; fundo = z; pal = z
+        c = (AREIA if troca else np.array([.0136, .0146, .0162], np.float32)) * (1 + .10 * g3 + .05 * g1)[:, None]; rr = .66 + .03 * fino + .03 * g1; fundo = z; pal = z
         if n == 'corpo': pal = sv(q.alt, .08, .24) * (np.abs(q.alt) > .02) * lim(.12 * usado + mao * 1.05 + .25 * g1 * usado); fundo = sv(-q.alt, .10, .25); costura = lambda Q: np.exp(-(Q[:, 1] / .10) ** 2) * (np.abs(N[:, 1]) < .5) * (Q[:, 2] < -26); alt.append(lambda Q: .035 * costura(Q) * (1 - .8 * mao))
         borra = np.clip(ruido(S0, 3.5, 3.5, 3.5, 3, 63), -1, 1); rr = rr - (.25 + .10 * borra) * mao - .10 * pal - .22 * oleo * .6; c = mist(c, c * .74, mao * .45)
         ras = lim(np.maximum.reduce([nu * .75, tr * (.3 + .6 * D), qm])) ; c = mist(c, np.array([.074, .073, .071], np.float32) if not troca else AREIA * 1.3, ras * .8); rr += .08 * ras
@@ -214,10 +216,17 @@ def pinta(q, skin, D, sem):
         kk, ff = f.volta(u, v, Y); rg = ruido(np.stack([u, Y, v * .25 + kk * 9], 1).astype(np.float32), 5, 5, 5, 3, 51); bo = np.exp(-(1 - ff) / .045) + np.exp(-ff / .03) * .5; palma = lim(onde(P, (-1, -60, -70, 14, 26, 1.), (0, -25, -74, 7, 20, 1.), (1, -33, -74, 9, 22, .9), (0, -78, -58, 7, 24, .9)) * (.8 + .4 * g1))
         cor = np.array([.0150, .0150, .0158], np.float32) * (1 + .22 * rg)[:, None]; cor = mist(cor, np.array([.105, .094, .078], np.float32), lim(bo * (.10 + 1.0 * g2 + .5 * g1)) * .6); cor = mist(cor, np.array([.055, .052, .048], np.float32), lim(fia * .7 + lim(vinco * .7 - .2 + .3 * g1) * .5)); cor = mist(cor, np.array([.045, .044, .043], np.float32), lim(quina * .5 - .2 + .3 * g2) * .5); r = .47 + .06 * rg - .20 * palma * (.8 + .4 * g2) + .30 * lim(bo) * .6
         dob = lambda Q: ruido(np.stack([Q[:, 0] * .5 + Q[:, 2] * .9, Q[:, 1] * 1.2, Q[:, 2] * .2 + kk * 13], 1).astype(np.float32), 2.6, 2.6, 2.6, 2, 52); alt = [lambda Q: .16 * dob(Q) * lim(.25 + np.abs(u) / 20 + .4 * g1) + .010 * ruido(Q, .5, .5, .5, 2, 53) * (1 - .6 * palma) + .10 * np.exp(-((f.volta(*f.eixo(Q[:, 0], Q[:, 2]), Q[:, 1])[1] - .93) / .035) ** 2) * lim(.3 + g1)]
-    if n in ('estojo', 'latao'): cor = LATAO * (1 + .10 * g1)[:, None]; cor = mist(cor, np.array([.30, .17, .08], np.float32), lim(.3 * g1 + .5 * vinco + (sv(X, 6.5, 9.4) * .5 if n == 'estojo' else 0))); r = .22 + .07 * g2 + .1 * ris; met = um; alt = [lambda Q: .004 * ruido(Q, .12, 3, 3, 2, 3)]
+    if n in ('estojo', 'latao'): ta = np.arctan2(Y, Z); cor = np.array([.62, .44, .19], np.float32) * (1 + .12 * g1 + .06 * ruido(P, .10, 4, 4, 2, 3))[:, None]; cor = mist(cor, np.array([.24, .14, .07], np.float32), lim(.30 * g2 + .35 * g1 + .6 * vinco + (sv(X, 4.5, 9.4) * .75 + .25 * sv(-X, 7.2, 9.2) if n == 'estojo' else 0))); ext = lambda Q: sv(.5 - np.abs(np.arctan2(Q[:, 1], Q[:, 2]) - 1.1), 0, .1) * sv(-Q[:, 0], 8.1, 8.6) * sv(ruido(Q, .5, .25, .25, 2, 17), -.2, .5) * (n == 'estojo'); cor = mist(cor, np.array([.80, .66, .40], np.float32), lim(ext(P) * .7 + quina * .3)); r = .30 + .08 * g2 + .12 * ris + .10 * (sv(X, 4.5, 9.4) if n == 'estojo' else 0); met = um; alt = [lambda Q: .005 * ruido(Q, .10, 4, 4, 2, 3) - .010 * tripl(RIS, Q, N, 60) - .10 * ext(Q)]
     if n == 'ponta': cor = COBRE * (1 + .1 * g1)[:, None]; r = .24 + .08 * g2; met = um
     if n == 'mira_tras':
         for yy in (-5.0, 5.0): m = sv(.95 - np.hypot(Y - yy, Z - 16.0), 0, .12) * (N[:, 0] < -.5); cor = mist(cor, np.array([.72, .74, .68], np.float32), m * .92 * (1 - .5 * lim(g2) * bem)); r = r * (1 - m) + .5 * m; met = met * (1 - m)
+    if n == 'mira_frente': m = sv(.85 - np.hypot(Y, Z - 16.1), 0, .12) * (N[:, 0] < -.35); cor = mist(cor, np.array([.74, .76, .70], np.float32), m * .92 * (1 - .5 * lim(g2) * bem)); r = r * (1 - m) + .5 * m; met = met * (1 - m)
+    if n == 'pinos' and skin != 'cromo_baile': rp = np.minimum.reduce([np.hypot(X - a, Z - b) / c_ for a, b, c_ in ((7.4, -15.6, 2.), (3.6, -8.6, 1.25), (-62.6, -34.6, 1.7))]); cor = mist(cor, ACO * .34, sv(rp, .50, .62) * (1 - sv(rp, .88, .98))); cor = cor * (.35 + .65 * sv(rp, .40, .52))[:, None]; r = .30 + .06 * g2
+    if n in ('ferrolho', 'corpo'): # a folga entre os dois é um traço escuro, sem brilho
+        fo = np.exp(-(np.abs(Z + 5.4) / .24) ** 4) * sv(ya, 11.2, 12.2) * (np.abs(N[:, 1]) > .3); cor = cor * (1 - .93 * fo)[:, None]; r = r * (1 - fo) + .95 * fo; met = met * (1 - fo); alt.append(lambda Q: -.16 * np.exp(-(np.abs(Q[:, 2] + 5.4) / .26) ** 4) * sv(ya, 11.2, 12.2))
+    if n == 'corpo': # furo de cada pino, um fio de sombra; e a plaquinha de série no lado direito
+        for a, b, c_ in ((7.4, -15.6, 2.), (-62.6, -34.6, 1.7)): h_ = np.exp(-((np.hypot(X - a, Z - b) - c_ - .10) / .13) ** 2) * (np.abs(N[:, 1]) > .5); cor = cor * (1 - .8 * h_)[:, None]; r = r + .25 * h_
+        PX, PZ = 76.5, -13.2; ps = lambda Q: smin4(8.5 - np.abs(Q[:, 0] - PX), 2.3 - np.abs(Q[:, 2] - PZ)); mp = sv(ps(P), 0, .12) * (N[:, 1] < -.6); tp = lim(decal('placa', P, N, -1, PX - 8.5, PZ + 2.3, 17, 4.6)) * mp * LASER; cp = mist(ACO * (.46 + .05 * ruido(P, 8., .14, .14, 2, 41))[:, None], np.array([.035, .034, .033], np.float32), tp * .9); cor = mist(cor, cp, mp); r = r * (1 - mp) + (.34 + .3 * tp) * mp; met = np.maximum(met * (1 - mp), mp * (1 - .5 * tp)); a1 = alt; alt = [lambda Q: sum((a(Q) for a in a1), z) * (1 - mp) + .16 * sv(ps(Q), -.05, .22) * mp - .08 * LASER * lim(decal('placa', Q, N, -1, PX - 8.5, PZ + 2.3, 17, 4.6)) * mp]
     n0 = N * usa_liso[:, None] + q.N1 * (1 - usa_liso)[:, None]; n0 /= np.maximum(np.linalg.norm(n0, axis=1, keepdims=True), 1e-6)
     if alt:
         H = lambda Q: sum((a(Q) for a in alt), np.zeros(M, np.float32)); e = .06; h0 = H(P); hu, hv = (H(P + q.T * e) - h0) / e, (H(P + q.B * e) - h0) / e; n0 = n0 - np.clip(hu, -1.6, 1.6)[:, None] * q.T - np.clip(hv, -1.6, 1.6)[:, None] * q.B; n0 /= np.linalg.norm(n0, axis=1, keepdims=True)
