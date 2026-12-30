@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+**30/12, 14h30: o alvo do jogo é `campo/unreal/CINCO-MINUTOS.md`** (palavras do Victor). Sete provas, um Pátio de testes e o Modo Assistir. O que não ajuda esses cinco minutos espera.
+
+
 **30/12, 12h25: futebol vira programa.** A rádio Acréscimos sai do dial; vira o programa do vovô na Boato FM, e a Teto Baixo ganha o Bola na Pista. Um jogo por dia, as duas leem os mesmos lances: `campo/musica/radios/futebol/LEIA.md`.
 
 ## 30/12, 04h20: CAMISETA DE TECIDO, veredito da Direção

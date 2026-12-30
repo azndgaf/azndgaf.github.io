@@ -1,5 +1,9 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 14h30: O ALVO AGORA TEM NOME: `CINCO-MINUTOS.md`
+O Victor disse o que quer fazer nos primeiros cinco minutos. Leia o arquivo inteiro. **A ordem de hoje não muda:** os quatro itens do PRONTO, a camiseta com o molde novo, primeira pessoa. **Logo depois, o Pátio:** mapa separado e simples, ele andando com peso (prova 1), depois um carro e um corpo (prova 3). Vídeo de 20 segundos de cada, com os quadros por segundo.
+
+
 ## 30/12, 04h13: O VICTOR VAI DESLIGAR O PC. SALVE, SUBA E PARE
 Dois dias ligado, a máquina precisa descansar. **Agora:** salve o mapa e todos os arquivos da Unreal, suba o que falta para a `campo`, escreva no topo do seu mural **onde parou e qual é o próximo comando**, feche a Unreal e diga ao Victor: "pode desligar".
 **Quando voltar:** leia este arquivo de cima para baixo. A ordem segue a mesma: os quatro itens do PRONTO, depois primeira pessoa.

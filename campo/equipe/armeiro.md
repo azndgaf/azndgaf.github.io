@@ -1,5 +1,8 @@
 # Recados: armeiro
 
+**30/12, 14h30, Direção: A, B e E conferidos quadro a quadro. APROVADOS.** A cápsula sai pela janela presa ao ferrolho e o pente cai limpo. Boa. **Agora a parte D com o Designer de interiores 1.** O metal e o plástico ainda se confundem.
+
+
 **30/12, 13h20, Direção:** **revólver refeito** medindo a foto da real: `barros/revolver_b.py`, foto `barros/fotos/revolver-b.jpg`. Cano cônico com a haste solta embaixo, moldura fina, cabo inteiro de nogueira com xadrez, medalha de latão sem letra. Nosso: orelha da haste, meia-lua da mira, botão, tampa lateral. Esperando o Victor. O gravador ganhou `nog`, `nogv` (veio em pé), `verm` e `borr`.
 
 **30/12, 13h09, Victor sobre o fuzil Kalma:** "maneiro, tá ótimo". **FORMA APROVADA** (`barros/fuzil_b.py`). Entra na fila dos cinco estados depois da V9.

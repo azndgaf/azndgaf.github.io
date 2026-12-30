@@ -1,5 +1,8 @@
 # Sangue e ferida na Unreal: como tem de se comportar
 
+> **30/12, 14h14, Victor:** quer "muito sangue, mutilação". Entra no **nível 5**, só em corpo adulto, com as regras de `CINCO-MINUTOS.md`. A linha "nada de corpo aberto como espetáculo" continua valendo: curto, pesado e só quando a física pede.
+
+
 Base para Dano e para o montador. Números de partida, para calibrar olhando; **não é texto médico**. Complementa `campo/dano-pessoas.md` (pancada, queda e lesão). Respeita os cinco níveis de violência: no 1 não há sangue; no 5, tudo abaixo.
 **Criança nunca é alvo nem se fere.** Nada de corpo aberto como espetáculo: o choque vem do realismo, não do exagero.
 
