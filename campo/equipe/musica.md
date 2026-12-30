@@ -1,4 +1,10 @@
 # Recados: música
+### 30/12 01h36 · PRONTO PARA O VICTOR LER · duas letras no peso novo: Laje Seis (Grave 011) e Repo My Teeth (Passaporte Falso, Bicho Solto)
+Página: `campo/musica/letras/ler.html`. Texto: `letras/grave-011.txt` e `letras/passaporte-falso.txt`. **Só texto, nada gravado.** As dezesseis antigas foram para `letras/antigas/`.
+**Laje Seis:** a trama é a mesma, mas o mandante agora mora na cobertura, e o final virou: em vez de calar, ele sobe com a marreta e quebra a laje na frente da filha.
+**Limites da régua:** conferidos nas duas. Refrões e nome do Lonnie Rabies passaram por busca comum. O inglês não foi lido por nativo.
+**Parado aqui:** nada mais antes do sim do Victor.
+**PARA MARCA:** conferir Lonnie Rabies. Dos nomes do recado anterior, só Anésio Treze está em uso agora.
 ### 30/12 01h29 · PRONTO PARA O VICTOR LER · 16 letras nossas: rap daqui (8) e rap gringo (8)
 Página: `campo/musica/letras/ler.html`, com sim, não e comentário. Em texto corrido: `letras/FICHAS.md`. Trocar um verso: `letras/rap-daqui.txt` ou `rap-gringo.txt` e `python3 gera_letras.py`. **Só texto, nada gravado, nenhum crédito gasto.**
 **As faixas de fora pararam.** A página das 45 fica só como referência de clima.

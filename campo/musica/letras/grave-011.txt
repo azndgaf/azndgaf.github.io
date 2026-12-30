@@ -1,0 +1,77 @@
+@radio grave-011 | Grave 011 | pt | Só a primeira no peso novo, para acertar a mão. As outras seguem depois do sim.
+
+# Laje Seis
+artista: Anésio Treze | 60 anos. Largou a escola na obra e a obra na guarita. Rima com a voz de quem gritou a vida inteira por cima da betoneira.
+tema: Obrigaram o mestre de obra a concretar um homem numa laje. Ele vira porteiro do prédio, o mandante mora na cobertura, e a filha do morto volta todo maio. Este ano ele sobe com a marreta.
+bpm: 90
+tom: Dó menor
+estrutura: Fala, verso 12, refrão, verso 12, refrão, verso 12, refrão, fala
+instrumentos: Bumbo e caixa secos como marretada, baixo gordo, piano grave batido com força, cordas que sobem no terceiro verso, vergalhão arrastado, sirene longe
+voz: Homem perto dos 60, grossa, rasgada, de pregador sem microfone. Encara desde a primeira linha. No terceiro verso, berra. Refrão com dez homens gritando junto
+prompt: aggressive heavy São Paulo hardcore boom bap, 90 BPM, C minor, punishing dry kick and snare like sledgehammer hits, fat distorted bass, pounding low piano, rising menacing strings, scraping rebar, distant siren, Brazilian Portuguese male rapper late 50s, thick raspy furious preacher voice, shouting in last verse, gang vocals on chorus, raw mix
+---
+[Intro, falado]
+Interfona pro seis. Pergunta se o chão lá é frio.
+
+[Verso 1]
+Dezoito anos de colher na mão, calo em cima de calo
+Subi prédio pra bacana que nem entende o que eu falo
+Marmita azeda no tapume, capacete rachado
+Despencou o Tião do oitavo, descontaram o feriado
+Sexta, nove da noite, o doutor corre com a peãozada:
+"Fica você e a betoneira, e cê não viu foi nada"
+Encosta um carro preto, sapato fino no barro
+Puxaram uma lona. A lona tossiu. Eu ouvi o pigarro
+"Enche a seis até a boca", e o cano na minha cintura
+Quem tem quatro filho em casa não discute a espessura
+Eu virei a massa, irmão. Cê quer um nome? Fui eu
+A manga xadrez abriu a mão, fechou, abriu. Desceu
+
+[Refrão]
+Laje seis! Bate no chão que ele responde
+Tem um homem no teu piso e cê pergunta onde
+Laje seis! Pode pintar, pode vender
+Concreto guarda tudo e não aprende a esquecer
+
+[Verso 2]
+Inauguraram com champanhe, deram nome de flor
+Me sobrou coluna torta e a guarita do doutor
+"Bom dia, seu Anésio." Bom dia é o caralho
+Cê dorme de meia limpa em cima do meu trabalho
+Ele comprou a cobertura, desce cheirando a sabonete
+Eu carrego a sacola dele e engulo o canivete
+O casal do seis reclama, trincou o porcelanato
+Trocaram quatro vezes. Volta a trinca, no mesmo formato
+Todo maio vem a moça, foto velha, mão fechada
+"O senhor viu o meu pai? Camisa azul, xadrezada"
+Veio de trança, de aliança, veio grávida no calor
+Vinte e seis maio eu menti. E ela: "Obrigada, senhor"
+
+[Refrão]
+Laje seis! Bate no chão que ele responde
+Tem um homem no teu piso e cê pergunta onde
+Laje seis! Pode pintar, pode vender
+Concreto guarda tudo e não aprende a esquecer
+
+[Verso 3]
+Esse ano ela veio seca: "Enterrei minha mãe sem ele
+Morreu com o ferro na mão, passando a camisa dele"
+Aquilo me abriu no meio que nem talhadeira
+Larguei a guarita aberta, catei a marreta na carreira
+Subi os seis lance no ódio, meti o pé no apartamento
+Os dois gritando polícia. "Grita, e olha pro cimento!"
+Primeira pancada é o Tião. A segunda é meu patrão
+A terceira é nos vinte e seis que eu passei de cara no chão
+Desce o doutor de roupão, branco, querendo acordo:
+"Quanto cê quer pra parar?" Hoje eu não assino, eu mordo
+Abriu. Azul e branco. A moça caiu de joelho
+E o doutor viu a cara dele no pó, que nem espelho
+
+[Refrão]
+Laje seis! Bate no chão que ele responde
+Tem um homem no teu piso e cê sabe bem onde
+Laje seis! Pode correr, pode vender
+Concreto guarda tudo e não aprende a esquecer
+
+[Final, falado]
+Pode chamar a polícia. Fala que o corpo tá no seis. E o dono, na cobertura.

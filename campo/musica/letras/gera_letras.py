@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lê *.txt desta pasta e gera ler.html, FICHAS.md e letras.json. Uso: python3 gera_letras.py"""
 import json,re,pathlib,unicodedata
-R=pathlib.Path(__file__).resolve().parent;ORDEM=['rap-daqui','rap-gringo','latina','reggae','pop','metal','goticona','emo','velha-guarda']
+R=pathlib.Path(__file__).resolve().parent;ORDEM=['grave-011','passaporte-falso','sudor','sem-pressa','grude','matadouro-666','luto-fechado','franja','goma-laca']
 CAMPOS=['artista','tema','bpm','tom','estrutura','instrumentos','voz','prompt'];CRED=1560/114
 sl=lambda t:re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',t).encode('ascii','ignore').decode().lower()).strip('-')
 D=[]

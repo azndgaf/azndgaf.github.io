@@ -1,0 +1,74 @@
+@radio passaporte-falso | Passaporte Falso | en | Só a primeira de Bicho Solto: caos, piada suja e voz rasgada. As outras seguem depois do sim.
+
+# Repo My Teeth
+artista: Lonnie Rabies | 44 anos, três dentes de ouro, nenhum quitado. Canta com a boca cheia, briga com a banda no meio da faixa e nunca gravou duas vezes igual.
+tema: Um cobrador arromba a porta para arrancar três dentes de ouro com prestação atrasada. No meio da briga, os dois descobrem que devem para o mesmo dentista.
+pt: Ele comprou três dentes de ouro no carnê e está dois meses atrasado. Manda o cachorro do primo, de terno, ao tribunal no lugar dele. O cobrador chega com um alicate; ele está pelado na banheira seca, com um taco e um presunto, e morde o homem onde mais dói. Rolando escada abaixo, vê a etiqueta no dente do cobrador: mesma dívida, mesmo dentista. Dois ferrados brigando pela mandíbula de um rico. Aí vão os dois atrás do dentista, no caminhão da firma, e queimam as fichas de todo mundo.
+bpm: 94
+tom: Mi menor, com o baixo meio desafinado de propósito
+estrutura: Fala com porta batendo, verso 12, refrão, verso 12, refrão, verso 8, refrão, fala
+instrumentos: Baixo de funk torto que escorrega fora da nota, clavinete sujo, bateria atrasada, piano de bar desafinado, porta sendo chutada no lugar da caixa, gente gritando no corredor
+voz: Homem de 40 e poucos, rasgada, bêbada de energia, meio cantada, meio berrada. Desafina, ri no meio, rosna no refrão. O corredor inteiro responde
+prompt: unhinged chaotic raw hip hop funk, 94 BPM, E minor, warped slippery bassline, dirty clavinet, late sloppy drums, detuned barroom piano, door kicks as snare, shouting hallway crowd, African American male rapper mid 40s, ragged half sung half screamed voice, growling, laughing, off key on purpose, explosive gang chorus, lo-fi basement mix
+---
+[Intro, spoken, pounding on the door]
+Ain't nobody home! ... That was the TV!
+
+[Verse 1]
+Got three gold teeth on a payment plan, and I'm two months late
+Dentist callin' my phone at night, breathin' heavy like a date
+Lights off, gas off, I been boilin' eggs on a iron
+Landlord say he smell smoke. I say, "Landlord, you lyin'!"
+I done ate cornflakes with hose water, ate soup with a fork
+Put a suit on my cousin dog and I sent him to court
+Judge say, "Where Mr. Rabies?" Dog ain't say a damn thing
+And he still did me better than that lawyer they bring
+Now it's boots on the stairs, and they heavy, and they slow
+It's a man with some pliers, sayin', "Lonnie, you owe"
+I'm butt naked in the tub with a bat and a ham
+Water been off since August. I'm just sittin' there, damn
+
+[Chorus, everybody]
+Come get it! (GRRAH!) Stick ya hand in my mouth!
+Count ya fingers goin' in! Count what's comin' back out!
+Come get it! (GRRAH!) Want the gold? Say please!
+I'ma laugh at ya funeral in the same damn teeth!
+
+[Verse 2]
+Door came down. He was big. He was built like a stove
+Had a clipboard and a mustache, smell like menthol and clove
+Said, "Sir, it's just business." I said, "Business? Bet"
+Bit that man on his business till he signed off the debt
+He hollerin', I'm hollerin', somebody lightin' a grill
+Miss Pearl sellin' plates in the hallway, no refill
+We done rolled down three flights, took the banister too
+I lost a sock and my manners, he lost a eyebrow and a shoe
+Had my thumb up his nose when I looked at him right
+It's a price tag on his tooth, and it's catchin' the light
+Same dentist! Same paper! Same rate, same clause!
+Two broke fools in a stairwell, fightin' over a rich man jaws
+
+[Chorus, everybody]
+Come get it! (GRRAH!) Stick ya hand in my mouth!
+Count ya fingers goin' in! Count what's comin' back out!
+Come get it! (GRRAH!) Want the gold? Say please!
+I'ma laugh at ya funeral in the same damn teeth!
+
+[Verse 3]
+So we took the company truck, just the pliers and me
+Him in one shoe, me in a curtain, quarter to three
+Doc was up countin' crowns like a rat in the cheese
+I said, "Open up wide." He said, "Gentlemen, please!"
+Oh, NOW it's please? Where was please on that bill
+When my mama had to gum her last Sunday meal?
+We ain't even touch him. We took every file, every name
+Lit a fire in the lot, and the whole block came
+
+[Chorus, everybody]
+Come get it! (GRRAH!) Stick ya hand in my mouth!
+Count ya fingers goin' in! Count what's comin' back out!
+Come get it! (GRRAH!) Want the gold? Say please!
+I'ma laugh at ya funeral in the same damn teeth!
+
+[Outro, spoken, mouth full]
+Hey. Hey! Who ate my ham?
