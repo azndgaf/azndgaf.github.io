@@ -26,3 +26,16 @@ Mapas de pele por parte do corpo, divididos por todos; cada pessoa traz só os n
 ## Quem faz
 - **Designer de interiores:** receita da pele e sinais. **Estilista:** peças, caimento por corpo, gasto, remendo. **Cabeleireiro:** textura e corte sem repetir. **Movimento:** andar por pessoa. **Vozes:** tom e ritmo.
 - **PC:** ligar o número da pessoa aos controles do MetaHuman. **Primeira prova: dez pessoas lado a lado,** corpo inteiro e rosto. Se duas parecerem parentes, reprova.
+
+## Kits: modela uma vez, rende centenas
+Victor, 30/12, 19h06: "dá para reaproveitar pequenas coisas, adaptando às necessidades morfológicas de cada um: olho, cabelo, roupa, tamanho; gerar **kits** que compõem tipos de personagem com variações; um punk pode ter cada uma das jaquetas e cada uma das calças daquele estilo, além das peças que todos compartilham; mas tem coisa que é só de caipira, coisa que é só de velho".
+**Está no código** (`KIT`, em `gente-viva/src/guarda.js`): comum, punk, caipira, sênior, skatista, escritório, esporte, obra, roqueiro, praia.
+1. **Três gavetas.** *Comum:* todo mundo usa. *Do kit:* só quem é do estilo. *Da pessoa:* cor, gasto, remendo, mancha e tamanho, que são só dela.
+2. **Tudo combina com tudo dentro do kit.** 4 jaquetas e 4 calças punk são 16 conjuntos, antes de cor e gasto. Por isso toda peça do kit tem que vestir com todas as outras: mesma altura de cós, gola que cabe na jaqueta, barra que entra na bota.
+3. **Ninguém é fantasia.** De um terço a metade do guarda-roupa é comum. Punk de chinelo no mercado existe.
+4. **A peça se adapta ao corpo,** do tamanho 32 ao 70: largura, comprimento, sobra e dobra na barra saem da medida da pessoa. **Nunca esticar a mesma malha:** quatro moldes por peça (magro, comum, forte, gordo) e o ajuste fino entre eles. O de 300 kg usa sob medida.
+5. **Vale para o rosto também.** Olho, orelha, dente, sobrancelha, barba e cabelo são peças: cada uma se encaixa na medida do rosto. Olho nunca é reaproveitado parado: muda íris, pálpebra, umidade e distância.
+6. **Kit sai do gosto e da idade.** Nunca de cor de pele, origem ou dinheiro. O teste confere.
+
+**Lista de trabalho: 73 peças de kit e 33 comuns, 106 ao todo.** Não faça tudo de uma vez. Ordem: comum (camiseta, jeans, bermuda, tênis, chinelo), depois punk inteiro como prova do sistema, depois sênior e caipira.
+**Prova do kit:** seis punks lado a lado, corpos e idades diferentes. Se parecerem uniforme, reprova.

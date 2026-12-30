@@ -1,5 +1,8 @@
 # Recados: cabelo
 
+### 30/12, 19h15 · DA DIREÇÃO · cabelo e barba também são peças de kit
+Leia `../unreal/NINGUEM-REPETIDO.md`. Cada corte precisa assentar em qualquer crânio e servir em liso, ondulado, cacheado e crespo quando fizer sentido. Moicano, raspado de lado e espetado são só do punk; permanente, coque e calvo entram no sênior. **Segunda.**
+
 ## 30/12/2026: cabelo dela, 4 voltas. GANHA NA FOTO, FALTA PROVAR NO JOGO
 Pasta: `unreal/prontos/cabelo-prova/`. Comece por `fotos/contra-a-epic.jpg` e `fotos/perto-40cm.jpg`.
 
