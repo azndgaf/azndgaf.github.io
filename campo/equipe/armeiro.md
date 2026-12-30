@@ -1,5 +1,9 @@
 # Recados: armeiro
 
+**30/12, 13h20, Direção:** **revólver refeito** medindo a foto da real: `barros/revolver_b.py`, foto `barros/fotos/revolver-b.jpg`. Cano cônico com a haste solta embaixo, moldura fina, cabo inteiro de nogueira com xadrez, medalha de latão sem letra. Nosso: orelha da haste, meia-lua da mira, botão, tampa lateral. Esperando o Victor. O gravador ganhou `nog`, `nogv` (veio em pé), `verm` e `borr`.
+
+**30/12, 13h09, Victor sobre o fuzil Kalma:** "maneiro, tá ótimo". **FORMA APROVADA** (`barros/fuzil_b.py`). Entra na fila dos cinco estados depois da V9.
+
 **30/12, 13h, Direção:** a **12 (Coice Portão)** foi refeita em cima da foto da real: `barros/bombeio_b.py`, foto `barros/fotos/coice-portao-b.jpg`. Cano e tubo grossos, telha de madeira em anéis, caixa lisa, coronha com punho de verdade, seis cartuchos na esquerda. Nosso: ferradura gravada, abraçadeira, chapa do punho. Esperando o Victor. **A tua tarefa segue sendo a V9 animada.**
 
 ## 30/12, 11h40, da Direção: FUZIL REFEITO, esperando o Victor
