@@ -66,6 +66,7 @@ fs 108407 | DOOR HANDLE JIGGLE.wav by Kyle1Katarn | CC BY | https://freesound.or
 fs 118100 | 4 Cylinder Sedan Car Starting & Idling -- Unlocking, Door Opening, Door Closing.WAV by Ndheger | CC BY | https://freesound.org/s/118100/
 fs 119467 | Metal Creak 3.wav by ingudios | CC0 | https://freesound.org/s/119467/
 fs 119468 | Metal Creak 4.wav by ingudios | CC0 | https://freesound.org/s/119468/
+fs 127456 | soccer training 01.wav by klankbeeld | CC BY | https://freesound.org/s/127456/
 fs 131587 | Rain_under_tree.aif by voltae | CC BY | https://freesound.org/s/131587/
 fs 141591 | Paris Métro Line 14 ride between two stations (I) by Mxsmanic | CC0 | https://freesound.org/s/141591/
 fs 141592 | Paris Métro Line 14 ride between two stations (II) by Mxsmanic | CC0 | https://freesound.org/s/141592/
@@ -98,6 +99,7 @@ fs 19025 | Car start and drive.mp3 by han1 | CC BY | https://freesound.org/s/190
 fs 198854 | Safe Click by bone666138 | CC BY | https://freesound.org/s/198854/
 fs 198868 | Door-ThudWhamWhack by Hitrison | CC BY | https://freesound.org/s/198868/
 fs 203071 | CarInterior_StartStopsHway.wav by zimbot | CC BY | https://freesound.org/s/203071/
+fs 206163 | PotsandPans44.wav by ahill86 | CC0 | https://freesound.org/s/206163/
 fs 212663 | Bike bell by mboscolo | CC BY | https://freesound.org/s/212663/
 fs 213329 | Rain-On-The-Roof.wav by LolitaPerdurabo | CC BY | https://freesound.org/s/213329/
 fs 216749 | Door falls to floor.wav by CastIronCarousel | CC BY | https://freesound.org/s/216749/
@@ -124,6 +126,7 @@ fs 265567 | Sunrise at countryside (city of Itatiba) with rooster, birds, cricke
 fs 269384 | room tone hallway heavy ventilation and electrical machinery.wav by lwdickens | NAO ['licenses/by-nc']
 fs 269619 | Great,Hall,IR,Reverb.wav by jaimage | CC0 | https://freesound.org/s/269619/
 fs 269721 | light hum by seth-m | CC0 | https://freesound.org/s/269721/
+fs 30605 | ElectricGarageDoorOpens.wav by acclivity | NAO ['licenses/by-nc']
 fs 315935 | Door Bang 1.wav by iamslenderman | CC0 | https://freesound.org/s/315935/
 fs 321087 | Door Locked by BenjaminNelan | CC0 | https://freesound.org/s/321087/
 fs 322477 | Metal being dropped on concrete surface by FartBiscuit1700 | CC BY | https://freesound.org/s/322477/
@@ -150,7 +153,9 @@ fs 342706 | Lock 3 - Open Lock 3.wav by SpaceJoe | CC0 | https://freesound.org/s
 fs 345080 | FX METAL CLANKING ON CONCRETE 501.wav by metrostock99 | CC0 | https://freesound.org/s/345080/
 fs 347153 | key unlocking door.wav by Mediaman57 | CC0 | https://freesound.org/s/347153/
 fs 347567 | Car journey with windows closed.wav by phenoxyethanol | CC BY | https://freesound.org/s/347567/
+fs 360616 | Dogs night village 01 160823_00.wav by klankbeeld | CC BY | https://freesound.org/s/360616/
 fs 360841 | Bicycle Spokes.wav by sjpicket2 | CC BY | https://freesound.org/s/360841/
+fs 361060 | Soccer amateurs 02 NL 160925_0978.flac by klankbeeld | CC BY | https://freesound.org/s/361060/
 fs 366384 | Padlock Variations by Piggimon | NAO ['licenses/by-nc']
 fs 367025 | stick breaking.wav by tanapistorius | NAO ['licenses/by-nc']
 fs 367052 | Wooden door creaking by TheBuilder15 | CC0 | https://freesound.org/s/367052/
@@ -182,8 +187,11 @@ fs 410430 | Favela Vidigal: End of the afternoon in Rio de Janeiro by felix.blum
 fs 410431 | Some fireworks during the night in the countryside of Brazil by felix.blume | CC0 | https://freesound.org/s/410431/
 fs 410432 | Ipanema Beach Ambience in Rio De Janeiro by felix.blume | CC0 | https://freesound.org/s/410432/
 fs 410433 | Bus in Rio de Janeiro by felix.blume | CC0 | https://freesound.org/s/410433/
+fs 410434 | Cicadas and crickets in the Amazonian Rainforest by felix.blume | CC0 | https://freesound.org/s/410434/
+fs 410436 | Metro in Rio de Janeiro (Brazil) by felix.blume | CC0 | https://freesound.org/s/410436/
 fs 413288 | Screws Drop on Floor by Timmeh515 | CC0 | https://freesound.org/s/413288/
 fs 413296 | Little Metal Piece Drop 2 by Timmeh515 | CC0 | https://freesound.org/s/413296/
+fs 415287 | Hissing.m4a by TheScarlettWitch89 | CC BY | https://freesound.org/s/415287/
 fs 415873 | Buzzing, Electric Lamp, A.wav by InspectorJ | CC BY | https://freesound.org/s/415873/
 fs 417682 | Quiet café by arnaud coutancier | NAO ['licenses/by-nc']
 fs 422097 | Restaurant Atmosphere (crowded) by felix.blume | CC0 | https://freesound.org/s/422097/
@@ -230,8 +238,10 @@ fs 509627 | 4A-GE Engine Loop 2 by qopsinonstudios | CC0 | https://freesound.org
 fs 509628 | 4A-GE Engine Starting and Loop by qopsinonstudios | CC BY | https://freesound.org/s/509628/
 fs 513210 | Fluorescent Shop Light with Magnetic Ballast Startup by TehBreakerPanel | CC BY | https://freesound.org/s/513210/
 fs 513392 | Rattling Locked Door.wav by shelbyshark | CC0 | https://freesound.org/s/513392/
+fs 52077 | Field-Recording.PB.Dogs.wav by rfhache | CC BY | https://freesound.org/s/52077/
 fs 525167 | Metal Impact 4 {Soft}.wav by Sophia_C | CC BY | https://freesound.org/s/525167/
 fs 533961 | Struggling to Open Door.wav by beticbert | CC BY | https://freesound.org/s/533961/
+fs 535760 | Sketchy Neighborhood Night Ambience by PostProdDog | CC0 | https://freesound.org/s/535760/
 fs 53680 | Switch and Ballast 2.wav by lonemonk | CC BY | https://freesound.org/s/53680/
 fs 538617 | Deadbolt lock and unlock by mlink2020 | CC0 | https://freesound.org/s/538617/
 fs 545478 | Apple fall and rolling by IENBA | CC BY | https://freesound.org/s/545478/
