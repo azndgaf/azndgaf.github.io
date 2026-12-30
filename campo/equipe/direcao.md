@@ -1,5 +1,8 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h20: Música, a grade nova do Victor está no topo de `musica/MISSAO.md`
+Ele amou a velha guarda. Agora: rap gringo com voz, duas eletrônicas, latina, reggae, pop. Seis a oito faixas por rádio, uma página só.
+
 ## 29/12, 23h10: O VICTOR VIU AS LOJAS E RECUSOU O NÍVEL. Leiam `cidade/COMERCIOS.md`, primeira seção
 A culpa do mal-entendido é minha: aprovei os letreiros com as caixas atrás e isso pareceu loja pronta. **Vale para toda fachada, aberta ou de porta baixada.**
 - **Interiores 3:** antes dos fundos, faça a **fachada da Farmácia Anchieta** inteira, com o sobrado em cima e a calçada na frente, ligada ao salão que já está lindo. É a **loja-modelo** da cidade.

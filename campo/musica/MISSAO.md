@@ -1,4 +1,34 @@
 # Música e rádios
+
+## A GRADE DO VICTOR (29/12, 22h52 e 22h53). Vale por cima da tabela antiga
+Ele **amou a velha guarda** e pediu: mais coisa brasileira livre, **rap gringo "coisa fina"**, **latina**, **reggae**, **duas rádios diferentes de eletrônica**, **pop, k-pop "etc. e tals"**.
+
+| Rádio | O que toca | De onde vem |
+|---|---|---|
+| **Concreto** (feita) | rap e boom bap daqui | dez faixas em votação + *Primeiro Trem* |
+| **Velha guarda** (feita, ele amou) | samba, choro, marcha, 1902 a 1935 | ver "como salvar" abaixo |
+| **Rap gringo** | rap em inglês **com voz**, de rua, bem produzido | CC BY e CC0 |
+| **Latina** | cumbia, salsa, reggaeton, bolero | CC BY e CC0; gravação antiga já livre |
+| **Reggae** | roots, dub, dancehall | CC BY e CC0 |
+| **Eletrônica 1, a pista** | house, techno, eletro. Balada da Augusta, tabacaria | CC BY e CC0 (há muito) |
+| **Eletrônica 2, a madrugada** | synthwave, drum and bass, ambiente, chuva no vidro | CC BY e CC0 (há muito) |
+| **Pop e k-pop** | pop de rádio; grupo de k-pop **nosso, inventado** | pop: CC BY; k-pop: quase certo que composto por nós |
+| **Depois** | funk e trap, pagode e forró, rock da Augusta, notícia e trânsito | como estava |
+
+**Primeira leva: seis a oito faixas por rádio, não mais.** Poucas e boas. Uma página só, com abas por rádio, sim e não por faixa, endereço do githack. Ordem: **rap gringo, eletrônica 1 e 2, latina, reggae, pop.**
+
+**Pistas da Direção (busca de hoje; licença lida só na listagem, conferir cada página):**
+- **ccMixter:** tem voz de rap e reggae em CC BY para montar por cima de batida nossa: *Leaving Babylon* (i_rebel, 126 bpm, falada, reggae), *Brake Dance* e *Me Robo El Show* (andrewfranco; a segunda é latina), *Wayo Wayo* (Jhonblack, latina e reggae), *Like A Rapper* (donnieozone). Remix pronto costuma misturar vozes de licença diferente: **abrir a lista de fontes de cada um**.
+- **Free Music Archive:** gêneros Rap, Reggae - Dub, Cumbia, House, Techno, Synth Pop. Só CC BY e CC0.
+- **Audionautix** (CC BY 4.0) e **Incompetech** têm latina, reggae e eletrônica; servem para loja e elevador, quase nunca para rádio boa. Passe a régua de "música de empresa".
+- **zero-project** (CC BY 4.0, a página cita jogo comercial): eletrônica da madrugada.
+- **Dubophonic, LCL e blocSonic:** ótimos, mas quase tudo NC. **Fora**, salvo carta do artista dizendo sim por escrito.
+- **Internet Archive: a etiqueta mente.** Numa busca por CC BY apareceram faixa do 2Pac e trilha do Eminem, subidas por qualquer um. Só vale se foi **o próprio artista ou o selo dele** quem publicou, com página dele confirmando.
+- **Pixabay:** licença própria, não é CC, e muita faixa é feita por máquina. Só com os termos lidos e aprovação da Direção.
+
+**K-pop:** faixa livre de verdade quase não existe. Caminho: **um grupo inventado**, com nome da Marca, coreografia, cartaz no metrô e fã na Liberdade. Letra original em coreano e inglês, **revisada por quem lê coreano**; nunca parecido com grupo ou voz real. Escreva a proposta; não gaste crédito.
+
+**Como salvar a velha guarda no jogo que se vende:** a gravação é livre no Brasil, mas sete das oito ainda são protegidas nos Estados Unidos. Três saídas, nesta ordem: (1) **gravações de até 1925**, já livres nos dois lugares: procure mais oito, há muito choro, maxixe e banda; (2) **regravar** com gente nossa composição já livre nos dois lugares; (3) perguntar por escrito ao IMS. As oito atuais ficam na página para ele ouvir e **não entram na versão de venda** até resolver.
 Pedido do Victor, 29/12, 22h08: "precisamos de um técnico de música para entender como pôr música no jogo, trabalhar com o cara das marcas e criar rádios, com hosts, vozes diferentes e ritmos diferentes. Muito ambicioso?" **Não, se for por partes.** O difícil não é a rádio, é ter música boa e legal de graça.
 
 ## A regra que não quebra
