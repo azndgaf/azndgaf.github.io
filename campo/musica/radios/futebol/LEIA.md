@@ -1,5 +1,7 @@
 # Futebol no rádio: um jogo por dia, duas vozes (Victor, 30/12, 12h05)
 
+> **30/12, 12h55, segunda versão:** o Victor autorizou refazer porque é barato (uns 1.400 créditos). Agora o Gino fala nome de jogador, perde o lance, pergunta ao repórter **Adalberto**, sussurra, grita e lembra do pai. O Kauê lê o chat, ouve o prédio gritar antes dele e leva batida da mãe na parede. Torcida e rugido gerados no ElevenLabs. Gol em 50,5 s (Gino) e 58,9 s (Kauê). **Este é o modelo de roteiro para os próximos.** Esperando o Victor ouvir.
+
 > **30/12, 12h44, Victor:** "meio esquisito, meio IA like, mas dá pra tankar. Serve pro beta, mais pra frente a gente melhora." **Fica como beta; não regravar agora.**
 >
 > **Quando for refazer:** (1) menos piada: uma a cada 30 segundos, o resto é nome de jogador, distância e respiração; (2) alguém interrompe: repórter de campo, o operador, a Nair; (3) frase que não termina, erro de nome e volta atrás; (4) depois do gol, silêncio e voz baixa, não outra piada; (5) torcida gravada de verdade; (6) o melhor caminho: uma pessoa atua no celular e o conversor de voz do ElevenLabs troca só o timbre. A emoção vem de gente.
