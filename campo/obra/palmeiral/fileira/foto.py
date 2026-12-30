@@ -1,7 +1,7 @@
 # Fotos só com arquivo entregue. python3 foto.py meiodia|tarde|noite|chuva LARG ALT AMOSTRAS cam,cam   (sol e céu de campo/unreal/LUZ-24H.md, aproximados)
 import sys,os,json,math,glob; AF=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AF,AF+'/..']; import bpy,numpy as np; from mathutils import Vector as V; from sala import poe_sala
 P_=os.environ.get('PRONTOS',os.path.abspath(AF+'/../../../unreal/prontos')+'/'); O=P_+'palmeiral-fileira/'; modo=sys.argv[1]; W,H,am=map(int,sys.argv[2:5]); quais=sys.argv[5].split(','); noite=modo in('noite','chuva'); molhado=modo=='chuva'
-bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; perto=quais[0].endswith('20'); F=P_+'palmeiral-frente/'; PS=[p for p in sorted(glob.glob(P_+'palmeiral-fileira*/')) if os.path.exists(p+'encaixe.json') and not(perto and p!=(O if quais[0]<'q' else P_+'palmeiral-fileira-2/'))]; EN=[json.load(open(p+'encaixe.json')) for p in PS]; some={}; so=os.environ.get('SO')
+bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; perto=quais[0].endswith('20'); F=P_+'palmeiral-frente/'; PS=[p for p in sorted(glob.glob(P_+(os.environ.get('PASTA','palmeiral-fileira*'))+'/')) if os.path.exists(p+'encaixe.json') and not(perto and not os.environ.get('PASTA') and p!=(O if quais[0]<'q' else P_+'palmeiral-fileira-2/'))]; EN=[json.load(open(p+'encaixe.json')) for p in PS]; some={}; so=os.environ.get('SO')
 if so: PS=[p for p in PS if p.endswith(so+'/')]; EN=[json.load(open(p+'encaixe.json')) for p in PS]
 for e in EN: [some.setdefault(k,set()).update(v) for k,v in dict(e.get('some',{}),**({'palmeiral-frente':e['some_da_frente']} if 'some_da_frente' in e else {})).items()]
 for p in PS+([] if perto or os.environ.get('SEMFRENTE') else [F]):
@@ -66,7 +66,7 @@ def luz(p,w,cor,t=.03,tipo='POINT',alvo=None):
 sol=lambda az,el,w,cor,t:luz(V((math.sin(math.radians(az))*math.cos(math.radians(el)),-math.cos(math.radians(az))*math.cos(math.radians(el)),math.sin(math.radians(el))))*30,w,cor,t,'SUN',(0,0,0))
 if noite:
     for q in [l for e in EN for l in e['luzes']]: p=q['pos']; luz((p[0],-p[2],p[1]),q['lumens']*.075,q['cor'],q['raio_m'])
-    luz((.775,-.13,2.345),62,(1,.88,.73),.032); luz((15.6,-6.6,6.6),330,(.90,.95,1.),.12); luz((-5.4,-7.6,6.6),230,(.90,.95,1.),.12)
+    os.environ.get('SEMFRENTE') or luz((.775,-.13,2.345),62,(1,.88,.73),.032); luz((15.6,-6.6,6.6),330,(.90,.95,1.),.12); luz((-5.4,-7.6,6.6),230,(.90,.95,1.),.12)
 elif modo=='tarde': sol(-52,21,6.2,(1,.78,.54),.010)
 else: sol(24,66,5.6,(1,.955,.88),.0093)
 CAM=json.load(open(AF+'/cam.json')); k=bpy.data.objects.new('c',bpy.data.cameras.new('c')); s.collection.objects.link(k); s.camera=k; k.data.clip_start=.02

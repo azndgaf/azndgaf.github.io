@@ -1,0 +1,96 @@
+{
+ "leia": "Origem no meio da frente, no nivel da porta. Metros, eixos do glTF, frente para +Z. Lugar na rua: lado S, x -40 da planta (Loja de tudo). foto.gltf e so chao de fotografia: nao monte.",
+ "largura_m": 7.0,
+ "porta": {
+  "malhas": [
+   "porta_aco_e",
+   "porta_aco_d"
+  ],
+  "sobe_m": 2.55,
+  "eixo": "+Y",
+  "enrola_em": [
+   0.0,
+   2.75,
+   -0.3
+  ],
+  "lamina_m": 0.076
+ },
+ "luzes": [
+  {
+   "nome": "refletor_letreiro",
+   "pos": [
+    -1.35,
+    3.7,
+    0.6
+   ],
+   "lumens": 900,
+   "kelvin": 4000,
+   "cor": [
+    1.0,
+    0.9,
+    0.78
+   ],
+   "raio_m": 0.04
+  },
+  {
+   "nome": "sala_dono",
+   "pos": [
+    1.4,
+    5.95,
+    -0.35
+   ],
+   "lumens": 300,
+   "kelvin": 2700,
+   "cor": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "raio_m": 0.06
+  }
+ ],
+ "tecidos": {
+  "tapete_1": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     -0.93,
+     5.9,
+     1.0
+    ],
+    [
+     -0.31,
+     5.9,
+     1.0
+    ]
+   ],
+   "peso_kg": 1.1
+  },
+  "tapete_2": {
+   "tipo": "toalha",
+   "preso": [
+    [
+     -0.13,
+     5.9,
+     1.0
+    ],
+    [
+     0.45,
+     5.9,
+     1.0
+    ]
+   ],
+   "peso_kg": 1.1
+  }
+ },
+ "esconderijo": [
+  {
+   "onde": "atras do caderno pendurado",
+   "pos": [
+    -2.93,
+    1.36,
+    0.01
+   ]
+  }
+ ]
+}

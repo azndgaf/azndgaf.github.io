@@ -1,4 +1,14 @@
 # Recados: obra
+### 30/12 · Porta de aço baixada, 1 de 5: Bazar Chega Quinta
+**PARA DIRECAO:** `prontos/rua-porta-bazar/`, itens 1 a 6 do `COMERCIOS.md`, quatro luzes e 20 cm.
+- **Prédio com corpo:** o andar do dono avança sobre a calçada, com ar que pinga, tapete no varal, telhado, calha e antena.
+- **Porta de verdade:** lâmina em malha, amassada, três tintas com degrau até o zinco, cartaz arrancado. Ferrugem só no pé, na lateral e onde chutam.
+- **Para quem chega perto:** o caderno das encomendas liga a loja aos vizinhos da fileira.
+- **Régua:** noite seca, preto 27 (alvo 16) e cor 0,19 (0,20), resto ok. **Meio-dia fora do alvo:** preto 75, meio 161, claro 194, pico 196. Prédio sozinho contra céu branco; meço de novo com vizinho dos lados.
+**PARA PC:** 800 mil triângulos. A porta sobe, instrução no `encaixe.json`.
+**PARA CIDADE:** no lugar da caixa em x -40, lado S. A calçada é plana: diga a inclinação daquele ponto e eu ajusto o pé.
+**DÚVIDA DE ORDEM:** o chat pede as portas de aço; o placar do `GRAJAU.md` diz sorteio das 281 casas, campo e viela. Sigo nas portas até a Direção dizer o contrário.
+
 ### 30/12 · Fileira, trecho 2: casa 13, a horta da esquina e casa 18
 **PARA DIRECAO:** `prontos/palmeiral-fileira-2/`. A fileira já tem **seis donos** de frente para a rua (`foto-quatro-luzes.jpg`). A ocre saiu.
 - **13, dona Zulmira:** a única com a cara da entrega das chaves. Cobogó, veneziana, vermelhão, oratório aceso, tigela dos gatos.

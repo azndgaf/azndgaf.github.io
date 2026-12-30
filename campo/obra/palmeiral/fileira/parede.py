@@ -10,6 +10,8 @@ C={'13t':dict(ZU,A=2.75,barra=('4d6076',.92),vao=[(.35,1.15,0,2.20),(2.0,2.9,1.0
  '18t':dict(FE,A=2.75,barra=('a59c80',.98),vao=[(.45,1.65,1.02,2.06),(2.45,3.25,0,2.20)],gasto=.08,Zu=.40),
  '18c':dict(FE,A=2.66,barra=None,vao=[(1.3,2.7,1.0,2.10)],gasto=.06,sem=1850,Zu=-.4),
  'm18':dict(L=2.8,A=1.75,tinta=('6d7c62','7a886d'),barra=None,velha=('bfae80','9fb0b0'),vao=[],gasto=.14,sem=1880,Zu=.55),
+ 'bzt':dict(L=7.,A=4.05,f=.62,tinta=('bcab87','c8b896'),barra=('a3592f',.90),velha=('8fa39a','b7a58c'),vao=[(.85,6.15,0,2.68)],gasto=.12,sem=2100,Zu=.55),
+ 'bzc':dict(L=7.,A=3.0,f=.62,tinta=('a9a596','b6b2a4'),barra=None,velha=('bcab87','93a29c'),vao=[(.9,2.3,.95,2.05),(4.2,5.6,.95,2.05)],gasto=.15,sem=2200,Zu=-.4),
  '15t':dict(A=2.75,tinta=('a5796d','b18b7e'),barra=('6b5a52',.62),velha=('b9ad93','8f9c96'),vao=[(.45,1.25,0,2.20),(2.25,3.25,1.02,2.06)],gasto=.13,sem=1500,Zu=.62),
  '16c':dict(A=2.66,tinta=('b9ab88','c6bb9d'),barra=None,velha=('9aa88f','b7aea0'),vao=[(.75,2.15,1.0,2.10)],gasto=.03,sem=1600,Zu=-.4),
  '17t':dict(A=2.75,tinta=('9a6048','a6705a'),barra=None,velha=('8d9a9c','b5a88e'),vao=[(.35,1.15,0,2.20),(1.95,3.15,1.02,2.06)],gasto=.08,sem=1700,Zu=.45),
@@ -35,6 +37,8 @@ for k,(a,b,c,d) in enumerate(C['vao']):
         F+=[(a-.075,c-.055,rg.uniform(.5,.9),.018,.85),(a-.038,c-.055,rg.uniform(.2,.4),.009,.6),(b+.085,c-.055,rg.uniform(.5,.8),.020,.85),(b+.05,c-.055,rg.uniform(.7,1.1),.007,.6),((a+b)/2+rg.uniform(-.2,.2),c-.055,.18,.010,.45)]
     else: mot+=.50*g(a-.05,.6,.06,.6)+.62*g(b+.07,.40,.07,.40)+.42*g(b+.08,1.08,.06,.15); tri+=T.trinca(P(b,d),P(min(L_,b+.42),min(A,d+.40)),45+k,.18,60,1)
 if em_cima: mot+=.8*g(.05,.05,.35,.05)+.75*g(L_-.2,.0,.4,.06)+.6*g(L_-.12,A*.8,.08,.3); F+=[(rg.uniform(.2,L_-.2),A,rg.uniform(.3,1.),rg.uniform(.015,.035),rg.uniform(.5,.8)) for _ in range(5)]
+if Q=='bzc': F+=[(6.52,1.05,1.0,.045,.95),(6.45,1.02,.55,.022,.7),(6.60,1.0,.8,.014,.6)]; mot+=1.0*g(6.5,.85,.24,.26)
+if em_cima: pass
 elif mu_: mot+=.85*ss(A-.18,A,Z)+.4*ss(.3,.0,dpt); F+=[(rg.uniform(.1,L_-.1),A-.015,rg.uniform(.2,.9),rg.uniform(.014,.045),.8) for _ in range(7)]; tri+=T.trinca(P(L_*.4,A),P(L_*.52,.2),44,.14,80,3)
 else: mot+=.55*g(.02,.9,.08,.8)+.5*g(L_-.02,1.2,.07,.7)
 def macia(l):
