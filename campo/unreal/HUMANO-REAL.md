@@ -42,8 +42,60 @@ Fonte: classificação ATLS (PMC10241213). **A palidez vem porque o corpo tira s
 ## 6. O que faz cada pessoa ser uma pessoa
 Sorteio separado para cada item: altura e ossatura; músculo e gordura; idade; os seis mapas de pele; dois lados do rosto diferentes; postura; tamanho e ritmo do passo; quanto pisca; onde põe a mão quando está parado; como ri; cicatriz, tatuagem, unha, dente. **Duas pessoas nunca com o mesmo rosto na mesma rua.**
 
+## 6b. Segunda rodada de estudo (17h14, "eu acho que você pode estudar mais")
+
+### Como a luz entra em cada tom de pele
+| Medida | Valor | Fonte |
+|---|---|---|
+| Melanina na camada de fora | 6% em pele clara, 40% em pele bem pigmentada | PMC7443711 |
+| Índice de refração | 1,42 a 1,44 na camada de fora | PMC7443711 |
+| Sangue na camada funda | 0,2% a 7% do volume | PMC7443711 |
+| Luz que some no caminho | 14 a 18% em 0,1 mm; 90 a 97% do resto até 1,9 mm | PMC10807857 |
+| Profundidade | a luz vermelha volta de mais fundo que a azul e a verde | Lister, 2012 |
+**No jogo:** um material só, em que muda a melanina, nunca três cores pintadas. O brilho de superfície é quase igual em todos; em pele escura ele **aparece mais**, porque o fundo é mais escuro. Por isso pele escura se resolve no brilho e no reflexo quente, não clareando. O espalhamento vermelho é o de maior raio; azul fica na superfície, e é ele que mostra o poro.
+
+### Cabelo
+| Medida | Valor | Fonte |
+|---|---|---|
+| Fios por cm² no couro cabeludo | de 160 a 230, conforme a origem | PMC7187942 |
+| Espessura do fio | perto de 0,08 mm | PMC7035527 |
+| Na lateral | menos fio que em cima e atrás (134 contra 162) | PMC7035527 |
+| Crescimento | de 0,28 a 0,41 mm por dia | PMC7187942 |
+**No jogo:** a linha da testa é uma faixa de fios finos e curtos que rareiam, nunca uma borda. O fio sai inclinado e obedece ao redemoinho. O liso é redondo; o crespo é achatado e brilha em pontos, não em faixa. Sempre há fio solto contra a luz. Barba por fazer é ponto escuro sob a pele antes de ser fio.
+
+### Rosto que sente
+- **Sorriso verdadeiro sobe devagar:** de meio a três quartos de segundo até o alto (PMC2843933), e dura de 4 a 6 segundos (PMC2668537). O posado costuma ser mais rápido e maior.
+- O canto da boca sobe por um músculo; **outro, em volta do olho, levanta a bochecha e enruga o canto**. Os estudos discutem se isso prova alegria, mas sem ele o sorriso parece vazio. (arXiv 1701.01573)
+- Sobrancelha sobe em perto de 0,1 segundo.
+**No jogo:** nenhuma expressão liga e desliga. Começa num ponto, espalha, passa do alvo um pouco e volta. O rosto parado nunca é neutro perfeito.
+
+### Cada um tem o seu andar, como impressão digital
+Programas reconhecem a pessoa **só pelo andar em mais de 98% das vezes**, com medidas simples de passo, e isso continua em outra velocidade. (PMC11033172; PMC11345452)
+**No jogo:** cada personagem nasce com uma assinatura: comprimento e largura do passo, quanto balança cada braço (um sempre mais que o outro), giro do quadril e do ombro, para onde aponta o pé, cabeça para a frente ou erguida, quanto sobe e desce. Fica com ele para sempre. **Dá para o jogador reconhecer alguém de costas.** Isso ninguém faz direito, e é onde podemos ganhar.
+
+### Idade
+Não é só ruga. Com os anos o osso do rosto recua (em volta do olho, maçã, nariz por baixo, queixo ao lado), a gordura murcha e desce, e a pele afina. O rosto passa de coração a quadrado. (Springer 2012; PMC4174174; UNC)
+**No jogo:** idoso é outra **forma**, não um jovem com ruga por cima. Olho mais fundo, bigode chinês, papada na linha do queixo, pescoço em cordas, mão com veia e osso à mostra, mancha de sol.
+
+### Mão e unha
+- Aperta a unha e ela embranquece; o rosa volta em 2 a 3 segundos, e demora mais em quem perdeu muito sangue. (UCSD; UCSF)
+- Palma e sola são mais claras em pele escura. (Pressbooks, enfermagem)
+- No dorso, tendão e veia ficam logo abaixo da pele. (NBK279362)
+**No jogo:** segurar com força embranquece a ponta do dedo e o nó; soltar devolve a cor. Mão solta nunca é reta: dedos dobram mais do indicador ao mínimo.
+
+### Parado também se mexe
+Em pé, a respiração mexe tronco e pernas perto de **meio grau**, e o corpo compensa. (Exp. Brain Res., 2002) A barriga manda mais no homem e deitado; a costela, na mulher. (PubMed 30967355)
+**No jogo:** ninguém fica congelado. Balanço pequeno, troca de perna, engolir, piscar, ajeitar a roupa.
+
+## 6c. Do estudo para o corpo, na ordem
+1. **Assinatura do andar** e corpo que nunca congela: Movimento e PC, junto com as seis pessoas.
+2. **Clavícula e escápula** pela curva da parte 3, e a **escada do sangue perdido** da parte 4: no laboratório, na próxima volta.
+3. **Um material de pele com melanina e sangue de verdade:** Designer, no antebraço que ele está fazendo.
+4. **Linha da testa e fio solto:** Cabeleireiro, depois de segunda.
+5. **Sorriso, piscada e olhar:** quem vier para o rosto.
+
 ## 7. A lista de reprovação, rosto inteiro
 Qualquer "sim" volta: olho seco ou parado; branco do olho branco puro; os dois lados iguais; pele de uma cor só; cabelo que nasce em linha; sobrancelha pintada; boca sem umidade; pescoço de outra cor; gola que não encosta; ombro que não sobe com o braço; dedos em placa; respiração que não se vê.
 
-## 8. Quanto de estudo já basta
-Texto não fica bonito na tela. **Com isto, o próximo ganho vem de fazer, comparar e refazer.** Só se volta a estudar quando uma foto mostrar um defeito que ninguém sabe explicar.
+## 8. O que ainda falta estudar
+Boca, dente e língua falando português; choro e lágrima; pele com frio, arrepio e queimadura de sol; tatuagem velha; gravidez; mãos de trabalho pesado; como o corpo cai dormindo e sentado; cicatriz por tipo de ferida. Entra um por vez, quando o personagem precisar.
