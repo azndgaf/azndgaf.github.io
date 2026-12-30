@@ -13,8 +13,8 @@ def dia(nome,mes,d,ceus,tapa,nivel,chuva,molh,nev):
     L=[]
     for m in range(1440):
         az,al=sol(mes,d,m/60); n=nivel(m); t=tapa(m); f=lambda i:(1-min(n,1))*(1 if i==0 else 0)+(1-abs(n-1) if 0<n<2 else (1 if n==1 else 0))*NUB[i]+max(0,n-1)*TEM[i]
-        dia_=rampa(-9,2,al); kc=1+(f(0)-1)*dia_; de=f(1)*dia_; sl=SOL(al)*(1-t) if al>-1.2 else 0; cl=CEU(al)*kc; sombra=.95*rampa(690,750,m)*(1-rampa(1000,1064,m))*(1-min(1,n)) if mes==12 else 0; ev=max(5.05,EV(al)+de-sombra)      # de tarde a rua inteira esta na sombra dos predios: o olho abre
-       ; K=CEUK(al)*(1-min(n,1)*dia_)+min(n,1)*dia_*(NUB[2] if n<=1 else NUB[2]+(TEM[2]-NUB[2])*(n-1))
+        # de tarde a rua inteira esta na sombra dos predios: o olho abre (sombra)
+        dia_=rampa(-9,2,al); kc=1+(f(0)-1)*dia_; de=f(1)*dia_; sl=SOL(al)*(1-t) if al>-1.2 else 0; cl=CEU(al)*kc; sombra=.95*rampa(690,750,m)*(1-rampa(1000,1064,m))*(1-min(1,n)) if mes==12 else 0; ev=max(5.05,EV(al)+de-sombra); K=CEUK(al)*(1-min(n,1)*dia_)+min(n,1)*dia_*(NUB[2] if n<=1 else NUB[2]+(TEM[2]-NUB[2])*(n-1))
         if nome=='inverno-garoa' and al<0 and m>720: g_=rampa(1170,1260,m); cl=max(cl,.35+.25*g_); K-=300*g_
         a=b=ceus[0][2]; mix=0; ga=gb=ceus[0][3]
         for i,(c0,du,tp,g) in enumerate(ceus):
