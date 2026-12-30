@@ -2,6 +2,14 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 30/12, 16h57: COLISÃO ZERADA NA FATIA 1 (`fatia1/prova_colisao.py`)
+1. **Robô automático:** sai da cama, acha todo lugar aonde o jogador chega até 70 m da casa (**120 mil pontos**, 1 minuto) e compara o que segura com o que se vê. Depois o boneco de verdade corre contra 332 beiradas e volta.
+2. **Estava assim:** 741 pontos onde ele caía do mundo. A calçada, a grama e os prédios da frente não tinham colisão nenhuma. **Agora: atravessou 0, prendeu 0, caiu 0, buraco 0.**
+3. **Entre os prédios faltava chão e aparecia céu.** Pus grama na altura dos vizinhos (`fotos/colisao-zero.jpg`). Tronco de árvore, cadeira de fio e placa da horta agora seguram.
+4. **Rede:** se ele cair do mundo em algum canto que o robô não viu, volta para o último chão firme.
+5. **O que esta prova não cobre:** portas (testadas à parte, abrindo), objeto que mexe ou quebra, câmera, bala e carro. Passa por dentro, de propósito: planta, roupa, cortina e coberta. Os prédios da frente são ocos e dá para entrar no vão do térreo.
+**Próximo:** antenas soltas, chão gasto, carros, lixo e varal.
+
 ## 30/12, 16h26: CLARO SOB CONTROLE E PRIMEIRA PESSOA PRONTOS. O atalho mudou (aviso pedido)
 1. **Porta aberta** (`fotos/claro-porta.jpg`): 95% do quadro em **203** e 99% em **209** (era 248 e 250). Rua 173 e 188. Ao sair, a luz sobe e assenta em perto de 1 s (brilho médio 132, 117, 102). Números em `CLARO`, no `montar_fatia1.py`.
 2. **Primeira pessoa** (`fotos/primeira-pessoa.jpg`): abre assim no atalho. **V** troca com a terceira, **menos e igual** mudam o campo de visão (começa em 80, fica guardado), Shift corre. Olho a 1,67 m do chão. A mão chega primeiro, a porta espera por ela. Código em `fatia1/corpo_dele.py`.

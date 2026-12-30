@@ -68,6 +68,10 @@ class Corpo:
             d = pc.is_input_key_down(s.k[n])
             if d and n not in s.antes: s.v['terceira'] = (not s.v['terceira']) if n == 'V' else s.v['terceira']; s.v['fov'] = max(60., min(110., s.v['fov']+{'V': 0, 'Hyphen': -5, 'Equals': 5}[n])); s.visao()
             (s.antes.add if d else s.antes.discard)(n)
+        # rede: caiu do mundo, volta para o último chão firme
+        l = p.get_actor_location()
+        if not s.mov.is_falling(): s.firme = l
+        elif hasattr(s, 'firme') and l.z < s.firme.z-1500: s.mov.stop_movement_immediately(); p.set_actor_location(s.firme, False, True); unreal.log_warning('fatia1: caiu do mundo em %d, %d; voltou' % (l.x, l.y))
         s.mov.max_walk_speed = CORRE if pc.is_input_key_down(s.k['LeftShift']) else PASSO
         ve = p.get_velocity(); v = math.hypot(ve.x, ve.y); s.vel += (v-s.vel)*min(1, dt*9); yaw = pc.get_control_rotation().yaw; dif = lambda a, b: (a-b+180) % 360-180
         # corpo: parado, o pé fica no chão até o olhar virar 55 graus; andando, vai com o passo; de costas o passo roda ao contrário
