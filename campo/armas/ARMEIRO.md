@@ -17,11 +17,14 @@ Marca cria mais umas oito, com o mesmo humor, e confere todas.
 ## Quão real? (Victor, 03h51: "mecanismo, tudo real, mas com nomes e aparências nossas, total inspirado")
 **Quem conhece arma tem de olhar e dizer na hora de qual ela veio.** Isto anula a ordem antiga de misturar modelos: misturar deixa genérico.
 - **A Gecko G9 é, na essência, a pistola austríaca de polímero que todo mundo conhece**, do jeito que várias marcas lançam a mesma ideia com o próprio nome: quadrada, seca, sem cão aparente, trava no gatilho. O que a faz Gecko é a lagartixa, a gravação, a pegada em escama e o desenho das ranhuras. As outras marcas seguem o mesmo espírito.
-- **Uma referência por arma.** Cada linha da tabela nasce de **um** modelo real: mesmo tipo, porte, proporção, época, peso na mão e lugar dos comandos. Anote a referência só no seu rascunho; no repositório vai o nome nosso.
+- **Uma ou duas referências por arma** (Victor, 04h08: "real, igual às da vida, mudando um detalhe ou outro, misturando duas"). O corpo vem de **uma**; da segunda vêm um ou dois traços. O resultado tem de parecer arma que existe e você ainda não conhecia. Cada linha da tabela nasce desse modelo real: mesmo tipo, porte, proporção, época, peso na mão e lugar dos comandos. Anote a referência só no seu rascunho; no repositório vai o nome nosso.
 - **O funcionamento visível é o de verdade**, no tempo certo: ferrolho recua e trava aberto no último tiro, estojo sai pela janela certa e quica, carregador cai pelo peso, cão e gatilho se movem, tambor gira e abre para o lado, bomba da espingarda, alavanca, ferrolho manual. Recarga com bala na câmara é diferente de recarga vazia. Luz passa pela janela aberta e aparece o latão lá dentro. Engasgo raro, com o gesto de resolver.
 - **Peso, recuo, cadência, capacidade e som** coerentes com o tipo.
 - **Nosso é:** marca, símbolo, nome, gravação, textura da empunhadura, desenho das ranhuras, forma da mira, contorno do guarda-mato e um detalhe de assinatura por marca. A silhueta lembra, mas posta por cima da foto não coincide linha com linha.
 - Matéria de verdade: polímero, aço oxidado, fosfatizado, inox, madeira, cada um com o seu brilho e o seu gasto.
+
+- **Nada de cartum.** A folha ilustrada das famílias era só índice e não é o design de arma nenhuma: **não gaste mais tempo nela.** Quando precisar de folha, ela é feita com foto das peças 3D prontas.
+- **É polímero, não plástico:** fosco, levemente granulado, cinza quente de longe, brilha só onde a mão pega. Nunca liso e lustroso de brinquedo.
 
 ## Fogo, divisão sugerida das 100
 Pistola 24, revólver 10, submetralhadora 10, espingarda 12, fuzil 16, precisão 6, carabina 6, arma velha ou de colecionador 8, improvisada e curiosa 8. **Corpo a corpo, 50:** ferramenta, cozinha, esporte, rua, construção, lâmina, e as absurdas (espeto de churrasco, prancha de surfe, placa de rua, caco de vidro, que já tem regra).
