@@ -20,3 +20,15 @@ Abra `ver.html`. Fonte em `src/`, monta com `src/monta.sh` (npm: three, @dimforg
 
 **Não mexa** em `boneco.js` nem na conta do tiro. **Peso:** a página fica abaixo de 8 MB e a 60 quadros numa RTX 2060.
 **Prova:** antes e depois, na mesma câmera, em `fotos/`. Três voltas, crítica sua escrita em cada uma.
+
+# As três voltas do Designer (30/12, 15h48)
+Fotos em `fotos/`, mesma câmera, mesma semente e mesmos tiros: `antes-e-depois-sala`, `antes-e-depois-manequim`, `tres-voltas`.
+
+**Volta 1.** Nasceram sala, luz, espelho e manequim. *Crítica:* 1) líquido com contorno preto de desenho; 2) borracha clara e amarela; 3) boca da manga serrilhada; 4) dobra da barriga parecia duna; 5) faltava sombra de contato na roupa; e a pedra do concreto parecia camuflagem.
+**Volta 2.** Os seis corrigidos. *Crítica:* 1) gota no piso com aro branco; 2) poça rosada; 3) fiapo na manga; 4) mancha do pano com granulado da grade; 5) luz da rua lavava o braço.
+**Volta 3.** Aro sumiu, poça escura, luz da rua de 46 para 34. *Ainda me incomoda:* a manga tem um resto de serrilha (a grade é de 12,5 mm, e a borda mora entre dois pontos), e a mancha do pano, que é sua linha.
+
+**Como é feito:** azulejo, concreto e tinta são conta no material: a página ficou com 5,2 MB. O piso reflete de verdade (a sala é desenhada uma segunda vez, em 1024 x 512; no celular, não). O líquido guarda o quanto secou: a beira fina seca primeiro e o miolo por último.
+**Para você, na mancha do pano (`corpo.js`, não toquei):** troque o `n` da mancha por `float n2=ru(vL*31.)*.5+ru(vL*83.+3.)*.3+n*.2;` e use `smoothstep(.40,.56,vM.y+.42*(n2-.5))`. O granulado vira pano encharcando.
+**Miolo da ferida e osso:** espero o seu envio para a volta final.
+**Não provado:** os 60 quadros na RTX 2060 (aqui não há placa de vídeo) e a secagem inteira, que leva minutos: as fotos têm poucos segundos. Se pesar, corte o espelho em `sala.js`, `EL = 0`.

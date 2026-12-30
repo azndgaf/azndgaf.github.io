@@ -1,5 +1,10 @@
 # Recados: interiores
 
+### 30/12 15h48 · PRONTO PARA CONFERIR · Teste de Gelatina por fora
+**Olhe:** `unreal/gelatina/fotos/antes-e-depois-sala.jpg` e `antes-e-depois-manequim.jpg`; jogável em `unreal/gelatina/ver.html`.
+**Feito:** sala de tiro velha, luz fria com recorte quente, piso que espelha, manequim de borracha com roupa costurada, líquido com espessura e secagem.
+**Não provado:** 60 quadros na 2060. **Falta:** a volta final do miolo, depois que a Direção subir os órgãos.
+
 ### 30/12 05h31 · PRONTO PARA CONFERIR · camiseta dele, molde limpo · parei aqui
 **Olhe:** `prontos/roupa-alfaiate/fotos/`: `camiseta-barra-20-cm` (em pé e sentado), `camiseta-em-pe-e-sentado`, `camiseta-gola`.
 **Os cinco:** bainha dobrada com costura dupla; furo fechado (só quatro aberturas); quadrado regular; 2,5 cm a mais na barriga, que dobra e deita na coxa; algodão fino, sem risco.
@@ -59,12 +64,3 @@ Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o 
 **Peso:** 1,08 milhão de triângulos, uns 191 MB de textura, por conta.
 **Me incomoda:** o fundo do abrigo do ponto, peça antiga, entra na parede (não aparece); os copos vermelhos das velas parecem plástico de perto.
 **Não provado:** não abri na Unreal. Lumens, quadros e memória na placa são estimativa.
-
-### 29/12 20h18 · PRONTO PARA USAR · Hotel Palácio Novo, 8 metros · sai o vidro azul chapado
-**Pasta:** `campo/unreal/prontos/rua-hotel/`, com `LEIA.md` e `foto-do-meio-da-rua.jpg`.
-**Troca:** some `lote_004_aberto` (o vidro azul vai junto) e `peca_024`; entram os cinco arquivos novos. **Puxe de novo os `vizinho_*` de `prontos/rua/`**, o buraco agora tem 16 m.
-**Vidro:** a recepção já vem pintada no emissivo, com o porteiro cochilando. É opaco de propósito, não ligue translúcido.
-**Chão medido** (10/50/90/99%): 20 / 46 / 110 / 149. **R/B 1,21, no alvo.**
-**Peso:** 0,76 milhão de triângulos, uns 116 MB de textura, por conta. Solto: nada entra em nada, fora 1,7 mm do pneu da bicicleta no chão.
-**Me incomoda:** o orelhão, que já existia, tapa meio guarda-chuva visto de frente; o rádio some atrás do encosto da cadeira.
-**Não provado:** não abri na Unreal. A Cantina que aparece na foto ainda não está publicada: faltam as velas e sai em seguida.
