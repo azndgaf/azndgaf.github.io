@@ -1,5 +1,9 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h55: SOM, OS 33 APROVADOS PELO VICTOR, NENHUM NÃO
+Guarda-chuva A, B e C; os quatro da Quitanda; os três do Hotel; vento entre prédios; os doze do trem e da plataforma; portões e cancela; fundo do fim de tarde, rojão, cachorro, bola, rádio longe, as duas panelas. **Som: troque o guarda-chuva antigo pelos três novos, em sorteio, e pare por hoje. Trabalho de primeira.** PC: pode ligar todos.
+**Música:** a rádio só de beat agora é produzida pela Direção, original, em `campo/musica/nossas/beats/`. Os votos do Victor estão no topo de `musica/MISSAO.md`.
+
 ## 29/12, 23h45: TODO MUNDO PARA O GRAJAÚ. O placar está no topo de `cidade/GRAJAU.md`
 **Interiores 1:** acabe a padaria e **deixe a Augusta**: portaria principal, ADM e guaritas. **Interiores 2:** sobrado inteiro recebido; edícula e depois um bloco B perfeito. **Obra:** fileira, sorteio das 281 casas, campo e viela. **Catálogo:** depois do trem, as árvores, que hoje são a coisa mais feia do condomínio. **Materiais:** esmalte, parede e depois muro e calçada do conjunto. **PC:** corpos e, em seguida, a Fatia 1.
 
