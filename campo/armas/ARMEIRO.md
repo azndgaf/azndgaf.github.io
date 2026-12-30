@@ -16,6 +16,7 @@ Marca cria mais umas oito, com o mesmo humor, e confere todas.
 
 ## Quão real? (Victor, 03h51: "mecanismo, tudo real, mas com nomes e aparências nossas, total inspirado")
 **Quem conhece arma tem de olhar e dizer na hora de qual ela veio.** Isto anula a ordem antiga de misturar modelos: misturar deixa genérico.
+- **A Gecko G9 é, na essência, a pistola austríaca de polímero que todo mundo conhece**, do jeito que várias marcas lançam a mesma ideia com o próprio nome: quadrada, seca, sem cão aparente, trava no gatilho. O que a faz Gecko é a lagartixa, a gravação, a pegada em escama e o desenho das ranhuras. As outras marcas seguem o mesmo espírito.
 - **Uma referência por arma.** Cada linha da tabela nasce de **um** modelo real: mesmo tipo, porte, proporção, época, peso na mão e lugar dos comandos. Anote a referência só no seu rascunho; no repositório vai o nome nosso.
 - **O funcionamento visível é o de verdade**, no tempo certo: ferrolho recua e trava aberto no último tiro, estojo sai pela janela certa e quica, carregador cai pelo peso, cão e gatilho se movem, tambor gira e abre para o lado, bomba da espingarda, alavanca, ferrolho manual. Recarga com bala na câmara é diferente de recarga vazia. Luz passa pela janela aberta e aparece o latão lá dentro. Engasgo raro, com o gesto de resolver.
 - **Peso, recuo, cadência, capacidade e som** coerentes com o tipo.
