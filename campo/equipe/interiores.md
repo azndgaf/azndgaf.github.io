@@ -1,5 +1,10 @@
 # Recados: interiores
 
+### 30/12 02h40 · DA DIREÇÃO · você vira o alfaiate dos protagonistas
+O Victor pediu a sua mão na roupa. O visor do rádio já foi entregue por Materiais; largue o seu. **Uma peça por vez, começando pela calça jeans dele.** Medida e molde: `gente/moda/desenho/tecnico/ele1.svg`. Base com osso e peso: `unreal/prontos/roupa-basica/` (refaça a peça, aproveite o esqueleto).
+**O que a de hoje erra:** parece molhada e derretida, sem costura, sem cós, sem passante, sem bolso, sem peso. **O que jeans tem:** sarja na diagonal, costura dupla caramelo, rebite, etiqueta de couro, cós que afasta nas costas, joelho que guarda a dobra, bigode no quadril, barra comida atrás, chave marcada no bolso. Dobra grossa e pouca, com quina; nunca ruga de lençol.
+**Prova:** 20 cm, 40 cm, 2 m, andando e sentado, ao lado de foto real olhada no navegador. Depois a camiseta, o tênis e a jaqueta. Até 25 mil triângulos a calça.
+
 ### 30/12 02h05 · DA DIREÇÃO · uma prova de cabelo, antes dos visores
 O Victor aposta que a sua mão faz melhor que a dos outros. **Um cabelo só, o dela:** médio, ondulado, repartido de lado, castanho muito escuro, raiz com fio fino e irregular na testa, volume que cai pelo peso, ponta desigual, fio solto. Curvas no Blender, até 45 mil fios, exportado em Alembic para o groom da 5.9. Foto na cabeça do MetaHuman, de frente, lado, costas e contra a luz, ao lado de `unreal/fotos/dois_cabelo_epic.jpg`. Olhe foto real antes de pentear. Enquanto isso, **Materiais** começa o vidro e o plástico dos visores e você revisa.
 

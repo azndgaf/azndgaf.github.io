@@ -1,25 +1,22 @@
-# Ordem do dia (Direção, 30/12/2026, 02h20)
+# Ordem do dia (Direção, 30/12/2026, 02h40)
 **Leia só isto e a sua linha.** Depois, o arquivo que ela cita. Nada mais.
 
 **Uma meta: sair da cama e chegar à esquina, dentro do jogo, com dois protagonistas que não dão vergonha.** Quem não serve a isso, espera sem fazer nada. Esperar não custa; produzir o que ninguém monta custa.
 
 | Quem | Agora | Termina quando |
 |---|---|---|
-| **PC** | Corpos (topo de `unreal/ORDENS.md`); depois rodar o script da Fatia 1 | O Victor andar da cama à esquina |
-| **Dev** | Fechar `unreal/montar_fatia1.py` | O PC rodar sem arrastar nada |
-| **Moda** | Calça, camiseta e tênis dos dois. Depois os croquis | Vestidos no PC |
+| **PC** | Rodar `unreal/montar_fatia1.py`; vestir os dois; movimento Rocketbox e CMU | O Victor andar da cama à esquina |
+| **Dev** | Esperar o relato do PC e consertar o script | O PC rodar sem arrastar nada |
 | **Cabelo** (novo) | Um cabelo dela | Ganhar do cabelo da Epic, ou perder com honra |
-| **Movimento** (novo, no lugar da Anima) | Escolher captura de verdade da biblioteca da Epic e o roteiro dos 12 gestos | O PC ter o plano |
 | **Obra** | **A fachada da Farmácia passa para você**: azulejo, sobrado, calçada, rua, caco, caixa-d'água | Foto com vizinho dos dois lados |
 | **Farmácia por dentro** (novo, no lugar de Interiores 3) | Salão, prateleira, parede, madeira e o peso | 350 mil triângulos fixos |
-| **Interiores 2** | Quarto e quintal do sobrado | Parecer casa de alguém |
-| **Interiores 1** | Vidro, plástico e gasto do rádio do Tor Quintal | Foto do olho do motorista |
+| **Interiores 2** | Fechar a casa 14: quarto, sala, banheiro, quintal. Nada novo | Quatro cantos de cada cômodo |
+| **Interiores 1** | **Alfaiate**: a calça jeans dele, depois camiseta, tênis e jaqueta | 20 cm e andando |
 | **Dano** | O aparelho do Tor Quintal | Idem |
 | **Cidade** | Parede do bloco, os 16, estradinha e churrasqueira | Pronto para o importador |
-| **Luz** | Receita das três luzes para o PC | O PC aplicar |
-| **Letrista** (novo) | Três logos: Tabaxixe, Zero a Cem, Matadouro 666 | A Direção escolher |
-| **Saíram do time:** Anima, Interiores 3, Gente, Vozes | Não produzem mais nada | |
-| **Em espera, sem trabalhar:** Física, Som, Marca, Catálogo, Materiais, Sistemas, Música | Terminam o que está na mão e param | A Direção chamar pelo nome |
+| **Letrista** | Acabamento: Tabaxixe 4, Zero a Cem 4, Matadouro 1 | 4K, uma cor e 40 px |
+| **Saíram do time:** Anima, Interiores 3, Gente, Vozes, Movimento (missão cumprida) | Não produzem mais nada | |
+| **Em espera, sem trabalhar:** Física, Som, Marca, Catálogo, Materiais, Sistemas, Música, Moda, Luz | Terminam o que está na mão e param | A Direção chamar pelo nome |
 
 ## Como gastar menos e fazer melhor
 1. **Clone leve.** O repositório tem mais de 6 GB. Nunca baixe tudo:

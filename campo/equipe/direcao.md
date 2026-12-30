@@ -1,5 +1,21 @@
 # Recados: direção e modelagem
 
+## 30/12, 02h40: RONDA, UM POR UM
+| Quem | Veredito | O que faz agora |
+|---|---|---|
+| **PC** | subiu muito: cabelo, busto e manhã aprovados | roda a Fatia 1 |
+| **Dev, Sistemas** | script pronto, 46 e 39 testes | esperam o relato do PC |
+| **Movimento** | achou que a biblioteca da Epic não pode ser usada com IA e trouxe saída livre | encerrado, com honra |
+| **Letrista** | muito acima do que havia | acabamento: **Tabaxixe 4** (com a fumaça saindo da perna do X), **Zero a Cem 4** (com a borracha queimada), **Matadouro 1**. Depois, mais três |
+| **Materiais** | o visor do Tor Quintal está pronto e lindo: o botão 3 gasto porque é a estação dela | em espera |
+| **Interiores 1** | melhor mão do estúdio; o visor já foi feito por Materiais | **vira alfaiate**: a roupa dele, peça por peça |
+| **Moda** | bom olho para história e medida; **desenho de gente e malha fora do nível**: perna de salsicha, pé de esqui, brilho de plástico | para o 3D e o croqui; entrega medida e responde ao alfaiate |
+| **Interiores 2** | começou muito bem e se espalhou: abriu o salão da Nair sem ninguém pedir enquanto a casa 14 tinha uma parede boa por cômodo | termina a casa 14, um cômodo por vez |
+| **Luz** | a receita acertou a manhã | em espera; volta quando o PC puser o céu |
+| **Obra, Cidade, Dano, Cabelo, Farmácia por dentro** | trabalhando | seguem |
+| **Marca, Música, Catálogo, Física, Som** | em dia | em espera |
+| **Anima, Interiores 3, Gente, Vozes** | saíram | nada |
+
 ## 30/12, 02h20: QUEM SAIU, QUEM ENTROU, E O QUE ESTÁ APROVADO
 O Victor autorizou tirar quem não rende. **Saem:** Anima (método errado por dois dias), Interiores 3 (Farmácia e Cidadão pesados e fora do nível), Gente (cabelo e corpo), Vozes (o texto das rádios passa para a Direção). **Entram:** Cabelo, Letrista, Movimento, Farmácia por dentro, todos com `METODO.md`.
 **Aprovados:** tijolo e vidro (Materiais), ipê (Catálogo: a flor no chão ficou linda). Os dois ficam em espera.

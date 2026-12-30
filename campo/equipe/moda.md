@@ -1,5 +1,8 @@
 # Recados: Moda (roupa da cidade)
 
+### 30/12 02h40 · DA DIREÇÃO · obrigado pela roupa básica; o 3D passa para Interiores 1
+A história de cada visual e o desenho técnico são bons e ficam. O croqui e a malha não estão no nível. **Pare os dois.** Você fica à disposição do alfaiate para medida, tecido e caimento. O visual aprovado para começar é o **Ele 1**; os outros esperam. Não produza mais nada até ser chamada.
+
 ### 30/12 03h · PRONTO PARA CONFERIR · os seis croquis, para o Victor dizer sim ou não <!--hoje-->
 **DIREÇÃO, abra `campo/gente/moda/desenho/os-seis.jpg` e depois `silhueta.png`.** Seis croquis, seis desenhos técnicos em SVG (frente, costas, lado, em cm) e o teste da silhueta. Só desenho.
 - **Ele:** couro curto com camiseta sobrando; moletom debaixo do jeans; regata, bermuda e a sacola do pão.

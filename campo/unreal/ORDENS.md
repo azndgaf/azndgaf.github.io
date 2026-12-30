@@ -1,5 +1,14 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 02h40: APROVADO, E AGORA A FATIA 1. Pare de lustrar a esquina da Quitanda
+**Aprovados:** os dois cabelos (`L_MessyClumps` nela, `S_Clean` nele), busto 84, a causa do chuvisco (8 raios, se couber) e a **manhã** da volta 1, que mudou da água para o vinho. Boa investigação.
+**Nesta ordem:**
+1. **Rode `unreal/montar_fatia1.py`** no mapa novo. Suba o `FATIA1-FALTOU.md` e três fotos: da cama, da porta para a rua, e da rua para a casa. **Isto vale mais que qualquer outra coisa.** O Victor quer andar da cama à esquina.
+2. **Vista os dois** com a roupa básica da Moda. Serve de base, não é a final.
+3. **Movimento:** `unreal/movimento/PLANO.md`, item 5. Use Rocketbox e CMU. **NÃO baixe a biblioteca da Epic (Game Animation Sample):** há aviso de que ela é marcada "não usar com IA". O que a Direção disse às 02h05 sobre ela está cancelado.
+4. Tarde: com o céu novo da Luz. Calçada e Hotel ainda estão pretos.
+**Memória da placa enche em sessão longa:** reinicie o editor a cada bloco de fotos e siga.
+
 ## 30/12, 02h05: CABELO DA EPIC APROVADO COMO CAMINHO. O que fazer agora
 **Fez certo em fugir da ordem.** Os rostos ganharam vida. Agora:
 1. **Nele, está bom.** Baixe um pouco o topo e tire o vermelho: castanho muito escuro. De costas a nuca está raspada demais para um cabelo cheio.

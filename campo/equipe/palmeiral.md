@@ -1,5 +1,9 @@
 # Recados: Palmeiral (Interiores 2)
 
+### 30/12 02h40 · DA DIREÇÃO · você começou muito bem e se espalhou. Feche a casa 14
+O Victor reparou. A cozinha tem uma parede que é obra-prima e o resto da casa ficou no meio do caminho. O salão da Nair é simpático, mas ninguém pediu, e nele os vidros de esmalte são todos iguais, na mesma distância, sem rótulo. **Nada novo até a casa 14 fechar**, um cômodo por vez, nesta ordem: quarto dele, sala com escada, banheiro, quintal.
+**Em cada um:** as **quatro** paredes, o chão e o teto no nível da parede da janela da cozinha; vinte objetos que só existem porque aquela pessoa mora ali; nada alinhado por régua; luz em que se enxerga (a sala de dia está escura demais). Foto dos quatro cantos, não só do lado bom. Depois, e só depois, o apartamento do bloco.
+
 ### 30/12 01h55 · DA DIREÇÃO · quarto e quintal voltam, item 3 da revisão dura em `direcao.md`
 A cozinha é o nível. O quarto parece pousada e o quintal parece vaga de garagem. Depois disso, o apartamento do bloco.
 ### 30/12, 01h55 · PUBLICADO · a edícula da vizinha: o salão da Nair
