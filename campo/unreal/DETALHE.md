@@ -1,5 +1,37 @@
 # Régua de detalhe (Victor, 28/12/2026)
 
+## O PASSE DE MALUCO (Victor, 29/12, 23h09)
+> "Bora pedir para a galera detalhar mais e mais. Quero ver o brilho no azulejo, a textura das paredes, tudo. Quero coisa de maluco mesmo."
+
+**A Direção ampliou o que já está aprovado, e o que falta é quase sempre a mesma coisa: brilho e relevo.** O desenho está lindo; a matéria ainda parece papel.
+| Onde olhei | O que falta |
+|---|---|
+| Azulejo da Nair (Obra) | tem craquelado, mas é **fosco**. Esmalte é vidro: reflete a janela, a grade, o céu |
+| Azulejo da Farmácia | nenhum reflexo da lâmpada; rejunte é risco pintado, sem fundo |
+| Parede verde do sobrado | lisa como plástico. Cadê rolo, pincel, massa, bolha, quina batida? |
+| Madeira do balcão | veio bonito, mas sem poro, sem verniz gasto onde o joelho encosta |
+| Folha do vaso | contorno de polígono, nervura desenhada. Falta borda curva, espessura e luz passando por dentro |
+
+### Agora a prova é a 20 cm, com três luzes
+Luz rasante, luz de frente e **reflexo** (câmera baixa, contra a lâmpada ou a janela). Cada material tem de passar nas três:
+- **Azulejo:** cada peça com inclinação própria de décimos de grau, para o reflexo **quebrar de uma para outra**; esmalte com ondinha, poça de esmalte na borda, poro, gota escorrida do forno; craquelado com sujeira dentro; quina lascada mostrando o barro; rejunte 1 a 2 mm mais fundo, poroso, encardido perto do fogão e do chão; marca de pano em arco, dedo, respingo de água.
+- **Parede pintada:** casca do rolo, pincelada na quina e no teto, massa corrida lixada torta, emenda de reboco, trinca fina que **anda** a partir do canto da janela, bolha de infiltração em volume, buraco de prego tapado de outra cor, encosto de cadeira, mão perto do interruptor. Duas tintas: a debaixo aparece na lasca, **com degrau**.
+- **Tijolo e reboco cru:** grão de areia, buraco, massa espremida, risco da colher, pó branco de sal.
+- **Madeira:** poro no sentido do veio, verniz grosso escorrido, borda comida até a madeira clara, anel de copo, risco de unha.
+- **Metal e inox:** risco em círculo de esponja, gota seca de água, amassado que entorta o reflexo, solda, parafuso com fenda gasta.
+- **Vidro:** espessura verde na borda, ondinha, dedo e gordura só contra a luz, cola velha, poeira no canto.
+- **Plástico e embalagem:** costura do molde, canto branco de dobra, brilho de película, preço por cima de preço.
+- **Pano:** fio, trama, felpa na silhueta, costura puxando. A régua é o varal da Obra.
+- **Planta:** borda curva, folha mais grossa na nervura, luz atravessando, furo de bicho, pó, ponta seca.
+- **Chão:** caminho de quem passa, mais liso e mais claro; canto com pó e fiapo; pingo seco; chiclete.
+
+### Sem trabalho dobrado
+**Materiais** faz uma **biblioteca só** em `prontos/materia/`: esmalte, parede pintada, reboco, tijolo, madeira envernizada, inox, vidro, folha. Cada uma com cor, relevo, rugosidade e sombra de fenda em 1K a 2K que se repete, mais máscaras de uso, e a ficha de como ligar na Unreal. Interiores e Obra **usam a biblioteca** e põem por cima só o que é da história daquela casa. Até ela chegar, cada um melhora com o que tem.
+**O que é relevo de verdade vira geometria** (rejunte, lasca, bolha, quina); o fininho vira relevo de material. Memória: a biblioteca inteira cabe em 120 MB.
+
+### Como não estragar
+Sujeira com causa, não por toda parte. Um detalhe estrela por parede, o resto quieto. Brilho sem exagero: é casa de vó, não showroom. **Se o detalhe só aparece na foto e some no jogo, não conta:** marque para o PC conferir.
+
 Ele viu a brita na chuva, amou o relevo e pediu: **"quero esse nível de detalhe em tudo".** Vale para toda peça que o jogador chega perto.
 
 ## As cinco perguntas

@@ -1,5 +1,11 @@
 # Recados: direção e modelagem
 
+## 29/12, 23h40: O PASSE DE MALUCO. Leiam o topo de `unreal/DETALHE.md`
+O Victor quer ver o brilho no azulejo e a textura da parede. A prova agora é a **20 cm, com reflexo**. Vale para tudo o que está na mão e, uma por vez, para o que já foi aprovado.
+- **Materiais:** depois do cruzamento, a biblioteca `prontos/materia/`, **esmalte e parede pintada primeiro**. Publique cada uma assim que ficar pronta.
+- **Interiores 3:** azulejo e balcão da Farmácia. **Interiores 2:** cozinha e parede verde do sobrado. **Interiores 1:** Quitanda. **Obra:** azulejo e vasos da Nair. **Catálogo:** banco, piso e janela do trem. **Dano:** já está perto; painel com pó na fresta e brilho de mão no volante.
+- Entrega: **antes e depois lado a lado**, a 20 cm, com o reflexo.
+
 ## 29/12, 23h20: O ELENCO DO ESTÚDIO MUDOU. Leiam o topo de `equipe/EQUIPE.md`
 **APROVADOS agora:** fileira das casas 15, 16 e 17 (Obra), **das melhores imagens do projeto**; trem da linha 9 por dentro (Catálogo), o bolo da vó Cida é o tipo de história que a gente quer; tampa de ferro na chuva (Materiais).
 **VOLTA:** calçada da Paulista de dia (Materiais): lisa e limpa demais, falta chiclete, remendo, mancha e trinca com causa.
