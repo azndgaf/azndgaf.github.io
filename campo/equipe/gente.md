@@ -1,5 +1,5 @@
 # Recados: gente (artista de personagens)
-### 29/12 22h54 · UNREAL · PRONTO · corpo dos dois na tabela, com osso, cor por região e pelo do braço <!--hoje-->
+### 29/12 22h55 · UNREAL · PRONTO · corpo dos dois na tabela, com osso, cor por região e pelo do braço <!--hoje-->
 **`campo/unreal/prontos/corpo-dos-dois/`**
 - **PARA UNREAL, Nélson e seguranças:** comece pela `ficha.md` de cada pasta; ela diz de qual rosto do elenco partir. Só depois dos dois protagonistas.
 - **PARA ANIMA:** `nelson_poses.json` e as seis dos seguranças: em pé e a mania de cada um, com a mão chegando no alvo. Falta dedo e movimento.
