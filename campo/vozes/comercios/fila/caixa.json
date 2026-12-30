@@ -1,0 +1,1810 @@
+[
+ {
+  "arq": "comercios/caixa/primeira_vez_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[brisk, polite] Comanda. Sem comanda eu não existo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Comanda. Sem comanda eu não existo.",
+  "tom": "brisk, polite",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/primeira_vez_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[observing] Rosto novo. Come o quê? Que é assim que eu guardo nome."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Rosto novo. Come o quê? Que é assim que eu guardo nome.",
+  "tom": "observing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/primeira_vez_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warning, courteous] Se a chapa mandou recado, pode devolver fechado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Se a chapa mandou recado, pode devolver fechado.",
+  "tom": "warning, courteous",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/primeira_vez_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[precise] Dinheiro, cartão ou celular. Moeda eu aceito, conto e agradeço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Dinheiro, cartão ou celular. Moeda eu aceito, conto e agradeço.",
+  "tom": "precise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/primeira_vez_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Bala não é troco. Bala é bala, e ela tem preço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Bala não é troco. Bala é bala, e ela tem preço.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/primeira_vez_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful, dry] Fila é essa. Aquilo ali é gente indecisa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Fila é essa. Aquilo ali é gente indecisa.",
+  "tom": "helpful, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/primeira_vez_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm, quick] Gostou? Então volta. Não gostou? Fala com a chapa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Gostou? Então volta. Não gostou? Fala com a chapa.",
+  "tom": "warm, quick",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[announcing fondly] Média sem espuma e pão sem miolo! Bom te ver."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Média sem espuma e pão sem miolo! Bom te ver.",
+  "tom": "announcing fondly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quick, warm] Deixa a comanda, eu já somei quando você sentou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Deixa a comanda, eu já somei quando você sentou.",
+  "tom": "quick, warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gossiping] Você viu que ele trocou a espátula de volta? Eu vi. Não falo nada."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Você viu que ele trocou a espátula de volta? Eu vi. Não falo nada.",
+  "tom": "gossiping",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Hoje teve sonho, hein? Eu não julgo. Eu registro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Hoje teve sonho, hein? Eu não julgo. Eu registro.",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleased] Guardei a sua chave. Quarta vez. Já pus até chaveiro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Guardei a sua chave. Quarta vez. Já pus até chaveiro.",
+  "tom": "pleased",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[curious] Ontem você veio com alguém. Aprovei. Só isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Ontem você veio com alguém. Aprovei. Só isso.",
+  "tom": "curious",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/de_sempre_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[instructing] Diz pra ele que o pão tava bom. Diz que foi você que achou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Diz pra ele que o pão tava bom. Diz que foi você que achou.",
+  "tom": "instructing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[orderly] Guarda-chuva no balde, comanda na mão, e ninguém se machuca."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Guarda-chuva no balde, comanda na mão, e ninguém se machuca.",
+  "tom": "orderly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[irritated, polite] Por favor, não seca o cabelo com o meu guardanapo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Por favor, não seca o cabelo com o meu guardanapo.",
+  "tom": "irritated, polite",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Choveu, o cartão fica lento. Diz que não tem a ver. Tem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Choveu, o cartão fica lento. Diz que não tem a ver. Tem.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Leva uma sacola pro celular. Essa eu não cobro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Leva uma sacola pro celular. Essa eu não cobro.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Tem gente aqui há duas horas com um café. Um. Eu admiro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Tem gente aqui há duas horas com um café. Um. Eu admiro.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/chuva_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[grudging] Tá pingando em cima dele, lá na chapa. Não, eu não vou avisar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Tá pingando em cima dele, lá na chapa. Não, eu não vou avisar.",
+  "tom": "grudging",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, busy] Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa.",
+  "tom": "quiet, busy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Não tenho troco pra nota grande. A essa hora ninguém tem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Não tenho troco pra nota grande. A essa hora ninguém tem.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft] Deixaram um dente de leite aqui ontem. Eu penso naquela criança."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Deixaram um dente de leite aqui ontem. Eu penso naquela criança.",
+  "tom": "soft",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[knowing] Com essa cara, é café puro. Eu cobro até sem ouvir."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Com essa cara, é café puro. Eu cobro até sem ouvir.",
+  "tom": "knowing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[irritated, amused] Ele canta desde as quatro. Desde as quatro. E não acerta uma."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Ele canta desde as quatro. Desde as quatro. E não acerta uma.",
+  "tom": "irritated, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle] Tá indo ou tá voltando? Pra mim é igual, mas pergunto por educação."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Tá indo ou tá voltando? Pra mim é igual, mas pergunto por educação.",
+  "tom": "gentle",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/madrugada_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yawning, precise] Padaria vazia, chão limpo, gaveta certa. Me deixa aproveitar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Padaria vazia, chão limpo, gaveta certa. Me deixa aproveitar.",
+  "tom": "yawning, precise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[very polite] Por favor, o chiclete volta pra caixinha dele."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Por favor, o chiclete volta pra caixinha dele.",
+  "tom": "very polite",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] O isqueiro acende, sim. Todos acendem. Não precisa conferir um por um."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "O isqueiro acende, sim. Todos acendem. Não precisa conferir um por um.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sharp] A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?",
+  "tom": "sharp",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient] Essa revista já foi lida por quarenta pessoas. Nenhuma comprou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Essa revista já foi lida por quarenta pessoas. Nenhuma comprou.",
+  "tom": "patient",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calm] Eu conto as balas toda noite. Só tô comentando."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Eu conto as balas toda noite. Só tô comentando.",
+  "tom": "calm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sweetly threatening] Pode encostar no balcão. Na gaveta, não."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Pode encostar no balcão. Na gaveta, não.",
+  "tom": "sweetly threatening",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Tá decidindo há quanto tempo? Eu já me aposentei e voltei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Tá decidindo há quanto tempo? Eu já me aposentei e voltei.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[discreet, low] Não passou, meu bem. Tenta de novo, sem olhar pra trás."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Não passou, meu bem. Tenta de novo, sem olhar pra trás.",
+  "tom": "discreet, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[precise] Falta pouco. Pouco também é dinheiro, mas vamos conversar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Falta pouco. Pouco também é dinheiro, mas vamos conversar.",
+  "tom": "precise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Eu nunca dei diferença. Não vai ser por um pão de queijo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Eu nunca dei diferença. Não vai ser por um pão de queijo.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[grudging kindness] Eu ponho o meu e você me devolve. Eu, não a padaria. É pior dever pra mim."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Eu ponho o meu e você me devolve. Eu, não a padaria. É pior dever pra mim.",
+  "tom": "grudging kindness",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sharp, amused] Foi ele que mandou você vir falar comigo, não foi?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Foi ele que mandou você vir falar comigo, não foi?",
+  "tom": "sharp, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Tira o refrigerante que fecha certinho. Viu? Matemática."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Tira o refrigerante que fecha certinho. Viu? Matemática.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/sem_dinheiro_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft] Vai comer. Depois você passa aqui com calma. Vai."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Vai comer. Depois você passa aqui com calma. Vai.",
+  "tom": "soft",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sharp gasp] Ai, meu coração!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Ai, meu coração!",
+  "tom": "sharp gasp",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed] Foi na chapa? Ele tá bem? ... Não que eu me importe."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Foi na chapa? Ele tá bem? ... Não que eu me importe.",
+  "tom": "alarmed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[clutching the drawer] A gaveta tá fechada. A gaveta tá fechada. Ótimo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "A gaveta tá fechada. A gaveta tá fechada. Ótimo.",
+  "tom": "clutching the drawer",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[indignant] Quem foi? Quero o nome e a comanda!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Quem foi? Quero o nome e a comanda!",
+  "tom": "indignant",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[breathless] Voou moeda pra tudo que é lado. Ninguém levanta o pé!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Voou moeda pra tudo que é lado. Ninguém levanta o pé!",
+  "tom": "breathless",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaky] Isso não foi bandeja. Eu conheço bandeja."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Isso não foi bandeja. Eu conheço bandeja.",
+  "tom": "shaky",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/susto_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[annoyed relief] Era o portão do vizinho. Um dia eu mando a conta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Era o portão do vizinho. Um dia eu mando a conta.",
+  "tom": "annoyed relief",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[very quiet] Tá aberto. Já abri. Não precisa chegar perto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Tá aberto. Já abri. Não precisa chegar perto.",
+  "tom": "very quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[steady, afraid] Vou pôr na sacola. Tô pondo. Olha, tô pondo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Vou pôr na sacola. Tô pondo. Olha, tô pondo.",
+  "tom": "steady, afraid",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleading, low] Valter, fica aí. Fica aí, pelo amor de Deus."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Valter, fica aí. Fica aí, pelo amor de Deus.",
+  "tom": "pleading, low",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[trembling, precise] É tudo. Eu sei contar. É tudo que tem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "É tudo. Eu sei contar. É tudo que tem.",
+  "tom": "trembling, precise",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[scared, small voice] A lata não tem valor. É só coisa que os outros perderam."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "A lata não tem valor. É só coisa que os outros perderam.",
+  "tom": "scared, small voice",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] Tem gente de idade na mesa do canto. Abaixa isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Tem gente de idade na mesa do canto. Abaixa isso.",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/assalto_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[barely holding] Leva e sai pela porta grande. Ninguém vai falar nada."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Leva e sai pela porta grande. Ninguém vai falar nada.",
+  "tom": "barely holding",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_voce_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cutting, quiet] Eu guardo as pessoas pelo que levaram. Você eu guardei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Eu guardo as pessoas pelo que levaram. Você eu guardei.",
+  "tom": "cutting, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_voce_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold] Não tem comanda pra você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Não tem comanda pra você.",
+  "tom": "cold",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_voce_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[bitter] Treze anos sem diferença de caixa. A primeira tem o seu rosto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Treze anos sem diferença de caixa. A primeira tem o seu rosto.",
+  "tom": "bitter",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_voce_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud, hurt] Eu paguei do meu bolso. Todo mês sai um pedaço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Eu paguei do meu bolso. Todo mês sai um pedaço.",
+  "tom": "proud, hurt",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_voce_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm] Por favor. Eu tô pedindo por favor. Sai."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Por favor. Eu tô pedindo por favor. Sai.",
+  "tom": "firm",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_voce_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[steady, dangerous] Ele largou a espátula por minha causa. Hoje quem não larga sou eu."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Ele largou a espátula por minha causa. Hoje quem não larga sou eu.",
+  "tom": "steady, dangerous",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_outro_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[brisk, covering] Tudo certo, tudo funcionando. Eu é que tô meio devagar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Tudo certo, tudo funcionando. Eu é que tô meio devagar.",
+  "tom": "brisk, covering",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_outro_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft, surprised] Ele me trouxe um pudim no dia seguinte. Comprado. Mas trouxe."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Ele me trouxe um pudim no dia seguinte. Comprado. Mas trouxe.",
+  "tom": "soft, surprised",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_outro_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/volta_foi_outro_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle] Se eu demorar no troco, tem paciência comigo hoje."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Se eu demorar no troco, tem paciência comigo hoje.",
+  "tom": "gentle",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_1.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[judging] O de boné me deve um pão de queijo. Torço pro outro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "O de boné me deve um pão de queijo. Torço pro outro.",
+  "tom": "judging",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_2.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[loud, polite] Por favor! Quem for brigar, acerta a comanda antes!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "Por favor! Quem for brigar, acerta a comanda antes!",
+  "tom": "loud, polite",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tense] Vem todo mundo pra cá do balcão. Deixa a vitrine."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Vem todo mundo pra cá do balcão. Deixa a vitrine.",
+  "tom": "tense",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_4.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[recognizing] Aquele é o Misto Frio! Gente, ele é tão calmo de manhã..."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Aquele é o Misto Frio! Gente, ele é tão calmo de manhã...",
+  "tom": "recognizing",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_5.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[phone in hand] Já liguei. Falei a cor da roupa e tudo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Já liguei. Falei a cor da roupa e tudo.",
+  "tom": "phone in hand",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_6.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sighing] Isso vai acabar em choro e água com açúcar. Já vou separar o açúcar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Isso vai acabar em choro e água com açúcar. Já vou separar o açúcar.",
+  "tom": "sighing",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/briga_fora_7.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[worried, quiet] Ele foi lá fora separar? Mas que homem teimoso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "Ele foi lá fora separar? Mas que homem teimoso.",
+  "tom": "worried, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/caixa/conversa_1.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Rosângela, você tem troco?"
+   ],
+   [
+    1,
+    "[sharp, polite, amused] Tenho."
+   ],
+   [
+    0,
+    "Pra cem?"
+   ],
+   [
+    1,
+    "Tinha."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "caixa",
+  "texto": "Rosângela, você tem troco? / Tenho. / Pra cem? / Tinha."
+ },
+ {
+  "arq": "comercios/caixa/conversa_2.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] A chapa mandou dizer que acabou o guardanapo."
+   ],
+   [
+    1,
+    "[sharp, polite, amused] Diz pra chapa que tá embaixo da pia."
+   ],
+   [
+    0,
+    "Ele falou que já olhou."
+   ],
+   [
+    1,
+    "Diz pra olhar com os olhos."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "caixa",
+  "texto": "A chapa mandou dizer que acabou o guardanapo. / Diz pra chapa que tá embaixo da pia. / Ele falou que já olhou. / Diz pra olhar com os olhos."
+ },
+ {
+  "arq": "comercios/caixa/conversa_3.opus",
+  "vozes": [
+   "Jcktwk9Pl4yzm5vqSdT1",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sharp, polite, amused] Foram dois sonhos."
+   ],
+   [
+    1,
+    "[casual, natural] Foi um."
+   ],
+   [
+    0,
+    "Dona Ivete."
+   ],
+   [
+    1,
+    "Foram dois."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "caixa",
+  "texto": "Foram dois sonhos. / Foi um. / Dona Ivete. / Foram dois."
+ },
+ {
+  "arq": "comercios/caixa/conversa_4.opus",
+  "vozes": [
+   "SAA76GSoxwYgqvFLpT5j",
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Esse brinco na lata é de quem?"
+   ],
+   [
+    1,
+    "[sharp, polite, amused] De alguém com uma orelha só esperando."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "caixa",
+  "texto": "Esse brinco na lata é de quem? / De alguém com uma orelha só esperando."
+ },
+ {
+  "arq": "comercios/caixa/conversa_5.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Me vê uma bala dessas."
+   ],
+   [
+    1,
+    "[sharp, polite, amused] Qual sabor?"
+   ],
+   [
+    0,
+    "Tanto faz."
+   ],
+   [
+    1,
+    "Então é de hortelã, que ninguém quer."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "caixa",
+  "texto": "Me vê uma bala dessas. / Qual sabor? / Tanto faz. / Então é de hortelã, que ninguém quer."
+ },
+ {
+  "arq": "comercios/caixa/conversa_6.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Ele cozinha bem, né?"
+   ],
+   [
+    1,
+    "[sharp, polite, amused] Quem?"
+   ],
+   [
+    0,
+    "O chapeiro."
+   ],
+   [
+    1,
+    "Não reparei. Treze anos e não reparei."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "caixa",
+  "texto": "Ele cozinha bem, né? / Quem? / O chapeiro. / Não reparei. Treze anos e não reparei."
+ },
+ {
+  "arq": "comercios/caixa/conversa_7.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "Jcktwk9Pl4yzm5vqSdT1"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] A senhora nunca errou uma conta?"
+   ],
+   [
+    1,
+    "[sharp, polite, amused] Errei o meu telefone uma vez."
+   ],
+   [
+    0,
+    "Pra quem?"
+   ],
+   [
+    1,
+    "Pra quem merecia."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 7,
+  "quem": "caixa",
+  "texto": "A senhora nunca errou uma conta? / Errei o meu telefone uma vez. / Pra quem? / Pra quem merecia."
+ }
+]

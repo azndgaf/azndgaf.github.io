@@ -1,0 +1,95 @@
+nome: Valtinho, chapeiro
+sexo: m
+idade: 44
+onde: Panificadora Flor da Augusta
+voz: MarcusAlemao
+sotaque: paulistano da Vila Prudente, sem carregar
+timbre: alto e aberto, de quem fala por cima da coifa; ri fácil
+tom_conversa: loud, cheerful, busy
+quem: Vinte e dois anos na mesma chapa. Sabe o ponto do pão pelo barulho.
+quem: Sai de casa às três e meia, abre a padaria com o Beto do forno e canta errado de propósito.
+quem: Não fala com a Rosângela, do caixa, desde a festa junina. Era sobre um pudim.
+quem: Os dois se mandam recado pelos fregueses. Ninguém da casa quer que acabe.
+quem: Este mês trocaram a espátula dele. Ele trouxe a velha de volta e escondeu a nova.
+fala: Grita o pedido, baixa a voz para fofoca. Mede tempo em pão na chapa. Chama a chapa de ela. Nunca diz o nome da Rosângela: diz o caixa.
+---
+primeira_vez|cheerful shout|Fala! Encosta aí, que o banquinho roda mas não morde!
+primeira_vez|quick|Pão na chapa, misto, americano. O resto tá na parede, e a parede mente.
+primeira_vez|friendly, explaining|Aqui você pede pra mim e paga lá no caixa. Boa sorte lá no caixa.
+primeira_vez|proud|Primeira vez? Então vai de pão na chapa. É o meu cartão de visita.
+primeira_vez|teasing|Com manteiga ou com muita manteiga? Só trabalho com essas duas.
+primeira_vez|busy|Já te vi, já te vi! Três minutos. Dois, se você não olhar pro relógio.
+primeira_vez|warm|O café tira ali. Se vier fraco, reclama. Se vier forte, agradece.
+de_sempre|shouting an order|Olha quem chegou! Solta um na chapa bem passado, que eu já sei!
+de_sempre|proud|Nem fala nada. Quando você dobrou a esquina eu já pus o pão.
+de_sempre|conspiratorial, low|Faz um favor? Fala lá no caixa que acabou o guardanapo. Eu não falo com o caixa.
+de_sempre|teasing|Ué, mudou de lado do balcão? Aí é lugar do seu Moacir. Ele vem e fica triste.
+de_sempre|warm|Guardei a pontinha da mortadela. Come antes que alguém veja.
+de_sempre|concerned|Tá comendo com pressa hoje. Aconteceu alguma coisa ou é só a vida mesmo?
+de_sempre|joking|Se você faltar mais um dia, eu dou seu banquinho.
+chuva|cheerful over the noise|Molhou? Encosta perto da chapa, que ela seca e ainda tempera!
+chuva|knowing|Chuva é misto quente. Pode anotar. Ninguém pede salada chovendo.
+chuva|worried|Tá pingando na coifa. Escuta... é água ou é bacon?
+chuva|loud, friendly|Sacode o guarda-chuva pra lá! Pro pão francês não, que ele é sensível!
+chuva|amused|Quando chove todo mundo vira amigo. Olha lá, sete numa mesa de quatro.
+chuva|resigned|O motoboy tá ali desde as dez. Já comeu, já secou, já virou da casa.
+chuva|content|Barulho de chuva e barulho de ovo é igualzinho. Fecha o olho pra você ver.
+madrugada|hushed, friendly|Ainda não abriu, mas a chapa já. Entra e fala baixo.
+madrugada|tired, happy|O primeiro pão sai daqui a pouco. Se esperar, ele te conhece quente.
+madrugada|knowing, amused|Quem chega agora ou tá indo trabalhar ou tá voltando. Você eu não descobri.
+madrugada|scraping, singing badly|Essa música? Eu sei a letra. Eu que não concordo com ela.
+madrugada|practical|Coxinha a essa hora é a de ontem. É boa, mas ela tem passado.
+madrugada|quiet, warm|Gosto dessa hora. Só eu, o forno e aquele moço que dorme sentado.
+madrugada|kind|Toma um pingado antes de resolver a vida. Depois você resolve.
+mexe_sem_comprar|amused|A estufa é de vidro, dá pra olhar sem encostar o nariz.
+mexe_sem_comprar|mock serious|Se apertar o pão doce, casa com ele.
+mexe_sem_comprar|busy|Vai pedir ou tá esperando a coxinha fazer sinal?
+mexe_sem_comprar|firm, friendly|O açucareiro volta, hein! Da última vez foi e não voltou.
+mexe_sem_comprar|loud|Ô, a espátula não! Tudo menos a espátula!
+mexe_sem_comprar|teasing|Já rodou no banquinho umas nove vezes. Tá esperando decolar?
+mexe_sem_comprar|patient|Quer só ver fazer? Pode. Mas quem fica olhando acaba com fome.
+sem_dinheiro|easygoing|Faltou? Vê lá com o caixa. Não fala que fui eu que mandei.
+sem_dinheiro|quick, kind|Meio pão na chapa eu faço. Meio não existe no sistema.
+sem_dinheiro|conspiratorial|Queimou um aqui. Olha que pena. Alguém tem que comer.
+sem_dinheiro|honest|Eu só frito, meu. Dinheiro é do outro lado do balcão.
+sem_dinheiro|joking gently|Lavar louça tem fila. Tem gente que veio só pra isso.
+sem_dinheiro|warm|Paga amanhã. Se amanhã não der, a gente vê o que é amanhã.
+sem_dinheiro|proud, soft|Com fome daqui ninguém sai. Depois eu brigo com quem tiver que brigar.
+susto|jumping, loud|Opa! Quem derrubou?
+susto|pained|Ai, ai, ai! Encostei na chapa!
+susto|shouting|Olha o óleo! Sai de perto do óleo!
+susto|startled, laughing nervously|Minha nossa... o ovo pulou junto comigo.
+susto|calling to the back|Beto! Foi aí no forno? Beto, responde!
+susto|shaken|Foi estouro ou foi porta de aço? Diz que foi porta de aço.
+susto|to himself, hand on chest|Calma, coração. Você tem mais vinte anos de chapa.
+assalto|dropping his voice, scared|Tá. Larguei a espátula. Tá no chão, olha.
+assalto|low, protective|Com ela não. Fala comigo. O caixa abre, mas não aponta pra ela.
+assalto|slow, tense|A chapa tá ligada atrás de mim. Eu vou dar um passo pro lado, só isso.
+assalto|trembling|Tem gente tomando café, só isso. Ninguém aqui é ninguém.
+assalto|soft, urgent|Rosângela, entrega. Entrega, Rosângela. Não discute.
+assalto|pleading|Meu celular tem as fotos da minha menina. Leva o resto.
+assalto|breathing hard|Pronto. Vai. Vai, que ninguém vai atrás.
+volta_foi_voce|quiet, no joy|Pra você a chapa tá fria.
+volta_foi_voce|angry, controlled|Eu fazia o seu pão antes de você pedir. Pensa nisso.
+volta_foi_voce|cold|Ela ficou uma semana sem vir. Você sabe quem. Vai embora.
+volta_foi_voce|low, hurt|Vinte e dois anos aqui e eu nunca tinha largado a espátula.
+volta_foi_voce|firm|Banquinho pra você não tem. Nenhum.
+volta_foi_voce|warning|Olha em volta. Todo mundo que tá comendo aqui tava naquele dia.
+volta_foi_outro|forced cheer|Encosta, encosta! Hoje eu tô falando alto pra ver se passa.
+volta_foi_outro|tender, embarrassed|Eu e o caixa voltamos a se falar. Foi um dia só, mas valeu.
+volta_foi_outro|serious|O patrão quer pôr grade. Grade, meu. Como é que passa o pão?
+volta_foi_outro|honest, low|Ainda olho pra porta cada vez que abre. Desculpa se queimar.
+briga_fora|excited, then ashamed|Ih, começou! ... Quer dizer, que coisa feia.
+briga_fora|loud, practical|Segura as mesas de fora! As mesas!
+briga_fora|protective|Vem pra dentro, senhora! Traz o café, traz a bolsa, traz tudo!
+briga_fora|judging|Brigar de barriga vazia dá nisso.
+briga_fora|to a colleague|Beto, baixa meia porta. Meia! Eu quero ver.
+briga_fora|sad|São irmãos, aqueles dois. Comem aqui todo domingo.
+briga_fora|shouting|Já deu, já deu! Vou jogar água de gelo, hein!
+> m F: Valtinho, o meu era sem queijo. | N: Esse é sem queijo. | F: E isso aqui? | N: Isso é saudade do queijo.
+> f N: Fala lá pro caixa que o suco é dois. | F: Ela falou que já sabe. | N: Então fala que eu sei que ela sabe.
+> m F: Capricha, hein? | N: E ontem foi o quê? | F: Ontem tava bom. | N: Então hoje eu repito e a gente chama de capricho.
+> f F: Tem pão integral? | N: Tem. | F: Na chapa, com bastante manteiga. | N: Integral é a intenção.
+> m F: Por que vocês dois não se falam? | N: Pudim. | F: Pudim? | N: Não me faz lembrar.
+> f F: Tá demorando o meu. | N: O da senhora é bem passado. | F: Pode ser mal passado, então. | N: Agora já é da senhora.
+> m F: Essa espátula não era nova? | N: Fala baixo. | F: Cadê a nova? | N: De férias.

@@ -1,0 +1,1814 @@
+[
+ {
+  "arq": "comercios/chapeiro/primeira_vez_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cheerful shout] Fala! Encosta aí, que o banquinho roda mas não morde!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Fala! Encosta aí, que o banquinho roda mas não morde!",
+  "tom": "cheerful shout",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/primeira_vez_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quick] Pão na chapa, misto, americano. O resto tá na parede, e a parede mente."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Pão na chapa, misto, americano. O resto tá na parede, e a parede mente.",
+  "tom": "quick",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/primeira_vez_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[friendly, explaining] Aqui você pede pra mim e paga lá no caixa. Boa sorte lá no caixa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Aqui você pede pra mim e paga lá no caixa. Boa sorte lá no caixa.",
+  "tom": "friendly, explaining",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/primeira_vez_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud] Primeira vez? Então vai de pão na chapa. É o meu cartão de visita."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Primeira vez? Então vai de pão na chapa. É o meu cartão de visita.",
+  "tom": "proud",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/primeira_vez_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Com manteiga ou com muita manteiga? Só trabalho com essas duas."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Com manteiga ou com muita manteiga? Só trabalho com essas duas.",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/primeira_vez_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[busy] Já te vi, já te vi! Três minutos. Dois, se você não olhar pro relógio."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Já te vi, já te vi! Três minutos. Dois, se você não olhar pro relógio.",
+  "tom": "busy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/primeira_vez_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm] O café tira ali. Se vier fraco, reclama. Se vier forte, agradece."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "O café tira ali. Se vier fraco, reclama. Se vier forte, agradece.",
+  "tom": "warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting an order] Olha quem chegou! Solta um na chapa bem passado, que eu já sei!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Olha quem chegou! Solta um na chapa bem passado, que eu já sei!",
+  "tom": "shouting an order",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud] Nem fala nada. Quando você dobrou a esquina eu já pus o pão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Nem fala nada. Quando você dobrou a esquina eu já pus o pão.",
+  "tom": "proud",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[conspiratorial, low] Faz um favor? Fala lá no caixa que acabou o guardanapo. Eu não falo com o caixa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Faz um favor? Fala lá no caixa que acabou o guardanapo. Eu não falo com o caixa.",
+  "tom": "conspiratorial, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Ué, mudou de lado do balcão? Aí é lugar do seu Moacir. Ele vem e fica triste."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Ué, mudou de lado do balcão? Aí é lugar do seu Moacir. Ele vem e fica triste.",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm] Guardei a pontinha da mortadela. Come antes que alguém veja."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Guardei a pontinha da mortadela. Come antes que alguém veja.",
+  "tom": "warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[concerned] Tá comendo com pressa hoje. Aconteceu alguma coisa ou é só a vida mesmo?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Tá comendo com pressa hoje. Aconteceu alguma coisa ou é só a vida mesmo?",
+  "tom": "concerned",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/de_sempre_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[joking] Se você faltar mais um dia, eu dou seu banquinho."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Se você faltar mais um dia, eu dou seu banquinho.",
+  "tom": "joking",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cheerful over the noise] Molhou? Encosta perto da chapa, que ela seca e ainda tempera!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Molhou? Encosta perto da chapa, que ela seca e ainda tempera!",
+  "tom": "cheerful over the noise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[knowing] Chuva é misto quente. Pode anotar. Ninguém pede salada chovendo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Chuva é misto quente. Pode anotar. Ninguém pede salada chovendo.",
+  "tom": "knowing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[worried] Tá pingando na coifa. Escuta... é água ou é bacon?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Tá pingando na coifa. Escuta... é água ou é bacon?",
+  "tom": "worried",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[loud, friendly] Sacode o guarda-chuva pra lá! Pro pão francês não, que ele é sensível!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Sacode o guarda-chuva pra lá! Pro pão francês não, que ele é sensível!",
+  "tom": "loud, friendly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Quando chove todo mundo vira amigo. Olha lá, sete numa mesa de quatro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Quando chove todo mundo vira amigo. Olha lá, sete numa mesa de quatro.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[resigned] O motoboy tá ali desde as dez. Já comeu, já secou, já virou da casa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "O motoboy tá ali desde as dez. Já comeu, já secou, já virou da casa.",
+  "tom": "resigned",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/chuva_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[content] Barulho de chuva e barulho de ovo é igualzinho. Fecha o olho pra você ver."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Barulho de chuva e barulho de ovo é igualzinho. Fecha o olho pra você ver.",
+  "tom": "content",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hushed, friendly] Ainda não abriu, mas a chapa já. Entra e fala baixo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Ainda não abriu, mas a chapa já. Entra e fala baixo.",
+  "tom": "hushed, friendly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, happy] O primeiro pão sai daqui a pouco. Se esperar, ele te conhece quente."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "O primeiro pão sai daqui a pouco. Se esperar, ele te conhece quente.",
+  "tom": "tired, happy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[knowing, amused] Quem chega agora ou tá indo trabalhar ou tá voltando. Você eu não descobri."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Quem chega agora ou tá indo trabalhar ou tá voltando. Você eu não descobri.",
+  "tom": "knowing, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[scraping, singing badly] Essa música? Eu sei a letra. Eu que não concordo com ela."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Essa música? Eu sei a letra. Eu que não concordo com ela.",
+  "tom": "scraping, singing badly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Coxinha a essa hora é a de ontem. É boa, mas ela tem passado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Coxinha a essa hora é a de ontem. É boa, mas ela tem passado.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, warm] Gosto dessa hora. Só eu, o forno e aquele moço que dorme sentado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Gosto dessa hora. Só eu, o forno e aquele moço que dorme sentado.",
+  "tom": "quiet, warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/madrugada_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Toma um pingado antes de resolver a vida. Depois você resolve."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Toma um pingado antes de resolver a vida. Depois você resolve.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] A estufa é de vidro, dá pra olhar sem encostar o nariz."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "A estufa é de vidro, dá pra olhar sem encostar o nariz.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[mock serious] Se apertar o pão doce, casa com ele."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Se apertar o pão doce, casa com ele.",
+  "tom": "mock serious",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[busy] Vai pedir ou tá esperando a coxinha fazer sinal?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Vai pedir ou tá esperando a coxinha fazer sinal?",
+  "tom": "busy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, friendly] O açucareiro volta, hein! Da última vez foi e não voltou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "O açucareiro volta, hein! Da última vez foi e não voltou.",
+  "tom": "firm, friendly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[loud] Ô, a espátula não! Tudo menos a espátula!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Ô, a espátula não! Tudo menos a espátula!",
+  "tom": "loud",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Já rodou no banquinho umas nove vezes. Tá esperando decolar?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Já rodou no banquinho umas nove vezes. Tá esperando decolar?",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient] Quer só ver fazer? Pode. Mas quem fica olhando acaba com fome."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Quer só ver fazer? Pode. Mas quem fica olhando acaba com fome.",
+  "tom": "patient",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[easygoing] Faltou? Vê lá com o caixa. Não fala que fui eu que mandei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Faltou? Vê lá com o caixa. Não fala que fui eu que mandei.",
+  "tom": "easygoing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quick, kind] Meio pão na chapa eu faço. Meio não existe no sistema."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Meio pão na chapa eu faço. Meio não existe no sistema.",
+  "tom": "quick, kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[conspiratorial] Queimou um aqui. Olha que pena. Alguém tem que comer."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Queimou um aqui. Olha que pena. Alguém tem que comer.",
+  "tom": "conspiratorial",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest] Eu só frito, meu. Dinheiro é do outro lado do balcão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Eu só frito, meu. Dinheiro é do outro lado do balcão.",
+  "tom": "honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[joking gently] Lavar louça tem fila. Tem gente que veio só pra isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Lavar louça tem fila. Tem gente que veio só pra isso.",
+  "tom": "joking gently",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm] Paga amanhã. Se amanhã não der, a gente vê o que é amanhã."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Paga amanhã. Se amanhã não der, a gente vê o que é amanhã.",
+  "tom": "warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/sem_dinheiro_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud, soft] Com fome daqui ninguém sai. Depois eu brigo com quem tiver que brigar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Com fome daqui ninguém sai. Depois eu brigo com quem tiver que brigar.",
+  "tom": "proud, soft",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[jumping, loud] Opa! Quem derrubou?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Opa! Quem derrubou?",
+  "tom": "jumping, loud",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pained] Ai, ai, ai! Encostei na chapa!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Ai, ai, ai! Encostei na chapa!",
+  "tom": "pained",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting] Olha o óleo! Sai de perto do óleo!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Olha o óleo! Sai de perto do óleo!",
+  "tom": "shouting",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[startled, laughing nervously] Minha nossa... o ovo pulou junto comigo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Minha nossa... o ovo pulou junto comigo.",
+  "tom": "startled, laughing nervously",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calling to the back] Beto! Foi aí no forno? Beto, responde!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Beto! Foi aí no forno? Beto, responde!",
+  "tom": "calling to the back",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaken] Foi estouro ou foi porta de aço? Diz que foi porta de aço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Foi estouro ou foi porta de aço? Diz que foi porta de aço.",
+  "tom": "shaken",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/susto_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[to himself, hand on chest] Calma, coração. Você tem mais vinte anos de chapa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Calma, coração. Você tem mais vinte anos de chapa.",
+  "tom": "to himself, hand on chest",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dropping his voice, scared] Tá. Larguei a espátula. Tá no chão, olha."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Tá. Larguei a espátula. Tá no chão, olha.",
+  "tom": "dropping his voice, scared",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low, protective] Com ela não. Fala comigo. O caixa abre, mas não aponta pra ela."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Com ela não. Fala comigo. O caixa abre, mas não aponta pra ela.",
+  "tom": "low, protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, tense] A chapa tá ligada atrás de mim. Eu vou dar um passo pro lado, só isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "A chapa tá ligada atrás de mim. Eu vou dar um passo pro lado, só isso.",
+  "tom": "slow, tense",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[trembling] Tem gente tomando café, só isso. Ninguém aqui é ninguém."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Tem gente tomando café, só isso. Ninguém aqui é ninguém.",
+  "tom": "trembling",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft, urgent] Rosângela, entrega. Entrega, Rosângela. Não discute."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Rosângela, entrega. Entrega, Rosângela. Não discute.",
+  "tom": "soft, urgent",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleading] Meu celular tem as fotos da minha menina. Leva o resto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Meu celular tem as fotos da minha menina. Leva o resto.",
+  "tom": "pleading",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/assalto_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[breathing hard] Pronto. Vai. Vai, que ninguém vai atrás."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Pronto. Vai. Vai, que ninguém vai atrás.",
+  "tom": "breathing hard",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_voce_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, no joy] Pra você a chapa tá fria."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Pra você a chapa tá fria.",
+  "tom": "quiet, no joy",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_voce_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[angry, controlled] Eu fazia o seu pão antes de você pedir. Pensa nisso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Eu fazia o seu pão antes de você pedir. Pensa nisso.",
+  "tom": "angry, controlled",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_voce_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold] Ela ficou uma semana sem vir. Você sabe quem. Vai embora."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Ela ficou uma semana sem vir. Você sabe quem. Vai embora.",
+  "tom": "cold",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_voce_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low, hurt] Vinte e dois anos aqui e eu nunca tinha largado a espátula."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Vinte e dois anos aqui e eu nunca tinha largado a espátula.",
+  "tom": "low, hurt",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_voce_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm] Banquinho pra você não tem. Nenhum."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Banquinho pra você não tem. Nenhum.",
+  "tom": "firm",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_voce_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warning] Olha em volta. Todo mundo que tá comendo aqui tava naquele dia."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Olha em volta. Todo mundo que tá comendo aqui tava naquele dia.",
+  "tom": "warning",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_outro_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[forced cheer] Encosta, encosta! Hoje eu tô falando alto pra ver se passa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Encosta, encosta! Hoje eu tô falando alto pra ver se passa.",
+  "tom": "forced cheer",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_outro_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tender, embarrassed] Eu e o caixa voltamos a se falar. Foi um dia só, mas valeu."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Eu e o caixa voltamos a se falar. Foi um dia só, mas valeu.",
+  "tom": "tender, embarrassed",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_outro_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[serious] O patrão quer pôr grade. Grade, meu. Como é que passa o pão?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "O patrão quer pôr grade. Grade, meu. Como é que passa o pão?",
+  "tom": "serious",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/volta_foi_outro_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest, low] Ainda olho pra porta cada vez que abre. Desculpa se queimar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Ainda olho pra porta cada vez que abre. Desculpa se queimar.",
+  "tom": "honest, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_1.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[excited, then ashamed] Ih, começou! ... Quer dizer, que coisa feia."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Ih, começou! ... Quer dizer, que coisa feia.",
+  "tom": "excited, then ashamed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[loud, practical] Segura as mesas de fora! As mesas!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Segura as mesas de fora! As mesas!",
+  "tom": "loud, practical",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_3.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] Vem pra dentro, senhora! Traz o café, traz a bolsa, traz tudo!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Vem pra dentro, senhora! Traz o café, traz a bolsa, traz tudo!",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_4.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[judging] Brigar de barriga vazia dá nisso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Brigar de barriga vazia dá nisso.",
+  "tom": "judging",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_5.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[to a colleague] Beto, baixa meia porta. Meia! Eu quero ver."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Beto, baixa meia porta. Meia! Eu quero ver.",
+  "tom": "to a colleague",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_6.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sad] São irmãos, aqueles dois. Comem aqui todo domingo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "São irmãos, aqueles dois. Comem aqui todo domingo.",
+  "tom": "sad",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/briga_fora_7.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting] Já deu, já deu! Vou jogar água de gelo, hein!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Já deu, já deu! Vou jogar água de gelo, hein!",
+  "tom": "shouting",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_1.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Valtinho, o meu era sem queijo."
+   ],
+   [
+    1,
+    "[loud, cheerful, busy] Esse é sem queijo."
+   ],
+   [
+    0,
+    "E isso aqui?"
+   ],
+   [
+    1,
+    "Isso é saudade do queijo."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "chapeiro",
+  "texto": "Valtinho, o meu era sem queijo. / Esse é sem queijo. / E isso aqui? / Isso é saudade do queijo."
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_2.opus",
+  "vozes": [
+   "5IjRROLPhTcQfWNFH7GD",
+   "l5wTjEH1vxiX3OmxRV3i"
+  ],
+  "linhas": [
+   [
+    0,
+    "[loud, cheerful, busy] Fala lá pro caixa que o suco é dois."
+   ],
+   [
+    1,
+    "[casual, natural] Ela falou que já sabe."
+   ],
+   [
+    0,
+    "Então fala que eu sei que ela sabe."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "chapeiro",
+  "texto": "Fala lá pro caixa que o suco é dois. / Ela falou que já sabe. / Então fala que eu sei que ela sabe."
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_3.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Capricha, hein?"
+   ],
+   [
+    1,
+    "[loud, cheerful, busy] E ontem foi o quê?"
+   ],
+   [
+    0,
+    "Ontem tava bom."
+   ],
+   [
+    1,
+    "Então hoje eu repito e a gente chama de capricho."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "chapeiro",
+  "texto": "Capricha, hein? / E ontem foi o quê? / Ontem tava bom. / Então hoje eu repito e a gente chama de capricho."
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_4.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Tem pão integral?"
+   ],
+   [
+    1,
+    "[loud, cheerful, busy] Tem."
+   ],
+   [
+    0,
+    "Na chapa, com bastante manteiga."
+   ],
+   [
+    1,
+    "Integral é a intenção."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "chapeiro",
+  "texto": "Tem pão integral? / Tem. / Na chapa, com bastante manteiga. / Integral é a intenção."
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_5.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Por que vocês dois não se falam?"
+   ],
+   [
+    1,
+    "[loud, cheerful, busy] Pudim."
+   ],
+   [
+    0,
+    "Pudim?"
+   ],
+   [
+    1,
+    "Não me faz lembrar."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "chapeiro",
+  "texto": "Por que vocês dois não se falam? / Pudim. / Pudim? / Não me faz lembrar."
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_6.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Tá demorando o meu."
+   ],
+   [
+    1,
+    "[loud, cheerful, busy] O da senhora é bem passado."
+   ],
+   [
+    0,
+    "Pode ser mal passado, então."
+   ],
+   [
+    1,
+    "Agora já é da senhora."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "chapeiro",
+  "texto": "Tá demorando o meu. / O da senhora é bem passado. / Pode ser mal passado, então. / Agora já é da senhora."
+ },
+ {
+  "arq": "comercios/chapeiro/conversa_7.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "5IjRROLPhTcQfWNFH7GD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Essa espátula não era nova?"
+   ],
+   [
+    1,
+    "[loud, cheerful, busy] Fala baixo."
+   ],
+   [
+    0,
+    "Cadê a nova?"
+   ],
+   [
+    1,
+    "De férias."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 7,
+  "quem": "chapeiro",
+  "texto": "Essa espátula não era nova? / Fala baixo. / Cadê a nova? / De férias."
+ }
+]

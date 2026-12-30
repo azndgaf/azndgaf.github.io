@@ -1,0 +1,95 @@
+nome: Téo, dono da loja de cartas
+sexo: m
+idade: 34
+onde: loja de cartas da Galeria Zodíaco, Rua Augusta
+voz: Eduardo - Streamer
+sotaque: paulistano da Saúde, sem carregar
+timbre: jovem, rápido, empolgado; cochicha quando a carta é rara
+tom_conversa: fast, nerdy, earnest
+quem: Teodoro largou o emprego no banco para vender carta. A mãe ainda diz que ele está de licença.
+quem: Organiza tudo por cor, ano e mágoa: tem uma gaveta só de cartas que se arrependeu de comprar.
+quem: Só pega em carta rara de unha cortada e fala com ela em voz baixa.
+quem: Vende o álbum completo na vitrine com uma figurinha faltando. É a dele, e ele não acha.
+quem: Este mês um menino de dez anos ganhou dele no duelo três vezes. Ele pediu revanche por escrito.
+fala: Atropela a frase quando gosta do assunto. Mede o mundo em raridade e estado de conservação. Honesto a ponto de perder venda.
+---
+primeira_vez|enthusiastic, fast|Oi! Coleciona, joga ou se perdeu na galeria? Tudo certo, os três ficam.
+primeira_vez|warning, earnest|Só um aviso: começa com um pacotinho. Foi assim comigo, e olha onde eu tô.
+primeira_vez|proud|Trezentas no total. Eu tenho duzentas e noventa e nove. Não quero falar sobre isso.
+primeira_vez|helpful|Comum é aqui, rara é no vidro, e aquela gaveta é a dos meus erros.
+primeira_vez|explaining quickly|Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito.
+primeira_vez|friendly|Mesa de duelo é livre. Bebida longe da mesa. Isso é lei, não é pedido.
+primeira_vez|honest|Essa da vitrine é bonita, mas não vale o preço. Eu que pus, eu sei.
+de_sempre|excited whisper|Que bom que veio. Chegou uma. Não fala alto, que ela é sensível.
+de_sempre|teasing|E aí, achou a repetida que você jurou que não tinha?
+de_sempre|quick, warm|Guardei três pra você. Uma é boa, duas é amizade.
+de_sempre|competitive|Hoje eu ganho. Treinei. Treinei contra mim e empatei.
+de_sempre|gossiping|O menino voltou. Dez anos. Ganhou de novo e me deu a mão, com pena.
+de_sempre|content|Tua pasta tá mais arrumada que a minha. Isso me ofende um pouco.
+de_sempre|earnest|Troca comigo? Eu perco nessa, mas perco feliz.
+chuva|alarmed|Seca a mão! Desculpa. Oi. Seca a mão, por favor.
+chuva|horrified|Umidade, cara de papel inchado... eu não durmo com esse tempo.
+chuva|practical|O guarda-chuva fica no corredor. Longe. Mais longe. Aí.
+chuva|cheerful|Galeria com chuva é o melhor dia. Ninguém sai, todo mundo joga.
+chuva|proud, nerdy|Pus saquinho de sílica até no meu tênis. Funciona.
+chuva|tense, listening|Ouviu pingar? Fala que foi na loja de disco. Coitados, mas fala.
+chuva|kind|Vai esperar passar? Senta aí que eu te mostro as de peixe.
+madrugada|whispering, startled|A loja tá fechada. A porta é que não tá. Entra logo.
+madrugada|tired, obsessive|Tô fazendo inventário desde as nove. Faltava uma. Agora sobra uma.
+madrugada|confiding|O segurança da galeria pensa que eu fui embora. Eu também pensei.
+madrugada|yawning, excited|Já que tá aqui: qual das duas é mais azul? É sério, tô nisso faz uma hora.
+madrugada|soft|De noite a galeria faz barulho. Eu prefiro achar que é encanamento.
+madrugada|embarrassed|Eu não moro aqui. Esse travesseiro é da mesa de duelo.
+madrugada|quiet, honest|No banco eu saía às seis. Aqui eu nem saio, e tô melhor.
+mexe_sem_comprar|panicked politeness|Pelas bordas! Segura pelas bordas, pelo amor de Deus!
+mexe_sem_comprar|pained|Você dobrou. Um pouquinho. Eu vi. Tá tudo bem. Não tá.
+mexe_sem_comprar|eager|Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa.
+mexe_sem_comprar|firm, nervous|O cofre não. O cofre é só decoração. Decoração trancada.
+mexe_sem_comprar|fast, helpful|Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro.
+mexe_sem_comprar|amused|Já é a quarta vez que você volta nessa. Ela gostou de você também.
+mexe_sem_comprar|dry|Respirar perto pode. Em cima, não.
+sem_dinheiro|sympathetic|Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado.
+sem_dinheiro|dealing|Tem carta pra trocar? Dinheiro é só uma carta muito repetida.
+sem_dinheiro|generous|Leva uma comum. É comum pra mim. Pra você é a primeira.
+sem_dinheiro|honest|Não gasta o do aluguel com isso. Eu fiz. A carta caiu de preço.
+sem_dinheiro|earnest|Eu seguro até sábado. Ponho seu nome e viro ela de costas.
+sem_dinheiro|quick|Varre a mesa de duelo e eu te dou um pacotinho. Eu varro mal.
+sem_dinheiro|gentle, dry|Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso.
+susto|yelp|Ai! As cartas!
+susto|panicked, fast|Ninguém respira! Voou tudo! Ninguém pisa!
+susto|shaky|Eu abracei o cofre. Foi instinto. Que vergonha.
+susto|alarmed|Isso foi vidro? Foi a minha vitrine ou a deles?
+susto|breathless|Meu Deus. Derrubei a gaveta dos arrependimentos.
+susto|whispering|Alguém apagou a luz da galeria. Não fui eu. Fui eu? Não fui eu.
+susto|annoyed, relieved|É a grade da loja de disco. Todo dia, e todo dia eu morro.
+assalto|shaking, fast|Tá, tá, tá. Calma. Eu abro. Eu erro a senha quando fico nervoso.
+assalto|small voice|Pode ser que não tenha nada lá dentro. Tem dia que não tem.
+assalto|terrified, quiet|Tem gente na mesa de duelo. Deixa eles saírem primeiro.
+assalto|pleading|Leva o dinheiro. As cartas têm número, todo mundo vai saber.
+assalto|slow, trembling|Minha mão vai no cofre agora. Só no cofre. Tá?
+assalto|voice cracking|Essa não. Essa era do meu avô. ... Tá. Leva.
+assalto|barely audible|Acabou? Pode ir. Eu fico aqui no chão, eu fico.
+volta_foi_voce|hurt, quiet|Eu sei o estado de conservação de todo mundo. O seu piorou.
+volta_foi_voce|controlled|A do meu avô apareceu à venda. Eu comprei de volta. Paguei o dobro.
+volta_foi_voce|cold|A mesa é livre pra quem quiser. Menos você.
+volta_foi_voce|bitter|A mesa de duelo ficou vazia um mês. Isso você também levou.
+volta_foi_voce|nervous, firm|Eu tô tremendo, mas eu tô falando: vai embora.
+volta_foi_voce|flat|Seu nome tá na gaveta. A dos arrependimentos.
+volta_foi_outro|forced lightness|Levaram o cofre fechado. Tava vazio. Eu ri, depois eu chorei.
+volta_foi_outro|earnest|Agora tem campainha. Você toca, eu olho, eu finjo que não me assustei.
+volta_foi_outro|touched|O pessoal da galeria veio dormir aqui comigo. Todo mundo perdeu no duelo.
+volta_foi_outro|quiet|Tá faltando carta na ordem. Ainda não consegui olhar tudo.
+briga_fora|nervous|Fecha a porta de vidro. Devagar. Isso.
+briga_fora|narrating, nerdy|O de vermelho atacou sem defesa. Erro de iniciante.
+briga_fora|horrified|Tão vindo pra cá? Não, não, não. Vitrine, vitrine!
+briga_fora|to the players|Todo mundo olhando pra mesa! De quem é a vez?
+briga_fora|anxious|Chama o segurança. Não eu. Alguém com voz grossa.
+briga_fora|sad|Eu conheço os dois. Brigaram por causa de uma troca. Eu avisei.
+briga_fora|earnest|Liga você, que eu falo rápido e eles não entendem o endereço.
+> m F: Tem a do pombo? | N: Qual das quatro? | F: A que ele tá bravo. | N: Ele tá bravo nas quatro.
+> f F: Isso é investimento? | N: Não. | F: Você não quer vender? | N: Quero. Mas não é.
+> m F: Quanto vale essa? | N: Sem o café em cima? | F: Com o café. | N: Vale a lembrança.
+> f F: Meu filho falou que ganhou do senhor. | N: Foi sorte. | F: Três vezes. | N: Muita sorte.
+> m N: Vou cortar o baralho. | F: Você já cortou. | N: Eu fico nervoso.
+> f F: Sua mãe ligou aqui na loja de disco. | N: Falou o quê? | F: Perguntou da sua licença. | N: Diz que renovaram.
+> m F: Troco duas por essa. | N: Duas repetidas? | F: São raras repetidas. | N: Isso não existe, Caíque.

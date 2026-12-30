@@ -1,0 +1,1810 @@
+[
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[brisk, welcoming] Oi! O atendimento é aqui. Aquela fila ali é só da balança."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Oi! O atendimento é aqui. Aquela fila ali é só da balança.",
+  "tom": "brisk, welcoming",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[professional] Me conta o que tá sentindo. Só não me conta o que leu na internet."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Me conta o que tá sentindo. Só não me conta o que leu na internet.",
+  "tom": "professional",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient, dry] Se for foto da receita, vira o celular. Isso. Agora tira o dedo da frente."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Se for foto da receita, vira o celular. Isso. Agora tira o dedo da frente.",
+  "tom": "patient, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful, quick] Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso.",
+  "tom": "helpful, quick",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind, firm] Isso aqui precisa de médico, não de mim. Eu falo onde tem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Isso aqui precisa de médico, não de mim. Eu falo onde tem.",
+  "tom": "kind, firm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Pode falar alto, ninguém tá ouvindo. Tá bom, pode falar baixo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Pode falar alto, ninguém tá ouvindo. Tá bom, pode falar baixo.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/primeira_vez_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleased, checking] Melhorou daquela tosse? Respira fundo pra eu ver. Tá, melhorou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Melhorou daquela tosse? Respira fundo pra eu ver. Tá, melhorou.",
+  "tom": "pleased, checking",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] De novo aqui? Eu vou começar a cobrar condomínio."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "De novo aqui? Eu vou começar a cobrar condomínio.",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quick, warm] Já separei. É o mesmo da outra vez, só mudou a caixa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Já separei. É o mesmo da outra vez, só mudou a caixa.",
+  "tom": "quick, warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[scolding, fond] Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara.",
+  "tom": "scolding, fond",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[confiding] Que bom que é você. O último queria devolver uma escova usada."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Que bom que é você. O último queria devolver uma escova usada.",
+  "tom": "confiding",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry, warm] Seu cadastro tá aqui. Tem mais visita que o da minha mãe."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Seu cadastro tá aqui. Tem mais visita que o da minha mãe.",
+  "tom": "dry, warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/de_sempre_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[remembering] Tomou com comida? Eu falei com comida. Café não é comida."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Tomou com comida? Eu falei com comida. Café não é comida.",
+  "tom": "remembering",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Guarda-chuva acabou às nove. Tenho touca de banho, se tiver coragem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Guarda-chuva acabou às nove. Tenho touca de banho, se tiver coragem.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Fica aí embaixo do ar quente um pouquinho. É o melhor lugar da loja."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Fica aí embaixo do ar quente um pouquinho. É o melhor lugar da loja.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[concerned, brisk] Pé molhado o dia inteiro, né? Leva uma meia. Tem meia, acredita?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Pé molhado o dia inteiro, né? Leva uma meia. Tem meia, acredita?",
+  "tom": "concerned, brisk",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[wry] Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão.",
+  "tom": "wry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed about the floor] Cuidado no piso! Já caiu um hoje, e era da limpeza."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Cuidado no piso! Já caiu um hoje, e era da limpeza.",
+  "tom": "alarmed about the floor",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, honest] Se piscar a luz, o sistema cai. Se cair o sistema, a gente conversa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Se piscar a luz, o sistema cai. Se cair o sistema, a gente conversa.",
+  "tom": "tired, honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/chuva_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle] Vai esperar passar? Tem uma cadeira ali. É da pressão, mas empresto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Vai esperar passar? Tem uma cadeira ali. É da pressão, mas empresto.",
+  "tom": "gentle",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, attentive] Boa madrugada. Emergência ou companhia?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Boa madrugada. Emergência ou companhia?",
+  "tom": "tired, attentive",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hushed, dry] Nesse horário eu vendo três coisas: curativo, pilha e arrependimento."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Nesse horário eu vendo três coisas: curativo, pilha e arrependimento.",
+  "tom": "hushed, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[caught singing] Hã? Não, eu não tava cantando. Era o rádio. Não tem rádio? Então tá."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Hã? Não, eu não tava cantando. Era o rádio. Não tem rádio? Então tá.",
+  "tom": "caught singing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calm, serious] A porta fica trancada depois da meia-noite. Eu olho e abro. Você eu abri."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "A porta fica trancada depois da meia-noite. Eu olho e abro. Você eu abri.",
+  "tom": "calm, serious",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yawning] Tô no terceiro café. Fala devagar que eu acompanho."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Tô no terceiro café. Fala devagar que eu acompanho.",
+  "tom": "yawning",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[worried, kind] Tá tremendo de frio ou de outra coisa? Senta. Senta aqui."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Tá tremendo de frio ou de outra coisa? Senta. Senta aqui.",
+  "tom": "worried, kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/madrugada_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft] Festa boa ou festa ruim? Toma um isotônico de qualquer jeito."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Festa boa ou festa ruim? Toma um isotônico de qualquer jeito.",
+  "tom": "soft",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Esse creme é provador. O outro não era. Agora é."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Esse creme é provador. O outro não era. Agora é.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, quick] A geladeira não. A geladeira é trancada e a chave mora comigo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "A geladeira não. A geladeira é trancada e a chave mora comigo.",
+  "tom": "firm, quick",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Já leu a bula inteira? Me conta o final."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Já leu a bula inteira? Me conta o final.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired] Já mediu a pressão três vezes. A máquina é que tá ficando nervosa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.",
+  "tom": "tired",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[precise] Põe virado pra frente, por favor. Eu passei a manhã nisso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Põe virado pra frente, por favor. Eu passei a manhã nisso.",
+  "tom": "precise",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful, suspicious] Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também.",
+  "tom": "helpful, suspicious",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] São três perfumes no mesmo braço. Nem você sabe mais."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "São três perfumes no mesmo braço. Nem você sabe mais.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[discreet] O cartão não foi. Acontece. Quer que eu tente sem o chocolate?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "O cartão não foi. Acontece. Quer que eu tente sem o chocolate?",
+  "tom": "discreet",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical, kind] Do que você precisa hoje, hoje mesmo? Leva só isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Do que você precisa hoje, hoje mesmo? Leva só isso.",
+  "tom": "practical, kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful] Tem um mais simples que faz igual. Ninguém compra porque a caixa é feia."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Tem um mais simples que faz igual. Ninguém compra porque a caixa é feia.",
+  "tom": "helpful",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, caring] Isso aí o posto de saúde dá de graça. Eu anoto o endereço pra você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Isso aí o posto de saúde dá de graça. Eu anoto o endereço pra você.",
+  "tom": "firm, caring",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering] Amostra eu posso dar. Uma. Tá, duas. Vai logo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Amostra eu posso dar. Uma. Tá, duas. Vai logo.",
+  "tom": "whispering",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest] Desconto eu já dei. Dei tanto que o sistema achou que era erro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Desconto eu já dei. Dei tanto que o sistema achou que era erro.",
+  "tom": "honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/sem_dinheiro_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle, firm] O curativo eu ponho. Isso não custa nada, me dá essa mão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "O curativo eu ponho. Isso não custa nada, me dá essa mão.",
+  "tom": "gentle, firm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yelp] Ai! Que foi isso?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Ai! Que foi isso?",
+  "tom": "yelp",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed, professional] Alguém caiu? Fala comigo! Alguém caiu?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Alguém caiu? Fala comigo! Alguém caiu?",
+  "tom": "alarmed, professional",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[startled, breathless] Gente... eu quase engoli a caneta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Gente... eu quase engoli a caneta.",
+  "tom": "startled, breathless",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sharp] Ninguém pisa aí! Tem vidro no chão!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Ninguém pisa aí! Tem vidro no chão!",
+  "tom": "sharp",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaky laugh] Minha pressão agora eu nem meço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Minha pressão agora eu nem meço.",
+  "tom": "shaky laugh",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[listening, tense] Shh. Escuta. Foi na porta dos fundos?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Shh. Escuta. Foi na porta dos fundos?",
+  "tom": "listening, tense",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/susto_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[exasperated relief] Era a prateleira do xampu. De novo a prateleira do xampu!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Era a prateleira do xampu. De novo a prateleira do xampu!",
+  "tom": "exasperated relief",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calm, controlled fear] Tudo bem. Eu vou devagar. Me diz onde eu ponho a mão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Tudo bem. Eu vou devagar. Me diz onde eu ponho a mão.",
+  "tom": "calm, controlled fear",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low, steady] O caixa abre com senha. Eu vou digitar, só isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "O caixa abre com senha. Eu vou digitar, só isso.",
+  "tom": "low, steady",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[scared, pleading] A chave tá no meu pescoço. Eu tiro. Eu tiro, calma."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "A chave tá no meu pescoço. Eu tiro. Eu tiro, calma.",
+  "tom": "scared, pleading",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, trembling] Leva dinheiro. Remédio de gente doente, não, por favor."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Leva dinheiro. Remédio de gente doente, não, por favor.",
+  "tom": "firm, trembling",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] Deixa aquela senhora sair. Ela só veio medir a pressão."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Deixa aquela senhora sair. Ela só veio medir a pressão.",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering] Eu não apertei nada. Olha a minha mão. Não apertei nada."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Eu não apertei nada. Olha a minha mão. Não apertei nada.",
+  "tom": "whispering",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/assalto_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[voice breaking] Já foi. Você já tem tudo. Vai, por favor."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Já foi. Você já tem tudo. Vai, por favor.",
+  "tom": "voice breaking",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_voce_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[icy, precise] Eu decoro receita o dia inteiro. Você acha que eu esqueci seu rosto?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Eu decoro receita o dia inteiro. Você acha que eu esqueci seu rosto?",
+  "tom": "icy, precise",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_voce_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[controlled anger] Se for sangrando, eu atendo. Fora isso, a porta é ali."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Se for sangrando, eu atendo. Fora isso, a porta é ali.",
+  "tom": "controlled anger",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_voce_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, bitter] A senhora da pressão não voltou mais. Eu ligo e ela não vem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "A senhora da pressão não voltou mais. Eu ligo e ela não vem.",
+  "tom": "tired, bitter",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_voce_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, shaking] Não chega perto do balcão. Pode falar daí."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Não chega perto do balcão. Pode falar daí.",
+  "tom": "quiet, shaking",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_voce_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[flat] Tem um botão embaixo da minha mão. Hoje eu aperto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Tem um botão embaixo da minha mão. Hoje eu aperto.",
+  "tom": "flat",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_voce_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold] Troquei a fechadura, troquei a senha, e quem tinha que mudar era você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Troquei a fechadura, troquei a senha, e quem tinha que mudar era você.",
+  "tom": "cold",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_outro_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[composed, fragile] Tô bem. Todo mundo pergunta, então já falo: tô bem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Tô bem. Todo mundo pergunta, então já falo: tô bem.",
+  "tom": "composed, fragile",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_outro_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Levaram a geladeira das canetas. Com o meu almoço dentro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Levaram a geladeira das canetas. Com o meu almoço dentro.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_outro_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[matter-of-fact] Agora tem segurança. Ele também veio perguntar da coluna."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Agora tem segurança. Ele também veio perguntar da coluna.",
+  "tom": "matter-of-fact",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/volta_foi_outro_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[apologetic] Desculpa abrir só metade da porta. É até eu me acostumar."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Desculpa abrir só metade da porta. É até eu me acostumar.",
+  "tom": "apologetic",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_1.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sighing] Lá vem cliente."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Lá vem cliente.",
+  "tom": "sighing",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_2.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gloves on, ready] Deixa eu separar gaze. Gaze e gelo. Eles sempre entram depois."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Deixa eu separar gaze. Gaze e gelo. Eles sempre entram depois.",
+  "tom": "gloves on, ready",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting out the door] Cabeça não! Ninguém bate em cabeça!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Cabeça não! Ninguém bate em cabeça!",
+  "tom": "shouting out the door",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_4.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[calm, instructing] Liga pro cento e noventa. Fala a esquina direitinho."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "Liga pro cento e noventa. Fala a esquina direitinho.",
+  "tom": "calm, instructing",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_5.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[unimpressed] Os dois vão jurar que ganharam. E os dois vão pedir pomada."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Os dois vão jurar que ganharam. E os dois vão pedir pomada.",
+  "tom": "unimpressed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_6.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tense] Fica aqui atrás. Se correrem, eles correm pra cá, que é claro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "Fica aqui atrás. Se correrem, eles correm pra cá, que é claro.",
+  "tom": "tense",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/briga_fora_7.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[worried] Aquele de verde tá sangrando e nem viu."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Aquele de verde tá sangrando e nem viu.",
+  "tom": "worried",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_1.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Moça, tem alguma coisa pra ressaca?"
+   ],
+   [
+    1,
+    "[brisk, dry, kind] Tem. Água e vergonha."
+   ],
+   [
+    0,
+    "Genérico?"
+   ],
+   [
+    1,
+    "A água é."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "farmaceutica",
+  "texto": "Moça, tem alguma coisa pra ressaca? / Tem. Água e vergonha. / Genérico? / A água é."
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_2.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Esse aqui dá sono?"
+   ],
+   [
+    1,
+    "[brisk, dry, kind] Dá."
+   ],
+   [
+    0,
+    "Ótimo."
+   ],
+   [
+    1,
+    "Não, dona Marlene. É de manhã que a senhora toma."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "farmaceutica",
+  "texto": "Esse aqui dá sono? / Dá. / Ótimo. / Não, dona Marlene. É de manhã que a senhora toma."
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_3.opus",
+  "vozes": [
+   "eabgQyq9no9rW5ZiGiaZ",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[brisk, dry, kind] Qual o nome do remédio?"
+   ],
+   [
+    1,
+    "[casual, natural] É uma caixinha branca."
+   ],
+   [
+    0,
+    "Ajudou muito."
+   ],
+   [
+    1,
+    "Com letra azul."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "farmaceutica",
+  "texto": "Qual o nome do remédio? / É uma caixinha branca. / Ajudou muito. / Com letra azul."
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_4.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] O sistema voltou?"
+   ],
+   [
+    1,
+    "[brisk, dry, kind] Voltou."
+   ],
+   [
+    0,
+    "Então passa rápido!"
+   ],
+   [
+    1,
+    "Caiu."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "farmaceutica",
+  "texto": "O sistema voltou? / Voltou. / Então passa rápido! / Caiu."
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_5.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Posso tomar com cerveja?"
+   ],
+   [
+    1,
+    "[brisk, dry, kind] O senhor quer a resposta ou quer a cerveja?"
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "farmaceutica",
+  "texto": "Posso tomar com cerveja? / O senhor quer a resposta ou quer a cerveja?"
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_6.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] É pro meu gato."
+   ],
+   [
+    1,
+    "[brisk, dry, kind] Então é veterinário."
+   ],
+   [
+    0,
+    "Ele não gosta de veterinário."
+   ],
+   [
+    1,
+    "Ninguém perguntou pra ele, dona Alzira."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "farmaceutica",
+  "texto": "É pro meu gato. / Então é veterinário. / Ele não gosta de veterinário. / Ninguém perguntou pra ele, dona Alzira."
+ },
+ {
+  "arq": "comercios/farmaceutica/conversa_7.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "eabgQyq9no9rW5ZiGiaZ"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Quanto tempo pra fazer efeito?"
+   ],
+   [
+    1,
+    "[brisk, dry, kind] Uma hora."
+   ],
+   [
+    0,
+    "E pra eu achar que fez?"
+   ],
+   [
+    1,
+    "Uns cinco minutos."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 7,
+  "quem": "farmaceutica",
+  "texto": "Quanto tempo pra fazer efeito? / Uma hora. / E pra eu achar que fez? / Uns cinco minutos."
+ }
+]

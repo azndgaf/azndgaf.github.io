@@ -1,0 +1,1814 @@
+[
+ {
+  "arq": "comercios/cartas/primeira_vez_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[enthusiastic, fast] Oi! Coleciona, joga ou se perdeu na galeria? Tudo certo, os três ficam."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Oi! Coleciona, joga ou se perdeu na galeria? Tudo certo, os três ficam.",
+  "tom": "enthusiastic, fast",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/primeira_vez_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warning, earnest] Só um aviso: começa com um pacotinho. Foi assim comigo, e olha onde eu tô."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Só um aviso: começa com um pacotinho. Foi assim comigo, e olha onde eu tô.",
+  "tom": "warning, earnest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/primeira_vez_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud] Trezentas no total. Eu tenho duzentas e noventa e nove. Não quero falar sobre isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Trezentas no total. Eu tenho duzentas e noventa e nove. Não quero falar sobre isso.",
+  "tom": "proud",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/primeira_vez_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[helpful] Comum é aqui, rara é no vidro, e aquela gaveta é a dos meus erros."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Comum é aqui, rara é no vidro, e aquela gaveta é a dos meus erros.",
+  "tom": "helpful",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/primeira_vez_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[explaining quickly] Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito.",
+  "tom": "explaining quickly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/primeira_vez_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[friendly] Mesa de duelo é livre. Bebida longe da mesa. Isso é lei, não é pedido."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Mesa de duelo é livre. Bebida longe da mesa. Isso é lei, não é pedido.",
+  "tom": "friendly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/primeira_vez_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest] Essa da vitrine é bonita, mas não vale o preço. Eu que pus, eu sei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Essa da vitrine é bonita, mas não vale o preço. Eu que pus, eu sei.",
+  "tom": "honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[excited whisper] Que bom que veio. Chegou uma. Não fala alto, que ela é sensível."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Que bom que veio. Chegou uma. Não fala alto, que ela é sensível.",
+  "tom": "excited whisper",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] E aí, achou a repetida que você jurou que não tinha?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "E aí, achou a repetida que você jurou que não tinha?",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quick, warm] Guardei três pra você. Uma é boa, duas é amizade."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Guardei três pra você. Uma é boa, duas é amizade.",
+  "tom": "quick, warm",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[competitive] Hoje eu ganho. Treinei. Treinei contra mim e empatei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Hoje eu ganho. Treinei. Treinei contra mim e empatei.",
+  "tom": "competitive",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gossiping] O menino voltou. Dez anos. Ganhou de novo e me deu a mão, com pena."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "O menino voltou. Dez anos. Ganhou de novo e me deu a mão, com pena.",
+  "tom": "gossiping",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[content] Tua pasta tá mais arrumada que a minha. Isso me ofende um pouco."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Tua pasta tá mais arrumada que a minha. Isso me ofende um pouco.",
+  "tom": "content",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/de_sempre_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[earnest] Troca comigo? Eu perco nessa, mas perco feliz."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Troca comigo? Eu perco nessa, mas perco feliz.",
+  "tom": "earnest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed] Seca a mão! Desculpa. Oi. Seca a mão, por favor."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Seca a mão! Desculpa. Oi. Seca a mão, por favor.",
+  "tom": "alarmed",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[horrified] Umidade, cara de papel inchado... eu não durmo com esse tempo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Umidade, cara de papel inchado... eu não durmo com esse tempo.",
+  "tom": "horrified",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] O guarda-chuva fica no corredor. Longe. Mais longe. Aí."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "O guarda-chuva fica no corredor. Longe. Mais longe. Aí.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cheerful] Galeria com chuva é o melhor dia. Ninguém sai, todo mundo joga."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Galeria com chuva é o melhor dia. Ninguém sai, todo mundo joga.",
+  "tom": "cheerful",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud, nerdy] Pus saquinho de sílica até no meu tênis. Funciona."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Pus saquinho de sílica até no meu tênis. Funciona.",
+  "tom": "proud, nerdy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tense, listening] Ouviu pingar? Fala que foi na loja de disco. Coitados, mas fala."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Ouviu pingar? Fala que foi na loja de disco. Coitados, mas fala.",
+  "tom": "tense, listening",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/chuva_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Vai esperar passar? Senta aí que eu te mostro as de peixe."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Vai esperar passar? Senta aí que eu te mostro as de peixe.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering, startled] A loja tá fechada. A porta é que não tá. Entra logo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "A loja tá fechada. A porta é que não tá. Entra logo.",
+  "tom": "whispering, startled",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, obsessive] Tô fazendo inventário desde as nove. Faltava uma. Agora sobra uma."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Tô fazendo inventário desde as nove. Faltava uma. Agora sobra uma.",
+  "tom": "tired, obsessive",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[confiding] O segurança da galeria pensa que eu fui embora. Eu também pensei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "O segurança da galeria pensa que eu fui embora. Eu também pensei.",
+  "tom": "confiding",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yawning, excited] Já que tá aqui: qual das duas é mais azul? É sério, tô nisso faz uma hora."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Já que tá aqui: qual das duas é mais azul? É sério, tô nisso faz uma hora.",
+  "tom": "yawning, excited",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft] De noite a galeria faz barulho. Eu prefiro achar que é encanamento."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "De noite a galeria faz barulho. Eu prefiro achar que é encanamento.",
+  "tom": "soft",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[embarrassed] Eu não moro aqui. Esse travesseiro é da mesa de duelo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Eu não moro aqui. Esse travesseiro é da mesa de duelo.",
+  "tom": "embarrassed",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/madrugada_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, honest] No banco eu saía às seis. Aqui eu nem saio, e tô melhor."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "No banco eu saía às seis. Aqui eu nem saio, e tô melhor.",
+  "tom": "quiet, honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[panicked politeness] Pelas bordas! Segura pelas bordas, pelo amor de Deus!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Pelas bordas! Segura pelas bordas, pelo amor de Deus!",
+  "tom": "panicked politeness",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pained] Você dobrou. Um pouquinho. Eu vi. Tá tudo bem. Não tá."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Você dobrou. Um pouquinho. Eu vi. Tá tudo bem. Não tá.",
+  "tom": "pained",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[eager] Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa.",
+  "tom": "eager",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, nervous] O cofre não. O cofre é só decoração. Decoração trancada."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "O cofre não. O cofre é só decoração. Decoração trancada.",
+  "tom": "firm, nervous",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[fast, helpful] Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro.",
+  "tom": "fast, helpful",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Já é a quarta vez que você volta nessa. Ela gostou de você também."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Já é a quarta vez que você volta nessa. Ela gostou de você também.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Respirar perto pode. Em cima, não."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Respirar perto pode. Em cima, não.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sympathetic] Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado.",
+  "tom": "sympathetic",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dealing] Tem carta pra trocar? Dinheiro é só uma carta muito repetida."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Tem carta pra trocar? Dinheiro é só uma carta muito repetida.",
+  "tom": "dealing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[generous] Leva uma comum. É comum pra mim. Pra você é a primeira."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Leva uma comum. É comum pra mim. Pra você é a primeira.",
+  "tom": "generous",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest] Não gasta o do aluguel com isso. Eu fiz. A carta caiu de preço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Não gasta o do aluguel com isso. Eu fiz. A carta caiu de preço.",
+  "tom": "honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[earnest] Eu seguro até sábado. Ponho seu nome e viro ela de costas."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Eu seguro até sábado. Ponho seu nome e viro ela de costas.",
+  "tom": "earnest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quick] Varre a mesa de duelo e eu te dou um pacotinho. Eu varro mal."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Varre a mesa de duelo e eu te dou um pacotinho. Eu varro mal.",
+  "tom": "quick",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/sem_dinheiro_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle, dry] Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso.",
+  "tom": "gentle, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[yelp] Ai! As cartas!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Ai! As cartas!",
+  "tom": "yelp",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[panicked, fast] Ninguém respira! Voou tudo! Ninguém pisa!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Ninguém respira! Voou tudo! Ninguém pisa!",
+  "tom": "panicked, fast",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaky] Eu abracei o cofre. Foi instinto. Que vergonha."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Eu abracei o cofre. Foi instinto. Que vergonha.",
+  "tom": "shaky",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed] Isso foi vidro? Foi a minha vitrine ou a deles?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Isso foi vidro? Foi a minha vitrine ou a deles?",
+  "tom": "alarmed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[breathless] Meu Deus. Derrubei a gaveta dos arrependimentos."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Meu Deus. Derrubei a gaveta dos arrependimentos.",
+  "tom": "breathless",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering] Alguém apagou a luz da galeria. Não fui eu. Fui eu? Não fui eu."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Alguém apagou a luz da galeria. Não fui eu. Fui eu? Não fui eu.",
+  "tom": "whispering",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/susto_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[annoyed, relieved] É a grade da loja de disco. Todo dia, e todo dia eu morro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "É a grade da loja de disco. Todo dia, e todo dia eu morro.",
+  "tom": "annoyed, relieved",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaking, fast] Tá, tá, tá. Calma. Eu abro. Eu erro a senha quando fico nervoso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Tá, tá, tá. Calma. Eu abro. Eu erro a senha quando fico nervoso.",
+  "tom": "shaking, fast",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[small voice] Pode ser que não tenha nada lá dentro. Tem dia que não tem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Pode ser que não tenha nada lá dentro. Tem dia que não tem.",
+  "tom": "small voice",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[terrified, quiet] Tem gente na mesa de duelo. Deixa eles saírem primeiro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Tem gente na mesa de duelo. Deixa eles saírem primeiro.",
+  "tom": "terrified, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[pleading] Leva o dinheiro. As cartas têm número, todo mundo vai saber."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Leva o dinheiro. As cartas têm número, todo mundo vai saber.",
+  "tom": "pleading",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, trembling] Minha mão vai no cofre agora. Só no cofre. Tá?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Minha mão vai no cofre agora. Só no cofre. Tá?",
+  "tom": "slow, trembling",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[voice cracking] Essa não. Essa era do meu avô. ... Tá. Leva."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Essa não. Essa era do meu avô. ... Tá. Leva.",
+  "tom": "voice cracking",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/assalto_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[barely audible] Acabou? Pode ir. Eu fico aqui no chão, eu fico."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Acabou? Pode ir. Eu fico aqui no chão, eu fico.",
+  "tom": "barely audible",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_voce_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hurt, quiet] Eu sei o estado de conservação de todo mundo. O seu piorou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Eu sei o estado de conservação de todo mundo. O seu piorou.",
+  "tom": "hurt, quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_voce_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[controlled] A do meu avô apareceu à venda. Eu comprei de volta. Paguei o dobro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "A do meu avô apareceu à venda. Eu comprei de volta. Paguei o dobro.",
+  "tom": "controlled",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_voce_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cold] A mesa é livre pra quem quiser. Menos você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "A mesa é livre pra quem quiser. Menos você.",
+  "tom": "cold",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_voce_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[bitter] A mesa de duelo ficou vazia um mês. Isso você também levou."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "A mesa de duelo ficou vazia um mês. Isso você também levou.",
+  "tom": "bitter",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_voce_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[nervous, firm] Eu tô tremendo, mas eu tô falando: vai embora."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Eu tô tremendo, mas eu tô falando: vai embora.",
+  "tom": "nervous, firm",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_voce_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[flat] Seu nome tá na gaveta. A dos arrependimentos."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Seu nome tá na gaveta. A dos arrependimentos.",
+  "tom": "flat",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_outro_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[forced lightness] Levaram o cofre fechado. Tava vazio. Eu ri, depois eu chorei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Levaram o cofre fechado. Tava vazio. Eu ri, depois eu chorei.",
+  "tom": "forced lightness",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_outro_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[earnest] Agora tem campainha. Você toca, eu olho, eu finjo que não me assustei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Agora tem campainha. Você toca, eu olho, eu finjo que não me assustei.",
+  "tom": "earnest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_outro_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[touched] O pessoal da galeria veio dormir aqui comigo. Todo mundo perdeu no duelo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "O pessoal da galeria veio dormir aqui comigo. Todo mundo perdeu no duelo.",
+  "tom": "touched",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/volta_foi_outro_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet] Tá faltando carta na ordem. Ainda não consegui olhar tudo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Tá faltando carta na ordem. Ainda não consegui olhar tudo.",
+  "tom": "quiet",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_1.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[nervous] Fecha a porta de vidro. Devagar. Isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Fecha a porta de vidro. Devagar. Isso.",
+  "tom": "nervous",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_2.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[narrating, nerdy] O de vermelho atacou sem defesa. Erro de iniciante."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "O de vermelho atacou sem defesa. Erro de iniciante.",
+  "tom": "narrating, nerdy",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_3.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[horrified] Tão vindo pra cá? Não, não, não. Vitrine, vitrine!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Tão vindo pra cá? Não, não, não. Vitrine, vitrine!",
+  "tom": "horrified",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_4.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[to the players] Todo mundo olhando pra mesa! De quem é a vez?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Todo mundo olhando pra mesa! De quem é a vez?",
+  "tom": "to the players",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[anxious] Chama o segurança. Não eu. Alguém com voz grossa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Chama o segurança. Não eu. Alguém com voz grossa.",
+  "tom": "anxious",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_6.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sad] Eu conheço os dois. Brigaram por causa de uma troca. Eu avisei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Eu conheço os dois. Brigaram por causa de uma troca. Eu avisei.",
+  "tom": "sad",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/briga_fora_7.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[earnest] Liga você, que eu falo rápido e eles não entendem o endereço."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Liga você, que eu falo rápido e eles não entendem o endereço.",
+  "tom": "earnest",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/cartas/conversa_1.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Tem a do pombo?"
+   ],
+   [
+    1,
+    "[fast, nerdy, earnest] Qual das quatro?"
+   ],
+   [
+    0,
+    "A que ele tá bravo."
+   ],
+   [
+    1,
+    "Ele tá bravo nas quatro."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "cartas",
+  "texto": "Tem a do pombo? / Qual das quatro? / A que ele tá bravo. / Ele tá bravo nas quatro."
+ },
+ {
+  "arq": "comercios/cartas/conversa_2.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Isso é investimento?"
+   ],
+   [
+    1,
+    "[fast, nerdy, earnest] Não."
+   ],
+   [
+    0,
+    "Você não quer vender?"
+   ],
+   [
+    1,
+    "Quero. Mas não é."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "cartas",
+  "texto": "Isso é investimento? / Não. / Você não quer vender? / Quero. Mas não é."
+ },
+ {
+  "arq": "comercios/cartas/conversa_3.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Quanto vale essa?"
+   ],
+   [
+    1,
+    "[fast, nerdy, earnest] Sem o café em cima?"
+   ],
+   [
+    0,
+    "Com o café."
+   ],
+   [
+    1,
+    "Vale a lembrança."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "cartas",
+  "texto": "Quanto vale essa? / Sem o café em cima? / Com o café. / Vale a lembrança."
+ },
+ {
+  "arq": "comercios/cartas/conversa_4.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Meu filho falou que ganhou do senhor."
+   ],
+   [
+    1,
+    "[fast, nerdy, earnest] Foi sorte."
+   ],
+   [
+    0,
+    "Três vezes."
+   ],
+   [
+    1,
+    "Muita sorte."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "cartas",
+  "texto": "Meu filho falou que ganhou do senhor. / Foi sorte. / Três vezes. / Muita sorte."
+ },
+ {
+  "arq": "comercios/cartas/conversa_5.opus",
+  "vozes": [
+   "R2wd0DF39XU6eENe9jkF",
+   "E9a8LlXPNWtyvvSoZzrb"
+  ],
+  "linhas": [
+   [
+    0,
+    "[fast, nerdy, earnest] Vou cortar o baralho."
+   ],
+   [
+    1,
+    "[casual, natural] Você já cortou."
+   ],
+   [
+    0,
+    "Eu fico nervoso."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "cartas",
+  "texto": "Vou cortar o baralho. / Você já cortou. / Eu fico nervoso."
+ },
+ {
+  "arq": "comercios/cartas/conversa_6.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Sua mãe ligou aqui na loja de disco."
+   ],
+   [
+    1,
+    "[fast, nerdy, earnest] Falou o quê?"
+   ],
+   [
+    0,
+    "Perguntou da sua licença."
+   ],
+   [
+    1,
+    "Diz que renovaram."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "cartas",
+  "texto": "Sua mãe ligou aqui na loja de disco. / Falou o quê? / Perguntou da sua licença. / Diz que renovaram."
+ },
+ {
+  "arq": "comercios/cartas/conversa_7.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "R2wd0DF39XU6eENe9jkF"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Troco duas por essa."
+   ],
+   [
+    1,
+    "[fast, nerdy, earnest] Duas repetidas?"
+   ],
+   [
+    0,
+    "São raras repetidas."
+   ],
+   [
+    1,
+    "Isso não existe, Caíque."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 7,
+  "quem": "cartas",
+  "texto": "Troco duas por essa. / Duas repetidas? / São raras repetidas. / Isso não existe, Caíque."
+ }
+]

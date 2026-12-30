@@ -1,0 +1,95 @@
+nome: Tio Nércio, dono do bar
+sexo: m
+idade: 71
+onde: Bar do Tio Nércio
+voz: Milton Berger
+sotaque: paulistano da Bela Vista, sem carregar
+timbre: rouco, vagaroso, cheio de pausa; conta história e some no meio
+tom_conversa: raspy, slow, amused
+quem: Abriu o bar em 1984 com um sócio. O sócio foi comprar gelo e não voltou.
+quem: Não é tio de ninguém. Pegou o apelido de um freguês que já morreu e ficou por respeito.
+quem: Guarda o dinheiro numa caixa de sapato e o nome de todo mundo na cabeça.
+quem: Este mês sumiu a bola sete da sinuca. Jogam com uma laranja da Quitanda pintada.
+quem: Foi goleiro de várzea e ainda mostra os dedos tortos para quem duvida.
+fala: Começa história antiga e larga antes do fim. Serve antes de perguntar. Fecha a conta de quem já passou do ponto e chama o táxi ele mesmo.
+---
+primeira_vez|slow, welcoming|Vai entrando. A cadeira que balança é a do canto. Todas as outras também.
+primeira_vez|raspy, dry|O cardápio sou eu. Pergunta.
+primeira_vez|deadpan|Tio é apelido. Sobrinho não tem desconto.
+primeira_vez|proud|O ovo colorido é da casa. A cor é segredo, o ovo não.
+primeira_vez|amused|Banheiro é lá no fundo. Se a porta não fechar, canta.
+primeira_vez|inviting|Joga sinuca? A mesa cai pra esquerda. Agora você já sabe mais que muita gente.
+primeira_vez|storytelling, trailing off|Isso aqui em oitenta e quatro era uma sapataria... mas senta, senta.
+de_sempre|warm, raspy|Seu copo tá aí. Ninguém usou, eu não deixo.
+de_sempre|continuing an old story|Então, como eu ia te contando semana passada...
+de_sempre|teasing|Chegou cedo. Perdeu o emprego ou o relógio?
+de_sempre|fond|Tava faltando um pra fechar a mesa. Faltava você.
+de_sempre|conspiratorial|Não olha agora, mas o Dema tá usando o seu taco.
+de_sempre|serving|Já vou pondo o torresmo. Se não quiser, você me avisa comendo.
+de_sempre|quiet, observant|Hoje você falou pouco. Senta, que eu falo pelos dois.
+chuva|content|Chuva é bom. O povo entra pra se esconder e esquece de sair.
+chuva|practical|Puxa a cadeira pra dentro, que esse toldo é mais enfeite.
+chuva|remembering|Em noventa e seis entrou água até aqui, ó. Vendi do mesmo jeito.
+chuva|dry|O balde é pra goteira. Não é gorjeta. Mas já caiu moeda.
+chuva|kind|Fica aí. Ninguém se molha no meu bar de graça.
+chuva|raspy laugh|Escuta o trovão. Meu joelho avisou isso ontem.
+chuva|deadpan|A sinuca hoje tá mais rápida. É a umidade ou é mentira minha.
+madrugada|low, slow|Depois das duas eu só vendo água e conselho. O conselho é ruim.
+madrugada|firm, fatherly|Essa foi a última. Não é a saideira, é a última.
+madrugada|quiet|Fala, que eu tô ouvindo. Parece que não, mas eu tô.
+madrugada|tired, amused|Já varri em volta do Dema duas vezes. Ele levanta o pé e continua.
+madrugada|protective|Você não vai dirigindo, não. Me dá a chave, amanhã eu devolvo com café.
+madrugada|nostalgic|A essa hora ele dizia que ia buscar gelo. Era bom sócio, até a esquina.
+madrugada|gruff, gentle|Vou baixar a porta. Você pode ficar do lado de dentro mais um pouco.
+mexe_sem_comprar|slow, amused|Esse taco aí tá torto. O reto tá escondido.
+mexe_sem_comprar|flat|A caixa de sapato tem sapato. Pode deixar ela quieta.
+mexe_sem_comprar|proud, warning|O troféu não sai da prateleira. Foi suado, e eu tomei cinco gols.
+mexe_sem_comprar|dry|O vidro de ovo não é aquário. Para de bater.
+mexe_sem_comprar|patient|Tá olhando garrafa por garrafa. Tá escolhendo ou tá lendo?
+mexe_sem_comprar|teasing|Quem fica em pé no meu bar tá devendo ou tá fugindo.
+mexe_sem_comprar|raspy|A laranja não come, não. A laranja é a sete.
+sem_dinheiro|easy|Deixa. Você paga quando lembrar, e eu lembro pra você.
+sem_dinheiro|dry|Fiado eu não vendo mais. Agora eu empresto a bebida.
+sem_dinheiro|slow, honest|Dinheiro não tem? E tempo? Então seca esses copos pra mim.
+sem_dinheiro|gruff|Cartão recusado eu conheço pelo barulho. Guarda, guarda.
+sem_dinheiro|kind|Água não se cobra. Quem cobrou água aqui foi o meu sócio.
+sem_dinheiro|deadpan|Relógio eu já tenho dois. Nenhum anda.
+sem_dinheiro|warm, low|Come um ovo. Azul é de quem tá sem sorte.
+susto|raspy shout|Eita! Que que foi?
+susto|startled, slow|Opa... opa. Foi a prateleira ou foi o meu ombro?
+susto|alarmed|O vidro de ovo! Alguém segura o vidro de ovo!
+susto|hand on chest|Nessa idade a gente não assusta. A gente confere se ainda tá aqui.
+susto|shouting|Todo mundo pra baixo da sinuca! Ela aguenta!
+susto|shaken|Caiu o quadro do time. Quarenta anos na parede e cai hoje.
+susto|irritated, relieved|Ô, Dema! Avisa quando for cair!
+assalto|slow, very calm|Tá na caixa. Pode levar a caixa. O sapato não tem mais.
+assalto|low, steady|Já fizeram isso comigo antes. Vamos devagar que todo mundo janta em casa.
+assalto|protective|Dema, fica sentado. Dema. Senta.
+assalto|tired, afraid|Eu não corro mais, não. Pode ficar tranquilo quanto a isso.
+assalto|quiet dignity|Pega. É de um mês. Eu faço outro.
+assalto|shaking hand|Minha mão treme mesmo. Não é truque, é idade.
+assalto|soft, serious|Tem mãe esperando você também. Vai pra casa.
+volta_foi_voce|slow, cold|Demorou, mas veio. Fala de longe.
+volta_foi_voce|disappointed|Eu ia te dar o dinheiro se você pedisse. Isso é que me deixou bravo.
+volta_foi_voce|quiet|O copo que era seu eu quebrei.
+volta_foi_voce|raspy, hard|Aqui já entrou muita gente ruim. Você eu achei que não era.
+volta_foi_voce|final|Pode sair. O bar é pequeno, mas eu escolho quem cabe.
+volta_foi_voce|grave|O Dema passou mal aquele dia. Ele senta ali, ó. Olha pra ele.
+volta_foi_outro|dry|Levaram a caixa. Comprei outro sapato só pra ter outra.
+volta_foi_outro|weary, amused|O delegado veio, tomou um café e mandou eu ter cuidado. Tô tendo.
+volta_foi_outro|honest|Pensei em fechar. Aí deu seis horas e eu abri.
+volta_foi_outro|moved|O pessoal fez vaquinha. Não fala pra eles que eu contei.
+briga_fora|unhurried|Deixa cansar. Bêbado briga três minutos, depois procura o sapato.
+briga_fora|raspy, commanding|Aqui dentro não! Na calçada também não! Na outra calçada!
+briga_fora|goalkeeper pride|Eu já parei coisa pior com o peito. Mas hoje eu ligo pro cento e noventa.
+briga_fora|recognizing|É o mesmo de domingo passado. Só trocou de adversário.
+briga_fora|practical|Recolhe os tacos. Primeira coisa: recolhe os tacos.
+briga_fora|sad, slow|Eram amigos até a semifinal.
+briga_fora|protective|Senta mais pra dentro. Garrafa voa sem escolher.
+> m F: Nércio, cadê seu sócio? | N: Foi buscar gelo. | F: Faz quarenta anos. | N: Deve tá com fila.
+> f F: Esse ovo é de quando? | N: O azul ou o rosa? | F: O verde. | N: Esse eu não lembro de ter pintado.
+> m N: Bola sete no meio. | F: Isso é uma laranja. | N: Então capricha, que ela espirra.
+> m F: Põe na conta. | N: Qual das três?
+> f F: O senhor era goleiro mesmo? | N: Olha esse dedo. | F: Nossa. | N: Esse foi numa porta. Agora olha o outro.
+> m F: Fecha que horas? | N: Quando o Dema acordar. | F: E que horas ele acorda? | N: Quando eu fecho.
+> f F: Posso trocar a música? | N: Pode. | F: Cadê o botão? | N: Quebrou em noventa e dois.

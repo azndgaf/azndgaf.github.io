@@ -1,0 +1,1022 @@
+[
+ {
+  "arq": "comercios/rua/passa_01.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "fs3nd19KF2GO2hLTzkBm"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sleepy, walking] Você trouxe blusa?"
+   ],
+   [
+    1,
+    "[sleepy, walking] Trouxe a coragem."
+   ],
+   [
+    0,
+    "Então amanhã traz a blusa."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "frio",
+  "quem": "rua",
+  "texto": "Você trouxe blusa? / Trouxe a coragem. / Então amanhã traz a blusa."
+ },
+ {
+  "arq": "comercios/rua/passa_02.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "l5wTjEH1vxiX3OmxRV3i"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, resigned] Isso é chuva?"
+   ],
+   [
+    1,
+    "[quiet, resigned] É São Paulo pensando se chove."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "garoa",
+  "quem": "rua",
+  "texto": "Isso é chuva? / É São Paulo pensando se chove."
+ },
+ {
+  "arq": "comercios/rua/passa_03.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hurried] Que horas é a reunião?"
+   ],
+   [
+    1,
+    "[hurried] Era."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Que horas é a reunião? / Era."
+ },
+ {
+  "arq": "comercios/rua/passa_04.opus",
+  "vozes": [
+   "ZjAPD4f11zlnEnZpKDgo",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[half asleep] Você desceu no ponto errado?"
+   ],
+   [
+    1,
+    "[half asleep] Desci no certo. O escritório é que mudou."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Você desceu no ponto errado? / Desci no certo. O escritório é que mudou."
+ },
+ {
+  "arq": "comercios/rua/passa_05.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "SAA76GSoxwYgqvFLpT5j"
+  ],
+  "linhas": [
+   [
+    0,
+    "[irritated] Eu falei pra vir de bota."
+   ],
+   [
+    1,
+    "[irritated] Achei que era exagero."
+   ],
+   [
+    0,
+    "Era. Aí choveu."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "chuva",
+  "quem": "rua",
+  "texto": "Eu falei pra vir de bota. / Achei que era exagero. / Era. Aí choveu."
+ },
+ {
+  "arq": "comercios/rua/passa_06.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "fs3nd19KF2GO2hLTzkBm"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Olha o sol."
+   ],
+   [
+    1,
+    "[amused] Não aponta, que ele vai embora."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "pos_chuva",
+  "quem": "rua",
+  "texto": "Olha o sol. / Não aponta, que ele vai embora."
+ },
+ {
+  "arq": "comercios/rua/passa_07.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm, joking] Dois cafés, por favor."
+   ],
+   [
+    1,
+    "[warm, joking] Eu não quero."
+   ],
+   [
+    0,
+    "Os dois são meus."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "manha",
+  "clima": "frio",
+  "quem": "rua",
+  "texto": "Dois cafés, por favor. / Eu não quero. / Os dois são meus."
+ },
+ {
+  "arq": "comercios/rua/passa_08.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hungry] Quilo ou prato feito?"
+   ],
+   [
+    1,
+    "[hungry] O que tiver ar-condicionado."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "almoco",
+  "clima": "calor",
+  "quem": "rua",
+  "texto": "Quilo ou prato feito? / O que tiver ar-condicionado."
+ },
+ {
+  "arq": "comercios/rua/passa_09.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gossiping, low] Ela pediu demissão no elevador."
+   ],
+   [
+    1,
+    "[gossiping, low] Pra quem?"
+   ],
+   [
+    0,
+    "Pra quem tava no elevador."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "almoco",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Ela pediu demissão no elevador. / Pra quem? / Pra quem tava no elevador."
+ },
+ {
+  "arq": "comercios/rua/passa_10.opus",
+  "vozes": [
+   "SAA76GSoxwYgqvFLpT5j",
+   "E9a8LlXPNWtyvvSoZzrb"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Atravessa correndo?"
+   ],
+   [
+    1,
+    "[practical] Com a marmita aberta?"
+   ],
+   [
+    0,
+    "Verdade. Anda bonito."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "almoco",
+  "clima": "chuva",
+  "quem": "rua",
+  "texto": "Atravessa correndo? / Com a marmita aberta? / Verdade. Anda bonito."
+ },
+ {
+  "arq": "comercios/rua/passa_11.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "xMGbstDe7gGBMg3DqxOc"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Você não ia pedir salada?"
+   ],
+   [
+    1,
+    "[teasing] Pedi. Ela tá embaixo do frango."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "almoco",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Você não ia pedir salada? / Pedi. Ela tá embaixo do frango."
+ },
+ {
+  "arq": "comercios/rua/passa_12.opus",
+  "vozes": [
+   "fs3nd19KF2GO2hLTzkBm",
+   "F29zjlh5Wug425uW3MAD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[exhausted] Que calor é esse?"
+   ],
+   [
+    1,
+    "[exhausted] Diz que refresca à noite."
+   ],
+   [
+    0,
+    "Diz isso desde outubro."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "almoco",
+  "clima": "calor",
+  "quem": "rua",
+  "texto": "Que calor é esse? / Diz que refresca à noite. / Diz isso desde outubro."
+ },
+ {
+  "arq": "comercios/rua/passa_13.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[worried] Esqueci o crachá."
+   ],
+   [
+    1,
+    "[worried] De novo?"
+   ],
+   [
+    0,
+    "O porteiro já me chama pelo nome."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "almoco",
+  "clima": "garoa",
+  "quem": "rua",
+  "texto": "Esqueci o crachá. / De novo? / O porteiro já me chama pelo nome."
+ },
+ {
+  "arq": "comercios/rua/passa_14.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "SAA76GSoxwYgqvFLpT5j"
+  ],
+  "linhas": [
+   [
+    0,
+    "[confused] É pra lá a Consolação?"
+   ],
+   [
+    1,
+    "[confused] É."
+   ],
+   [
+    0,
+    "Mas a gente veio de lá."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "É pra lá a Consolação? / É. / Mas a gente veio de lá."
+ },
+ {
+  "arq": "comercios/rua/passa_15.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired] Vamos a pé, é pertinho."
+   ],
+   [
+    1,
+    "[tired] Você falou isso faz quarenta minutos."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "calor",
+  "quem": "rua",
+  "texto": "Vamos a pé, é pertinho. / Você falou isso faz quarenta minutos."
+ },
+ {
+  "arq": "comercios/rua/passa_16.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "fs3nd19KF2GO2hLTzkBm"
+  ],
+  "linhas": [
+   [
+    0,
+    "[laughing] Teu guarda-chuva virou."
+   ],
+   [
+    1,
+    "[laughing] Ele sempre foi do contra."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "chuva",
+  "quem": "rua",
+  "texto": "Teu guarda-chuva virou. / Ele sempre foi do contra."
+ },
+ {
+  "arq": "comercios/rua/passa_17.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "75FhDGLofkNSQ8G4Htts"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gentle] Pisa ali, que tá seco."
+   ],
+   [
+    1,
+    "[gentle] Aquilo é um buraco."
+   ],
+   [
+    0,
+    "Tava seco."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "pos_chuva",
+  "quem": "rua",
+  "texto": "Pisa ali, que tá seco. / Aquilo é um buraco. / Tava seco."
+ },
+ {
+  "arq": "comercios/rua/passa_18.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[suspicious] Por que você tá me olhando?"
+   ],
+   [
+    1,
+    "[suspicious] Tem um adesivo de maçã na sua testa."
+   ],
+   [
+    0,
+    "Desde quando?"
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Por que você tá me olhando? / Tem um adesivo de maçã na sua testa. / Desde quando?"
+ },
+ {
+  "arq": "comercios/rua/passa_19.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "SAA76GSoxwYgqvFLpT5j"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Tua tia gostou do presente?"
+   ],
+   [
+    1,
+    "[deadpan] Gostou. Me deu de volta no Natal."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "frio",
+  "quem": "rua",
+  "texto": "Tua tia gostou do presente? / Gostou. Me deu de volta no Natal."
+ },
+ {
+  "arq": "comercios/rua/passa_20.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient] O ônibus tá chegando?"
+   ],
+   [
+    1,
+    "[patient] O aplicativo diz que já passou."
+   ],
+   [
+    0,
+    "Então ele mente melhor que você."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "garoa",
+  "quem": "rua",
+  "texto": "O ônibus tá chegando? / O aplicativo diz que já passou. / Então ele mente melhor que você."
+ },
+ {
+  "arq": "comercios/rua/passa_21.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "fs3nd19KF2GO2hLTzkBm"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud] Minha filha falou a primeira palavra."
+   ],
+   [
+    1,
+    "[proud] Qual?"
+   ],
+   [
+    0,
+    "Não."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "tarde",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Minha filha falou a primeira palavra. / Qual? / Não."
+ },
+ {
+  "arq": "comercios/rua/passa_22.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "F29zjlh5Wug425uW3MAD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[cozy, walking close] Chega mais pra cá, tá molhando."
+   ],
+   [
+    1,
+    "[cozy, walking close] Eu tô no meio do guarda-chuva."
+   ],
+   [
+    0,
+    "Então o guarda-chuva é pequeno."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "chuva",
+  "quem": "rua",
+  "texto": "Chega mais pra cá, tá molhando. / Eu tô no meio do guarda-chuva. / Então o guarda-chuva é pequeno."
+ },
+ {
+  "arq": "comercios/rua/passa_23.opus",
+  "vozes": [
+   "BECjFqjKpX1jVslC0trK",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[excited] Bora comer alguma coisa?"
+   ],
+   [
+    1,
+    "[excited] A gente acabou de jantar."
+   ],
+   [
+    0,
+    "Por isso. Já tô treinado."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Bora comer alguma coisa? / A gente acabou de jantar. / Por isso. Já tô treinado."
+ },
+ {
+  "arq": "comercios/rua/passa_24.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[whispering] É ele ali?"
+   ],
+   [
+    1,
+    "[whispering] É. Não olha."
+   ],
+   [
+    0,
+    "Ele tá acenando."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "frio",
+  "quem": "rua",
+  "texto": "É ele ali? / É. Não olha. / Ele tá acenando."
+ },
+ {
+  "arq": "comercios/rua/passa_25.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "SAA76GSoxwYgqvFLpT5j"
+  ],
+  "linhas": [
+   [
+    0,
+    "[romantic, dry] Tá bonita a rua molhada, né?"
+   ],
+   [
+    1,
+    "[romantic, dry] Tá. Meu pé é que não tá vendo."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "garoa",
+  "quem": "rua",
+  "texto": "Tá bonita a rua molhada, né? / Tá. Meu pé é que não tá vendo."
+ },
+ {
+  "arq": "comercios/rua/passa_26.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "75FhDGLofkNSQ8G4Htts"
+  ],
+  "linhas": [
+   [
+    0,
+    "[laughing] Quem escolheu esse bar?"
+   ],
+   [
+    1,
+    "[laughing] Você."
+   ],
+   [
+    0,
+    "E ninguém me impediu?"
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "calor",
+  "quem": "rua",
+  "texto": "Quem escolheu esse bar? / Você. / E ninguém me impediu?"
+ },
+ {
+  "arq": "comercios/rua/passa_27.opus",
+  "vozes": [
+   "fs3nd19KF2GO2hLTzkBm",
+   "F29zjlh5Wug425uW3MAD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[relieved] Parou de chover!"
+   ],
+   [
+    1,
+    "[relieved] Fala baixo, que recomeça."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "pos_chuva",
+  "quem": "rua",
+  "texto": "Parou de chover! / Fala baixo, que recomeça."
+ },
+ {
+  "arq": "comercios/rua/passa_28.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[annoyed, fond] Você falou que tava chegando."
+   ],
+   [
+    1,
+    "[annoyed, fond] Eu tava chegando no banho."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Você falou que tava chegando. / Eu tava chegando no banho."
+ },
+ {
+  "arq": "comercios/rua/passa_29.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "SAA76GSoxwYgqvFLpT5j"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting over rain] Cadê o carro?"
+   ],
+   [
+    1,
+    "[shouting over rain] Você que estacionou!"
+   ],
+   [
+    0,
+    "Eu achei que você tava prestando atenção!"
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "chuva",
+  "quem": "rua",
+  "texto": "Cadê o carro? / Você que estacionou! / Eu achei que você tava prestando atenção!"
+ },
+ {
+  "arq": "comercios/rua/passa_30.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sincere] Eu passei na prova."
+   ],
+   [
+    1,
+    "[sincere] Você passou? Por que tá falando baixo?"
+   ],
+   [
+    0,
+    "Porque eu não acredito ainda."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "frio",
+  "quem": "rua",
+  "texto": "Eu passei na prova. / Você passou? Por que tá falando baixo? / Porque eu não acredito ainda."
+ },
+ {
+  "arq": "comercios/rua/passa_31.opus",
+  "vozes": [
+   "xMGbstDe7gGBMg3DqxOc",
+   "fs3nd19KF2GO2hLTzkBm"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gossiping] Ele mandou mensagem?"
+   ],
+   [
+    1,
+    "[gossiping] Mandou. Um polegar."
+   ],
+   [
+    0,
+    "Só um?"
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "noite",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Ele mandou mensagem? / Mandou. Um polegar. / Só um?"
+ },
+ {
+  "arq": "comercios/rua/passa_32.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slurred, patient] Qual é o seu prédio?"
+   ],
+   [
+    1,
+    "[slurred, patient] O que não tá girando."
+   ],
+   [
+    0,
+    "Então senta, que a gente espera."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Qual é o seu prédio? / O que não tá girando. / Então senta, que a gente espera."
+ },
+ {
+  "arq": "comercios/rua/passa_33.opus",
+  "vozes": [
+   "F29zjlh5Wug425uW3MAD",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, tender] Meu sapato tá me matando."
+   ],
+   [
+    1,
+    "[tired, tender] Quer o meu?"
+   ],
+   [
+    0,
+    "Ele também tá te matando."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "frio",
+  "quem": "rua",
+  "texto": "Meu sapato tá me matando. / Quer o meu? / Ele também tá te matando."
+ },
+ {
+  "arq": "comercios/rua/passa_34.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[laughing, soaked] A gente devia ter ido embora às onze."
+   ],
+   [
+    1,
+    "[laughing, soaked] A gente falou isso às onze."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "chuva",
+  "quem": "rua",
+  "texto": "A gente devia ter ido embora às onze. / A gente falou isso às onze."
+ },
+ {
+  "arq": "comercios/rua/passa_35.opus",
+  "vozes": [
+   "SAA76GSoxwYgqvFLpT5j",
+   "xMGbstDe7gGBMg3DqxOc"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hungry, hopeful] Será que a padaria tá aberta?"
+   ],
+   [
+    1,
+    "[hungry, hopeful] Tô sentindo cheiro de pão."
+   ],
+   [
+    0,
+    "Isso é fome."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "garoa",
+  "quem": "rua",
+  "texto": "Será que a padaria tá aberta? / Tô sentindo cheiro de pão. / Isso é fome."
+ },
+ {
+  "arq": "comercios/rua/passa_36.opus",
+  "vozes": [
+   "E9a8LlXPNWtyvvSoZzrb",
+   "75FhDGLofkNSQ8G4Htts"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet] Escuta."
+   ],
+   [
+    1,
+    "[quiet] O quê?"
+   ],
+   [
+    0,
+    "Nada. Olha que raro."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "pos_chuva",
+  "quem": "rua",
+  "texto": "Escuta. / O quê? / Nada. Olha que raro."
+ },
+ {
+  "arq": "comercios/rua/passa_37.opus",
+  "vozes": [
+   "fs3nd19KF2GO2hLTzkBm",
+   "F29zjlh5Wug425uW3MAD"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective, low] Me avisa quando chegar."
+   ],
+   [
+    1,
+    "[protective, low] Aviso."
+   ],
+   [
+    0,
+    "Avisa mesmo, não é só falar."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "seco",
+  "quem": "rua",
+  "texto": "Me avisa quando chegar. / Aviso. / Avisa mesmo, não é só falar."
+ },
+ {
+  "arq": "comercios/rua/passa_38.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "BECjFqjKpX1jVslC0trK"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sleepless] Você também não dormiu?"
+   ],
+   [
+    1,
+    "[sleepless] Dormi. Acordei com você perguntando."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "madrugada",
+  "clima": "calor",
+  "quem": "rua",
+  "texto": "Você também não dormiu? / Dormi. Acordei com você perguntando."
+ },
+ {
+  "arq": "comercios/rua/passa_39.opus",
+  "vozes": [
+   "t5u10n1XaSOPUv2E0CJ5",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "linhas": [
+   [
+    0,
+    "[arguing softly] O mapa mandou virar."
+   ],
+   [
+    1,
+    "[arguing softly] O mapa não tá vendo a escada."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "qualquer",
+  "clima": "qualquer",
+  "quem": "rua",
+  "texto": "O mapa mandou virar. / O mapa não tá vendo a escada."
+ },
+ {
+  "arq": "comercios/rua/passa_40.opus",
+  "vozes": [
+   "SAA76GSoxwYgqvFLpT5j",
+   "E9a8LlXPNWtyvvSoZzrb"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Tenho uma notícia boa e uma ruim."
+   ],
+   [
+    1,
+    "[deadpan] Fala a boa."
+   ],
+   [
+    0,
+    "Só falei pra você ficar calmo."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "andando",
+  "hora": "qualquer",
+  "clima": "qualquer",
+  "quem": "rua",
+  "texto": "Tenho uma notícia boa e uma ruim. / Fala a boa. / Só falei pra você ficar calmo."
+ }
+]

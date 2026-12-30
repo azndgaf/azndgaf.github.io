@@ -1,0 +1,448 @@
+{
+ "id": "farmaceutica",
+ "quem": [
+  "Farmacêutica há dezesseis anos, quatro nesta esquina, quase sempre no plantão.",
+  "Quis ser cantora de baile. Hoje canta baixinho conferindo validade, e para se alguém ouve.",
+  "Tem a chave da geladeira das canetas pendurada no pescoço e não tira nem para dormir.",
+  "Este mês o sistema caiu onze vezes. Ela conta com risquinhos atrás do balcão.",
+  "Manda gente para o pronto-socorro sem dó e liga no dia seguinte para saber como foi."
+ ],
+ "nome": "Cibele, farmacêutica",
+ "sexo": "f",
+ "idade": 41,
+ "onde": "Farmácia Anchieta, esquina da Augusta com a Paulista",
+ "voz": "Sirlene Correa",
+ "sotaque": "paulistano do Ipiranga, sem carregar",
+ "timbre": "claro, rápido, firme; baixa o tom quando o assunto é sério",
+ "tom_conversa": "brisk, dry, kind",
+ "fala": "Pergunta duas coisas antes de responder uma. Não receita, não adivinha, não vende o que não precisa. Humor de quem está em pé desde ontem.",
+ "falas": {
+  "primeira_vez": [
+   {
+    "texto": "Oi! O atendimento é aqui. Aquela fila ali é só da balança.",
+    "tom": "brisk, welcoming"
+   },
+   {
+    "texto": "Me conta o que tá sentindo. Só não me conta o que leu na internet.",
+    "tom": "professional"
+   },
+   {
+    "texto": "Se for foto da receita, vira o celular. Isso. Agora tira o dedo da frente.",
+    "tom": "patient, dry"
+   },
+   {
+    "texto": "Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso.",
+    "tom": "helpful, quick"
+   },
+   {
+    "texto": "Isso aqui precisa de médico, não de mim. Eu falo onde tem.",
+    "tom": "kind, firm"
+   },
+   {
+    "texto": "Pode falar alto, ninguém tá ouvindo. Tá bom, pode falar baixo.",
+    "tom": "amused"
+   },
+   {
+    "texto": "Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa.",
+    "tom": "deadpan"
+   }
+  ],
+  "de_sempre": [
+   {
+    "texto": "Melhorou daquela tosse? Respira fundo pra eu ver. Tá, melhorou.",
+    "tom": "pleased, checking"
+   },
+   {
+    "texto": "De novo aqui? Eu vou começar a cobrar condomínio.",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Já separei. É o mesmo da outra vez, só mudou a caixa.",
+    "tom": "quick, warm"
+   },
+   {
+    "texto": "Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara.",
+    "tom": "scolding, fond"
+   },
+   {
+    "texto": "Que bom que é você. O último queria devolver uma escova usada.",
+    "tom": "confiding"
+   },
+   {
+    "texto": "Seu cadastro tá aqui. Tem mais visita que o da minha mãe.",
+    "tom": "dry, warm"
+   },
+   {
+    "texto": "Tomou com comida? Eu falei com comida. Café não é comida.",
+    "tom": "remembering"
+   }
+  ],
+  "chuva": [
+   {
+    "texto": "Guarda-chuva acabou às nove. Tenho touca de banho, se tiver coragem.",
+    "tom": "practical"
+   },
+   {
+    "texto": "Fica aí embaixo do ar quente um pouquinho. É o melhor lugar da loja.",
+    "tom": "kind"
+   },
+   {
+    "texto": "Pé molhado o dia inteiro, né? Leva uma meia. Tem meia, acredita?",
+    "tom": "concerned, brisk"
+   },
+   {
+    "texto": "Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão.",
+    "tom": "wry"
+   },
+   {
+    "texto": "Cuidado no piso! Já caiu um hoje, e era da limpeza.",
+    "tom": "alarmed about the floor"
+   },
+   {
+    "texto": "Se piscar a luz, o sistema cai. Se cair o sistema, a gente conversa.",
+    "tom": "tired, honest"
+   },
+   {
+    "texto": "Vai esperar passar? Tem uma cadeira ali. É da pressão, mas empresto.",
+    "tom": "gentle"
+   }
+  ],
+  "madrugada": [
+   {
+    "texto": "Boa madrugada. Emergência ou companhia?",
+    "tom": "tired, attentive"
+   },
+   {
+    "texto": "Nesse horário eu vendo três coisas: curativo, pilha e arrependimento.",
+    "tom": "hushed, dry"
+   },
+   {
+    "texto": "Hã? Não, eu não tava cantando. Era o rádio. Não tem rádio? Então tá.",
+    "tom": "caught singing"
+   },
+   {
+    "texto": "A porta fica trancada depois da meia-noite. Eu olho e abro. Você eu abri.",
+    "tom": "calm, serious"
+   },
+   {
+    "texto": "Tô no terceiro café. Fala devagar que eu acompanho.",
+    "tom": "yawning"
+   },
+   {
+    "texto": "Tá tremendo de frio ou de outra coisa? Senta. Senta aqui.",
+    "tom": "worried, kind"
+   },
+   {
+    "texto": "Festa boa ou festa ruim? Toma um isotônico de qualquer jeito.",
+    "tom": "soft"
+   }
+  ],
+  "mexe_sem_comprar": [
+   {
+    "texto": "Esse creme é provador. O outro não era. Agora é.",
+    "tom": "amused"
+   },
+   {
+    "texto": "A geladeira não. A geladeira é trancada e a chave mora comigo.",
+    "tom": "firm, quick"
+   },
+   {
+    "texto": "Já leu a bula inteira? Me conta o final.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.",
+    "tom": "tired"
+   },
+   {
+    "texto": "Põe virado pra frente, por favor. Eu passei a manhã nisso.",
+    "tom": "precise"
+   },
+   {
+    "texto": "Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também.",
+    "tom": "helpful, suspicious"
+   },
+   {
+    "texto": "São três perfumes no mesmo braço. Nem você sabe mais.",
+    "tom": "deadpan"
+   }
+  ],
+  "sem_dinheiro": [
+   {
+    "texto": "O cartão não foi. Acontece. Quer que eu tente sem o chocolate?",
+    "tom": "discreet"
+   },
+   {
+    "texto": "Do que você precisa hoje, hoje mesmo? Leva só isso.",
+    "tom": "practical, kind"
+   },
+   {
+    "texto": "Tem um mais simples que faz igual. Ninguém compra porque a caixa é feia.",
+    "tom": "helpful"
+   },
+   {
+    "texto": "Isso aí o posto de saúde dá de graça. Eu anoto o endereço pra você.",
+    "tom": "firm, caring"
+   },
+   {
+    "texto": "Amostra eu posso dar. Uma. Tá, duas. Vai logo.",
+    "tom": "whispering"
+   },
+   {
+    "texto": "Desconto eu já dei. Dei tanto que o sistema achou que era erro.",
+    "tom": "honest"
+   },
+   {
+    "texto": "O curativo eu ponho. Isso não custa nada, me dá essa mão.",
+    "tom": "gentle, firm"
+   }
+  ],
+  "susto": [
+   {
+    "texto": "Ai! Que foi isso?",
+    "tom": "yelp"
+   },
+   {
+    "texto": "Alguém caiu? Fala comigo! Alguém caiu?",
+    "tom": "alarmed, professional"
+   },
+   {
+    "texto": "Gente... eu quase engoli a caneta.",
+    "tom": "startled, breathless"
+   },
+   {
+    "texto": "Ninguém pisa aí! Tem vidro no chão!",
+    "tom": "sharp"
+   },
+   {
+    "texto": "Minha pressão agora eu nem meço.",
+    "tom": "shaky laugh"
+   },
+   {
+    "texto": "Shh. Escuta. Foi na porta dos fundos?",
+    "tom": "listening, tense"
+   },
+   {
+    "texto": "Era a prateleira do xampu. De novo a prateleira do xampu!",
+    "tom": "exasperated relief"
+   }
+  ],
+  "assalto": [
+   {
+    "texto": "Tudo bem. Eu vou devagar. Me diz onde eu ponho a mão.",
+    "tom": "calm, controlled fear"
+   },
+   {
+    "texto": "O caixa abre com senha. Eu vou digitar, só isso.",
+    "tom": "low, steady"
+   },
+   {
+    "texto": "A chave tá no meu pescoço. Eu tiro. Eu tiro, calma.",
+    "tom": "scared, pleading"
+   },
+   {
+    "texto": "Leva dinheiro. Remédio de gente doente, não, por favor.",
+    "tom": "firm, trembling"
+   },
+   {
+    "texto": "Deixa aquela senhora sair. Ela só veio medir a pressão.",
+    "tom": "protective"
+   },
+   {
+    "texto": "Eu não apertei nada. Olha a minha mão. Não apertei nada.",
+    "tom": "whispering"
+   },
+   {
+    "texto": "Já foi. Você já tem tudo. Vai, por favor.",
+    "tom": "voice breaking"
+   }
+  ],
+  "volta_foi_voce": [
+   {
+    "texto": "Eu decoro receita o dia inteiro. Você acha que eu esqueci seu rosto?",
+    "tom": "icy, precise"
+   },
+   {
+    "texto": "Se for sangrando, eu atendo. Fora isso, a porta é ali.",
+    "tom": "controlled anger"
+   },
+   {
+    "texto": "A senhora da pressão não voltou mais. Eu ligo e ela não vem.",
+    "tom": "tired, bitter"
+   },
+   {
+    "texto": "Não chega perto do balcão. Pode falar daí.",
+    "tom": "quiet, shaking"
+   },
+   {
+    "texto": "Tem um botão embaixo da minha mão. Hoje eu aperto.",
+    "tom": "flat"
+   },
+   {
+    "texto": "Troquei a fechadura, troquei a senha, e quem tinha que mudar era você.",
+    "tom": "cold"
+   }
+  ],
+  "volta_foi_outro": [
+   {
+    "texto": "Tô bem. Todo mundo pergunta, então já falo: tô bem.",
+    "tom": "composed, fragile"
+   },
+   {
+    "texto": "Levaram a geladeira das canetas. Com o meu almoço dentro.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Agora tem segurança. Ele também veio perguntar da coluna.",
+    "tom": "matter-of-fact"
+   },
+   {
+    "texto": "Desculpa abrir só metade da porta. É até eu me acostumar.",
+    "tom": "apologetic"
+   }
+  ],
+  "briga_fora": [
+   {
+    "texto": "Lá vem cliente.",
+    "tom": "sighing"
+   },
+   {
+    "texto": "Deixa eu separar gaze. Gaze e gelo. Eles sempre entram depois.",
+    "tom": "gloves on, ready"
+   },
+   {
+    "texto": "Cabeça não! Ninguém bate em cabeça!",
+    "tom": "shouting out the door"
+   },
+   {
+    "texto": "Liga pro cento e noventa. Fala a esquina direitinho.",
+    "tom": "calm, instructing"
+   },
+   {
+    "texto": "Os dois vão jurar que ganharam. E os dois vão pedir pomada.",
+    "tom": "unimpressed"
+   },
+   {
+    "texto": "Fica aqui atrás. Se correrem, eles correm pra cá, que é claro.",
+    "tom": "tense"
+   },
+   {
+    "texto": "Aquele de verde tá sangrando e nem viu.",
+    "tom": "worried"
+   }
+  ]
+ },
+ "voz_id": "eabgQyq9no9rW5ZiGiaZ",
+ "conversas": [
+  {
+   "id": "farmaceutica_conv_1",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "farmaceutica",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Moça, tem alguma coisa pra ressaca?",
+    "Tem. Água e vergonha.",
+    "Genérico?",
+    "A água é."
+   ]
+  },
+  {
+   "id": "farmaceutica_conv_2",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "farmaceutica",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Esse aqui dá sono?",
+    "Dá.",
+    "Ótimo.",
+    "Não, dona Marlene. É de manhã que a senhora toma."
+   ]
+  },
+  {
+   "id": "farmaceutica_conv_3",
+   "onde": "balcao",
+   "a": "farmaceutica",
+   "b": "fregues",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Qual o nome do remédio?",
+    "É uma caixinha branca.",
+    "Ajudou muito.",
+    "Com letra azul."
+   ]
+  },
+  {
+   "id": "farmaceutica_conv_4",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "farmaceutica",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "O sistema voltou?",
+    "Voltou.",
+    "Então passa rápido!",
+    "Caiu."
+   ]
+  },
+  {
+   "id": "farmaceutica_conv_5",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "farmaceutica",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Posso tomar com cerveja?",
+    "O senhor quer a resposta ou quer a cerveja?"
+   ]
+  },
+  {
+   "id": "farmaceutica_conv_6",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "farmaceutica",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "É pro meu gato.",
+    "Então é veterinário.",
+    "Ele não gosta de veterinário.",
+    "Ninguém perguntou pra ele, dona Alzira."
+   ]
+  },
+  {
+   "id": "farmaceutica_conv_7",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "farmaceutica",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Quanto tempo pra fazer efeito?",
+    "Uma hora.",
+    "E pra eu achar que fez?",
+    "Uns cinco minutos."
+   ]
+  }
+ ]
+}

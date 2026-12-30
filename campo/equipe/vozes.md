@@ -1,4 +1,10 @@
 # Recados: vozes
+### 29/12 21h19 · PUBLICADO E EM PAUSA · os sete dos balcões e as 40 conversas de rua, só texto
+**PARA DIRECAO:** `campo/vozes/comercios/`: Nélson, porteiro, `farmaceutica` (Cibele), `chapeiro` (Valtinho), `caixa` (Rosângela), `nercio`, `cartas` (Téo) e `conversas-rua.json`, por hora e clima. 603 gravações previstas, 43.813 letras. **Nenhum crédito gasto, nenhum pedido criado.**
+**Não cabe no crédito de hoje:** gravar tudo custaria uns 19.300, e restam uns 6.280, guardados para o capítulo 1. Escolham o que entra.
+**Situação dos textos:** Nélson e porteiro revisados. Os outros cinco e a rua tiveram uma passada só; a segunda leitura ficou para a volta.
+Parei, a pedido da Direção.
+
 ### 29/12 21h15 · PRONTO · Nélson e o porteiro, só texto · seguem os outros cinco
 **PARA DIRECAO e UNREAL:** `campo/vozes/comercios/nelson.json` e `porteiro.json`, com `LEIA.md`. Doze situações cada um: 76 falas do Nélson e 74 do porteiro, mais as conversas com outro freguês. Legenda e tom separados. **Nenhum crédito gasto e nenhum pedido de gravação criado.**
 **O porteiro ganhou nome:** Valdomiro, o Miro. Usei o que está na cena: o rádio na cadeira, a mala sem hóspede, a samambaia, o T queimado. Ele e o Nélson se citam.

@@ -1,0 +1,449 @@
+{
+ "id": "chapeiro",
+ "quem": [
+  "Vinte e dois anos na mesma chapa. Sabe o ponto do pão pelo barulho.",
+  "Sai de casa às três e meia, abre a padaria com o Beto do forno e canta errado de propósito.",
+  "Não fala com a Rosângela, do caixa, desde a festa junina. Era sobre um pudim.",
+  "Os dois se mandam recado pelos fregueses. Ninguém da casa quer que acabe.",
+  "Este mês trocaram a espátula dele. Ele trouxe a velha de volta e escondeu a nova."
+ ],
+ "nome": "Valtinho, chapeiro",
+ "sexo": "m",
+ "idade": 44,
+ "onde": "Panificadora Flor da Augusta",
+ "voz": "MarcusAlemao",
+ "sotaque": "paulistano da Vila Prudente, sem carregar",
+ "timbre": "alto e aberto, de quem fala por cima da coifa; ri fácil",
+ "tom_conversa": "loud, cheerful, busy",
+ "fala": "Grita o pedido, baixa a voz para fofoca. Mede tempo em pão na chapa. Chama a chapa de ela. Nunca diz o nome da Rosângela: diz o caixa.",
+ "falas": {
+  "primeira_vez": [
+   {
+    "texto": "Fala! Encosta aí, que o banquinho roda mas não morde!",
+    "tom": "cheerful shout"
+   },
+   {
+    "texto": "Pão na chapa, misto, americano. O resto tá na parede, e a parede mente.",
+    "tom": "quick"
+   },
+   {
+    "texto": "Aqui você pede pra mim e paga lá no caixa. Boa sorte lá no caixa.",
+    "tom": "friendly, explaining"
+   },
+   {
+    "texto": "Primeira vez? Então vai de pão na chapa. É o meu cartão de visita.",
+    "tom": "proud"
+   },
+   {
+    "texto": "Com manteiga ou com muita manteiga? Só trabalho com essas duas.",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Já te vi, já te vi! Três minutos. Dois, se você não olhar pro relógio.",
+    "tom": "busy"
+   },
+   {
+    "texto": "O café tira ali. Se vier fraco, reclama. Se vier forte, agradece.",
+    "tom": "warm"
+   }
+  ],
+  "de_sempre": [
+   {
+    "texto": "Olha quem chegou! Solta um na chapa bem passado, que eu já sei!",
+    "tom": "shouting an order"
+   },
+   {
+    "texto": "Nem fala nada. Quando você dobrou a esquina eu já pus o pão.",
+    "tom": "proud"
+   },
+   {
+    "texto": "Faz um favor? Fala lá no caixa que acabou o guardanapo. Eu não falo com o caixa.",
+    "tom": "conspiratorial, low"
+   },
+   {
+    "texto": "Ué, mudou de lado do balcão? Aí é lugar do seu Moacir. Ele vem e fica triste.",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Guardei a pontinha da mortadela. Come antes que alguém veja.",
+    "tom": "warm"
+   },
+   {
+    "texto": "Tá comendo com pressa hoje. Aconteceu alguma coisa ou é só a vida mesmo?",
+    "tom": "concerned"
+   },
+   {
+    "texto": "Se você faltar mais um dia, eu dou seu banquinho.",
+    "tom": "joking"
+   }
+  ],
+  "chuva": [
+   {
+    "texto": "Molhou? Encosta perto da chapa, que ela seca e ainda tempera!",
+    "tom": "cheerful over the noise"
+   },
+   {
+    "texto": "Chuva é misto quente. Pode anotar. Ninguém pede salada chovendo.",
+    "tom": "knowing"
+   },
+   {
+    "texto": "Tá pingando na coifa. Escuta... é água ou é bacon?",
+    "tom": "worried"
+   },
+   {
+    "texto": "Sacode o guarda-chuva pra lá! Pro pão francês não, que ele é sensível!",
+    "tom": "loud, friendly"
+   },
+   {
+    "texto": "Quando chove todo mundo vira amigo. Olha lá, sete numa mesa de quatro.",
+    "tom": "amused"
+   },
+   {
+    "texto": "O motoboy tá ali desde as dez. Já comeu, já secou, já virou da casa.",
+    "tom": "resigned"
+   },
+   {
+    "texto": "Barulho de chuva e barulho de ovo é igualzinho. Fecha o olho pra você ver.",
+    "tom": "content"
+   }
+  ],
+  "madrugada": [
+   {
+    "texto": "Ainda não abriu, mas a chapa já. Entra e fala baixo.",
+    "tom": "hushed, friendly"
+   },
+   {
+    "texto": "O primeiro pão sai daqui a pouco. Se esperar, ele te conhece quente.",
+    "tom": "tired, happy"
+   },
+   {
+    "texto": "Quem chega agora ou tá indo trabalhar ou tá voltando. Você eu não descobri.",
+    "tom": "knowing, amused"
+   },
+   {
+    "texto": "Essa música? Eu sei a letra. Eu que não concordo com ela.",
+    "tom": "scraping, singing badly"
+   },
+   {
+    "texto": "Coxinha a essa hora é a de ontem. É boa, mas ela tem passado.",
+    "tom": "practical"
+   },
+   {
+    "texto": "Gosto dessa hora. Só eu, o forno e aquele moço que dorme sentado.",
+    "tom": "quiet, warm"
+   },
+   {
+    "texto": "Toma um pingado antes de resolver a vida. Depois você resolve.",
+    "tom": "kind"
+   }
+  ],
+  "mexe_sem_comprar": [
+   {
+    "texto": "A estufa é de vidro, dá pra olhar sem encostar o nariz.",
+    "tom": "amused"
+   },
+   {
+    "texto": "Se apertar o pão doce, casa com ele.",
+    "tom": "mock serious"
+   },
+   {
+    "texto": "Vai pedir ou tá esperando a coxinha fazer sinal?",
+    "tom": "busy"
+   },
+   {
+    "texto": "O açucareiro volta, hein! Da última vez foi e não voltou.",
+    "tom": "firm, friendly"
+   },
+   {
+    "texto": "Ô, a espátula não! Tudo menos a espátula!",
+    "tom": "loud"
+   },
+   {
+    "texto": "Já rodou no banquinho umas nove vezes. Tá esperando decolar?",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Quer só ver fazer? Pode. Mas quem fica olhando acaba com fome.",
+    "tom": "patient"
+   }
+  ],
+  "sem_dinheiro": [
+   {
+    "texto": "Faltou? Vê lá com o caixa. Não fala que fui eu que mandei.",
+    "tom": "easygoing"
+   },
+   {
+    "texto": "Meio pão na chapa eu faço. Meio não existe no sistema.",
+    "tom": "quick, kind"
+   },
+   {
+    "texto": "Queimou um aqui. Olha que pena. Alguém tem que comer.",
+    "tom": "conspiratorial"
+   },
+   {
+    "texto": "Eu só frito, meu. Dinheiro é do outro lado do balcão.",
+    "tom": "honest"
+   },
+   {
+    "texto": "Lavar louça tem fila. Tem gente que veio só pra isso.",
+    "tom": "joking gently"
+   },
+   {
+    "texto": "Paga amanhã. Se amanhã não der, a gente vê o que é amanhã.",
+    "tom": "warm"
+   },
+   {
+    "texto": "Com fome daqui ninguém sai. Depois eu brigo com quem tiver que brigar.",
+    "tom": "proud, soft"
+   }
+  ],
+  "susto": [
+   {
+    "texto": "Opa! Quem derrubou?",
+    "tom": "jumping, loud"
+   },
+   {
+    "texto": "Ai, ai, ai! Encostei na chapa!",
+    "tom": "pained"
+   },
+   {
+    "texto": "Olha o óleo! Sai de perto do óleo!",
+    "tom": "shouting"
+   },
+   {
+    "texto": "Minha nossa... o ovo pulou junto comigo.",
+    "tom": "startled, laughing nervously"
+   },
+   {
+    "texto": "Beto! Foi aí no forno? Beto, responde!",
+    "tom": "calling to the back"
+   },
+   {
+    "texto": "Foi estouro ou foi porta de aço? Diz que foi porta de aço.",
+    "tom": "shaken"
+   },
+   {
+    "texto": "Calma, coração. Você tem mais vinte anos de chapa.",
+    "tom": "to himself, hand on chest"
+   }
+  ],
+  "assalto": [
+   {
+    "texto": "Tá. Larguei a espátula. Tá no chão, olha.",
+    "tom": "dropping his voice, scared"
+   },
+   {
+    "texto": "Com ela não. Fala comigo. O caixa abre, mas não aponta pra ela.",
+    "tom": "low, protective"
+   },
+   {
+    "texto": "A chapa tá ligada atrás de mim. Eu vou dar um passo pro lado, só isso.",
+    "tom": "slow, tense"
+   },
+   {
+    "texto": "Tem gente tomando café, só isso. Ninguém aqui é ninguém.",
+    "tom": "trembling"
+   },
+   {
+    "texto": "Rosângela, entrega. Entrega, Rosângela. Não discute.",
+    "tom": "soft, urgent"
+   },
+   {
+    "texto": "Meu celular tem as fotos da minha menina. Leva o resto.",
+    "tom": "pleading"
+   },
+   {
+    "texto": "Pronto. Vai. Vai, que ninguém vai atrás.",
+    "tom": "breathing hard"
+   }
+  ],
+  "volta_foi_voce": [
+   {
+    "texto": "Pra você a chapa tá fria.",
+    "tom": "quiet, no joy"
+   },
+   {
+    "texto": "Eu fazia o seu pão antes de você pedir. Pensa nisso.",
+    "tom": "angry, controlled"
+   },
+   {
+    "texto": "Ela ficou uma semana sem vir. Você sabe quem. Vai embora.",
+    "tom": "cold"
+   },
+   {
+    "texto": "Vinte e dois anos aqui e eu nunca tinha largado a espátula.",
+    "tom": "low, hurt"
+   },
+   {
+    "texto": "Banquinho pra você não tem. Nenhum.",
+    "tom": "firm"
+   },
+   {
+    "texto": "Olha em volta. Todo mundo que tá comendo aqui tava naquele dia.",
+    "tom": "warning"
+   }
+  ],
+  "volta_foi_outro": [
+   {
+    "texto": "Encosta, encosta! Hoje eu tô falando alto pra ver se passa.",
+    "tom": "forced cheer"
+   },
+   {
+    "texto": "Eu e o caixa voltamos a se falar. Foi um dia só, mas valeu.",
+    "tom": "tender, embarrassed"
+   },
+   {
+    "texto": "O patrão quer pôr grade. Grade, meu. Como é que passa o pão?",
+    "tom": "serious"
+   },
+   {
+    "texto": "Ainda olho pra porta cada vez que abre. Desculpa se queimar.",
+    "tom": "honest, low"
+   }
+  ],
+  "briga_fora": [
+   {
+    "texto": "Ih, começou! ... Quer dizer, que coisa feia.",
+    "tom": "excited, then ashamed"
+   },
+   {
+    "texto": "Segura as mesas de fora! As mesas!",
+    "tom": "loud, practical"
+   },
+   {
+    "texto": "Vem pra dentro, senhora! Traz o café, traz a bolsa, traz tudo!",
+    "tom": "protective"
+   },
+   {
+    "texto": "Brigar de barriga vazia dá nisso.",
+    "tom": "judging"
+   },
+   {
+    "texto": "Beto, baixa meia porta. Meia! Eu quero ver.",
+    "tom": "to a colleague"
+   },
+   {
+    "texto": "São irmãos, aqueles dois. Comem aqui todo domingo.",
+    "tom": "sad"
+   },
+   {
+    "texto": "Já deu, já deu! Vou jogar água de gelo, hein!",
+    "tom": "shouting"
+   }
+  ]
+ },
+ "voz_id": "5IjRROLPhTcQfWNFH7GD",
+ "conversas": [
+  {
+   "id": "chapeiro_conv_1",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "chapeiro",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Valtinho, o meu era sem queijo.",
+    "Esse é sem queijo.",
+    "E isso aqui?",
+    "Isso é saudade do queijo."
+   ]
+  },
+  {
+   "id": "chapeiro_conv_2",
+   "onde": "balcao",
+   "a": "chapeiro",
+   "b": "fregues",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Fala lá pro caixa que o suco é dois.",
+    "Ela falou que já sabe.",
+    "Então fala que eu sei que ela sabe."
+   ]
+  },
+  {
+   "id": "chapeiro_conv_3",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "chapeiro",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Capricha, hein?",
+    "E ontem foi o quê?",
+    "Ontem tava bom.",
+    "Então hoje eu repito e a gente chama de capricho."
+   ]
+  },
+  {
+   "id": "chapeiro_conv_4",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "chapeiro",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tem pão integral?",
+    "Tem.",
+    "Na chapa, com bastante manteiga.",
+    "Integral é a intenção."
+   ]
+  },
+  {
+   "id": "chapeiro_conv_5",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "chapeiro",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Por que vocês dois não se falam?",
+    "Pudim.",
+    "Pudim?",
+    "Não me faz lembrar."
+   ]
+  },
+  {
+   "id": "chapeiro_conv_6",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "chapeiro",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Tá demorando o meu.",
+    "O da senhora é bem passado.",
+    "Pode ser mal passado, então.",
+    "Agora já é da senhora."
+   ]
+  },
+  {
+   "id": "chapeiro_conv_7",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "chapeiro",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Essa espátula não era nova?",
+    "Fala baixo.",
+    "Cadê a nova?",
+    "De férias."
+   ]
+  }
+ ]
+}

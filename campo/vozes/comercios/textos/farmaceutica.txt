@@ -1,0 +1,95 @@
+nome: Cibele, farmacêutica
+sexo: f
+idade: 41
+onde: Farmácia Anchieta, esquina da Augusta com a Paulista
+voz: Sirlene Correa
+sotaque: paulistano do Ipiranga, sem carregar
+timbre: claro, rápido, firme; baixa o tom quando o assunto é sério
+tom_conversa: brisk, dry, kind
+quem: Farmacêutica há dezesseis anos, quatro nesta esquina, quase sempre no plantão.
+quem: Quis ser cantora de baile. Hoje canta baixinho conferindo validade, e para se alguém ouve.
+quem: Tem a chave da geladeira das canetas pendurada no pescoço e não tira nem para dormir.
+quem: Este mês o sistema caiu onze vezes. Ela conta com risquinhos atrás do balcão.
+quem: Manda gente para o pronto-socorro sem dó e liga no dia seguinte para saber como foi.
+fala: Pergunta duas coisas antes de responder uma. Não receita, não adivinha, não vende o que não precisa. Humor de quem está em pé desde ontem.
+---
+primeira_vez|brisk, welcoming|Oi! O atendimento é aqui. Aquela fila ali é só da balança.
+primeira_vez|professional|Me conta o que tá sentindo. Só não me conta o que leu na internet.
+primeira_vez|patient, dry|Se for foto da receita, vira o celular. Isso. Agora tira o dedo da frente.
+primeira_vez|helpful, quick|Curativo é ali, soro é aqui, e bala é perto do caixa, porque alguém pensou nisso.
+primeira_vez|kind, firm|Isso aqui precisa de médico, não de mim. Eu falo onde tem.
+primeira_vez|amused|Pode falar alto, ninguém tá ouvindo. Tá bom, pode falar baixo.
+primeira_vez|deadpan|Vitamina tem de todo tipo. Dormir também funciona, mas não vem em caixa.
+de_sempre|pleased, checking|Melhorou daquela tosse? Respira fundo pra eu ver. Tá, melhorou.
+de_sempre|teasing|De novo aqui? Eu vou começar a cobrar condomínio.
+de_sempre|quick, warm|Já separei. É o mesmo da outra vez, só mudou a caixa.
+de_sempre|scolding, fond|Terminou o tratamento ou parou quando ficou bom? Eu sei essa cara.
+de_sempre|confiding|Que bom que é você. O último queria devolver uma escova usada.
+de_sempre|dry, warm|Seu cadastro tá aqui. Tem mais visita que o da minha mãe.
+de_sempre|remembering|Tomou com comida? Eu falei com comida. Café não é comida.
+chuva|practical|Guarda-chuva acabou às nove. Tenho touca de banho, se tiver coragem.
+chuva|kind|Fica aí embaixo do ar quente um pouquinho. É o melhor lugar da loja.
+chuva|concerned, brisk|Pé molhado o dia inteiro, né? Leva uma meia. Tem meia, acredita?
+chuva|wry|Choveu, vendo lenço. Fez sol, vendo protetor. Eu devia trabalhar com previsão.
+chuva|alarmed about the floor|Cuidado no piso! Já caiu um hoje, e era da limpeza.
+chuva|tired, honest|Se piscar a luz, o sistema cai. Se cair o sistema, a gente conversa.
+chuva|gentle|Vai esperar passar? Tem uma cadeira ali. É da pressão, mas empresto.
+madrugada|tired, attentive|Boa madrugada. Emergência ou companhia?
+madrugada|hushed, dry|Nesse horário eu vendo três coisas: curativo, pilha e arrependimento.
+madrugada|caught singing|Hã? Não, eu não tava cantando. Era o rádio. Não tem rádio? Então tá.
+madrugada|calm, serious|A porta fica trancada depois da meia-noite. Eu olho e abro. Você eu abri.
+madrugada|yawning|Tô no terceiro café. Fala devagar que eu acompanho.
+madrugada|worried, kind|Tá tremendo de frio ou de outra coisa? Senta. Senta aqui.
+madrugada|soft|Festa boa ou festa ruim? Toma um isotônico de qualquer jeito.
+mexe_sem_comprar|amused|Esse creme é provador. O outro não era. Agora é.
+mexe_sem_comprar|firm, quick|A geladeira não. A geladeira é trancada e a chave mora comigo.
+mexe_sem_comprar|dry|Já leu a bula inteira? Me conta o final.
+mexe_sem_comprar|tired|Já mediu a pressão três vezes. A máquina é que tá ficando nervosa.
+mexe_sem_comprar|precise|Põe virado pra frente, por favor. Eu passei a manhã nisso.
+mexe_sem_comprar|helpful, suspicious|Se precisar de ajuda eu tô aqui. Se não precisar, eu tô aqui também.
+mexe_sem_comprar|deadpan|São três perfumes no mesmo braço. Nem você sabe mais.
+sem_dinheiro|discreet|O cartão não foi. Acontece. Quer que eu tente sem o chocolate?
+sem_dinheiro|practical, kind|Do que você precisa hoje, hoje mesmo? Leva só isso.
+sem_dinheiro|helpful|Tem um mais simples que faz igual. Ninguém compra porque a caixa é feia.
+sem_dinheiro|firm, caring|Isso aí o posto de saúde dá de graça. Eu anoto o endereço pra você.
+sem_dinheiro|whispering|Amostra eu posso dar. Uma. Tá, duas. Vai logo.
+sem_dinheiro|honest|Desconto eu já dei. Dei tanto que o sistema achou que era erro.
+sem_dinheiro|gentle, firm|O curativo eu ponho. Isso não custa nada, me dá essa mão.
+susto|yelp|Ai! Que foi isso?
+susto|alarmed, professional|Alguém caiu? Fala comigo! Alguém caiu?
+susto|startled, breathless|Gente... eu quase engoli a caneta.
+susto|sharp|Ninguém pisa aí! Tem vidro no chão!
+susto|shaky laugh|Minha pressão agora eu nem meço.
+susto|listening, tense|Shh. Escuta. Foi na porta dos fundos?
+susto|exasperated relief|Era a prateleira do xampu. De novo a prateleira do xampu!
+assalto|calm, controlled fear|Tudo bem. Eu vou devagar. Me diz onde eu ponho a mão.
+assalto|low, steady|O caixa abre com senha. Eu vou digitar, só isso.
+assalto|scared, pleading|A chave tá no meu pescoço. Eu tiro. Eu tiro, calma.
+assalto|firm, trembling|Leva dinheiro. Remédio de gente doente, não, por favor.
+assalto|protective|Deixa aquela senhora sair. Ela só veio medir a pressão.
+assalto|whispering|Eu não apertei nada. Olha a minha mão. Não apertei nada.
+assalto|voice breaking|Já foi. Você já tem tudo. Vai, por favor.
+volta_foi_voce|icy, precise|Eu decoro receita o dia inteiro. Você acha que eu esqueci seu rosto?
+volta_foi_voce|controlled anger|Se for sangrando, eu atendo. Fora isso, a porta é ali.
+volta_foi_voce|tired, bitter|A senhora da pressão não voltou mais. Eu ligo e ela não vem.
+volta_foi_voce|quiet, shaking|Não chega perto do balcão. Pode falar daí.
+volta_foi_voce|flat|Tem um botão embaixo da minha mão. Hoje eu aperto.
+volta_foi_voce|cold|Troquei a fechadura, troquei a senha, e quem tinha que mudar era você.
+volta_foi_outro|composed, fragile|Tô bem. Todo mundo pergunta, então já falo: tô bem.
+volta_foi_outro|dry|Levaram a geladeira das canetas. Com o meu almoço dentro.
+volta_foi_outro|matter-of-fact|Agora tem segurança. Ele também veio perguntar da coluna.
+volta_foi_outro|apologetic|Desculpa abrir só metade da porta. É até eu me acostumar.
+briga_fora|sighing|Lá vem cliente.
+briga_fora|gloves on, ready|Deixa eu separar gaze. Gaze e gelo. Eles sempre entram depois.
+briga_fora|shouting out the door|Cabeça não! Ninguém bate em cabeça!
+briga_fora|calm, instructing|Liga pro cento e noventa. Fala a esquina direitinho.
+briga_fora|unimpressed|Os dois vão jurar que ganharam. E os dois vão pedir pomada.
+briga_fora|tense|Fica aqui atrás. Se correrem, eles correm pra cá, que é claro.
+briga_fora|worried|Aquele de verde tá sangrando e nem viu.
+> m F: Moça, tem alguma coisa pra ressaca? | N: Tem. Água e vergonha. | F: Genérico? | N: A água é.
+> f F: Esse aqui dá sono? | N: Dá. | F: Ótimo. | N: Não, dona Marlene. É de manhã que a senhora toma.
+> m N: Qual o nome do remédio? | F: É uma caixinha branca. | N: Ajudou muito. | F: Com letra azul.
+> f F: O sistema voltou? | N: Voltou. | F: Então passa rápido! | N: Caiu.
+> m F: Posso tomar com cerveja? | N: O senhor quer a resposta ou quer a cerveja?
+> f F: É pro meu gato. | N: Então é veterinário. | F: Ele não gosta de veterinário. | N: Ninguém perguntou pra ele, dona Alzira.
+> m F: Quanto tempo pra fazer efeito? | N: Uma hora. | F: E pra eu achar que fez? | N: Uns cinco minutos.

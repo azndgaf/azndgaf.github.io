@@ -1,0 +1,710 @@
+{
+ "sobre": "Conversas ouvidas passando, por hora e clima. Mesmo formato de campo/vozes/conversas.json, com hora, clima e tom a mais.",
+ "conversas": [
+  {
+   "id": "passa_01",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "frio",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "sleepy, walking",
+   "falas": [
+    "Você trouxe blusa?",
+    "Trouxe a coragem.",
+    "Então amanhã traz a blusa."
+   ]
+  },
+  {
+   "id": "passa_02",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "garoa",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "quiet, resigned",
+   "falas": [
+    "Isso é chuva?",
+    "É São Paulo pensando se chove."
+   ]
+  },
+  {
+   "id": "passa_03",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "hurried",
+   "falas": [
+    "Que horas é a reunião?",
+    "Era."
+   ]
+  },
+  {
+   "id": "passa_04",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "half asleep",
+   "falas": [
+    "Você desceu no ponto errado?",
+    "Desci no certo. O escritório é que mudou."
+   ]
+  },
+  {
+   "id": "passa_05",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "irritated",
+   "falas": [
+    "Eu falei pra vir de bota.",
+    "Achei que era exagero.",
+    "Era. Aí choveu."
+   ]
+  },
+  {
+   "id": "passa_06",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "pos_chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "amused",
+   "falas": [
+    "Olha o sol.",
+    "Não aponta, que ele vai embora."
+   ]
+  },
+  {
+   "id": "passa_07",
+   "onde": "andando",
+   "hora": "manha",
+   "clima": "frio",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "warm, joking",
+   "falas": [
+    "Dois cafés, por favor.",
+    "Eu não quero.",
+    "Os dois são meus."
+   ]
+  },
+  {
+   "id": "passa_08",
+   "onde": "andando",
+   "hora": "almoco",
+   "clima": "calor",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "hungry",
+   "falas": [
+    "Quilo ou prato feito?",
+    "O que tiver ar-condicionado."
+   ]
+  },
+  {
+   "id": "passa_09",
+   "onde": "andando",
+   "hora": "almoco",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "gossiping, low",
+   "falas": [
+    "Ela pediu demissão no elevador.",
+    "Pra quem?",
+    "Pra quem tava no elevador."
+   ]
+  },
+  {
+   "id": "passa_10",
+   "onde": "andando",
+   "hora": "almoco",
+   "clima": "chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "practical",
+   "falas": [
+    "Atravessa correndo?",
+    "Com a marmita aberta?",
+    "Verdade. Anda bonito."
+   ]
+  },
+  {
+   "id": "passa_11",
+   "onde": "andando",
+   "hora": "almoco",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "teasing",
+   "falas": [
+    "Você não ia pedir salada?",
+    "Pedi. Ela tá embaixo do frango."
+   ]
+  },
+  {
+   "id": "passa_12",
+   "onde": "andando",
+   "hora": "almoco",
+   "clima": "calor",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "exhausted",
+   "falas": [
+    "Que calor é esse?",
+    "Diz que refresca à noite.",
+    "Diz isso desde outubro."
+   ]
+  },
+  {
+   "id": "passa_13",
+   "onde": "andando",
+   "hora": "almoco",
+   "clima": "garoa",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "worried",
+   "falas": [
+    "Esqueci o crachá.",
+    "De novo?",
+    "O porteiro já me chama pelo nome."
+   ]
+  },
+  {
+   "id": "passa_14",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "confused",
+   "falas": [
+    "É pra lá a Consolação?",
+    "É.",
+    "Mas a gente veio de lá."
+   ]
+  },
+  {
+   "id": "passa_15",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "calor",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "tired",
+   "falas": [
+    "Vamos a pé, é pertinho.",
+    "Você falou isso faz quarenta minutos."
+   ]
+  },
+  {
+   "id": "passa_16",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "laughing",
+   "falas": [
+    "Teu guarda-chuva virou.",
+    "Ele sempre foi do contra."
+   ]
+  },
+  {
+   "id": "passa_17",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "pos_chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "gentle",
+   "falas": [
+    "Pisa ali, que tá seco.",
+    "Aquilo é um buraco.",
+    "Tava seco."
+   ]
+  },
+  {
+   "id": "passa_18",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "suspicious",
+   "falas": [
+    "Por que você tá me olhando?",
+    "Tem um adesivo de maçã na sua testa.",
+    "Desde quando?"
+   ]
+  },
+  {
+   "id": "passa_19",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "frio",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "deadpan",
+   "falas": [
+    "Tua tia gostou do presente?",
+    "Gostou. Me deu de volta no Natal."
+   ]
+  },
+  {
+   "id": "passa_20",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "garoa",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "patient",
+   "falas": [
+    "O ônibus tá chegando?",
+    "O aplicativo diz que já passou.",
+    "Então ele mente melhor que você."
+   ]
+  },
+  {
+   "id": "passa_21",
+   "onde": "andando",
+   "hora": "tarde",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "proud",
+   "falas": [
+    "Minha filha falou a primeira palavra.",
+    "Qual?",
+    "Não."
+   ]
+  },
+  {
+   "id": "passa_22",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "cozy, walking close",
+   "falas": [
+    "Chega mais pra cá, tá molhando.",
+    "Eu tô no meio do guarda-chuva.",
+    "Então o guarda-chuva é pequeno."
+   ]
+  },
+  {
+   "id": "passa_23",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "excited",
+   "falas": [
+    "Bora comer alguma coisa?",
+    "A gente acabou de jantar.",
+    "Por isso. Já tô treinado."
+   ]
+  },
+  {
+   "id": "passa_24",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "frio",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "whispering",
+   "falas": [
+    "É ele ali?",
+    "É. Não olha.",
+    "Ele tá acenando."
+   ]
+  },
+  {
+   "id": "passa_25",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "garoa",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "romantic, dry",
+   "falas": [
+    "Tá bonita a rua molhada, né?",
+    "Tá. Meu pé é que não tá vendo."
+   ]
+  },
+  {
+   "id": "passa_26",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "calor",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "laughing",
+   "falas": [
+    "Quem escolheu esse bar?",
+    "Você.",
+    "E ninguém me impediu?"
+   ]
+  },
+  {
+   "id": "passa_27",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "pos_chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "relieved",
+   "falas": [
+    "Parou de chover!",
+    "Fala baixo, que recomeça."
+   ]
+  },
+  {
+   "id": "passa_28",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "annoyed, fond",
+   "falas": [
+    "Você falou que tava chegando.",
+    "Eu tava chegando no banho."
+   ]
+  },
+  {
+   "id": "passa_29",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "shouting over rain",
+   "falas": [
+    "Cadê o carro?",
+    "Você que estacionou!",
+    "Eu achei que você tava prestando atenção!"
+   ]
+  },
+  {
+   "id": "passa_30",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "frio",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "sincere",
+   "falas": [
+    "Eu passei na prova.",
+    "Você passou? Por que tá falando baixo?",
+    "Porque eu não acredito ainda."
+   ]
+  },
+  {
+   "id": "passa_31",
+   "onde": "andando",
+   "hora": "noite",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "gossiping",
+   "falas": [
+    "Ele mandou mensagem?",
+    "Mandou. Um polegar.",
+    "Só um?"
+   ]
+  },
+  {
+   "id": "passa_32",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "slurred, patient",
+   "falas": [
+    "Qual é o seu prédio?",
+    "O que não tá girando.",
+    "Então senta, que a gente espera."
+   ]
+  },
+  {
+   "id": "passa_33",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "frio",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "tired, tender",
+   "falas": [
+    "Meu sapato tá me matando.",
+    "Quer o meu?",
+    "Ele também tá te matando."
+   ]
+  },
+  {
+   "id": "passa_34",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "laughing, soaked",
+   "falas": [
+    "A gente devia ter ido embora às onze.",
+    "A gente falou isso às onze."
+   ]
+  },
+  {
+   "id": "passa_35",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "garoa",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "hungry, hopeful",
+   "falas": [
+    "Será que a padaria tá aberta?",
+    "Tô sentindo cheiro de pão.",
+    "Isso é fome."
+   ]
+  },
+  {
+   "id": "passa_36",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "pos_chuva",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "quiet",
+   "falas": [
+    "Escuta.",
+    "O quê?",
+    "Nada. Olha que raro."
+   ]
+  },
+  {
+   "id": "passa_37",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "seco",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "tom": "protective, low",
+   "falas": [
+    "Me avisa quando chegar.",
+    "Aviso.",
+    "Avisa mesmo, não é só falar."
+   ]
+  },
+  {
+   "id": "passa_38",
+   "onde": "andando",
+   "hora": "madrugada",
+   "clima": "calor",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "tom": "sleepless",
+   "falas": [
+    "Você também não dormiu?",
+    "Dormi. Acordei com você perguntando."
+   ]
+  },
+  {
+   "id": "passa_39",
+   "onde": "andando",
+   "hora": "qualquer",
+   "clima": "qualquer",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "tom": "arguing softly",
+   "falas": [
+    "O mapa mandou virar.",
+    "O mapa não tá vendo a escada."
+   ]
+  },
+  {
+   "id": "passa_40",
+   "onde": "andando",
+   "hora": "qualquer",
+   "clima": "qualquer",
+   "a": "rua",
+   "b": "rua",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "tom": "deadpan",
+   "falas": [
+    "Tenho uma notícia boa e uma ruim.",
+    "Fala a boa.",
+    "Só falei pra você ficar calmo."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,449 @@
+{
+ "id": "cartas",
+ "quem": [
+  "Teodoro largou o emprego no banco para vender carta. A mãe ainda diz que ele está de licença.",
+  "Organiza tudo por cor, ano e mágoa: tem uma gaveta só de cartas que se arrependeu de comprar.",
+  "Só pega em carta rara de unha cortada e fala com ela em voz baixa.",
+  "Vende o álbum completo na vitrine com uma figurinha faltando. É a dele, e ele não acha.",
+  "Este mês um menino de dez anos ganhou dele no duelo três vezes. Ele pediu revanche por escrito."
+ ],
+ "nome": "Téo, dono da loja de cartas",
+ "sexo": "m",
+ "idade": 34,
+ "onde": "loja de cartas da Galeria Zodíaco, Rua Augusta",
+ "voz": "Eduardo - Streamer",
+ "sotaque": "paulistano da Saúde, sem carregar",
+ "timbre": "jovem, rápido, empolgado; cochicha quando a carta é rara",
+ "tom_conversa": "fast, nerdy, earnest",
+ "fala": "Atropela a frase quando gosta do assunto. Mede o mundo em raridade e estado de conservação. Honesto a ponto de perder venda.",
+ "falas": {
+  "primeira_vez": [
+   {
+    "texto": "Oi! Coleciona, joga ou se perdeu na galeria? Tudo certo, os três ficam.",
+    "tom": "enthusiastic, fast"
+   },
+   {
+    "texto": "Só um aviso: começa com um pacotinho. Foi assim comigo, e olha onde eu tô.",
+    "tom": "warning, earnest"
+   },
+   {
+    "texto": "Trezentas no total. Eu tenho duzentas e noventa e nove. Não quero falar sobre isso.",
+    "tom": "proud"
+   },
+   {
+    "texto": "Comum é aqui, rara é no vidro, e aquela gaveta é a dos meus erros.",
+    "tom": "helpful"
+   },
+   {
+    "texto": "Ensino a jogar em cinco minutos. Pra perder de mim, leva uns oito.",
+    "tom": "explaining quickly"
+   },
+   {
+    "texto": "Mesa de duelo é livre. Bebida longe da mesa. Isso é lei, não é pedido.",
+    "tom": "friendly"
+   },
+   {
+    "texto": "Essa da vitrine é bonita, mas não vale o preço. Eu que pus, eu sei.",
+    "tom": "honest"
+   }
+  ],
+  "de_sempre": [
+   {
+    "texto": "Que bom que veio. Chegou uma. Não fala alto, que ela é sensível.",
+    "tom": "excited whisper"
+   },
+   {
+    "texto": "E aí, achou a repetida que você jurou que não tinha?",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Guardei três pra você. Uma é boa, duas é amizade.",
+    "tom": "quick, warm"
+   },
+   {
+    "texto": "Hoje eu ganho. Treinei. Treinei contra mim e empatei.",
+    "tom": "competitive"
+   },
+   {
+    "texto": "O menino voltou. Dez anos. Ganhou de novo e me deu a mão, com pena.",
+    "tom": "gossiping"
+   },
+   {
+    "texto": "Tua pasta tá mais arrumada que a minha. Isso me ofende um pouco.",
+    "tom": "content"
+   },
+   {
+    "texto": "Troca comigo? Eu perco nessa, mas perco feliz.",
+    "tom": "earnest"
+   }
+  ],
+  "chuva": [
+   {
+    "texto": "Seca a mão! Desculpa. Oi. Seca a mão, por favor.",
+    "tom": "alarmed"
+   },
+   {
+    "texto": "Umidade, cara de papel inchado... eu não durmo com esse tempo.",
+    "tom": "horrified"
+   },
+   {
+    "texto": "O guarda-chuva fica no corredor. Longe. Mais longe. Aí.",
+    "tom": "practical"
+   },
+   {
+    "texto": "Galeria com chuva é o melhor dia. Ninguém sai, todo mundo joga.",
+    "tom": "cheerful"
+   },
+   {
+    "texto": "Pus saquinho de sílica até no meu tênis. Funciona.",
+    "tom": "proud, nerdy"
+   },
+   {
+    "texto": "Ouviu pingar? Fala que foi na loja de disco. Coitados, mas fala.",
+    "tom": "tense, listening"
+   },
+   {
+    "texto": "Vai esperar passar? Senta aí que eu te mostro as de peixe.",
+    "tom": "kind"
+   }
+  ],
+  "madrugada": [
+   {
+    "texto": "A loja tá fechada. A porta é que não tá. Entra logo.",
+    "tom": "whispering, startled"
+   },
+   {
+    "texto": "Tô fazendo inventário desde as nove. Faltava uma. Agora sobra uma.",
+    "tom": "tired, obsessive"
+   },
+   {
+    "texto": "O segurança da galeria pensa que eu fui embora. Eu também pensei.",
+    "tom": "confiding"
+   },
+   {
+    "texto": "Já que tá aqui: qual das duas é mais azul? É sério, tô nisso faz uma hora.",
+    "tom": "yawning, excited"
+   },
+   {
+    "texto": "De noite a galeria faz barulho. Eu prefiro achar que é encanamento.",
+    "tom": "soft"
+   },
+   {
+    "texto": "Eu não moro aqui. Esse travesseiro é da mesa de duelo.",
+    "tom": "embarrassed"
+   },
+   {
+    "texto": "No banco eu saía às seis. Aqui eu nem saio, e tô melhor.",
+    "tom": "quiet, honest"
+   }
+  ],
+  "mexe_sem_comprar": [
+   {
+    "texto": "Pelas bordas! Segura pelas bordas, pelo amor de Deus!",
+    "tom": "panicked politeness"
+   },
+   {
+    "texto": "Você dobrou. Um pouquinho. Eu vi. Tá tudo bem. Não tá.",
+    "tom": "pained"
+   },
+   {
+    "texto": "Pode olhar todas. Só mantém a ordem, que é por cor, ano e mágoa.",
+    "tom": "eager"
+   },
+   {
+    "texto": "O cofre não. O cofre é só decoração. Decoração trancada.",
+    "tom": "firm, nervous"
+   },
+   {
+    "texto": "Tá procurando qual? Me fala qualquer coisa: a cor, o bicho, o cheiro.",
+    "tom": "fast, helpful"
+   },
+   {
+    "texto": "Já é a quarta vez que você volta nessa. Ela gostou de você também.",
+    "tom": "amused"
+   },
+   {
+    "texto": "Respirar perto pode. Em cima, não.",
+    "tom": "dry"
+   }
+  ],
+  "sem_dinheiro": [
+   {
+    "texto": "Ih, não foi. Relaxa, metade da minha clientela sou eu nesse estado.",
+    "tom": "sympathetic"
+   },
+   {
+    "texto": "Tem carta pra trocar? Dinheiro é só uma carta muito repetida.",
+    "tom": "dealing"
+   },
+   {
+    "texto": "Leva uma comum. É comum pra mim. Pra você é a primeira.",
+    "tom": "generous"
+   },
+   {
+    "texto": "Não gasta o do aluguel com isso. Eu fiz. A carta caiu de preço.",
+    "tom": "honest"
+   },
+   {
+    "texto": "Eu seguro até sábado. Ponho seu nome e viro ela de costas.",
+    "tom": "earnest"
+   },
+   {
+    "texto": "Varre a mesa de duelo e eu te dou um pacotinho. Eu varro mal.",
+    "tom": "quick"
+   },
+   {
+    "texto": "Vender a sua? Hoje não. Você vai se arrepender, e eu tenho gaveta pra isso.",
+    "tom": "gentle, dry"
+   }
+  ],
+  "susto": [
+   {
+    "texto": "Ai! As cartas!",
+    "tom": "yelp"
+   },
+   {
+    "texto": "Ninguém respira! Voou tudo! Ninguém pisa!",
+    "tom": "panicked, fast"
+   },
+   {
+    "texto": "Eu abracei o cofre. Foi instinto. Que vergonha.",
+    "tom": "shaky"
+   },
+   {
+    "texto": "Isso foi vidro? Foi a minha vitrine ou a deles?",
+    "tom": "alarmed"
+   },
+   {
+    "texto": "Meu Deus. Derrubei a gaveta dos arrependimentos.",
+    "tom": "breathless"
+   },
+   {
+    "texto": "Alguém apagou a luz da galeria. Não fui eu. Fui eu? Não fui eu.",
+    "tom": "whispering"
+   },
+   {
+    "texto": "É a grade da loja de disco. Todo dia, e todo dia eu morro.",
+    "tom": "annoyed, relieved"
+   }
+  ],
+  "assalto": [
+   {
+    "texto": "Tá, tá, tá. Calma. Eu abro. Eu erro a senha quando fico nervoso.",
+    "tom": "shaking, fast"
+   },
+   {
+    "texto": "Pode ser que não tenha nada lá dentro. Tem dia que não tem.",
+    "tom": "small voice"
+   },
+   {
+    "texto": "Tem gente na mesa de duelo. Deixa eles saírem primeiro.",
+    "tom": "terrified, quiet"
+   },
+   {
+    "texto": "Leva o dinheiro. As cartas têm número, todo mundo vai saber.",
+    "tom": "pleading"
+   },
+   {
+    "texto": "Minha mão vai no cofre agora. Só no cofre. Tá?",
+    "tom": "slow, trembling"
+   },
+   {
+    "texto": "Essa não. Essa era do meu avô. ... Tá. Leva.",
+    "tom": "voice cracking"
+   },
+   {
+    "texto": "Acabou? Pode ir. Eu fico aqui no chão, eu fico.",
+    "tom": "barely audible"
+   }
+  ],
+  "volta_foi_voce": [
+   {
+    "texto": "Eu sei o estado de conservação de todo mundo. O seu piorou.",
+    "tom": "hurt, quiet"
+   },
+   {
+    "texto": "A do meu avô apareceu à venda. Eu comprei de volta. Paguei o dobro.",
+    "tom": "controlled"
+   },
+   {
+    "texto": "A mesa é livre pra quem quiser. Menos você.",
+    "tom": "cold"
+   },
+   {
+    "texto": "A mesa de duelo ficou vazia um mês. Isso você também levou.",
+    "tom": "bitter"
+   },
+   {
+    "texto": "Eu tô tremendo, mas eu tô falando: vai embora.",
+    "tom": "nervous, firm"
+   },
+   {
+    "texto": "Seu nome tá na gaveta. A dos arrependimentos.",
+    "tom": "flat"
+   }
+  ],
+  "volta_foi_outro": [
+   {
+    "texto": "Levaram o cofre fechado. Tava vazio. Eu ri, depois eu chorei.",
+    "tom": "forced lightness"
+   },
+   {
+    "texto": "Agora tem campainha. Você toca, eu olho, eu finjo que não me assustei.",
+    "tom": "earnest"
+   },
+   {
+    "texto": "O pessoal da galeria veio dormir aqui comigo. Todo mundo perdeu no duelo.",
+    "tom": "touched"
+   },
+   {
+    "texto": "Tá faltando carta na ordem. Ainda não consegui olhar tudo.",
+    "tom": "quiet"
+   }
+  ],
+  "briga_fora": [
+   {
+    "texto": "Fecha a porta de vidro. Devagar. Isso.",
+    "tom": "nervous"
+   },
+   {
+    "texto": "O de vermelho atacou sem defesa. Erro de iniciante.",
+    "tom": "narrating, nerdy"
+   },
+   {
+    "texto": "Tão vindo pra cá? Não, não, não. Vitrine, vitrine!",
+    "tom": "horrified"
+   },
+   {
+    "texto": "Todo mundo olhando pra mesa! De quem é a vez?",
+    "tom": "to the players"
+   },
+   {
+    "texto": "Chama o segurança. Não eu. Alguém com voz grossa.",
+    "tom": "anxious"
+   },
+   {
+    "texto": "Eu conheço os dois. Brigaram por causa de uma troca. Eu avisei.",
+    "tom": "sad"
+   },
+   {
+    "texto": "Liga você, que eu falo rápido e eles não entendem o endereço.",
+    "tom": "earnest"
+   }
+  ]
+ },
+ "voz_id": "R2wd0DF39XU6eENe9jkF",
+ "conversas": [
+  {
+   "id": "cartas_conv_1",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "cartas",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Tem a do pombo?",
+    "Qual das quatro?",
+    "A que ele tá bravo.",
+    "Ele tá bravo nas quatro."
+   ]
+  },
+  {
+   "id": "cartas_conv_2",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "cartas",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Isso é investimento?",
+    "Não.",
+    "Você não quer vender?",
+    "Quero. Mas não é."
+   ]
+  },
+  {
+   "id": "cartas_conv_3",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "cartas",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Quanto vale essa?",
+    "Sem o café em cima?",
+    "Com o café.",
+    "Vale a lembrança."
+   ]
+  },
+  {
+   "id": "cartas_conv_4",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "cartas",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Meu filho falou que ganhou do senhor.",
+    "Foi sorte.",
+    "Três vezes.",
+    "Muita sorte."
+   ]
+  },
+  {
+   "id": "cartas_conv_5",
+   "onde": "balcao",
+   "a": "cartas",
+   "b": "fregues",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Vou cortar o baralho.",
+    "Você já cortou.",
+    "Eu fico nervoso."
+   ]
+  },
+  {
+   "id": "cartas_conv_6",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "cartas",
+   "sexos": [
+    "f",
+    "m"
+   ],
+   "falas": [
+    "Sua mãe ligou aqui na loja de disco.",
+    "Falou o quê?",
+    "Perguntou da sua licença.",
+    "Diz que renovaram."
+   ]
+  },
+  {
+   "id": "cartas_conv_7",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "cartas",
+   "sexos": [
+    "m",
+    "m"
+   ],
+   "falas": [
+    "Troco duas por essa.",
+    "Duas repetidas?",
+    "São raras repetidas.",
+    "Isso não existe, Caíque."
+   ]
+  }
+ ]
+}

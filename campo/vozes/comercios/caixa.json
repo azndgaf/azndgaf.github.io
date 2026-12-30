@@ -1,0 +1,448 @@
+{
+ "id": "caixa",
+ "quem": [
+  "Treze anos no caixa e nunca deu diferença. Nem de moeda.",
+  "Conhece todo mundo pelo que come: o Misto Frio, a Dois Sonhos, o Média sem Espuma.",
+  "Fez um pudim para a festa junina. O chapeiro serviu antes da hora. O resto é silêncio.",
+  "Guarda numa lata tudo que esquecem: chave, brinco, um dente de leite, uma aliança.",
+  "Este mês alguém pagou com nota antiga e ela ficou com pena de gastar. Está na lata."
+ ],
+ "nome": "Rosângela, do caixa",
+ "sexo": "f",
+ "idade": 52,
+ "onde": "Panificadora Flor da Augusta",
+ "voz": "Lala B.",
+ "sotaque": "paulistano da Vila Prudente, sem carregar",
+ "timbre": "médio, cortante, musical no fim da frase; ironia educada",
+ "tom_conversa": "sharp, polite, amused",
+ "fala": "Repete o pedido em voz alta como quem lê sentença. Usa por favor como arma. Do Valtinho, só diz ele, ou a chapa.",
+ "falas": {
+  "primeira_vez": [
+   {
+    "texto": "Comanda. Sem comanda eu não existo.",
+    "tom": "brisk, polite"
+   },
+   {
+    "texto": "Rosto novo. Come o quê? Que é assim que eu guardo nome.",
+    "tom": "observing"
+   },
+   {
+    "texto": "Se a chapa mandou recado, pode devolver fechado.",
+    "tom": "warning, courteous"
+   },
+   {
+    "texto": "Dinheiro, cartão ou celular. Moeda eu aceito, conto e agradeço.",
+    "tom": "precise"
+   },
+   {
+    "texto": "Bala não é troco. Bala é bala, e ela tem preço.",
+    "tom": "deadpan"
+   },
+   {
+    "texto": "Fila é essa. Aquilo ali é gente indecisa.",
+    "tom": "helpful, dry"
+   },
+   {
+    "texto": "Gostou? Então volta. Não gostou? Fala com a chapa.",
+    "tom": "warm, quick"
+   }
+  ],
+  "de_sempre": [
+   {
+    "texto": "Média sem espuma e pão sem miolo! Bom te ver.",
+    "tom": "announcing fondly"
+   },
+   {
+    "texto": "Deixa a comanda, eu já somei quando você sentou.",
+    "tom": "quick, warm"
+   },
+   {
+    "texto": "Você viu que ele trocou a espátula de volta? Eu vi. Não falo nada.",
+    "tom": "gossiping"
+   },
+   {
+    "texto": "Hoje teve sonho, hein? Eu não julgo. Eu registro.",
+    "tom": "teasing"
+   },
+   {
+    "texto": "Guardei a sua chave. Quarta vez. Já pus até chaveiro.",
+    "tom": "pleased"
+   },
+   {
+    "texto": "Ontem você veio com alguém. Aprovei. Só isso.",
+    "tom": "curious"
+   },
+   {
+    "texto": "Diz pra ele que o pão tava bom. Diz que foi você que achou.",
+    "tom": "instructing"
+   }
+  ],
+  "chuva": [
+   {
+    "texto": "Guarda-chuva no balde, comanda na mão, e ninguém se machuca.",
+    "tom": "orderly"
+   },
+   {
+    "texto": "Por favor, não seca o cabelo com o meu guardanapo.",
+    "tom": "irritated, polite"
+   },
+   {
+    "texto": "Choveu, o cartão fica lento. Diz que não tem a ver. Tem.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Leva uma sacola pro celular. Essa eu não cobro.",
+    "tom": "kind"
+   },
+   {
+    "texto": "Tem gente aqui há duas horas com um café. Um. Eu admiro.",
+    "tom": "amused"
+   },
+   {
+    "texto": "Na lata tem três guarda-chuvas sem dono. Escolhe o menos triste.",
+    "tom": "practical"
+   },
+   {
+    "texto": "Tá pingando em cima dele, lá na chapa. Não, eu não vou avisar.",
+    "tom": "grudging"
+   }
+  ],
+  "madrugada": [
+   {
+    "texto": "Tô abrindo o caixa. Dois minutinhos, que moeda não gosta de pressa.",
+    "tom": "quiet, busy"
+   },
+   {
+    "texto": "Não tenho troco pra nota grande. A essa hora ninguém tem.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Deixaram um dente de leite aqui ontem. Eu penso naquela criança.",
+    "tom": "soft"
+   },
+   {
+    "texto": "Com essa cara, é café puro. Eu cobro até sem ouvir.",
+    "tom": "knowing"
+   },
+   {
+    "texto": "Ele canta desde as quatro. Desde as quatro. E não acerta uma.",
+    "tom": "irritated, amused"
+   },
+   {
+    "texto": "Tá indo ou tá voltando? Pra mim é igual, mas pergunto por educação.",
+    "tom": "gentle"
+   },
+   {
+    "texto": "Padaria vazia, chão limpo, gaveta certa. Me deixa aproveitar.",
+    "tom": "yawning, precise"
+   }
+  ],
+  "mexe_sem_comprar": [
+   {
+    "texto": "Por favor, o chiclete volta pra caixinha dele.",
+    "tom": "very polite"
+   },
+   {
+    "texto": "O isqueiro acende, sim. Todos acendem. Não precisa conferir um por um.",
+    "tom": "dry"
+   },
+   {
+    "texto": "A lata é de achados. Você perdeu alguma coisa ou tá procurando emprego?",
+    "tom": "sharp"
+   },
+   {
+    "texto": "Essa revista já foi lida por quarenta pessoas. Nenhuma comprou.",
+    "tom": "patient"
+   },
+   {
+    "texto": "Eu conto as balas toda noite. Só tô comentando.",
+    "tom": "calm"
+   },
+   {
+    "texto": "Pode encostar no balcão. Na gaveta, não.",
+    "tom": "sweetly threatening"
+   },
+   {
+    "texto": "Tá decidindo há quanto tempo? Eu já me aposentei e voltei.",
+    "tom": "amused"
+   }
+  ],
+  "sem_dinheiro": [
+   {
+    "texto": "Não passou, meu bem. Tenta de novo, sem olhar pra trás.",
+    "tom": "discreet, low"
+   },
+   {
+    "texto": "Falta pouco. Pouco também é dinheiro, mas vamos conversar.",
+    "tom": "precise"
+   },
+   {
+    "texto": "Eu nunca dei diferença. Não vai ser por um pão de queijo.",
+    "tom": "deadpan"
+   },
+   {
+    "texto": "Eu ponho o meu e você me devolve. Eu, não a padaria. É pior dever pra mim.",
+    "tom": "grudging kindness"
+   },
+   {
+    "texto": "Foi ele que mandou você vir falar comigo, não foi?",
+    "tom": "sharp, amused"
+   },
+   {
+    "texto": "Tira o refrigerante que fecha certinho. Viu? Matemática.",
+    "tom": "practical"
+   },
+   {
+    "texto": "Vai comer. Depois você passa aqui com calma. Vai.",
+    "tom": "soft"
+   }
+  ],
+  "susto": [
+   {
+    "texto": "Ai, meu coração!",
+    "tom": "sharp gasp"
+   },
+   {
+    "texto": "Foi na chapa? Ele tá bem? ... Não que eu me importe.",
+    "tom": "alarmed"
+   },
+   {
+    "texto": "A gaveta tá fechada. A gaveta tá fechada. Ótimo.",
+    "tom": "clutching the drawer"
+   },
+   {
+    "texto": "Quem foi? Quero o nome e a comanda!",
+    "tom": "indignant"
+   },
+   {
+    "texto": "Voou moeda pra tudo que é lado. Ninguém levanta o pé!",
+    "tom": "breathless"
+   },
+   {
+    "texto": "Isso não foi bandeja. Eu conheço bandeja.",
+    "tom": "shaky"
+   },
+   {
+    "texto": "Era o portão do vizinho. Um dia eu mando a conta.",
+    "tom": "annoyed relief"
+   }
+  ],
+  "assalto": [
+   {
+    "texto": "Tá aberto. Já abri. Não precisa chegar perto.",
+    "tom": "very quiet"
+   },
+   {
+    "texto": "Vou pôr na sacola. Tô pondo. Olha, tô pondo.",
+    "tom": "steady, afraid"
+   },
+   {
+    "texto": "Valter, fica aí. Fica aí, pelo amor de Deus.",
+    "tom": "pleading, low"
+   },
+   {
+    "texto": "É tudo. Eu sei contar. É tudo que tem.",
+    "tom": "trembling, precise"
+   },
+   {
+    "texto": "A lata não tem valor. É só coisa que os outros perderam.",
+    "tom": "scared, small voice"
+   },
+   {
+    "texto": "Tem gente de idade na mesa do canto. Abaixa isso.",
+    "tom": "protective"
+   },
+   {
+    "texto": "Leva e sai pela porta grande. Ninguém vai falar nada.",
+    "tom": "barely holding"
+   }
+  ],
+  "volta_foi_voce": [
+   {
+    "texto": "Eu guardo as pessoas pelo que levaram. Você eu guardei.",
+    "tom": "cutting, quiet"
+   },
+   {
+    "texto": "Não tem comanda pra você.",
+    "tom": "cold"
+   },
+   {
+    "texto": "Treze anos sem diferença de caixa. A primeira tem o seu rosto.",
+    "tom": "bitter"
+   },
+   {
+    "texto": "Eu paguei do meu bolso. Todo mês sai um pedaço.",
+    "tom": "proud, hurt"
+   },
+   {
+    "texto": "Por favor. Eu tô pedindo por favor. Sai.",
+    "tom": "firm"
+   },
+   {
+    "texto": "Ele largou a espátula por minha causa. Hoje quem não larga sou eu.",
+    "tom": "steady, dangerous"
+   }
+  ],
+  "volta_foi_outro": [
+   {
+    "texto": "Tudo certo, tudo funcionando. Eu é que tô meio devagar.",
+    "tom": "brisk, covering"
+   },
+   {
+    "texto": "Ele me trouxe um pudim no dia seguinte. Comprado. Mas trouxe.",
+    "tom": "soft, surprised"
+   },
+   {
+    "texto": "Agora eu sangro o caixa de hora em hora. O nome é horrível, eu sei.",
+    "tom": "dry"
+   },
+   {
+    "texto": "Se eu demorar no troco, tem paciência comigo hoje.",
+    "tom": "gentle"
+   }
+  ],
+  "briga_fora": [
+   {
+    "texto": "O de boné me deve um pão de queijo. Torço pro outro.",
+    "tom": "judging"
+   },
+   {
+    "texto": "Por favor! Quem for brigar, acerta a comanda antes!",
+    "tom": "loud, polite"
+   },
+   {
+    "texto": "Vem todo mundo pra cá do balcão. Deixa a vitrine.",
+    "tom": "tense"
+   },
+   {
+    "texto": "Aquele é o Misto Frio! Gente, ele é tão calmo de manhã...",
+    "tom": "recognizing"
+   },
+   {
+    "texto": "Já liguei. Falei a cor da roupa e tudo.",
+    "tom": "phone in hand"
+   },
+   {
+    "texto": "Isso vai acabar em choro e água com açúcar. Já vou separar o açúcar.",
+    "tom": "sighing"
+   },
+   {
+    "texto": "Ele foi lá fora separar? Mas que homem teimoso.",
+    "tom": "worried, quiet"
+   }
+  ]
+ },
+ "voz_id": "Jcktwk9Pl4yzm5vqSdT1",
+ "conversas": [
+  {
+   "id": "caixa_conv_1",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "caixa",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Rosângela, você tem troco?",
+    "Tenho.",
+    "Pra cem?",
+    "Tinha."
+   ]
+  },
+  {
+   "id": "caixa_conv_2",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "caixa",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "A chapa mandou dizer que acabou o guardanapo.",
+    "Diz pra chapa que tá embaixo da pia.",
+    "Ele falou que já olhou.",
+    "Diz pra olhar com os olhos."
+   ]
+  },
+  {
+   "id": "caixa_conv_3",
+   "onde": "balcao",
+   "a": "caixa",
+   "b": "fregues",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Foram dois sonhos.",
+    "Foi um.",
+    "Dona Ivete.",
+    "Foram dois."
+   ]
+  },
+  {
+   "id": "caixa_conv_4",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "caixa",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Esse brinco na lata é de quem?",
+    "De alguém com uma orelha só esperando."
+   ]
+  },
+  {
+   "id": "caixa_conv_5",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "caixa",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "Me vê uma bala dessas.",
+    "Qual sabor?",
+    "Tanto faz.",
+    "Então é de hortelã, que ninguém quer."
+   ]
+  },
+  {
+   "id": "caixa_conv_6",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "caixa",
+   "sexos": [
+    "f",
+    "f"
+   ],
+   "falas": [
+    "Ele cozinha bem, né?",
+    "Quem?",
+    "O chapeiro.",
+    "Não reparei. Treze anos e não reparei."
+   ]
+  },
+  {
+   "id": "caixa_conv_7",
+   "onde": "balcao",
+   "a": "fregues",
+   "b": "caixa",
+   "sexos": [
+    "m",
+    "f"
+   ],
+   "falas": [
+    "A senhora nunca errou uma conta?",
+    "Errei o meu telefone uma vez.",
+    "Pra quem?",
+    "Pra quem merecia."
+   ]
+  }
+ ]
+}

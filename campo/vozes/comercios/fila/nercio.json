@@ -1,0 +1,1806 @@
+[
+ {
+  "arq": "comercios/nercio/primeira_vez_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, welcoming] Vai entrando. A cadeira que balança é a do canto. Todas as outras também."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Vai entrando. A cadeira que balança é a do canto. Todas as outras também.",
+  "tom": "slow, welcoming",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/primeira_vez_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy, dry] O cardápio sou eu. Pergunta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "O cardápio sou eu. Pergunta.",
+  "tom": "raspy, dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/primeira_vez_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Tio é apelido. Sobrinho não tem desconto."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Tio é apelido. Sobrinho não tem desconto.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/primeira_vez_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud] O ovo colorido é da casa. A cor é segredo, o ovo não."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "O ovo colorido é da casa. A cor é segredo, o ovo não.",
+  "tom": "proud",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/primeira_vez_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[amused] Banheiro é lá no fundo. Se a porta não fechar, canta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Banheiro é lá no fundo. Se a porta não fechar, canta.",
+  "tom": "amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/primeira_vez_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[inviting] Joga sinuca? A mesa cai pra esquerda. Agora você já sabe mais que muita gente."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Joga sinuca? A mesa cai pra esquerda. Agora você já sabe mais que muita gente.",
+  "tom": "inviting",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/primeira_vez_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[storytelling, trailing off] Isso aqui em oitenta e quatro era uma sapataria... mas senta, senta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "primeira_vez",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Isso aqui em oitenta e quatro era uma sapataria... mas senta, senta.",
+  "tom": "storytelling, trailing off",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm, raspy] Seu copo tá aí. Ninguém usou, eu não deixo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Seu copo tá aí. Ninguém usou, eu não deixo.",
+  "tom": "warm, raspy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[continuing an old story] Então, como eu ia te contando semana passada..."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Então, como eu ia te contando semana passada...",
+  "tom": "continuing an old story",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Chegou cedo. Perdeu o emprego ou o relógio?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Chegou cedo. Perdeu o emprego ou o relógio?",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[fond] Tava faltando um pra fechar a mesa. Faltava você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Tava faltando um pra fechar a mesa. Faltava você.",
+  "tom": "fond",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[conspiratorial] Não olha agora, mas o Dema tá usando o seu taco."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Não olha agora, mas o Dema tá usando o seu taco.",
+  "tom": "conspiratorial",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[serving] Já vou pondo o torresmo. Se não quiser, você me avisa comendo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Já vou pondo o torresmo. Se não quiser, você me avisa comendo.",
+  "tom": "serving",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/de_sempre_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet, observant] Hoje você falou pouco. Senta, que eu falo pelos dois."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "de_sempre",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Hoje você falou pouco. Senta, que eu falo pelos dois.",
+  "tom": "quiet, observant",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[content] Chuva é bom. O povo entra pra se esconder e esquece de sair."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Chuva é bom. O povo entra pra se esconder e esquece de sair.",
+  "tom": "content",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Puxa a cadeira pra dentro, que esse toldo é mais enfeite."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Puxa a cadeira pra dentro, que esse toldo é mais enfeite.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[remembering] Em noventa e seis entrou água até aqui, ó. Vendi do mesmo jeito."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Em noventa e seis entrou água até aqui, ó. Vendi do mesmo jeito.",
+  "tom": "remembering",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] O balde é pra goteira. Não é gorjeta. Mas já caiu moeda."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "O balde é pra goteira. Não é gorjeta. Mas já caiu moeda.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Fica aí. Ninguém se molha no meu bar de graça."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Fica aí. Ninguém se molha no meu bar de graça.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy laugh] Escuta o trovão. Meu joelho avisou isso ontem."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Escuta o trovão. Meu joelho avisou isso ontem.",
+  "tom": "raspy laugh",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/chuva_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] A sinuca hoje tá mais rápida. É a umidade ou é mentira minha."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "chuva",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "A sinuca hoje tá mais rápida. É a umidade ou é mentira minha.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low, slow] Depois das duas eu só vendo água e conselho. O conselho é ruim."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Depois das duas eu só vendo água e conselho. O conselho é ruim.",
+  "tom": "low, slow",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[firm, fatherly] Essa foi a última. Não é a saideira, é a última."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Essa foi a última. Não é a saideira, é a última.",
+  "tom": "firm, fatherly",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet] Fala, que eu tô ouvindo. Parece que não, mas eu tô."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Fala, que eu tô ouvindo. Parece que não, mas eu tô.",
+  "tom": "quiet",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, amused] Já varri em volta do Dema duas vezes. Ele levanta o pé e continua."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Já varri em volta do Dema duas vezes. Ele levanta o pé e continua.",
+  "tom": "tired, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] Você não vai dirigindo, não. Me dá a chave, amanhã eu devolvo com café."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Você não vai dirigindo, não. Me dá a chave, amanhã eu devolvo com café.",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[nostalgic] A essa hora ele dizia que ia buscar gelo. Era bom sócio, até a esquina."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "A essa hora ele dizia que ia buscar gelo. Era bom sócio, até a esquina.",
+  "tom": "nostalgic",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/madrugada_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gruff, gentle] Vou baixar a porta. Você pode ficar do lado de dentro mais um pouco."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "madrugada",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Vou baixar a porta. Você pode ficar do lado de dentro mais um pouco.",
+  "tom": "gruff, gentle",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, amused] Esse taco aí tá torto. O reto tá escondido."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Esse taco aí tá torto. O reto tá escondido.",
+  "tom": "slow, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[flat] A caixa de sapato tem sapato. Pode deixar ela quieta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "A caixa de sapato tem sapato. Pode deixar ela quieta.",
+  "tom": "flat",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[proud, warning] O troféu não sai da prateleira. Foi suado, e eu tomei cinco gols."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "O troféu não sai da prateleira. Foi suado, e eu tomei cinco gols.",
+  "tom": "proud, warning",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] O vidro de ovo não é aquário. Para de bater."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "O vidro de ovo não é aquário. Para de bater.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[patient] Tá olhando garrafa por garrafa. Tá escolhendo ou tá lendo?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Tá olhando garrafa por garrafa. Tá escolhendo ou tá lendo?",
+  "tom": "patient",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[teasing] Quem fica em pé no meu bar tá devendo ou tá fugindo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Quem fica em pé no meu bar tá devendo ou tá fugindo.",
+  "tom": "teasing",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/mexe_sem_comprar_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy] A laranja não come, não. A laranja é a sete."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "mexe_sem_comprar",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "A laranja não come, não. A laranja é a sete.",
+  "tom": "raspy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[easy] Deixa. Você paga quando lembrar, e eu lembro pra você."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Deixa. Você paga quando lembrar, e eu lembro pra você.",
+  "tom": "easy",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Fiado eu não vendo mais. Agora eu empresto a bebida."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Fiado eu não vendo mais. Agora eu empresto a bebida.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, honest] Dinheiro não tem? E tempo? Então seca esses copos pra mim."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Dinheiro não tem? E tempo? Então seca esses copos pra mim.",
+  "tom": "slow, honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[gruff] Cartão recusado eu conheço pelo barulho. Guarda, guarda."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Cartão recusado eu conheço pelo barulho. Guarda, guarda.",
+  "tom": "gruff",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[kind] Água não se cobra. Quem cobrou água aqui foi o meu sócio."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Água não se cobra. Quem cobrou água aqui foi o meu sócio.",
+  "tom": "kind",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[deadpan] Relógio eu já tenho dois. Nenhum anda."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Relógio eu já tenho dois. Nenhum anda.",
+  "tom": "deadpan",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/sem_dinheiro_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[warm, low] Come um ovo. Azul é de quem tá sem sorte."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "sem_dinheiro",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Come um ovo. Azul é de quem tá sem sorte.",
+  "tom": "warm, low",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy shout] Eita! Que que foi?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Eita! Que que foi?",
+  "tom": "raspy shout",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[startled, slow] Opa... opa. Foi a prateleira ou foi o meu ombro?"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Opa... opa. Foi a prateleira ou foi o meu ombro?",
+  "tom": "startled, slow",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[alarmed] O vidro de ovo! Alguém segura o vidro de ovo!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "O vidro de ovo! Alguém segura o vidro de ovo!",
+  "tom": "alarmed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[hand on chest] Nessa idade a gente não assusta. A gente confere se ainda tá aqui."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Nessa idade a gente não assusta. A gente confere se ainda tá aqui.",
+  "tom": "hand on chest",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shouting] Todo mundo pra baixo da sinuca! Ela aguenta!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Todo mundo pra baixo da sinuca! Ela aguenta!",
+  "tom": "shouting",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaken] Caiu o quadro do time. Quarenta anos na parede e cai hoje."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Caiu o quadro do time. Quarenta anos na parede e cai hoje.",
+  "tom": "shaken",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/susto_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[irritated, relieved] Ô, Dema! Avisa quando for cair!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "susto",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Ô, Dema! Avisa quando for cair!",
+  "tom": "irritated, relieved",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, very calm] Tá na caixa. Pode levar a caixa. O sapato não tem mais."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Tá na caixa. Pode levar a caixa. O sapato não tem mais.",
+  "tom": "slow, very calm",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[low, steady] Já fizeram isso comigo antes. Vamos devagar que todo mundo janta em casa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Já fizeram isso comigo antes. Vamos devagar que todo mundo janta em casa.",
+  "tom": "low, steady",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] Dema, fica sentado. Dema. Senta."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Dema, fica sentado. Dema. Senta.",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[tired, afraid] Eu não corro mais, não. Pode ficar tranquilo quanto a isso."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Eu não corro mais, não. Pode ficar tranquilo quanto a isso.",
+  "tom": "tired, afraid",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet dignity] Pega. É de um mês. Eu faço outro."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Pega. É de um mês. Eu faço outro.",
+  "tom": "quiet dignity",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[shaking hand] Minha mão treme mesmo. Não é truque, é idade."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Minha mão treme mesmo. Não é truque, é idade.",
+  "tom": "shaking hand",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/assalto_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[soft, serious] Tem mãe esperando você também. Vai pra casa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "assalto",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Tem mãe esperando você também. Vai pra casa.",
+  "tom": "soft, serious",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_voce_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[slow, cold] Demorou, mas veio. Fala de longe."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Demorou, mas veio. Fala de longe.",
+  "tom": "slow, cold",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_voce_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[disappointed] Eu ia te dar o dinheiro se você pedisse. Isso é que me deixou bravo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Eu ia te dar o dinheiro se você pedisse. Isso é que me deixou bravo.",
+  "tom": "disappointed",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_voce_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[quiet] O copo que era seu eu quebrei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "O copo que era seu eu quebrei.",
+  "tom": "quiet",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_voce_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy, hard] Aqui já entrou muita gente ruim. Você eu achei que não era."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Aqui já entrou muita gente ruim. Você eu achei que não era.",
+  "tom": "raspy, hard",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_voce_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[final] Pode sair. O bar é pequeno, mas eu escolho quem cabe."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Pode sair. O bar é pequeno, mas eu escolho quem cabe.",
+  "tom": "final",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_voce_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[grave] O Dema passou mal aquele dia. Ele senta ali, ó. Olha pra ele."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_voce",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "O Dema passou mal aquele dia. Ele senta ali, ó. Olha pra ele.",
+  "tom": "grave",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_outro_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[dry] Levaram a caixa. Comprei outro sapato só pra ter outra."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Levaram a caixa. Comprei outro sapato só pra ter outra.",
+  "tom": "dry",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_outro_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[weary, amused] O delegado veio, tomou um café e mandou eu ter cuidado. Tô tendo."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "O delegado veio, tomou um café e mandou eu ter cuidado. Tô tendo.",
+  "tom": "weary, amused",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_outro_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[honest] Pensei em fechar. Aí deu seis horas e eu abri."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Pensei em fechar. Aí deu seis horas e eu abri.",
+  "tom": "honest",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/volta_foi_outro_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[moved] O pessoal fez vaquinha. Não fala pra eles que eu contei."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "volta_foi_outro",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "O pessoal fez vaquinha. Não fala pra eles que eu contei.",
+  "tom": "moved",
+  "ajuste": {
+   "stability": 0.35,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_1.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[unhurried] Deixa cansar. Bêbado briga três minutos, depois procura o sapato."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Deixa cansar. Bêbado briga três minutos, depois procura o sapato.",
+  "tom": "unhurried",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_2.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy, commanding] Aqui dentro não! Na calçada também não! Na outra calçada!"
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Aqui dentro não! Na calçada também não! Na outra calçada!",
+  "tom": "raspy, commanding",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[goalkeeper pride] Eu já parei coisa pior com o peito. Mas hoje eu ligo pro cento e noventa."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Eu já parei coisa pior com o peito. Mas hoje eu ligo pro cento e noventa.",
+  "tom": "goalkeeper pride",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_4.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[recognizing] É o mesmo de domingo passado. Só trocou de adversário."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "É o mesmo de domingo passado. Só trocou de adversário.",
+  "tom": "recognizing",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_5.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[practical] Recolhe os tacos. Primeira coisa: recolhe os tacos."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "Recolhe os tacos. Primeira coisa: recolhe os tacos.",
+  "tom": "practical",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_6.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[sad, slow] Eram amigos até a semifinal."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Eram amigos até a semifinal.",
+  "tom": "sad, slow",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/briga_fora_7.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[protective] Senta mais pra dentro. Garrafa voa sem escolher."
+   ]
+  ],
+  "ev": "comercio",
+  "sit": "briga_fora",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Senta mais pra dentro. Garrafa voa sem escolher.",
+  "tom": "protective",
+  "ajuste": {
+   "stability": 0.25,
+   "similarity_boost": 0.75
+  }
+ },
+ {
+  "arq": "comercios/nercio/conversa_1.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Nércio, cadê seu sócio?"
+   ],
+   [
+    1,
+    "[raspy, slow, amused] Foi buscar gelo."
+   ],
+   [
+    0,
+    "Faz quarenta anos."
+   ],
+   [
+    1,
+    "Deve tá com fila."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 1,
+  "quem": "nercio",
+  "texto": "Nércio, cadê seu sócio? / Foi buscar gelo. / Faz quarenta anos. / Deve tá com fila."
+ },
+ {
+  "arq": "comercios/nercio/conversa_2.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Esse ovo é de quando?"
+   ],
+   [
+    1,
+    "[raspy, slow, amused] O azul ou o rosa?"
+   ],
+   [
+    0,
+    "O verde."
+   ],
+   [
+    1,
+    "Esse eu não lembro de ter pintado."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 2,
+  "quem": "nercio",
+  "texto": "Esse ovo é de quando? / O azul ou o rosa? / O verde. / Esse eu não lembro de ter pintado."
+ },
+ {
+  "arq": "comercios/nercio/conversa_3.opus",
+  "vozes": [
+   "tgNw6tiDA4uX31lHaLu8",
+   "t5u10n1XaSOPUv2E0CJ5"
+  ],
+  "linhas": [
+   [
+    0,
+    "[raspy, slow, amused] Bola sete no meio."
+   ],
+   [
+    1,
+    "[casual, natural] Isso é uma laranja."
+   ],
+   [
+    0,
+    "Então capricha, que ela espirra."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 3,
+  "quem": "nercio",
+  "texto": "Bola sete no meio. / Isso é uma laranja. / Então capricha, que ela espirra."
+ },
+ {
+  "arq": "comercios/nercio/conversa_4.opus",
+  "vozes": [
+   "SAA76GSoxwYgqvFLpT5j",
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Põe na conta."
+   ],
+   [
+    1,
+    "[raspy, slow, amused] Qual das três?"
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 4,
+  "quem": "nercio",
+  "texto": "Põe na conta. / Qual das três?"
+ },
+ {
+  "arq": "comercios/nercio/conversa_5.opus",
+  "vozes": [
+   "fs3nd19KF2GO2hLTzkBm",
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] O senhor era goleiro mesmo?"
+   ],
+   [
+    1,
+    "[raspy, slow, amused] Olha esse dedo."
+   ],
+   [
+    0,
+    "Nossa."
+   ],
+   [
+    1,
+    "Esse foi numa porta. Agora olha o outro."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 5,
+  "quem": "nercio",
+  "texto": "O senhor era goleiro mesmo? / Olha esse dedo. / Nossa. / Esse foi numa porta. Agora olha o outro."
+ },
+ {
+  "arq": "comercios/nercio/conversa_6.opus",
+  "vozes": [
+   "75FhDGLofkNSQ8G4Htts",
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Fecha que horas?"
+   ],
+   [
+    1,
+    "[raspy, slow, amused] Quando o Dema acordar."
+   ],
+   [
+    0,
+    "E que horas ele acorda?"
+   ],
+   [
+    1,
+    "Quando eu fecho."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 6,
+  "quem": "nercio",
+  "texto": "Fecha que horas? / Quando o Dema acordar. / E que horas ele acorda? / Quando eu fecho."
+ },
+ {
+  "arq": "comercios/nercio/conversa_7.opus",
+  "vozes": [
+   "l5wTjEH1vxiX3OmxRV3i",
+   "tgNw6tiDA4uX31lHaLu8"
+  ],
+  "linhas": [
+   [
+    0,
+    "[casual, natural] Posso trocar a música?"
+   ],
+   [
+    1,
+    "[raspy, slow, amused] Pode."
+   ],
+   [
+    0,
+    "Cadê o botão?"
+   ],
+   [
+    1,
+    "Quebrou em noventa e dois."
+   ]
+  ],
+  "ev": "conversa",
+  "sit": "conversa",
+  "n": 7,
+  "quem": "nercio",
+  "texto": "Posso trocar a música? / Pode. / Cadê o botão? / Quebrou em noventa e dois."
+ }
+]
