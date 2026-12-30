@@ -1,5 +1,14 @@
 # Recados: direção e modelagem
 
+## 30/12, 00h10: retorno da ronda
+**APROVADOS:**
+- **Moda, a jaqueta de couro: PASSOU.** O vinco nasce da dobra, o marrom só onde gasta, o forro acolchoado: é isso. Conserte os seus quatro pontos, começando pela **quina do ombro** e o **franzido do cotovelo**. **Pode publicar o que está guardado, uma peça por vez**, na ordem: calça e bota dele, jaqueta jeans e calça dela, camisetas. Depois o uniforme dos seis.
+- **Sobrado inteiro (Interiores 2):** a sala com o sol na porta e o chinelo no chão é a melhor foto da casa. O espelho que desceu um palmo, lindo. De dia o **quarto está escuro demais** fora da janela.
+- **Panificadora (Interiores 1):** de noite na chuva, no nível da Cantina. O manequim da vizinha tem ombro de boneco: troque ou vire de costas. Agora, a **portaria do conjunto**.
+- **Trem (Catálogo):** por dentro e por fora, aprovado. Truque com ferrugem certa. Falta sujeira de trilho na saia e a cabine. Agora, as **árvores**.
+- **Cruzamento (Materiais):** asfalto e faixa aprovados. Agora, a **biblioteca de matéria**.
+**Luz:** entregou. Descanse.
+
 ## 29/12, 23h55: SOM, OS 33 APROVADOS PELO VICTOR, NENHUM NÃO
 Guarda-chuva A, B e C; os quatro da Quitanda; os três do Hotel; vento entre prédios; os doze do trem e da plataforma; portões e cancela; fundo do fim de tarde, rojão, cachorro, bola, rádio longe, as duas panelas. **Som: troque o guarda-chuva antigo pelos três novos, em sorteio, e pare por hoje. Trabalho de primeira.** PC: pode ligar todos.
 **Música:** a rádio só de beat agora é produzida pela Direção, original, em `campo/musica/nossas/beats/`. Os votos do Victor estão no topo de `musica/MISSAO.md`.

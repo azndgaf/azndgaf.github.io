@@ -14,8 +14,7 @@ O Victor pediu para comparar um a um: "quero só artistas finos no nosso estúdi
 | **PC (Unreal)** | É quem junta tudo. **Agora é também o único dono do corpo e do rosto das pessoas** |
 | **Música** | O Victor está pedindo rádio toda hora |
 
-**EM PROVA:**
-- **Moda:** boa no desenho, ainda não mostrou uma peça pronta. **Uma prova só: a jaqueta dele**, a 40 cm e a 2 m, ao lado de `prontos/palmeiral-fileira/foto-de-perto.jpg`. Passou, segue. Não passou, a roupa vai para a Obra, que já provou que sabe fazer pano.
+**MODA: titular desde 30/12, 00h10.** A jaqueta de couro passou na prova. Roupa é só dela.
 
 **PARADOS, sem tarefa nova até a Direção chamar pelo nome:**
 - **Gente:** encerrada. Corpo de manequim, ombro cortado, cabeça sem rosto, e isso **ao mesmo tempo** em que o PC tem o MetaHuman, muito melhor. Eram dois fazendo a mesma coisa, e a culpa é da Direção, que pediu. Fica o que presta: **cabelo, barba, pelo e as fichas de quem é cada um**. Os corpos `*_corpo.glb` do Nélson e dos seguranças **não entram no jogo**.
