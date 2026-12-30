@@ -7,7 +7,8 @@ Código e teste: `gente-viva/src/metabolismo.js`, `node gente-viva/testa-metabol
 2. **O corpo.** Gordura e músculo mudam **devagar**, em semanas. Comendo um quarto a mais, engorda perto de 3 kg em 60 dias. Treinando todo dia, ganha músculo aos poucos. **Ninguém muda na sua frente:** a forma nova entra quando a pessoa está fora da vista.
 
 ## A cidade
-De 45 a 300 kg. Metade perto do peso comum, poucos muito magros ou bolados, quase ninguém acima de 150. **O de 300 kg é um só, com nome, casa e rotina.** O nome passa pelo Diretor de marcas.
+**De 37 a 300 kg.** Metade perto do peso comum, poucos muito magros ou bolados, quase ninguém acima de 150. **O de 300 kg é um só, com nome, casa e rotina.** O nome passa pelo Diretor de marcas.
+**O de 37 kg também é um só:** muito magro, consumido pelo vício. Osso aparecendo na clavícula, no punho e no rosto, bochecha funda, pele seca, roupa larga demais, passo leve e sem força. Tem nome, passado e gente que procura por ele. **Pode melhorar ou piorar** conforme o que acontece: é missão, nunca piada nem enfeite. O jogo não mostra receita, preço nem uso de droga.
 **Altura não muda.** Sorteada separada do peso: tem baixinho bolado e alto magrelo.
 
 ## O que o peso muda no jogo

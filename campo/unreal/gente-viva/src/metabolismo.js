@@ -1,14 +1,16 @@
 // Corpo que muda com a vida. Dois relógios: a balança do dia (comida, água, banheiro) e o corpo (gordura e músculo, devagar).
 // Números do jogo, para parecer gente. Não servem de conselho de saúde.
 const lim = (x, a, b) => Math.min(b, Math.max(a, x));
-export const TIPOS = { magrelo: { alt: [1.60, 1.90], gord: [.08, .12], musc: [.35, .39] }, comum: { alt: [1.55, 1.85], gord: [.17, .25], musc: [.37, .42] }, bolado: { alt: [1.60, 1.90], gord: [.10, .16], musc: [.46, .52] }, forteGordo: { alt: [1.65, 1.92], gord: [.26, .33], musc: [.40, .44] }, gordo: { alt: [1.52, 1.85], gord: [.33, .44], musc: [.31, .36] }, imenso: { alt: [1.68, 1.92], gord: [.50, .60], musc: [.24, .28] } };
-export const MAIOR = 300, MENOR = 45, CHANCE = { magrelo: .13, comum: .52, bolado: .09, forteGordo: .13, gordo: .125, imenso: .005 };
+export const TIPOS = { magrelo: { alt: [1.60, 1.90], gord: [.08, .12], musc: [.35, .39] }, comum: { alt: [1.55, 1.85], gord: [.17, .25], musc: [.37, .42] }, bolado: { alt: [1.60, 1.90], gord: [.10, .16], musc: [.46, .52] }, forteGordo: { alt: [1.65, 1.92], gord: [.26, .33], musc: [.40, .44] }, gordo: { alt: [1.52, 1.85], gord: [.33, .44], musc: [.31, .36] }, imenso: { alt: [1.68, 1.92], gord: [.50, .60], musc: [.24, .28] }, consumido: { alt: [1.55, 1.78], gord: [.055, .075], musc: [.27, .30] } };
+export const MAIOR = 300, MENOR = 37, CHANCE = { magrelo: .13, comum: .52, bolado: .09, forteGordo: .13, gordo: .125, imenso: .005 };
 // sorteia o tipo; ninguém fica fora da escala
 export function sorteia(r) { let x = r(); for (const t in CHANCE) if ((x -= CHANCE[t]) < 0) return nasce(t, r); return nasce('comum', r); }
 // o maior de todos: um só na cidade inteira, com nome e vida como qualquer um
+// o mais magro: um só, consumido pelo vício. Pessoa com história, nunca piada
+export const oMenor = r => nasce('consumido', r, { alt: 1.58, kg: MENOR - 1.05 });
 export const oMaior = r => nasce('imenso', r, { alt: 1.86, kg: MAIOR - 1.5 });
-const IMC = { magrelo: 18.7, comum: 24, bolado: 28, forteGordo: 32, gordo: 36, imenso: 58 };
-export function nasce(tipo, r, o = {}) { const T = TIPOS[tipo], e = ([a, b]) => a + (b - a) * r(), alt = o.alt ?? e(T.alt), kg = o.kg ?? lim(IMC[tipo] * (.93 + .14 * r()) * alt * alt, MENOR, MAIOR - 5), gord = kg * e(T.gord), musc = kg * e(T.musc); return { tipo, alt, base: kg - gord - musc, gord, musc, gord0: gord, musc0: musc, estomago: .3, intestino: .6, bexiga: .15, agua: 0, treino: 0, fome: .3, alvoC: 0 }; }
+const IMC = { magrelo: 18.7, comum: 24, bolado: 28, forteGordo: 32, gordo: 36, imenso: 58, consumido: 15 };
+export function nasce(tipo, r, o = {}) { const T = TIPOS[tipo], e = ([a, b]) => a + (b - a) * r(), alt = o.alt ?? e(T.alt), kg = o.kg ?? lim(IMC[tipo] * (.93 + .14 * r()) * alt * alt, 44, MAIOR - 5), gord = kg * e(T.gord), musc = kg * e(T.musc); return { tipo, alt, base: kg - gord - musc, gord, musc, gord0: gord, musc0: musc, estomago: .3, intestino: .6, bexiga: .15, agua: 0, treino: 0, fome: .3, alvoC: 0 }; }
 export const peso = c => c.base + c.gord + c.musc + c.estomago + c.intestino + c.bexiga + c.agua;
 // energia que gasta por hora: corpo parado mais o que está fazendo (1 parado, 2 anda, 4 trabalho pesado, 7 corre ou luta)
 export const gasta = (c, at) => (370 + 21.6 * (peso(c) - c.gord)) / 24 * (1 + .30 * (at - 1));
