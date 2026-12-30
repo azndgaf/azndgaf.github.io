@@ -4,7 +4,7 @@ Uma biblioteca só, para todo mundo usar a mesma. **Interiores e Obra ligam daqu
 | Matéria | Estado | Peso |
 |---|---|---|
 | Esmalte de azulejo | pronto | 12 MB |
-| Parede pintada | fazendo | |
+| Parede pintada | pronto | 13 MB |
 | Reboco, tijolo, madeira envernizada, inox, vidro, folha | na fila | |
 
 ## Esmalte de azulejo
@@ -26,6 +26,32 @@ Fotos a 20 cm: `fotos/esmalte_rasante.jpg`, `esmalte_frente.jpg`, `esmalte_refle
 - **Na Unreal:** Specular 0,5; rugosidade limpa 0,035. **O brilho só aparece se houver o que refletir**: Lumen com reflexo por raio nesta parede, ou uma captura de reflexo no cômodo. É isso que faltava na Nair e na Farmácia tanto quanto o esmalte.
 - **Para repetir sem se notar:** gire o pano de 180 graus ou desloque meia parede; as duas peças tortas e a lasca grande são o que o olho acha primeiro.
 - **PC, confira:** o craquelado e a digital a 20 cm. Se sumirem, é compressão nas `M_`.
+
+## Parede pintada
+Fotos a 20 cm: `fotos/parede_rasante.jpg`, `parede_frente.jpg`, `parede_reflexo.jpg` (bolha de infiltração contra a janela).
+
+Dois panos de 2,40 x 2,40 m, frente em +Z, que emendam na horizontal **um com o outro**:
+- **`parede_vivida.gltf`**, 303 mil triângulos: massa torta, emenda do reboco, bolha em volume, trinca em malha, mossa. **Uma por cômodo.**
+- **`parede_quieta.gltf`**, 29 mil: só a massa torta. O resto da casa. Use `Evento` 0.
+
+| Onde (x; altura, m) | O que tem |
+|---|---|
+| 0,62; 1,42 | **canto da janela ou da porta**: daqui sai a trinca, até 1,36; 1,98. Encoste o vão neste ponto |
+| 1,72; 0,58 | infiltração: quatro bolhas de 4 a 10 mm, tinta estourada, halo |
+| 0,2 a 1,6; 0,86 | encosto de cadeira |
+| 2,16; 1,15 | mão perto do interruptor |
+| 1,18 e 1,52; 1,6 | buracos de prego tapados de outra cor; retoque em 0,26; 1,14 |
+| alto da parede | recorte de pincel junto ao teto |
+
+| Arquivo | R | G | B | Repete a cada |
+|---|---|---|---|---|
+| `M_parede` 2K | lasca, distância ±10 mm | trinca, distância até 12 mm (só o encardido) | retoque, ±10 mm | 2,40 m |
+| `M_parede_uso` 2K | mão e encosto | umidade | pincel | 2,40 m |
+| `T_rolo_*` 2K | casca do rolo, quatro passadas de 23 cm, pelo preso | | | 0,92 m |
+| `T_pincel_*` 1K, `T_massa_*` 1K | cerda; massa lixada em arco | | | 0,50 m |
+
+- **Ligar:** `parede.hlsl`. `Cima` e `Baixo` são as duas tintas; na foto, verde (0,150; 0,275; 0,205) sobre rosa (0,60; 0,40; 0,33). O material `trinca` é só preto fosco.
+- **Falta:** quina batida, que precisa da malha do canto de cada casa. Se a Obra quiser, faço uma quina de 2,40 m para encaixar.
 
 ## Licença
 Tudo gerado por nós em código (`ferramenta/`), sem foto. A mancha grande da prova usa `exporta/materiais/M_variacao.png`, nossa.
