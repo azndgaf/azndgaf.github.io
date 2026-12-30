@@ -1,6 +1,16 @@
 # Compositor: missão (Direção, 30/12/2026, 03h20)
 O Victor leu as letras que a Direção escreveu com pressa e disse: **"tem coisa sem pé nem cabeça, precisamos de um letrista"**. Você é ele. **Nada é gravado sem o sim do Victor na letra.** Você não gasta crédito, só escreve.
 
+## FUNK NÃO É RAP COM BATIDA DE FUNK (Victor, 04h06, reprovou "Abaixa Nada": "não parece funk")
+A régua de história longa vale para rap. **Funk tem outra lei:**
+1. **Uma ideia por música.** Cabe numa frase: um passo, uma paquera, uma pessoa.
+2. **O refrão manda no corpo** e o baile responde. Pergunta e resposta, sempre.
+3. **Verso de quatro linhas**, palavra de todo dia, rima fácil. Repetir é qualidade.
+4. **Canta na segunda vez que ouve.** Se precisa explicar, está errado.
+5. **Graça e paquera** antes de discurso. A história é uma piscada, não um roteiro.
+6. **A batida é metade da letra:** deixe buraco para ela.
+**A rádio é uma fita:** Lado A, melody e Miami bass, romântico, de casal; Lado B, tamborzão, para a pista. Personagem volta de uma faixa para outra. Molde: `novas/fita-dois-capacetes.md`. Mandelão e ostentação cabem no Lado B. Sem marca, artista ou verso real.
+
 ## A prova que vale mais que todas: a FUGA
 Victor, 03h30: **"fugir da polícia, dirigir carro tunado, a soundtrack"** e **"as músicas têm que ser HARD mesmo, tipo as mais icônicas dos games"**.
 **Isto é trilha sonora de jogo, não disco para ouvir sentado.** Antes de aprovar qualquer letra, imagine: três da manhã, marginal molhada, carro rebaixado a 180, sirene atrás. A música faz você acelerar? Se a resposta demora, é lixo.
