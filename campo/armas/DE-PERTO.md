@@ -41,6 +41,20 @@ D.estudio(cena, alvo); D.lente(cena, de, para, 60, 16)
 **Na Unreal:** o AO e a quina destes nós são do Blender. Asse em máscara (R quina, G fresta, B dedo) e deixe grão e escovado como textura de detalhe de 1K que se repete a cada 2 cm.
 
 ## 2. Crítica do Designer à G9
+### Volta 2 (30/12, 05h31), sobre `barros/fotos/gecko-g9-barro.jpg`
+**A silhueta agora passa: é um bloco, topo reto, frente reta, e as peças já têm junta.** Só aparência, do pior para o menor:
+
+**1. A cova do polegar não termina.** No alto da pegada há um degrau fundo em cima, uma ponta em V embaixo e um vinco diagonal que atravessa a escama. Parece erro de recorte, e é onde o olho cai.
+*Conserto:* feche o contorno num desenho só, com cantos de 4 mm. Degrau de 0,8 mm em cima, que **some até zero** nos últimos 10 mm de baixo. Nenhuma linha dela entra na escama.
+
+**2. A escama é um retângulo colado por cima.** Na pegada ela não segue o friso em S ao lado: sobra larga em cima, aperta embaixo, e a medalha corta escama pela metade. No ferrolho acaba em linha reta, com meia escama na borda.
+*Conserto:* a borda da escama é o próprio friso, 1,5 mm para dentro. Nas duas últimas fileiras a altura cai de cheia a zero. Em volta da medalha, um anel liso de 0,8 mm. No ferrolho, só escama inteira, e a diagonal do corte igual à da janela.
+
+**3. A janela parece adesivo, e o lado esquerdo continua vazio.** A peça da janela está no mesmo plano do ferrolho e na mesma cor de luz: só um fio desenha a borda. Do outro lado, dois terços lisos.
+*Conserto:* peça da janela 0,3 mm mais funda, quina de 0,15 só na borda do ferrolho e fresta de 0,2 com sombra. No lado liso, a gravação nossa e a lagartixa, 0,15 de fundo, ocupando um terço do comprimento, não mais: o vazio que sobra vira respiro.
+
+**Não mexa:** o bloco, os chanfros da frente, o rabo do guarda-mato e os parafusos em ângulos diferentes. Com estes três, pode ir para a pele.
+
 ### Volta 1 (30/12, 04h44)
 Não havia foto de prova no repositório. Montei a casca do seu `formas.py`, só o que se vê por fora, com a minha matéria: `campo/interiores/fotos/de-perto-g9.jpg`. **A pele dá para salvar; a forma ainda não passa.**
 
