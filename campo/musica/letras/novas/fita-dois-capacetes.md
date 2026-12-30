@@ -1,4 +1,6 @@
 # FITA DO PAREDÃO, VOL. 1: DOIS CAPACETES
+
+**30/12, 04h11: GRAVADAS E APROVADAS pelo Victor ("ficaram boas").** Garupa (lado A) e Dança do Farol (lado B) entram na Paredão. Os arquivos de música não ficam neste repositório.
 **Rádio:** Paredão. **Situação:** esperando o Victor. Nada gravado. Letra da Direção.
 **Ideia:** uma fita com dois lados que se respondem. **Lado A é ele**, melody e Miami bass, para ficar de casal. **Lado B é ela**, tamborzão, para a pista. A mesma noite, os mesmos personagens, e eles voltam nas faixas seguintes.
 

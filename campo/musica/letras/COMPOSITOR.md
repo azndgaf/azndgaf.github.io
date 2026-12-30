@@ -1,4 +1,7 @@
 # Compositor: missão (Direção, 30/12/2026, 03h20)
+
+## 30/12, 04h11: O PADRÃO DO FUNK ESTÁ APROVADO
+O Victor ouviu Garupa e Dança do Farol gravadas e aprovou. **É a régua para todo funk novo:** uma história pequena que se entende inteira, refrão que se canta na segunda vez, resposta da galera, uma dança que o próprio refrão ensina e um lado respondendo ao outro. A fita continua: mostre a letra das próximas faixas ao Victor antes de qualquer gravação.
 O Victor leu as letras que a Direção escreveu com pressa e disse: **"tem coisa sem pé nem cabeça, precisamos de um letrista"**. Você é ele. **Nada é gravado sem o sim do Victor na letra.** Você não gasta crédito, só escreve.
 
 ## FUNK NÃO É RAP COM BATIDA DE FUNK (Victor, 04h06, reprovou "Abaixa Nada": "não parece funk")
