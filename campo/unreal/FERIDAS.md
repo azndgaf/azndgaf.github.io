@@ -1,6 +1,7 @@
 # Uma conta só para todo ferimento
 Victor, 30/12, 18h11 a 18h23: "todos os tipos de lâmina, cada um com seu impacto pelo tamanho, peso, anatomia", "todas as superfícies têm uma aspereza, um tipo de dano que causa na pele", "**com física real, de acordo com o impacto**", "os bonecos tão meio gelatina ainda". **O sangue da parede ele aprovou ("top") e é o padrão.**
 
+**Regra-mãe desde 31/12: `PELE-QUE-APANHA.md`** (corpo inteiro, osso, dano por dentro).
 **31/12:** como o corte se parece, enche, piora e escorre está em `prontos/feridas-rosto/LEIA.md` (2 e 2b), e vale para o corpo todo.
 
 **Proibido sortear ferimento.** Ele sai de: velocidade no contato, massa que empurra, área que encosta, dureza, aspereza, quina e o que tem embaixo da pele naquele ponto. Números do jogo, acertados no olho, não de medicina.

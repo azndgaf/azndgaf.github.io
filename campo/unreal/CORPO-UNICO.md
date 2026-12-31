@@ -27,6 +27,7 @@ Pedido do Victor, 30/12, 19h49: "precisa ver um jeito de ir juntando os trabalho
 | Cabelo e barba | Cabeleireiro e PC | `prontos/cabelo-*` | em parte |
 | Roupa | alfaiate e Estilista, PC veste | camiseta | ajustando: ombro no osso e gola prontos no ELE 2 e no ELE 3 (`fotos/camiseta-ombro-depois.jpg`); falta sombra granulada e prova andando |
 | Andar, parar, gesto | Movimento | `movimento/` | não |
+| **Pele que apanha, osso embaixo e dano por dentro** | PC, com a regra da Direção | `PELE-QUE-APANHA.md` | começou pelo rosto |
 | Peso, queda, atropelamento | Direção e Física | `gelatina/src/boneco.js`, `contato.js` | não |
 | Soco, corte, onde sangra | Direção | `gelatina/src/soco.js`, `laminas.js`, `rosto.js` | não |
 | Quem ele é: sinais, medida, roupa, peso que muda | Direção | `gente-viva/src/` | não |
