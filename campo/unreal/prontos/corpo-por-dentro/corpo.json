@@ -1,0 +1,2056 @@
+{
+ "credito": "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International. Adaptado: agrupado, orgaos refeitos como solido, pulmao esculpido por nos.",
+ "eixos": "metros, Y para cima, frente +Z, esquerda da pessoa +X",
+ "altura": 1.73,
+ "volume": {
+  "arquivo": "miolo_256x640x104.png",
+  "cubo_m": 0.003,
+  "origem": [
+   -0.345,
+   -0.012,
+   -0.156
+  ],
+  "tamanho": [
+   256,
+   640,
+   104
+  ],
+  "ladrilhos": [
+   13,
+   8
+  ],
+  "linha_0": "topo do corpo: dentro do ladrilho, y = (639 - linha)*cubo + origem",
+  "tecidos": [
+   "fora",
+   "pele",
+   "gordura",
+   "musculo",
+   "osso",
+   "miolo do osso",
+   "cartilagem",
+   "cerebro",
+   "coracao",
+   "sangue do coracao",
+   "pulmao",
+   "figado",
+   "estomago",
+   "baco",
+   "rim",
+   "intestino grosso",
+   "intestino fino",
+   "bexiga",
+   "ar",
+   "arteria",
+   "veia",
+   "dente",
+   "esofago",
+   "pancreas",
+   "nervo",
+   "olho",
+   "vesicula",
+   "tendao"
+  ]
+ },
+ "juntas": {
+  "upperarm_l": [
+   0.1597,
+   1.3943,
+   -0.0254
+  ],
+  "lowerarm_l": [
+   0.2101,
+   1.1241,
+   -0.0308
+  ],
+  "hand_l": [
+   0.2539,
+   0.8916,
+   0.0159
+  ],
+  "thigh_l": [
+   0.0874,
+   0.8893,
+   -0.0212
+  ],
+  "calf_l": [
+   0.0721,
+   0.4637,
+   -0.0249
+  ],
+  "foot_l": [
+   0.0719,
+   0.0439,
+   0.023
+  ],
+  "clavicle_l": [
+   0.0164,
+   1.3984,
+   0.035
+  ],
+  "upperarm_r": [
+   -0.1599,
+   1.3941,
+   -0.0255
+  ],
+  "lowerarm_r": [
+   -0.2095,
+   1.1239,
+   -0.031
+  ],
+  "hand_r": [
+   -0.2512,
+   0.891,
+   0.0152
+  ],
+  "thigh_r": [
+   -0.0872,
+   0.8894,
+   -0.0211
+  ],
+  "calf_r": [
+   -0.0729,
+   0.4642,
+   -0.0237
+  ],
+  "foot_r": [
+   -0.0719,
+   0.0439,
+   0.023
+  ],
+  "clavicle_r": [
+   -0.0173,
+   1.3981,
+   0.0348
+  ],
+  "pelvis": [
+   0.0001,
+   0.9493,
+   -0.0412
+  ],
+  "spine_01": [
+   -0.0012,
+   0.9872,
+   -0.0271
+  ],
+  "spine_02": [
+   -0.0012,
+   1.086,
+   -0.004
+  ],
+  "spine_03": [
+   -0.0023,
+   1.1773,
+   -0.0234
+  ],
+  "spine_04": [
+   -0.0016,
+   1.2851,
+   -0.0476
+  ],
+  "spine_05": [
+   -0.0013,
+   1.3844,
+   -0.0408
+  ],
+  "neck_01": [
+   -0.0006,
+   1.4443,
+   -0.0219
+  ],
+  "neck_02": [
+   -0.0008,
+   1.4934,
+   -0.0176
+  ],
+  "head": [
+   -0.0006,
+   1.5612,
+   -0.0321
+  ]
+ },
+ "cor": {
+  "fora": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "pele": [
+   0.43,
+   0.235,
+   0.18,
+   0.46
+  ],
+  "gordura": [
+   0.5,
+   0.32,
+   0.12,
+   0.3
+  ],
+  "musculo": [
+   0.17,
+   0.022,
+   0.017,
+   0.16
+  ],
+  "osso": [
+   0.62,
+   0.52,
+   0.39,
+   0.38
+  ],
+  "miolo do osso": [
+   0.3,
+   0.075,
+   0.045,
+   0.22
+  ],
+  "cartilagem": [
+   0.58,
+   0.56,
+   0.5,
+   0.2
+  ],
+  "cerebro": [
+   0.46,
+   0.31,
+   0.265,
+   0.2
+  ],
+  "coracao": [
+   0.19,
+   0.028,
+   0.024,
+   0.18
+  ],
+  "sangue do coracao": [
+   0.03,
+   0.002,
+   0.0022,
+   0.08
+  ],
+  "pulmao": [
+   0.44,
+   0.24,
+   0.215,
+   0.22
+  ],
+  "figado": [
+   0.115,
+   0.021,
+   0.014,
+   0.13
+  ],
+  "estomago": [
+   0.42,
+   0.21,
+   0.17,
+   0.17
+  ],
+  "baco": [
+   0.085,
+   0.01,
+   0.018,
+   0.14
+  ],
+  "rim": [
+   0.15,
+   0.03,
+   0.022,
+   0.15
+  ],
+  "intestino grosso": [
+   0.4,
+   0.24,
+   0.18,
+   0.19
+  ],
+  "intestino fino": [
+   0.44,
+   0.21,
+   0.17,
+   0.15
+  ],
+  "bexiga": [
+   0.42,
+   0.26,
+   0.2,
+   0.17
+  ],
+  "ar": [
+   0.06,
+   0.012,
+   0.012,
+   0.25
+  ],
+  "arteria": [
+   0.34,
+   0.035,
+   0.028,
+   0.17
+  ],
+  "veia": [
+   0.09,
+   0.045,
+   0.085,
+   0.16
+  ],
+  "dente": [
+   0.72,
+   0.64,
+   0.5,
+   0.12
+  ],
+  "esofago": [
+   0.34,
+   0.13,
+   0.11,
+   0.2
+  ],
+  "pancreas": [
+   0.52,
+   0.34,
+   0.2,
+   0.22
+  ],
+  "nervo": [
+   0.6,
+   0.5,
+   0.34,
+   0.25
+  ],
+  "olho": [
+   0.7,
+   0.66,
+   0.62,
+   0.06
+  ],
+  "vesicula": [
+   0.07,
+   0.11,
+   0.035,
+   0.15
+  ],
+  "tendao": [
+   0.6,
+   0.55,
+   0.45,
+   0.22
+  ],
+  "gengiva": [
+   0.42,
+   0.12,
+   0.1,
+   0.2
+  ]
+ },
+ "segura_por_cm": {
+  "pele": 9,
+  "gordura": 1.5,
+  "musculo": 3.2,
+  "osso": 38,
+  "miolo do osso": 12,
+  "cartilagem": 9,
+  "cerebro": 2,
+  "coracao": 3.4,
+  "sangue do coracao": 2,
+  "pulmao": 0.7,
+  "figado": 2.8,
+  "estomago": 2,
+  "baco": 2.6,
+  "rim": 2.8,
+  "intestino grosso": 1.6,
+  "intestino fino": 1.8,
+  "bexiga": 2,
+  "ar": 0,
+  "arteria": 3,
+  "veia": 2.4,
+  "dente": 50,
+  "esofago": 2.6,
+  "pancreas": 2.4,
+  "nervo": 2.4,
+  "olho": 1.5,
+  "vesicula": 2,
+  "tendao": 6
+ },
+ "sangra": {
+  "pele": 0.3,
+  "gordura": 0.2,
+  "musculo": 1.0,
+  "osso": 0.4,
+  "miolo do osso": 0.8,
+  "cartilagem": 0.1,
+  "cerebro": 1.6,
+  "coracao": 3.4,
+  "sangue do coracao": 3.8,
+  "pulmao": 1.5,
+  "figado": 2.4,
+  "estomago": 0.8,
+  "baco": 2.6,
+  "rim": 2.0,
+  "intestino grosso": 0.7,
+  "intestino fino": 0.8,
+  "bexiga": 0.5,
+  "ar": 0,
+  "arteria": 3.2,
+  "veia": 1.7,
+  "dente": 0.3,
+  "esofago": 0.6,
+  "pancreas": 1.2,
+  "nervo": 0.4,
+  "olho": 0.5,
+  "vesicula": 0.5,
+  "tendao": 0.2
+ },
+ "pecas": [
+  {
+   "peca": "gengiva_cima",
+   "arquivo": "ossos.glb",
+   "osso": "head",
+   "material": "gengiva",
+   "triangulos": 1424
+  },
+  {
+   "peca": "gengiva_baixo",
+   "arquivo": "ossos.glb",
+   "osso": "FACIAL_C_Jaw",
+   "material": "gengiva",
+   "triangulos": 1328
+  },
+  {
+   "peca": "dentes_baixo",
+   "arquivo": "ossos.glb",
+   "osso": "FACIAL_C_Jaw",
+   "material": "dente",
+   "triangulos": 13750
+  },
+  {
+   "peca": "dentes_cima",
+   "arquivo": "ossos.glb",
+   "osso": "head",
+   "material": "dente",
+   "triangulos": 15808
+  },
+  {
+   "peca": "tibia_d",
+   "arquivo": "ossos.glb",
+   "osso": "calf_r",
+   "material": "osso",
+   "triangulos": 3344
+  },
+  {
+   "peca": "tibia_e",
+   "arquivo": "ossos.glb",
+   "osso": "calf_l",
+   "material": "osso",
+   "triangulos": 3310
+  },
+  {
+   "peca": "escapula_d",
+   "arquivo": "ossos.glb",
+   "osso": "clavicle_r",
+   "material": "osso",
+   "triangulos": 7280
+  },
+  {
+   "peca": "escapula_e",
+   "arquivo": "ossos.glb",
+   "osso": "clavicle_l",
+   "material": "osso",
+   "triangulos": 7692
+  },
+  {
+   "peca": "garganta_cricoid_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 1514
+  },
+  {
+   "peca": "garganta_right_major_alar_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 350
+  },
+  {
+   "peca": "garganta_left_major_alar_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 388
+  },
+  {
+   "peca": "garganta_cricoid_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 1514
+  },
+  {
+   "peca": "garganta_hyoid_bone",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 1036
+  },
+  {
+   "peca": "garganta_left_cuneiform_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 174
+  },
+  {
+   "peca": "garganta_left_arytenoid_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 528
+  },
+  {
+   "peca": "garganta_left_corniculate_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 134
+  },
+  {
+   "peca": "garganta_right_arytenoid_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 534
+  },
+  {
+   "peca": "garganta_right_corniculate_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 172
+  },
+  {
+   "peca": "garganta_right_cuneiform_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 170
+  },
+  {
+   "peca": "garganta_thyroid_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 2058
+  },
+  {
+   "peca": "garganta_hyoid_bone",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 1036
+  },
+  {
+   "peca": "bacia",
+   "arquivo": "ossos.glb",
+   "osso": "pelvis",
+   "material": "osso",
+   "triangulos": 8764
+  },
+  {
+   "peca": "costelas_xiphoid_process",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 864
+  },
+  {
+   "peca": "costelas_body_of_sternum",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 2810
+  },
+  {
+   "peca": "costelas_left_tenth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 1500
+  },
+  {
+   "peca": "costelas_left_eleventh_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 1070
+  },
+  {
+   "peca": "costelas_left_twelfth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 730
+  },
+  {
+   "peca": "costelas_left_first_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1010
+  },
+  {
+   "peca": "costelas_left_second_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1230
+  },
+  {
+   "peca": "costelas_left_third_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1594
+  },
+  {
+   "peca": "costelas_left_fourth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1946
+  },
+  {
+   "peca": "costelas_left_fifth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 2136
+  },
+  {
+   "peca": "costelas_left_sixth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 2258
+  },
+  {
+   "peca": "costelas_left_seventh_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 2206
+  },
+  {
+   "peca": "costelas_left_eighth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 1832
+  },
+  {
+   "peca": "costelas_left_ninth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 1666
+  },
+  {
+   "peca": "costelas_left_first_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "cartilagem",
+   "triangulos": 594
+  },
+  {
+   "peca": "costelas_left_second_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 546
+  },
+  {
+   "peca": "costelas_left_third_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 560
+  },
+  {
+   "peca": "costelas_left_fourth_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 564
+  },
+  {
+   "peca": "costelas_left_fifth_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 642
+  },
+  {
+   "peca": "costelas_left_sixth_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 616
+  },
+  {
+   "peca": "costelas_left_seventh_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 768
+  },
+  {
+   "peca": "costelas_manubrium",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1892
+  },
+  {
+   "peca": "costelas_right_tenth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 1500
+  },
+  {
+   "peca": "costelas_right_eleventh_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 1070
+  },
+  {
+   "peca": "costelas_right_twelfth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 740
+  },
+  {
+   "peca": "costelas_right_first_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "cartilagem",
+   "triangulos": 616
+  },
+  {
+   "peca": "costelas_right_first_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1032
+  },
+  {
+   "peca": "costelas_right_second_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 596
+  },
+  {
+   "peca": "costelas_right_second_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1230
+  },
+  {
+   "peca": "costelas_right_third_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 590
+  },
+  {
+   "peca": "costelas_right_third_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1594
+  },
+  {
+   "peca": "costelas_right_fourth_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 580
+  },
+  {
+   "peca": "costelas_right_fourth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1942
+  },
+  {
+   "peca": "costelas_right_fifth_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 596
+  },
+  {
+   "peca": "costelas_right_fifth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 2136
+  },
+  {
+   "peca": "costelas_right_sixth_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 642
+  },
+  {
+   "peca": "costelas_right_sixth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 2254
+  },
+  {
+   "peca": "costelas_right_seventh_costal_cartilage",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 618
+  },
+  {
+   "peca": "costelas_right_seventh_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 2206
+  },
+  {
+   "peca": "costelas_right_eighth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 1832
+  },
+  {
+   "peca": "costelas_right_ninth_rib",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 1666
+  },
+  {
+   "peca": "coluna_tenth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 2160
+  },
+  {
+   "peca": "coluna_eleventh_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 2006
+  },
+  {
+   "peca": "coluna_twelfth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 2062
+  },
+  {
+   "peca": "coluna_first_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 2404
+  },
+  {
+   "peca": "coluna_first_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1398
+  },
+  {
+   "peca": "coluna_second_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "osso",
+   "triangulos": 2492
+  },
+  {
+   "peca": "coluna_second_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1570
+  },
+  {
+   "peca": "coluna_third_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "osso",
+   "triangulos": 1766
+  },
+  {
+   "peca": "coluna_third_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_01",
+   "material": "osso",
+   "triangulos": 2454
+  },
+  {
+   "peca": "coluna_third_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "osso",
+   "triangulos": 1696
+  },
+  {
+   "peca": "coluna_fourth_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "osso",
+   "triangulos": 2062
+  },
+  {
+   "peca": "coluna_fourth_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_01",
+   "material": "osso",
+   "triangulos": 2630
+  },
+  {
+   "peca": "coluna_fourth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1684
+  },
+  {
+   "peca": "coluna_fifth_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_01",
+   "material": "osso",
+   "triangulos": 1934
+  },
+  {
+   "peca": "coluna_fifth_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_01",
+   "material": "osso",
+   "triangulos": 2640
+  },
+  {
+   "peca": "coluna_fifth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1832
+  },
+  {
+   "peca": "coluna_sixth_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_01",
+   "material": "osso",
+   "triangulos": 1928
+  },
+  {
+   "peca": "coluna_sixth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 1830
+  },
+  {
+   "peca": "coluna_seventh_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_01",
+   "material": "osso",
+   "triangulos": 1520
+  },
+  {
+   "peca": "coluna_seventh_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "osso",
+   "triangulos": 2094
+  },
+  {
+   "peca": "coluna_eighth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 2048
+  },
+  {
+   "peca": "coluna_ninth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "osso",
+   "triangulos": 2040
+  },
+  {
+   "peca": "coluna_atlas",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "osso",
+   "triangulos": 1514
+  },
+  {
+   "peca": "coluna_axis",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "osso",
+   "triangulos": 2028
+  },
+  {
+   "peca": "pe_e",
+   "arquivo": "ossos.glb",
+   "osso": "foot_l",
+   "material": "osso",
+   "triangulos": 13968
+  },
+  {
+   "peca": "mao_e",
+   "arquivo": "ossos.glb",
+   "osso": "hand_l",
+   "material": "osso",
+   "triangulos": 9598
+  },
+  {
+   "peca": "pe_d",
+   "arquivo": "ossos.glb",
+   "osso": "foot_r",
+   "material": "osso",
+   "triangulos": 13566
+  },
+  {
+   "peca": "mao_d",
+   "arquivo": "ossos.glb",
+   "osso": "hand_r",
+   "material": "osso",
+   "triangulos": 9032
+  },
+  {
+   "peca": "cranio",
+   "arquivo": "ossos.glb",
+   "osso": "head",
+   "material": "osso",
+   "triangulos": 50958
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_axis",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 1872
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_fourth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 1310
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_fifth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 1530
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_sixth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 2104
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_seventh_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 2146
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_eighth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 2548
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_ninth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 2420
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_tenth_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_03",
+   "material": "cartilagem",
+   "triangulos": 2456
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_eleventh_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "cartilagem",
+   "triangulos": 2648
+  },
+  {
+   "peca": "discos_intervertebral_disk",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "cartilagem",
+   "triangulos": 2852
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_first_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_02",
+   "material": "cartilagem",
+   "triangulos": 2882
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_third_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 728
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_second_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_01",
+   "material": "cartilagem",
+   "triangulos": 2604
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_third_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_01",
+   "material": "cartilagem",
+   "triangulos": 2922
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_fourth_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_01",
+   "material": "cartilagem",
+   "triangulos": 2710
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_fifth_lumbar_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "pelvis",
+   "material": "cartilagem",
+   "triangulos": 2048
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_fourth_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_02",
+   "material": "cartilagem",
+   "triangulos": 840
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_fifth_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_01",
+   "material": "cartilagem",
+   "triangulos": 864
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_sixth_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "neck_01",
+   "material": "cartilagem",
+   "triangulos": 834
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_seventh_cervical_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "cartilagem",
+   "triangulos": 956
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_first_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "cartilagem",
+   "triangulos": 1062
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_second_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_05",
+   "material": "cartilagem",
+   "triangulos": 1230
+  },
+  {
+   "peca": "discos_intervertebral_disk_of_third_thoracic_vertebra",
+   "arquivo": "ossos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 1388
+  },
+  {
+   "peca": "clavicula_e",
+   "arquivo": "ossos.glb",
+   "osso": "clavicle_l",
+   "material": "osso",
+   "triangulos": 826
+  },
+  {
+   "peca": "femur_e",
+   "arquivo": "ossos.glb",
+   "osso": "thigh_l",
+   "material": "osso",
+   "triangulos": 884
+  },
+  {
+   "peca": "fibula_e",
+   "arquivo": "ossos.glb",
+   "osso": "calf_l",
+   "material": "osso",
+   "triangulos": 278
+  },
+  {
+   "peca": "umero_e",
+   "arquivo": "ossos.glb",
+   "osso": "upperarm_l",
+   "material": "osso",
+   "triangulos": 962
+  },
+  {
+   "peca": "patela_e",
+   "arquivo": "ossos.glb",
+   "osso": "calf_l",
+   "material": "osso",
+   "triangulos": 304
+  },
+  {
+   "peca": "radio_e",
+   "arquivo": "ossos.glb",
+   "osso": "lowerarm_l",
+   "material": "osso",
+   "triangulos": 406
+  },
+  {
+   "peca": "ulna_e",
+   "arquivo": "ossos.glb",
+   "osso": "lowerarm_l",
+   "material": "osso",
+   "triangulos": 434
+  },
+  {
+   "peca": "mandibula",
+   "arquivo": "ossos.glb",
+   "osso": "FACIAL_C_Jaw",
+   "material": "osso",
+   "triangulos": 2348
+  },
+  {
+   "peca": "radio_d",
+   "arquivo": "ossos.glb",
+   "osso": "lowerarm_r",
+   "material": "osso",
+   "triangulos": 408
+  },
+  {
+   "peca": "clavicula_d",
+   "arquivo": "ossos.glb",
+   "osso": "clavicle_r",
+   "material": "osso",
+   "triangulos": 820
+  },
+  {
+   "peca": "femur_d",
+   "arquivo": "ossos.glb",
+   "osso": "thigh_r",
+   "material": "osso",
+   "triangulos": 930
+  },
+  {
+   "peca": "fibula_d",
+   "arquivo": "ossos.glb",
+   "osso": "calf_r",
+   "material": "osso",
+   "triangulos": 298
+  },
+  {
+   "peca": "umero_d",
+   "arquivo": "ossos.glb",
+   "osso": "upperarm_r",
+   "material": "osso",
+   "triangulos": 1070
+  },
+  {
+   "peca": "patela_d",
+   "arquivo": "ossos.glb",
+   "osso": "calf_r",
+   "material": "osso",
+   "triangulos": 304
+  },
+  {
+   "peca": "ulna_d",
+   "arquivo": "ossos.glb",
+   "osso": "lowerarm_r",
+   "material": "osso",
+   "triangulos": 482
+  },
+  {
+   "peca": "figado",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_03",
+   "material": "figado",
+   "triangulos": 34000
+  },
+  {
+   "peca": "estomago",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_02",
+   "material": "estomago",
+   "triangulos": 30000
+  },
+  {
+   "peca": "baco",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_02",
+   "material": "baco",
+   "triangulos": 23792
+  },
+  {
+   "peca": "rim_e",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_02",
+   "material": "rim",
+   "triangulos": 30000
+  },
+  {
+   "peca": "rim_d",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_02",
+   "material": "rim",
+   "triangulos": 30000
+  },
+  {
+   "peca": "bexiga",
+   "arquivo": "orgaos.glb",
+   "osso": "pelvis",
+   "material": "bexiga",
+   "triangulos": 29580
+  },
+  {
+   "peca": "vesicula",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_02",
+   "material": "vesicula",
+   "triangulos": 8000
+  },
+  {
+   "peca": "pancreas",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_02",
+   "material": "pancreas",
+   "triangulos": 16000
+  },
+  {
+   "peca": "coracao",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_04",
+   "material": "coracao",
+   "triangulos": 44000
+  },
+  {
+   "peca": "grosso",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_01",
+   "material": "intestino grosso",
+   "triangulos": 46000
+  },
+  {
+   "peca": "fino",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_01",
+   "material": "intestino fino",
+   "triangulos": 90000
+  },
+  {
+   "peca": "traqueia",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_04",
+   "material": "cartilagem",
+   "triangulos": 16000
+  },
+  {
+   "peca": "esofago",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_04",
+   "material": "esofago",
+   "triangulos": 9000
+  },
+  {
+   "peca": "cerebelo",
+   "arquivo": "orgaos.glb",
+   "osso": "head",
+   "material": "cerebro",
+   "triangulos": 26000
+  },
+  {
+   "peca": "cerebro",
+   "arquivo": "orgaos.glb",
+   "osso": "head",
+   "material": "cerebro",
+   "triangulos": 90000
+  },
+  {
+   "peca": "pulmao_e",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_04",
+   "material": "pulmao",
+   "triangulos": 40000
+  },
+  {
+   "peca": "pulmao_d",
+   "arquivo": "orgaos.glb",
+   "osso": "spine_04",
+   "material": "pulmao",
+   "triangulos": 40000
+  },
+  {
+   "peca": "arteria_head",
+   "arquivo": "vasos.glb",
+   "osso": "head",
+   "material": "arteria",
+   "triangulos": 27184
+  },
+  {
+   "peca": "arteria_neck_02",
+   "arquivo": "vasos.glb",
+   "osso": "neck_02",
+   "material": "arteria",
+   "triangulos": 540
+  },
+  {
+   "peca": "arteria_spine_03",
+   "arquivo": "vasos.glb",
+   "osso": "spine_03",
+   "material": "arteria",
+   "triangulos": 20542
+  },
+  {
+   "peca": "arteria_spine_01",
+   "arquivo": "vasos.glb",
+   "osso": "spine_01",
+   "material": "arteria",
+   "triangulos": 8054
+  },
+  {
+   "peca": "arteria_spine_04",
+   "arquivo": "vasos.glb",
+   "osso": "spine_04",
+   "material": "arteria",
+   "triangulos": 16598
+  },
+  {
+   "peca": "arteria_spine_02",
+   "arquivo": "vasos.glb",
+   "osso": "spine_02",
+   "material": "arteria",
+   "triangulos": 14508
+  },
+  {
+   "peca": "arteria_spine_05",
+   "arquivo": "vasos.glb",
+   "osso": "spine_05",
+   "material": "arteria",
+   "triangulos": 4530
+  },
+  {
+   "peca": "arteria_calf_r",
+   "arquivo": "vasos.glb",
+   "osso": "calf_r",
+   "material": "arteria",
+   "triangulos": 9196
+  },
+  {
+   "peca": "arteria_thigh_r",
+   "arquivo": "vasos.glb",
+   "osso": "thigh_r",
+   "material": "arteria",
+   "triangulos": 4060
+  },
+  {
+   "peca": "arteria_foot_r",
+   "arquivo": "vasos.glb",
+   "osso": "foot_r",
+   "material": "arteria",
+   "triangulos": 3522
+  },
+  {
+   "peca": "arteria_thigh_l",
+   "arquivo": "vasos.glb",
+   "osso": "thigh_l",
+   "material": "arteria",
+   "triangulos": 6052
+  },
+  {
+   "peca": "arteria_foot_l",
+   "arquivo": "vasos.glb",
+   "osso": "foot_l",
+   "material": "arteria",
+   "triangulos": 2778
+  },
+  {
+   "peca": "arteria_calf_l",
+   "arquivo": "vasos.glb",
+   "osso": "calf_l",
+   "material": "arteria",
+   "triangulos": 7202
+  },
+  {
+   "peca": "arteria_neck_01",
+   "arquivo": "vasos.glb",
+   "osso": "neck_01",
+   "material": "arteria",
+   "triangulos": 1096
+  },
+  {
+   "peca": "arteria_lowerarm_l",
+   "arquivo": "vasos.glb",
+   "osso": "lowerarm_l",
+   "material": "arteria",
+   "triangulos": 2504
+  },
+  {
+   "peca": "arteria_upperarm_l",
+   "arquivo": "vasos.glb",
+   "osso": "upperarm_l",
+   "material": "arteria",
+   "triangulos": 544
+  },
+  {
+   "peca": "arteria_hand_l",
+   "arquivo": "vasos.glb",
+   "osso": "hand_l",
+   "material": "arteria",
+   "triangulos": 4580
+  },
+  {
+   "peca": "arteria_upperarm_r",
+   "arquivo": "vasos.glb",
+   "osso": "upperarm_r",
+   "material": "arteria",
+   "triangulos": 506
+  },
+  {
+   "peca": "arteria_lowerarm_r",
+   "arquivo": "vasos.glb",
+   "osso": "lowerarm_r",
+   "material": "arteria",
+   "triangulos": 2438
+  },
+  {
+   "peca": "arteria_hand_r",
+   "arquivo": "vasos.glb",
+   "osso": "hand_r",
+   "material": "arteria",
+   "triangulos": 4938
+  },
+  {
+   "peca": "arteria_pelvis",
+   "arquivo": "vasos.glb",
+   "osso": "pelvis",
+   "material": "arteria",
+   "triangulos": 4932
+  },
+  {
+   "peca": "veia_spine_02",
+   "arquivo": "vasos.glb",
+   "osso": "spine_02",
+   "material": "veia",
+   "triangulos": 9896
+  },
+  {
+   "peca": "veia_spine_03",
+   "arquivo": "vasos.glb",
+   "osso": "spine_03",
+   "material": "veia",
+   "triangulos": 34668
+  },
+  {
+   "peca": "veia_spine_04",
+   "arquivo": "vasos.glb",
+   "osso": "spine_04",
+   "material": "veia",
+   "triangulos": 12062
+  },
+  {
+   "peca": "veia_spine_05",
+   "arquivo": "vasos.glb",
+   "osso": "spine_05",
+   "material": "veia",
+   "triangulos": 2572
+  },
+  {
+   "peca": "veia_foot_l",
+   "arquivo": "vasos.glb",
+   "osso": "foot_l",
+   "material": "veia",
+   "triangulos": 4190
+  },
+  {
+   "peca": "veia_foot_r",
+   "arquivo": "vasos.glb",
+   "osso": "foot_r",
+   "material": "veia",
+   "triangulos": 4208
+  },
+  {
+   "peca": "veia_calf_l",
+   "arquivo": "vasos.glb",
+   "osso": "calf_l",
+   "material": "veia",
+   "triangulos": 7318
+  },
+  {
+   "peca": "veia_thigh_l",
+   "arquivo": "vasos.glb",
+   "osso": "thigh_l",
+   "material": "veia",
+   "triangulos": 7930
+  },
+  {
+   "peca": "veia_pelvis",
+   "arquivo": "vasos.glb",
+   "osso": "pelvis",
+   "material": "veia",
+   "triangulos": 12042
+  },
+  {
+   "peca": "veia_calf_r",
+   "arquivo": "vasos.glb",
+   "osso": "calf_r",
+   "material": "veia",
+   "triangulos": 7328
+  },
+  {
+   "peca": "veia_thigh_r",
+   "arquivo": "vasos.glb",
+   "osso": "thigh_r",
+   "material": "veia",
+   "triangulos": 7958
+  },
+  {
+   "peca": "veia_upperarm_l",
+   "arquivo": "vasos.glb",
+   "osso": "upperarm_l",
+   "material": "veia",
+   "triangulos": 2766
+  },
+  {
+   "peca": "veia_hand_l",
+   "arquivo": "vasos.glb",
+   "osso": "hand_l",
+   "material": "veia",
+   "triangulos": 3684
+  },
+  {
+   "peca": "veia_lowerarm_l",
+   "arquivo": "vasos.glb",
+   "osso": "lowerarm_l",
+   "material": "veia",
+   "triangulos": 2254
+  },
+  {
+   "peca": "veia_hand_r",
+   "arquivo": "vasos.glb",
+   "osso": "hand_r",
+   "material": "veia",
+   "triangulos": 3702
+  },
+  {
+   "peca": "veia_lowerarm_r",
+   "arquivo": "vasos.glb",
+   "osso": "lowerarm_r",
+   "material": "veia",
+   "triangulos": 2324
+  },
+  {
+   "peca": "veia_spine_01",
+   "arquivo": "vasos.glb",
+   "osso": "spine_01",
+   "material": "veia",
+   "triangulos": 10474
+  },
+  {
+   "peca": "musculo_head",
+   "arquivo": "musculos.glb",
+   "osso": "head",
+   "material": "musculo",
+   "triangulos": 7716
+  },
+  {
+   "peca": "musculo_foot_r",
+   "arquivo": "musculos.glb",
+   "osso": "foot_r",
+   "material": "musculo",
+   "triangulos": 4620
+  },
+  {
+   "peca": "musculo_foot_l",
+   "arquivo": "musculos.glb",
+   "osso": "foot_l",
+   "material": "musculo",
+   "triangulos": 4630
+  },
+  {
+   "peca": "musculo_calf_r",
+   "arquivo": "musculos.glb",
+   "osso": "calf_r",
+   "material": "musculo",
+   "triangulos": 2998
+  },
+  {
+   "peca": "musculo_calf_l",
+   "arquivo": "musculos.glb",
+   "osso": "calf_l",
+   "material": "musculo",
+   "triangulos": 3014
+  },
+  {
+   "peca": "musculo_thigh_r",
+   "arquivo": "musculos.glb",
+   "osso": "thigh_r",
+   "material": "musculo",
+   "triangulos": 7064
+  },
+  {
+   "peca": "musculo_thigh_l",
+   "arquivo": "musculos.glb",
+   "osso": "thigh_l",
+   "material": "musculo",
+   "triangulos": 7626
+  },
+  {
+   "peca": "musculo_pelvis",
+   "arquivo": "musculos.glb",
+   "osso": "pelvis",
+   "material": "musculo",
+   "triangulos": 13656
+  },
+  {
+   "peca": "musculo_spine_01",
+   "arquivo": "musculos.glb",
+   "osso": "spine_01",
+   "material": "musculo",
+   "triangulos": 5110
+  },
+  {
+   "peca": "musculo_spine_03",
+   "arquivo": "musculos.glb",
+   "osso": "spine_03",
+   "material": "musculo",
+   "triangulos": 50008
+  },
+  {
+   "peca": "musculo_spine_04",
+   "arquivo": "musculos.glb",
+   "osso": "spine_04",
+   "material": "musculo",
+   "triangulos": 56494
+  },
+  {
+   "peca": "musculo_spine_02",
+   "arquivo": "musculos.glb",
+   "osso": "spine_02",
+   "material": "musculo",
+   "triangulos": 26344
+  },
+  {
+   "peca": "musculo_spine_05",
+   "arquivo": "musculos.glb",
+   "osso": "spine_05",
+   "material": "musculo",
+   "triangulos": 12058
+  },
+  {
+   "peca": "musculo_hand_r",
+   "arquivo": "musculos.glb",
+   "osso": "hand_r",
+   "material": "musculo",
+   "triangulos": 4706
+  },
+  {
+   "peca": "musculo_hand_l",
+   "arquivo": "musculos.glb",
+   "osso": "hand_l",
+   "material": "musculo",
+   "triangulos": 5340
+  },
+  {
+   "peca": "musculo_lowerarm_r",
+   "arquivo": "musculos.glb",
+   "osso": "lowerarm_r",
+   "material": "musculo",
+   "triangulos": 6982
+  },
+  {
+   "peca": "musculo_lowerarm_l",
+   "arquivo": "musculos.glb",
+   "osso": "lowerarm_l",
+   "material": "musculo",
+   "triangulos": 6366
+  },
+  {
+   "peca": "musculo_upperarm_r",
+   "arquivo": "musculos.glb",
+   "osso": "upperarm_r",
+   "material": "musculo",
+   "triangulos": 1010
+  },
+  {
+   "peca": "musculo_upperarm_l",
+   "arquivo": "musculos.glb",
+   "osso": "upperarm_l",
+   "material": "musculo",
+   "triangulos": 1004
+  },
+  {
+   "peca": "musculo_neck_01",
+   "arquivo": "musculos.glb",
+   "osso": "neck_01",
+   "material": "musculo",
+   "triangulos": 25002
+  },
+  {
+   "peca": "musculo_neck_02",
+   "arquivo": "musculos.glb",
+   "osso": "neck_02",
+   "material": "musculo",
+   "triangulos": 23416
+  },
+  {
+   "peca": "tendao_head",
+   "arquivo": "musculos.glb",
+   "osso": "head",
+   "material": "tendao",
+   "triangulos": 702
+  },
+  {
+   "peca": "tendao_calf_r",
+   "arquivo": "musculos.glb",
+   "osso": "calf_r",
+   "material": "tendao",
+   "triangulos": 604
+  },
+  {
+   "peca": "tendao_calf_l",
+   "arquivo": "musculos.glb",
+   "osso": "calf_l",
+   "material": "tendao",
+   "triangulos": 600
+  },
+  {
+   "peca": "tendao_pelvis",
+   "arquivo": "musculos.glb",
+   "osso": "pelvis",
+   "material": "tendao",
+   "triangulos": 524
+  },
+  {
+   "peca": "tendao_neck_02",
+   "arquivo": "musculos.glb",
+   "osso": "neck_02",
+   "material": "tendao",
+   "triangulos": 188
+  }
+ ],
+ "orgaos_onde": {
+  "pulmao_d": {
+   "altura_na_coluna": 0.761,
+   "lado": -0.441,
+   "frente_m": 0.029,
+   "tamanho_m": [
+    0.1,
+    0.205,
+    0.176
+   ]
+  },
+  "pulmao_e": {
+   "altura_na_coluna": 0.752,
+   "lado": 0.441,
+   "frente_m": 0.029,
+   "tamanho_m": [
+    0.102,
+    0.214,
+    0.177
+   ]
+  },
+  "cerebro": {
+   "altura_na_coluna": 1.415,
+   "lado": -0.002,
+   "frente_m": 0.003,
+   "tamanho_m": [
+    0.142,
+    0.118,
+    0.181
+   ]
+  },
+  "cerebelo": {
+   "altura_na_coluna": 1.295,
+   "lado": -0.007,
+   "frente_m": -0.019,
+   "tamanho_m": [
+    0.107,
+    0.097,
+    0.092
+   ]
+  },
+  "esofago": {
+   "altura_na_coluna": 0.772,
+   "lado": 0.045,
+   "frente_m": 0.019,
+   "tamanho_m": [
+    0.033,
+    0.275,
+    0.059
+   ]
+  },
+  "traqueia": {
+   "altura_na_coluna": 0.866,
+   "lado": 0.068,
+   "frente_m": 0.009,
+   "tamanho_m": [
+    0.123,
+    0.192,
+    0.05
+   ]
+  },
+  "fino": {
+   "altura_na_coluna": 0.141,
+   "lado": 0.061,
+   "frente_m": 0.067,
+   "tamanho_m": [
+    0.195,
+    0.273,
+    0.08
+   ]
+  },
+  "grosso": {
+   "altura_na_coluna": 0.08,
+   "lado": -0.028,
+   "frente_m": 0.028,
+   "tamanho_m": [
+    0.246,
+    0.308,
+    0.187
+   ]
+  },
+  "coracao": {
+   "altura_na_coluna": 0.718,
+   "lado": 0.135,
+   "frente_m": 0.047,
+   "tamanho_m": [
+    0.117,
+    0.106,
+    0.108
+   ]
+  },
+  "pancreas": {
+   "altura_na_coluna": 0.344,
+   "lado": 0.078,
+   "frente_m": 0.044,
+   "tamanho_m": [
+    0.122,
+    0.075,
+    0.052
+   ]
+  },
+  "vesicula": {
+   "altura_na_coluna": 0.404,
+   "lado": -0.284,
+   "frente_m": 0.078,
+   "tamanho_m": [
+    0.037,
+    0.041,
+    0.049
+   ]
+  },
+  "bexiga": {
+   "altura_na_coluna": -0.124,
+   "lado": -0.004,
+   "frente_m": 0.015,
+   "tamanho_m": [
+    0.068,
+    0.041,
+    0.072
+   ]
+  },
+  "rim_d": {
+   "altura_na_coluna": 0.298,
+   "lado": -0.37,
+   "frente_m": 0.012,
+   "tamanho_m": [
+    0.058,
+    0.105,
+    0.048
+   ]
+  },
+  "rim_e": {
+   "altura_na_coluna": 0.336,
+   "lado": 0.385,
+   "frente_m": 0.003,
+   "tamanho_m": [
+    0.058,
+    0.107,
+    0.041
+   ]
+  },
+  "baco": {
+   "altura_na_coluna": 0.435,
+   "lado": 0.532,
+   "frente_m": 0.017,
+   "tamanho_m": [
+    0.06,
+    0.071,
+    0.096
+   ]
+  },
+  "estomago": {
+   "altura_na_coluna": 0.459,
+   "lado": 0.241,
+   "frente_m": 0.062,
+   "tamanho_m": [
+    0.136,
+    0.119,
+    0.115
+   ]
+  },
+  "figado": {
+   "altura_na_coluna": 0.474,
+   "lado": -0.066,
+   "frente_m": 0.047,
+   "tamanho_m": [
+    0.211,
+    0.157,
+    0.162
+   ]
+  }
+ }
+}

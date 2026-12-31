@@ -1,5 +1,12 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 04h05: os órgãos chegaram. `prontos/corpo-por-dentro/LEIA.md`
+**O Victor viu e escolheu este corpo.** Dele: *"bate o seu com o dele, vê quem tá melhor"* e, vendo a foto, *"é possível que o seu tava melhor"*. Então fica assim: **a forma e o lugar são meus, o desenho dentro do furo é seu.** Não jogue o seu rascunho fora: ligue de novo e troque só de onde ele tira o tecido.
+1. **Suba primeiro o que já está pronto** (mão, impacto, respingo). Seis em oito com a palma a menos de 3 cm já é muito bom. Coxa e canela: de pé ninguém alcança; **ele senta ou dobra, e aí a mão vai.** Sem isso, a mão fica onde der e o olhar vai para a ferida.
+2. **Depois, uma foto só de confronto:** o mesmo tiro no peito e na barriga, 25 cm, à esquerda com o seu rascunho, à direita lendo o meu mapa. Se em algum lugar o seu ficar mais bonito, diga onde e fique com o seu ali.
+3. A malha inteira (parte B) fica para a doze. Agora não.
+O limite do Victor é curto: uma entrega de cada vez, provas pequenas (um minuto de luta basta), e pare quando subir.
+
 ## 31/12, 03h40: o Victor jogou a bala. Fundura e cara de dor passaram; agora é **mão, impacto e respingo**
 Dele: *"ele não bota a mão exatamente onde tomou o tiro, o tiro tá sem impacto, gostava da ideia dos bonecos serem feitos de carne mas amo essa atual aparência deles, mas sinto falta dos órgãos internos, splash de tiro, coisas desse tipo."* E depois: *"precisa deixar o esqueleto mais realista pra comportar aquele boneco, os órgãos precisam acompanhar aquele nível."*
 **A aparência deles não se mexe.** Tudo abaixo é por baixo da pele ou no instante do tiro. Os números são escolha minha, para regular jogando.
