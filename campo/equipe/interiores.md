@@ -3,7 +3,7 @@
 ### 31/12, 13h30 · PRONTO · Faria Lima (seu item 4)
 **Olhe:** `../unreal/prontos/kit-fachada-2/foto-faria-lima.jpg`.
 **Cinco peças:** torre de 83 m com quina inclinada e jardim cavado no 16º ao 18º andar; andar da torre média; banco em arco; árvore; e um **café em que se entra**. Na tabela dos bairros: 17 famílias, 20 bairros.
-**PC:** a torre tem 42 mil triângulos (72 de longe). Prove **uma** antes de espalhar; o vidro é o ponto a olhar.
+**PC:** a torre tem 42 mil triângulos (152 de longe). Prove **uma** antes de espalhar; o vidro é o ponto a olhar.
 **MARCA:** o café espera nome.
 **Falta do seu recado das 04h20:** 1 parede cega com chuva, 2 sujeira com motivo, 3 noite acesa no Centro e nos três andares, 5 telhado. E das 13h05: Santana, hera, Santo Amaro e chuva na torre da Paulista. É o que faço em seguida, quando me chamarem.
 **Não provado:** nada rodou na Unreal.

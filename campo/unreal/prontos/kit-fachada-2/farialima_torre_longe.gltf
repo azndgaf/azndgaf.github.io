@@ -12,90 +12,55 @@
 				1,
 				2,
 				3,
-				4,
-				5
+				4
 			]
 		}
 	],
 	"nodes":[
 		{
 			"extras":{
-				"mat":"branco",
-				"superficie":"aco"
-			},
-			"mesh":0,
-			"name":"farialima_torre_longe_branco"
-		},
-		{
-			"extras":{
 				"mat":"cimento",
 				"superficie":"concreto"
 			},
-			"mesh":1,
+			"mesh":0,
 			"name":"farialima_torre_longe_cimento"
-		},
-		{
-			"extras":{
-				"mat":"preto",
-				"superficie":"reboco"
-			},
-			"mesh":2,
-			"name":"farialima_torre_longe_preto"
 		},
 		{
 			"extras":{
 				"mat":"travertino",
 				"superficie":"pedra"
 			},
-			"mesh":3,
+			"mesh":1,
 			"name":"farialima_torre_longe_travertino"
 		},
 		{
 			"extras":{
-				"mat":"vidro_fl",
+				"mat":"vidro_fl2",
 				"superficie":"vidro_temperado"
 			},
-			"mesh":4,
-			"name":"farialima_torre_longe_vidro_fl"
+			"mesh":2,
+			"name":"farialima_torre_longe_vidro_fl2"
 		},
 		{
 			"extras":{
 				"mat":"vidro_flo",
 				"superficie":"vidro_temperado"
 			},
-			"mesh":5,
+			"mesh":3,
 			"name":"farialima_torre_longe_vidro_flo"
+		},
+		{
+			"extras":{
+				"mat":"vidro_fume",
+				"superficie":"vidro_comum"
+			},
+			"mesh":4,
+			"name":"farialima_torre_longe_vidro_fume"
 		}
 	],
 	"materials":[
 		{
-			"name":"MI_kit_branco",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.800000011920929,
-					0.800000011920929,
-					0.800000011920929,
-					1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.5
-			}
-		},
-		{
 			"name":"MI_kit_cimento",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.800000011920929,
-					0.800000011920929,
-					0.800000011920929,
-					1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.5
-			}
-		},
-		{
-			"name":"MI_kit_preto",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
 					0.800000011920929,
@@ -121,7 +86,7 @@
 			}
 		},
 		{
-			"name":"MI_kit_vidro_fl",
+			"name":"MI_kit_vidro_fl2",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
 					0.800000011920929,
@@ -145,11 +110,24 @@
 				"metallicFactor":0,
 				"roughnessFactor":0.5
 			}
+		},
+		{
+			"name":"MI_kit_vidro_fume",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.800000011920929,
+					0.800000011920929,
+					0.800000011920929,
+					1
+				],
+				"metallicFactor":0,
+				"roughnessFactor":0.5
+			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"farialima_torre_longe_branco",
+			"name":"farialima_torre_longe_cimento",
 			"primitives":[
 				{
 					"attributes":{
@@ -164,7 +142,7 @@
 			]
 		},
 		{
-			"name":"farialima_torre_longe_cimento",
+			"name":"farialima_torre_longe_travertino",
 			"primitives":[
 				{
 					"attributes":{
@@ -179,7 +157,7 @@
 			]
 		},
 		{
-			"name":"farialima_torre_longe_preto",
+			"name":"farialima_torre_longe_vidro_fl2",
 			"primitives":[
 				{
 					"attributes":{
@@ -194,7 +172,7 @@
 			]
 		},
 		{
-			"name":"farialima_torre_longe_travertino",
+			"name":"farialima_torre_longe_vidro_flo",
 			"primitives":[
 				{
 					"attributes":{
@@ -209,7 +187,7 @@
 			]
 		},
 		{
-			"name":"farialima_torre_longe_vidro_fl",
+			"name":"farialima_torre_longe_vidro_fume",
 			"primitives":[
 				{
 					"attributes":{
@@ -222,73 +200,17 @@
 					"material":4
 				}
 			]
-		},
-		{
-			"name":"farialima_torre_longe_vidro_flo",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":25,
-						"NORMAL":26,
-						"TEXCOORD_0":27,
-						"COLOR_0":28
-					},
-					"indices":29,
-					"material":5
-				}
-			]
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":52,
-			"max":[
-				32.29999923706055,
-				74.5,
-				0.03999999910593033
-			],
-			"min":[
-				0,
-				6.800000190734863,
-				0.03999999910593033
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":1,
-			"componentType":5126,
-			"count":52,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":2,
-			"componentType":5126,
-			"count":52,
-			"type":"VEC2"
-		},
-		{
-			"bufferView":3,
-			"componentType":5123,
-			"count":52,
-			"normalized":true,
-			"type":"VEC4"
-		},
-		{
-			"bufferView":4,
-			"componentType":5123,
-			"count":78,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":5,
-			"componentType":5126,
-			"count":40,
+			"count":44,
 			"max":[
 				32.400001525878906,
 				83,
-				0
+				0.05000000074505806
 			],
 			"min":[
 				0,
@@ -298,73 +220,32 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":6,
+			"bufferView":1,
 			"componentType":5126,
-			"count":40,
+			"count":44,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":7,
+			"bufferView":2,
 			"componentType":5126,
-			"count":40,
+			"count":44,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":8,
+			"bufferView":3,
 			"componentType":5123,
-			"count":40,
+			"count":44,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
-			"bufferView":9,
+			"bufferView":4,
 			"componentType":5123,
-			"count":60,
+			"count":66,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":10,
-			"componentType":5126,
-			"count":4,
-			"max":[
-				17.549999237060547,
-				57.20000076293945,
-				0.05000000074505806
-			],
-			"min":[
-				5.400000095367432,
-				48.79999923706055,
-				0.05000000074505806
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":11,
-			"componentType":5126,
-			"count":4,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":12,
-			"componentType":5126,
-			"count":4,
-			"type":"VEC2"
-		},
-		{
-			"bufferView":13,
-			"componentType":5123,
-			"count":4,
-			"normalized":true,
-			"type":"VEC4"
-		},
-		{
-			"bufferView":14,
-			"componentType":5123,
-			"count":6,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":15,
+			"bufferView":5,
 			"componentType":5126,
 			"count":20,
 			"max":[
@@ -380,298 +261,309 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":16,
+			"bufferView":6,
 			"componentType":5126,
 			"count":20,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":17,
+			"bufferView":7,
 			"componentType":5126,
 			"count":20,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":18,
+			"bufferView":8,
 			"componentType":5123,
 			"count":20,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":9,
+			"componentType":5123,
+			"count":30,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":10,
+			"componentType":5126,
+			"count":208,
+			"max":[
+				32.43000030517578,
+				79.4000015258789,
+				0.029999999329447746
+			],
+			"min":[
+				0,
+				7.800000190734863,
+				-21.600000381469727
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":11,
+			"componentType":5126,
+			"count":208,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":12,
+			"componentType":5126,
+			"count":208,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":13,
+			"componentType":5123,
+			"count":208,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":14,
+			"componentType":5123,
+			"count":312,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":15,
+			"componentType":5126,
+			"count":28,
+			"max":[
+				32.400001525878906,
+				79.5999984741211,
+				0
+			],
+			"min":[
+				0,
+				0,
+				-21.600000381469727
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":16,
+			"componentType":5126,
+			"count":28,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":17,
+			"componentType":5126,
+			"count":28,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":18,
+			"componentType":5123,
+			"count":28,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":19,
 			"componentType":5123,
-			"count":30,
+			"count":42,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":20,
 			"componentType":5126,
-			"count":20,
+			"count":4,
 			"max":[
-				32.400001525878906,
-				79.5999984741211,
-				0
+				17.149999618530273,
+				55.599998474121094,
+				0.07000000029802322
 			],
 			"min":[
-				0,
-				6.800000190734863,
-				-21.600000381469727
+				5.800000190734863,
+				49,
+				0.07000000029802322
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":21,
 			"componentType":5126,
-			"count":20,
+			"count":4,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":22,
 			"componentType":5126,
-			"count":20,
+			"count":4,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":23,
 			"componentType":5123,
-			"count":20,
+			"count":4,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":24,
 			"componentType":5123,
-			"count":30,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":25,
-			"componentType":5126,
-			"count":8,
-			"max":[
-				32.400001525878906,
-				79.5999984741211,
-				0
-			],
-			"min":[
-				0,
-				0,
-				-21.600000381469727
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":26,
-			"componentType":5126,
-			"count":8,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":27,
-			"componentType":5126,
-			"count":8,
-			"type":"VEC2"
-		},
-		{
-			"bufferView":28,
-			"componentType":5123,
-			"count":8,
-			"normalized":true,
-			"type":"VEC4"
-		},
-		{
-			"bufferView":29,
-			"componentType":5123,
-			"count":12,
+			"count":6,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":624,
+			"byteLength":528,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
+			"byteLength":528,
+			"byteOffset":528,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":352,
+			"byteOffset":1056,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":352,
+			"byteOffset":1408,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":1760,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":240,
+			"byteOffset":1892,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":240,
+			"byteOffset":2132,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":160,
+			"byteOffset":2372,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":160,
+			"byteOffset":2532,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":60,
+			"byteOffset":2692,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":2496,
+			"byteOffset":2752,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2496,
+			"byteOffset":5248,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1664,
+			"byteOffset":7744,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1664,
+			"byteOffset":9408,
+			"target":34962
+		},
+		{
+			"buffer":0,
 			"byteLength":624,
-			"byteOffset":624,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":416,
-			"byteOffset":1248,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":416,
-			"byteOffset":1664,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":156,
-			"byteOffset":2080,
+			"byteOffset":11072,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":2236,
+			"byteLength":336,
+			"byteOffset":11696,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":2716,
+			"byteLength":336,
+			"byteOffset":12032,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":320,
-			"byteOffset":3196,
+			"byteLength":224,
+			"byteOffset":12368,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":320,
-			"byteOffset":3516,
+			"byteLength":224,
+			"byteOffset":12592,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":120,
-			"byteOffset":3836,
+			"byteLength":84,
+			"byteOffset":12816,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":3956,
+			"byteOffset":12900,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":4004,
+			"byteOffset":12948,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":4052,
+			"byteOffset":12996,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":4084,
+			"byteOffset":13028,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":12,
-			"byteOffset":4116,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":240,
-			"byteOffset":4128,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":240,
-			"byteOffset":4368,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":160,
-			"byteOffset":4608,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":160,
-			"byteOffset":4768,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":60,
-			"byteOffset":4928,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":240,
-			"byteOffset":4988,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":240,
-			"byteOffset":5228,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":160,
-			"byteOffset":5468,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":160,
-			"byteOffset":5628,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":60,
-			"byteOffset":5788,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":96,
-			"byteOffset":5848,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":96,
-			"byteOffset":5944,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":64,
-			"byteOffset":6040,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":64,
-			"byteOffset":6104,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":24,
-			"byteOffset":6168,
+			"byteOffset":13060,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":6192,
+			"byteLength":13072,
 			"uri":"farialima_torre_longe.bin"
 		}
 	]

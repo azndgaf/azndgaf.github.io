@@ -159,7 +159,7 @@
 						"TEXCOORD_0":17,
 						"COLOR_0":18
 					},
-					"indices":19,
+					"indices":9,
 					"material":3
 				}
 			]
@@ -292,7 +292,7 @@
 		{
 			"bufferView":15,
 			"componentType":5126,
-			"count":16,
+			"count":20,
 			"max":[
 				2.700000047683716,
 				2.799999952316284,
@@ -308,27 +308,21 @@
 		{
 			"bufferView":16,
 			"componentType":5126,
-			"count":16,
+			"count":20,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":17,
 			"componentType":5126,
-			"count":16,
+			"count":20,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":18,
 			"componentType":5123,
-			"count":16,
+			"count":20,
 			"normalized":true,
 			"type":"VEC4"
-		},
-		{
-			"bufferView":19,
-			"componentType":5123,
-			"count":24,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -424,38 +418,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":192,
+			"byteLength":240,
 			"byteOffset":2752,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":192,
-			"byteOffset":2944,
+			"byteLength":240,
+			"byteOffset":2992,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":128,
-			"byteOffset":3136,
+			"byteLength":160,
+			"byteOffset":3232,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":128,
-			"byteOffset":3264,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":48,
+			"byteLength":160,
 			"byteOffset":3392,
-			"target":34963
+			"target":34962
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":3440,
+			"byteLength":3552,
 			"uri":"farialima_andar_longe.bin"
 		}
 	]

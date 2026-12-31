@@ -12,7 +12,7 @@ Vale tudo o que está em `../kit-fachada/LEIA.md` (origem, encaixe, cor do vért
 - **Periferia:** `periferia_escada` é entrável por fora: portãozinho parado, 16 degraus de 17,5 por 27, patamar a 2,80. Ela vai 6,12 m para dentro do lote e precisa dos vizinhos dos dois lados.
 - **Praia:** a semente de `praia_andar` escolhe o que o morador fez da varanda (resto por 4). Só a semente 1 está no glTF; as outras três saem da fonte. Para o prédio torto, gire o **conjunto inteiro** de 0,5 a 2 graus, com o eixo no chão.
 - **Morumbi:** `morumbi_casa` tem 15 m de frente e balança 1,80 para a frente; 9 m atrás do muro. A água é um plano parado.
-- **Faria Lima:** `farialima_torre` é **uma peça só** (a quina inclina, não dá para empilhar). O saguão não é entrável. O **café é entrável**: vão de 1,80 na frente, sem folha; as luzes são suas, posições em `receitas.json`. O vidro `vidro_fl` é claro e meio espelhado: cor 86a4aa, metal 0,55, rugosidade 0,025, opacidade 0,66; `vidro_flo` é o peitoril; `vidro_limpo` (café) tem opacidade 0,13. `copa` mistura 22381c e 7f9a4a por `Col.R`, dois lados, e não balança ainda.
+- **Faria Lima:** `farialima_torre` é **uma peça só** (a quina inclina, não dá para empilhar). O saguão não é entrável. O **café é entrável**: vão de 1,80 na frente, sem folha; as luzes são suas, posições em `receitas.json`. O vidro `vidro_fl` é claro e meio espelhado: cor 86a4aa, metal 0,55, rugosidade 0,025, opacidade 0,66; `vidro_flo` é o peitoril (8fb0b4, metal 0,25); `vidro_fl2` só existe na versão de longe (4d6d76, metal 0,35); `vidro_limpo` (café) tem opacidade 0,13. `copa` mistura 22381c e 7f9a4a por `Col.R`, dois lados, e não balança ainda.
 - Cores e bairros em `receitas.json`.
 
 ## Materiais novos
@@ -62,8 +62,8 @@ Vale tudo o que está em `../kit-fachada/LEIA.md` (origem, encaixe, cor do vért
 | `praia_pilotis` | térreo solto, coluna em V, canteiro | 866 | 16 |
 | `praia_topo` | mureta e pérgola | 442 | 2 |
 | `morumbi_casa` | pedra e vidro embaixo, caixa de madeira em balanço, piscina | 10780 | 112 |
-| `farialima_torre` | torre inteira: quina inclinada, jardim no 16º ao 18º andar, saguão, coroa | 42018 | 72 |
-| `farialima_andar` | torre média: vidro inteiro e duas lâminas brancas | 142 | 40 |
+| `farialima_torre` | torre inteira: quina inclinada, jardim no 16º ao 18º andar, saguão, coroa | 42018 | 152 |
+| `farialima_andar` | torre média: vidro inteiro e duas lâminas brancas | 142 | 42 |
 | `farialima_arvore` | árvore de 7,50 m | 6294 | 30 |
 | `farialima_banco` | banco em arco com canteiro no meio | 1958 | 10 |
 | `farialima_cafe` | quiosque **entrável**: balcão, máquina, vitrine, mesas dentro e fora | 8672 | 120 |

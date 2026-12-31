@@ -380,7 +380,7 @@
  },
  "farialima_torre": {
   "triangulos": 42018,
-  "longe": 72,
+  "longe": 152,
   "pecas": {
    "parede": 2058,
    "vidro_fl": 2104,
@@ -404,7 +404,7 @@
  },
  "farialima_andar": {
   "triangulos": 142,
-  "longe": 40,
+  "longe": 42,
   "pecas": {
    "parede": 16,
    "vidro_fl": 4,
