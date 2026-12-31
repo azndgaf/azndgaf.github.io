@@ -9,8 +9,8 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | Brás | cartaz de oferta escrito no pincel | Morumbi | pedra, e a luz acende letra por letra |
 | Capão | bomb gordo, contorno e depois a cor | Paraisópolis | laje sobre laje, janela acendendo |
 | Paulista | antenas sobem e transmitem | Heliópolis | sol nasce, pipa passa |
-| Faria Lima | o gráfico que sobe vira prédio | Ipiranga | balaústre do centro para fora |
-| Augusta | neon que pega no tranco | Mooca | letra de cantina e o rabisco |
+| Faria Lima | cada prédio cresce e puxa a seta do gráfico com ele (31/12) | Ipiranga | balaústre do centro para fora |
+| Augusta | neon velho: letra S falha e solta faísca, A cansado, metade do risco queimada (31/12) | Mooca | letra de cantina e o rabisco |
 | Centro | leque de latão | Santo Amaro | painel de ônibus, ponto por ponto |
 | Liberdade | as três luminárias acendem | Interlagos | cinco luzes vermelhas e largada |
 | Perdizes | placa de rua cai de um parafuso | Santana | asas abrem |
