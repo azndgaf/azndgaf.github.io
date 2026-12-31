@@ -50,6 +50,6 @@ for _,_,k,c,l in S:
                 R.append((fr[0]+n[0]*de/2,fr[1]+n[1]*de/2,zf,zf-zm+.6,math.atan2(-n[1],-n[0]),W_,de,alt,FN.index(f),rng.integers(256))); cont[(k,f)]=cont.get((k,f),0)+1; s+=w+(.0 if f in('laje','lote5','sobrado_loja','centro','antigo','geminado','brise') else .4)
             else: s+=min(w,4.5)
 R=np.array(R); print('predios',len(R)); print({f'{a}:{c}':n for (a,c),n in sorted(cont.items())})
-q=np.zeros((len(R),10),np.int16); q[:,0]=np.round(R[:,0]*4-0); q[:,1]=np.round(R[:,1]*3); q[:,2]=np.round(R[:,2]*40); q[:,3]=np.round(R[:,3]*40); q[:,4]=np.round(R[:,4]*10000); q[:,5]=np.round(R[:,5]*50); q[:,6]=np.round(R[:,6]*50); q[:,7]=np.round(R[:,7]*50); q[:,8]=R[:,8]; q[:,9]=R[:,9]
+q=np.zeros((len(R),10),np.int16); q[:,0]=np.round(R[:,0]*4-0); q[:,1]=np.round((R[:,1]+3800)*3); q[:,2]=np.round(R[:,2]*40); q[:,3]=np.round(R[:,3]*40); q[:,4]=np.round(R[:,4]*10000); q[:,5]=np.round(R[:,5]*50); q[:,6]=np.round(R[:,6]*50); q[:,7]=np.round(R[:,7]*50); q[:,8]=R[:,8]; q[:,9]=R[:,9]
 z=gzip.compress(q.tobytes(),9); open('dist/d/predios.js','w').write("window.PREDB='"+base64.b64encode(z).decode()+"';"); print('KB',len(z)//1024)
 json.dump(dict(leia='x leste, y norte, z chao na frente (m). desce = quanto o pe desce ate o ponto mais baixo. giro = para onde a frente olha, em radianos, de leste para norte. centro e o meio da caixa.',campos=['x','y','z','desce','giro','largura','fundo','altura','familia','semente'],familias=FN,lotes=[[round(float(v),2) for v in r] for r in R]),open('predios.json','w'),separators=(',',':'))
