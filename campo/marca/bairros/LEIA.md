@@ -13,7 +13,7 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | Augusta | neon velho: letra S falha e solta faísca, A cansado, metade do risco queimada (31/12) | Mooca | letra de cantina e o rabisco |
 | Centro | leque de latão | Santo Amaro | painel de ônibus, ponto por ponto |
 | Liberdade | as três luminárias acendem | Interlagos | cinco luzes vermelhas e largada |
-| Perdizes | placa enferrujada pendurada direito; o parafuso cede e ela cai (31/12) | Santana | asas abrem |
+| Perdizes | placa enferrujada pendurada direito; o parafuso cede, ela cai, a borda torta vira ladeira e o bairro sobe nela, com o estudante a pé (31/12) | Santana | asas abrem |
 | Diadema | solda correndo | Baixada | sol se pondo no mar |
 
 **Letra:** pixo e bomb são nossos (`fonte/pixo.py`, `fonte/bomb.py`); as outras são fontes livres (OFL), com o nome delas em `letreiros.py`. **Falta:** passar para a Unreal, o som de cada um (lata chacoalhando, zumbido do neon, solda) e Tatuapé, se quiser separado.
