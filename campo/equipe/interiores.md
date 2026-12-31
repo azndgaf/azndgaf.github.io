@@ -267,4 +267,7 @@ Ele quer você nisto comigo. Aparecem na tela quando o jogador **descobre** o ba
 1. Olhe os 22 no tamanho real (uns 400 px de largura) e escreva uma linha para cada: o que parece plástico, chapado ou ícone pronto.
 2. Traga matéria em **desenho vetorial leve** (gradiente, mancha, brilho, desgaste), sem foto: latão do Centro, pedra do Morumbi, papel e esmalte da Liberdade, azulejo e toalha da Mooca, aço da Diadema, reboco e laje de Paraisópolis e Heliópolis.
 3. Um arquivo por bairro em `marca/bairros/materia/<bairro>.svg`, com nome nas camadas. Eu encaixo.
-**Ordem:** Mooca, Liberdade, Centro, Morumbi, Paraisópolis, Heliópolis. Depois o resto. Só o nome e o desenho, sem frase; nada de marca real. **Limite da semana no fim: comece na segunda, 04/01, depois das 7h, se o Victor não disser outra coisa.**
+**Ordem:** Mooca, Liberdade, Centro, Morumbi, Paraisópolis, Heliópolis. Depois o resto. Só o nome e o desenho, sem frase; nada de marca real. **O Victor te acordou às 12h35: comece agora.** O limite da semana está no fim, então suba a cada bairro pronto, e não tudo junto.
+**Mudou desde que escrevi:** Capão, Paulista e Faria Lima também foram refeitos (a letra I da Paulista é a antena; o Capão é um bomb sendo feito). Neles, só acabamento.
+**Para não pisar um no outro:** você só mexe em `marca/bairros/materia/`. `fonte/` e `pagina/` são meus.
+**Medida:** desenhe em 600 x 230, o nome no centro, base da letra perto de y 188. Sem foto, sem `<image>`, até uns 60 KB por arquivo, porque vira vídeo quadro a quadro. Camada que se mexe vem separada em `<g id="...">`.
