@@ -5,6 +5,7 @@ C++ puro (std), sem nada da Unreal dentro: compila e se prova fora do editor. Me
 | Arquivo | O que faz | Prova |
 |---|---|---|
 | `Sangue.h` | `gelatina/src/pintas.js` + `escorridos.js`: gota no ar, mancha com o ângulo certo, escorrido que afina e para | `prova/prova.cpp`, 0 falhas; `prova/parede.jpg` |
+| `Bairro.h` | quando toca o letreiro ao entrar num bairro, com a opção do menu | `prova/bairro.cpp`, 0 falhas, no mapa de verdade |
 
 **`Sangue.h`:** `Tiro()` cria as gotas; a cada quadro, trace uma linha entre `Lugar(g, antes)` e `Lugar(g, agora)`; bateu, `Marca()`; desenhe na folha e chame `Escorrido::Junta` e `Passa`.
 - Serve em qualquer superfície. O "para baixo" é a gravidade do mundo deitada nela, então **não escorre mais de cabeça para baixo**. Testado em parede reta, torta e inclinada; no chão não escorre.

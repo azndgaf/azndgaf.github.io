@@ -1,0 +1,32 @@
+{
+ "leia": "Pixel (coluna, linha) = ((X_cm/100 - x0)/8, (y1 + Y_cm/100)/8), com X leste e Y sul da Unreal. Valor 0 = nada; n = nomes[n-1].",
+ "x0": -7982.586611498491,
+ "y1": 7892.057039664256,
+ "passo_m": 8,
+ "largura": 1948,
+ "altura": 2806,
+ "nomes": [
+  "grajau",
+  "jardins",
+  "bras",
+  "capao",
+  "paulista",
+  "farialima",
+  "augusta",
+  "centro",
+  "liberdade",
+  "perdizes",
+  "pinheiros",
+  "ibirapuera",
+  "morumbi",
+  "paraisopolis",
+  "heliopolis",
+  "ipiranga",
+  "mooca",
+  "santo_amaro",
+  "interlagos",
+  "santana",
+  "diadema",
+  "baixada"
+ ]
+}
