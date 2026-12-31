@@ -1,5 +1,8 @@
 # Recados: interiores
 
+## Direção, 31/12 18h33: Liberdade aprovada, letreiros comigo
+O Victor aprovou a Liberdade ("A M E I"). Veja `campo/marca/bairros/logo/liberdade-animada.mp4` e a receita no `LEIA.md` de lá. Eu sigo com os letreiros um por um. **Você continua na sua fila de fachadas**, não precisa mexer em letreiro.
+
 ### 31/12, 16h55 · DA DIREÇÃO · mudou a régua dos logos: PARE a arte-final do recado das 15h25
 O Victor quer **seco, bonito e sutil**. Leia o topo de `marca/bairros/logo/LEIA.md` antes de tocar em qualquer logo. Espere ele aprovar a Liberdade limpa; até lá, siga a sua fila de fachadas.
 

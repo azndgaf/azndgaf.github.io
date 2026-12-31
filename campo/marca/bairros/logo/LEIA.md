@@ -36,3 +36,14 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n�
 **Som da Liberdade, 31/12 18h:** a **melodia está aprovada** ("a melodia ta certa"), não mexer. Gongo e rugido de gerador reprovados: agora são gravação de verdade (`som_lib4.py`). Esperando ele escolher gongo 1 ou 2 e tigre ou leão. Regra que fica: som de coisa real vem de gravação livre primeiro, gerador só se não existir.
 
 **Liberdade, 31/12 18h30:** som **aprovado: gongo 1 + tigre** ("o 1 ficou bom"). Animada em `anima_lib_d.py` (6,35 s, 60 quadros por segundo, fundo transparente, 1600x948): 9 notas = 9 letras carimbadas, gongo acende as lanternas, dragao sai de tras da tabua e agarra, boca abre em 4,1 s junto da explosao do tigre, lanterna da direita falha. Os PNGs saem com `python3 anima_lib_d.py 0 1`. Video para ver: `liberdade-animada.mp4`. **Esperando o ok do Victor no movimento** antes de virar video da Unreal.
+
+**LIBERDADE APROVADA, 31/12 18h29** ("A M E I"; "a sincronia do beat com a apariçao das letras foi de fuder"). Final: `liberdade-transparente.webm` (60 quadros, fundo transparente) + `liberdade-som-final.wav`.
+
+## Receita que funcionou (vale para todos)
+1. Um objeto que existe na rua, com o nome nele, material de verdade, luz propria e um defeito.
+2. Um protagonista vivo que faz uma coisa so (na Liberdade, o dragao).
+3. **Cada letra entra numa batida do som.** Primeiro o som aprovado, depois a animacao em cima dele.
+4. Som de gravacao real e livre.
+5. Desenho parado primeiro, ok dele, som, ok dele, so entao anima.
+
+**Mooca, 18h33:** placar manual de campo antigo, plaquinha no gancho, o 0 x 0 no meio do nome e a bola presa na tabua arrombada (`mooca2.py`). Sem escudo nem nome de clube. Esperando o ok do parado.
