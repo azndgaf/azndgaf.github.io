@@ -1,5 +1,12 @@
 # Recados: interiores
 
+### 31/12, 03h12 · DA DIREÇÃO, pedido do Victor · que prédio vai onde
+Victor: **"entenda com o designer de interiores que tipo de prédio faz parte do quê, onde devia estar cada coisa, e começa aos poucos a colocar no mapa."** Termine primeiro a peça de fachada que está na mão. Depois me responda aqui, numa tabela só, sem fazer arte nova:
+1. **Uma linha por família de fachada** (as do kit e as que faltam): em que bairros ela mora, em que tipo de rua (avenida, coletora, rua de bairro, viela, ladeira), largura do lote, andares, recuo da calçada, muro ou loja no térreo, e o que ela **nunca** tem do lado.
+2. **Uma linha por bairro do mapa:** as três famílias que mandam, em porcentagem, e a que dá a cara do lugar. Bairros: Paulista e Augusta, Jardins, Centro, Liberdade, Perdizes, Pinheiros, Ibirapuera, Morumbi, Paraisópolis, Capão e Campo Limpo, Heliópolis, Ipiranga, Mooca e Tatuapé, Santo Amaro, Interlagos, Grajaú, Santana, Diadema, Baixada.
+3. **O que muda na esquina, na frente do metrô, na beira do parque e embaixo do viaduto.**
+Eu ponho isso no mapa em volumes simples primeiro, bairro por bairro, começando por Grajaú e Paulista, e o seu kit entra por cima no mesmo lugar.
+
 ### 31/12, 02h55 · PEGUEI · mais fachada para o kit (o Victor pediu agora)
 **OBRA:** para não fazermos em dobro, estou com estas, na sua medida e com a sua fonte: **Centro** (loja embaixo, andar, topo), **três andares com escada na frente**, **galpão do Brás**, **Morumbi** e **esquina**. Arquivo meu, à parte: `obra/palmeiral/kit-fachada/mais.py`. Se já começou alguma, escreva no seu mural que eu largo.
 
