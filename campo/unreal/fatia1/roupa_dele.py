@@ -119,6 +119,8 @@ class Obstaculo:
         d = sum((p[k]-q[k])*n[k] for k in range(3)); return [(alvo-d)*x for x in n] if -fundo < d < alvo else None
 GOLA = None                                              # (aperto no lado, aperto na frente e atrás): fecha a gola em volta do pescoço. None = como veio
 BEIRA = []                                               # pontos da gola já no corpo, para o peso dela seguir a pele de baixo
+SAIDA = None                                             # arquivo .json: guarda ali o que a simulação da queda precisa (queda.cs) e para antes de gravar
+QUEDA = None                                             # (pontos, normais) da camiseta já caída no corpo parado, na pose de repouso do esqueleto
 ROSTO = None                                             # a malha do rosto: no MetaHuman o pescoço e o alto do peito são dela, não do corpo
 def fecha_gola(R, D, T, viz, corpo, O):
     inf = {str(i.name): i.world_transform.translation.to_tuple() for i in acha(BW.get_all_bones_info(le_sk(corpo)), X.Array)}; px, py, pz = inf['neck_01']; A = defaultdict(int)
@@ -214,6 +216,11 @@ def junta(pasta):
         N = []
         for q, d in enumerate(wc): e = {n: x*.5 for n, x in d.items()}; m = .5/max(1, len(lig[q])); [e.__setitem__(n, e.get(n, 0)+x*m) for z in lig[q] for n, x in wc[z].items()]; N.append({n: x for n, x in e.items() if x > .001})
         wc = N
+    if SAIDA:                                            # corpo, pescoço e calça são no que o pano bate
+        lim = lambda L: [{n: round(x, 4) for n, x in w.items() if x > .004} for w in L]; bn = lambda d: {str(i.name): (i.world_transform.translation.to_tuple(), (lambda q: (q.x, q.y, q.z, q.w))(i.world_transform.rotation)) for i in acha(BW.get_all_bones_info(d), X.Array)}; nm_ = lambda d: {i.index: str(i.name) for i in acha(BW.get_all_bones_info(d), X.Array)}
+        jc = X.DynamicMesh(); ED.append_mesh(jc, calca, X.Transform()); BW.transfer_bone_weights_from_mesh(pl, jc, X.GeometryScriptTransferBoneWeightsOptions()); fc = le_sk(E.load_asset(ROSTO)); z = [p[2] for p in pontos(fc)]; tira(fc, [i for i, t in enumerate(tris(fc)) if any(z[q] > min(z)+20 for q in t)])
+        json.dump(dict(ossos=bn(pl), ossos_rosto=bn(fc), batem=[dict(nome=n, P=pontos(d), T=tris(d), W=lim(le_pesos(d, nm_(d)))) for n, d in (('corpo', pl), ('rosto', fc), ('calca', jc))], molde=dict(R=R, P=[[a+c for a, c in zip(p, d)] for p, d in zip(R, De)], T=T, W=lim(P_), braco=[sum(x for n, x in w.items() if braco(n)) for w in W]), fina=dict(R=lc, P=[[p[k]+d[k] for k in range(3)] for p, d in zip(lc, dc)], T=tris(cam), W=lim(wc))), open(SAIDA, 'w')); r['saida'] = SAIDA; return r
+    if QUEDA: ED.set_all_mesh_vertex_positions(cam, GL.convert_array_to_vector_list([X.Vector(*p) for p in QUEDA[0]])); N_.set_mesh_per_vertex_normals(cam, GL.convert_array_to_vector_list([X.Vector(*p) for p in QUEDA[1]]))
     poe_pesos(mo, 0, mistura(sm), im); r['molde'] = grava(mo, corpo, D+'/SK_camiseta_molde', [('camiseta', MAT+'/MI_ele_camiseta2')])[0]
     # para o Chaos Cloth: o molde em 4 faixas de soltura (vermelho 1 = preso) e a camiseta sozinha
     import veste_mh2 as V; g, b_ = V._le('%s/ele_camiseta_molde.glb' % pasta); q_ = g['meshes'][0]['primitives'][0]['attributes']; cor = V._pega(g, b_, q_['COLOR_0']); mx = max(x[0] for x in cor) or 1; ver = {}; [ver.setdefault(tuple(round(x*100, 1) for x in (v[0], v[2], v[1])), k[0]/mx) for v, k in zip(V._pega(g, b_, q_['POSITION']), cor)]

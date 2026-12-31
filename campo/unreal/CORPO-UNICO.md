@@ -25,7 +25,7 @@ Pedido do Victor, 30/12, 19h49: "precisa ver um jeito de ir juntando os trabalho
 | Pele do rosto e pescoço | Designer de interiores | `fatia1/pele_viva.py` | entrou, falta a prova de emenda: `fotos/ele2-pele-viva.jpg` |
 | Peito, costas, pernas | Designer de interiores | depois do rosto | não |
 | Cabelo e barba | Cabeleireiro e PC | `prontos/cabelo-*` | em parte |
-| Roupa | alfaiate e Estilista, PC veste | camiseta | ajustando no corpo dele |
+| Roupa | alfaiate e Estilista, PC veste | camiseta | ajustando: ombro no osso e gola prontos no ELE 2 e no ELE 3 (`fotos/camiseta-ombro-depois.jpg`); falta sombra granulada e prova andando |
 | Andar, parar, gesto | Movimento | `movimento/` | não |
 | Peso, queda, atropelamento | Direção e Física | `gelatina/src/boneco.js`, `contato.js` | não |
 | Soco, corte, onde sangra | Direção | `gelatina/src/soco.js`, `laminas.js`, `rosto.js` | não |

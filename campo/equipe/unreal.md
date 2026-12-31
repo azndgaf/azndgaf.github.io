@@ -2,7 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-### 30/12, 22h24: V9 na mão, no "Teste de pancada", com as poses e o coice das 21h52
+#### 30/12, 23h03: camiseta, o ombro caiu no osso (ELE 2 e ELE 3)
+**Pronto:** a costura do ombro estava a 24,5 cm do centro e o osso a 18 ou 19; agora ela está a 20 no ELE 2 e a 21 no ELE 3. O pano desce rente ao braço. A ombreira sumiu.
+**Como:** o pano foi solto no corpo deles por uma conta de tecido (`fatia1/queda/`): cai com o peso, eles se curvam e torcem uma vez, e o vinco fica. Dobra na axila, na cintura e onde o braço puxa. A gola perdeu a onda e chegou no pescoço, sem o buraco de trás.
+**Fotos do jogo:** `camiseta-ombro-antes.jpg`, `camiseta-ombro-depois.jpg`, `camiseta-3-minutos.jpg`.
+**Medido:** 3 minutos andando e atirando: 53 quadros, piores 1% em 42, 12 engasgos, 4.983 MB. Medi com a sombra mais cara; voltei à de antes, que num passeio de 2 minutos deu 55.
+**Ainda ruim:** sombra **granulada** no pano quando eu fico entre a luz e a pessoa (mais raios custaram 2 quadros e quase não limparam); na frente a dobra é leve; a dobra foi feita na pose parada e acompanha o osso, não é pano vivo; não provei andando, de noite nem com braço erguido.
+**Próximo:** pulso e braço da V9 (versão das 22h55), com a luz fraca no braço; depois tendão, braço do ELE 3 e soco.
+
+## 30/12, 22h24: V9 na mão, no "Teste de pancada", com as poses e o coice das 21h52
 **Como usar:** G pega e guarda, botão esquerdo atira, direito mira, R troca o pente, Esc fecha. Apertei as teclas de verdade e todas responderam (a mira do botão direito só provei por dentro do programa).
 **Pronto:** braço do MetaHuman com a pele viva; cada dedo segue as poses novas; cotovelo pela regra do antebraço; a esquerda fica presa no cabo, no pente ou no ferrolho; cápsula e pente caem e quicam; clarão na mão. O coice é o `coice.js` traduzido sem mudar número: **4,4 graus aos 46 ms, recua 22 mm**, parado aos 400 ms. Perto de gente ou parede a arma recolhe, não atravessa.
 **Fotos do jogo:** `v9-na-mao.jpg`, `v9-por-fora.jpg` (esquerda, direita, frente e baixo), `v9-no-jogo.jpg`.
