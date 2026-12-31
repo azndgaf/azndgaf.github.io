@@ -1,0 +1,141 @@
+{
+ "LEIA": "Mesmo jeito do kit-fachada/receitas.json. Cor e numero; empilhe por z; x corre para a direita.",
+ "mooca": {
+  "lote": 4.5,
+  "peca": "mooca_terrea",
+  "topo": "nada: ja tem platibanda",
+  "parede": [
+   "#b49a72",
+   "#7f9089",
+   "#a8705c",
+   "#b9b6ab"
+  ],
+  "moldura": [
+   "#d8cfb8",
+   "#d9d4c6",
+   "#8f8a7c"
+  ],
+  "madeira": [
+   "#4a3524",
+   "#33493f",
+   "#5b3a26",
+   "#33475a"
+  ],
+  "idade": [
+   0.03,
+   0.14
+  ],
+  "limo": 0.9
+ },
+ "anos_90": {
+  "lote": 5.4,
+  "terreo": "noventa_garagem",
+  "portao": "kit-portao social com L=3.6 H=2.3 em x 0,90 y 0,08 para dentro",
+  "em_cima": [
+   "noventa_andar",
+   2.8
+  ],
+  "parede": [
+   "#c2b59a",
+   "#a3a89f",
+   "#bd9f8a"
+  ],
+  "moldura": "#e0dacb",
+  "idade": [
+   0.01,
+   0.05
+  ],
+  "limo": 0.6
+ },
+ "conjunto": {
+  "bloco": [
+   "conjunto_andar",
+   "conjunto_escada",
+   "conjunto_andar"
+  ],
+  "andar": 2.8,
+  "andares": [
+   4,
+   5
+  ],
+  "topo": "conjunto_topo",
+  "ultimo_andar": "conjunto_escada com ultimo=True (na fonte), senao a mureta sobra",
+  "lateral": [
+   "lateral_janelinha",
+   "lateral_cega",
+   "lateral_janelinha"
+  ],
+  "parede": [
+   "#c4b48e",
+   "#b7aa9a",
+   "#a9b0a4",
+   "#c0a58c"
+  ],
+  "faixa": [
+   "#8a5545",
+   "#4c5f6b",
+   "#5f6f58"
+  ],
+  "limo": 0.8,
+  "faz": "repita o bloco em fila e gire de 90 em 90"
+ },
+ "neoclassico": {
+  "modulo": 2.7,
+  "terreo": [
+   "neo_terreo",
+   0
+  ],
+  "andar": [
+   "neo_andar",
+   4.2,
+   "mais 2.8, de 7 a 22 andares; alterne com sacada=False"
+  ],
+  "topo": "neo_topo",
+  "frente": [
+   "gradil_ferro",
+   "guarita"
+  ],
+  "recuo": 5,
+  "parede": [
+   "#d3c8b2",
+   "#cfc9bb",
+   "#c9b99c"
+  ],
+  "moldura": "#e4ddcc",
+  "ferro": "#24282a",
+  "idade": 0,
+  "limo": 0.4
+ },
+ "torre": {
+  "faixa": [
+   "torre_miolo",
+   "torre_varanda",
+   "torre_miolo"
+  ],
+  "andar": 2.8,
+  "andares": [
+   7,
+   28
+  ],
+  "ultimo_andar": "torre_varanda com forro=True (na fonte)",
+  "parede": "#dcdad2",
+  "faixa_cor": [
+   "#5b5f61",
+   "#8a5545",
+   "#6f7f86"
+  ],
+  "frente": "gradil_vidro",
+  "idade": 0,
+  "limo": 0.35
+ },
+ "condominio_de_casas": {
+  "peca": [
+   "portaria_casas",
+   "cancela dos dois lados (uma girada 180)",
+   "jardins_muro"
+  ],
+  "dentro": [
+   "noventa_garagem + noventa_andar"
+  ]
+ }
+}

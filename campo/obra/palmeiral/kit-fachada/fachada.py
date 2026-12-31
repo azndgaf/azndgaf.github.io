@@ -118,19 +118,49 @@ def pastilha(nome,cor,limo=.6):
     b=next(n for n in T.nodes if n.type=='BSDF_PRINCIPLED'); s=b.inputs['Roughness'].links[0].from_socket; k=T.nodes.new('ShaderNodeMath'); k.operation='MULTIPLY'; k.inputs[1].default_value=.42; T.links.new(s,k.inputs[0]); T.links.new(k.outputs[0],b.inputs['Roughness']); return m
 def basicos(noite): d=dict(aluminio=liso('F_al','#b5b5b0',.35,.6),vidro_claro=liso('F_vc','#1a2326',.05,0,0,.42),vidro_fume=liso('F_vf','#14181a',.06,0,0,.74),preto=liso('F_pr','#0b0b0c',.9),barro=liso('F_ba','#a0593a',.8),folha=liso('F_fo','#38552a',.55),agua=liso('F_ag','#2c5f92',.45),persiana=liso('F_pe','#bdb9ab',.55),ferro=K_mat('F_fe','#2f3336'),cimento=K_mat('F_ci','#98917f',1.),plastico=liso('F_pl','#c9c7bd',.5)); return d
 def K_mat(n,cor,limo=.5): return material(n,cor,cor,.03 if limo<1 else 0.,0.,limo,.45 if limo<1 else .85,0.,False)
-def exporta(KF,OF,arqj):
-    os.makedirs(OF,exist_ok=True); FI={}
+MEXE=[]; CAIXAS=[]   # peça que mexe: dict(nos,tipo,...); caixa de colisão própria: (min,max,superficie[,no])
+def cacos(q,seed,n=None):   # quebra um pano de vidro (4 cantos, deitado em x ou y) em cacos convexos; cada um com origem no meio
+    a,b,c,d=[np.array(k,float) for k in q]; U,W=b-a,d-a; lu,lw=np.linalg.norm(U),np.linalg.norm(W); U/=lu; W/=lw; N=np.cross(U,W); r=random.Random(seed); n=n or max(9,min(24,int(9+lu*lw*7))); ip=(lu*r.uniform(.3,.7),lw*r.uniform(.35,.7)); S=[]
+    while len(S)<n: e=min(lu,lw)*.75*r.random()**1.6; t=r.uniform(0,6.28); p=(ip[0]+e*math.cos(t)*lu/min(lu,lw),ip[1]+e*math.sin(t)*lw/min(lu,lw)); 0<p[0]<lu and 0<p[1]<lw and S.append(p)
+    out=[]
+    for i,s in enumerate(S):
+        pol=[(0,0),(lu,0),(lu,lw),(0,lw)]
+        for j,o in enumerate(S):
+            if j==i or not pol: continue
+            m=((s[0]+o[0])/2,(s[1]+o[1])/2); nx,ny=o[0]-s[0],o[1]-s[1]; f=lambda p:(p[0]-m[0])*nx+(p[1]-m[1])*ny; nv=[]
+            for k in range(len(pol)):
+                p,q_=pol[k],pol[(k+1)%len(pol)]; fp,fq=f(p),f(q_)
+                if fp<=0: nv.append(p)
+                if fp*fq<0: t=fp/(fp-fq); nv.append((p[0]+(q_[0]-p[0])*t,p[1]+(q_[1]-p[1])*t))
+            pol=nv
+        if len(pol)<3: continue
+        ar=abs(sum(pol[k][0]*pol[(k+1)%len(pol)][1]-pol[(k+1)%len(pol)][0]*pol[k][1] for k in range(len(pol))))/2; g=(sum(p[0] for p in pol)/len(pol),sum(p[1] for p in pol)/len(pol)); borda=any(min(p[0],p[1],lu-p[0],lw-p[1])<1e-6 for p in pol); L3=[a+U*p[0]+W*p[1] for p in pol]; out.append(dict(v=[p+N*.002 for p in L3]+[p-N*.002 for p in L3],n=len(pol),c=a+U*g[0]+W*g[1],kg=round(ar*.004*2500,3),preso=borda and r.random()<.4))
+    return out
+def exporta(KF,OF,arqj,quebra=False,junta=False):
+    os.makedirs(OF,exist_ok=True); FI=json.load(open(OF+arqj)) if junta and os.path.exists(OF+arqj) else {}; sai=lambda arq:bpy.ops.export_scene.gltf(filepath=OF+arq+'.gltf',export_format='GLTF_SEPARATE',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_extras=True,export_animations=False)
+    def mt(o,p,dois): m=bpy.data.materials.new('MI_kit_'+p.mat); m.use_nodes=True; m.use_backface_culling=not dois; o.data.materials.append(m)
     for nome,fn in KF.items():
         for var in(('parede','grade','vidro') if nome=='predio_sacada' else (None,)):
-            bpy.ops.wm.read_factory_settings(use_empty=True); REG.clear(); D=fn(tipo=var) if var else fn(); PL=longe(); arq=nome+('_'+var if var else ''); t={}
+            bpy.ops.wm.read_factory_settings(use_empty=True); REG.clear(); MEXE.clear(); CAIXAS.clear(); D=fn(tipo=var) if var else fn(); PL=longe(); arq=nome+('_'+var if var else ''); t={}; panos=[]
             for k,p in D.items():
                 if not p.f: continue
-                p.n=k; o=MI.faz(p); o.name=arq+'_'+k; m=bpy.data.materials.new('MI_kit_'+p.mat); m.use_nodes=True; m.use_backface_culling=p.mat not in("hera","fibro","telha",'folha','cortina','vidro_claro','vidro_fume'); o.data.materials.append(m); t[k]=sum(len(f)-2 for f in p.f)
-            v=np.array([q for q in (D.get('parede') or D['aluminio']).v]); a,c=v.min(0),v.max(0); bx_=[((a[0],0,a[2]),(c[0],.2,c[2]))] if 'pilotis' not in nome else [((.02,.05,0),(.38,.65,2.7)),((0,3.,0),(3,3.2,3))]
+                if quebra and p.mat=='vidro_claro' and all(len(f)==4 for f in p.f):   # cada pano é um nó, para sumir sozinho
+                    for n_,f in enumerate(p.f): u=P(f'{k}_{n_}',p.piv,p.mat); u.add([p.v[j] for j in f],[tuple(range(4))],(.1,0,0)); o=MI.faz(u); o.name=f'{arq}_{k}_{n_}'; mt(o,p,True); panos.append((f'{k}_{n_}',[p.v[j] for j in f],p))
+                else: p.n=k; o=MI.faz(p); o.name=arq+'_'+k; mt(o,p,p.mat in("hera","fibro","telha",'folha','cortina','vidro_claro','vidro_fume'))
+                t[k]=sum(len(f)-2 for f in p.f)
+            base=D.get('parede') or D.get('aluminio') or next(iter(D.values())); v=np.array([q for q in base.v]); a,c=v.min(0),v.max(0); bx_=[((a[0],0,a[2]),(c[0],.2,c[2]))] if 'pilotis' not in nome else [((.02,.05,0),(.38,.65,2.7)),((0,3.,0),(3,3.2,3))]
             if 'sacada' in arq or 'balaustre' in arq: L_=c[0]; w=1.1 if 'sacada' in arq else .75; bx_+=[((0,-w,-.13),(L_,0,0)),((0,-w,0),(L_,-w+.1,1.08 if w>1 else .88))]
-            for i,(a,c) in enumerate(bx_): me=bpy.data.meshes.new('u'); me.from_pydata([tuple(float((a,c)[(j>>s)&1][s]) for s in range(3)) for j in range(8)],[],[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]); u=bpy.data.objects.new(f'UCX_{arq}_{i:02d}',me); bpy.context.scene.collection.objects.link(u); u['superficie']=MI.SUPM[(D.get('parede') or D['aluminio']).mat]
-            bpy.ops.export_scene.gltf(filepath=OF+arq+'.gltf',export_format='GLTF_SEPARATE',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_extras=True,export_animations=False); FI[arq]=dict(triangulos=sum(t.values()),pecas=t); print(arq,sum(t.values()))
+            bx_=[(a,c,MI.SUPM[base.mat],None) for a,c in bx_] if not CAIXAS else [(q+(None,))[:4] for q in CAIXAS]
+            for i,(a,c,su,no) in enumerate(bx_): pv=np.array(D[no].piv if no else (0,0,0),float); me=bpy.data.meshes.new('u'); me.from_pydata([tuple(float((a,c)[(j>>s)&1][s]-pv[s]) for s in range(3)) for j in range(8)],[],[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]); u=bpy.data.objects.new(f'UCX_{arq}_{no+"_" if no else ""}{i:02d}',me); u.location=pv; bpy.context.scene.collection.objects.link(u); u['superficie']=su
+            sai(arq); FI[arq]=dict(triangulos=sum(t.values()),pecas=t); print(arq,sum(t.values()))
+            if MEXE: FI[arq]['mexe']=[dict(m,pivo=[round(float(x),3) for x in(D[m['nos'][0]].piv[0],D[m['nos'][0]].piv[2],-D[m['nos'][0]].piv[1])]) for m in MEXE]
+            if panos:
+                bpy.ops.wm.read_factory_settings(use_empty=True); Q={}; T_=0
+                for w,(no,q,p) in enumerate(panos):
+                    Q[no]=[]
+                    for j,c in enumerate(cacos(q,w*31+len(arq))): n=c['n']; u=P('c',c['c'],p.mat); u.add(c['v'],[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(k,n+k,n+(k+1)%n,(k+1)%n) for k in range(n)],(.3,0,0)); o=MI.faz(u); o.name=f'{no}__caco_{j:02d}'; mt(o,p,False); T_+=sum(len(f)-2 for f in u.f); Q[no].append(dict(no=o.name,kg=c['kg'],fica_no_quadro=c['preso']))
+                os.makedirs(OF+'cacos',exist_ok=True); sai('cacos/'+arq); FI[arq]['quebra']=dict(arquivo=f'cacos/{arq}.gltf',triangulos=T_,panos=Q)
             bpy.ops.wm.read_factory_settings(use_empty=True); tl=0
-            for k,p in PL.items(): p.n=arq+'_longe_'+k; o=MI.faz(p); m=bpy.data.materials.new('MI_kit_'+p.mat); m.use_nodes=True; m.use_backface_culling=True; o.data.materials.append(m); tl+=sum(len(f)-2 for f in p.f)
-            bpy.ops.export_scene.gltf(filepath=OF+arq+'_longe.gltf',export_format='GLTF_SEPARATE',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_extras=True,export_animations=False); FI[arq]['longe']=tl; print('   longe',tl)
+            for k,p in PL.items(): p.n=arq+'_longe_'+k; o=MI.faz(p); mt(o,p,False); tl+=sum(len(f)-2 for f in p.f)
+            sai(arq+'_longe'); FI[arq]['longe']=tl
     json.dump(FI,open(OF+arqj,'w'),indent=1,ensure_ascii=False)

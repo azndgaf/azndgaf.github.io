@@ -18,13 +18,1007 @@
  "gaiola": {
   "triangulos": 1076,
   "pecas": {
-   "aluminio": 1000,
-   "vidro_claro": 16,
+   "aluminio": 640,
+   "vidro_claro": 12,
+   "porta_rua": 180,
+   "porta_rua_vidro": 2,
+   "porta_dentro": 180,
+   "porta_dentro_vidro": 2,
    "concreto": 24,
    "leitor": 24,
    "luz": 12
   },
-  "longe": 10
+  "mexe": [
+   {
+    "nos": [
+     "porta_rua",
+     "porta_rua_vidro"
+    ],
+    "tipo": "gira",
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": [
+     0,
+     85
+    ],
+    "som": "mola e fecho magnetico",
+    "regra": "so abre com a outra fechada",
+    "pivo": [
+     0.07,
+     0.0,
+     -0.0
+    ]
+   },
+   {
+    "nos": [
+     "porta_dentro",
+     "porta_dentro_vidro"
+    ],
+    "tipo": "gira",
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": [
+     0,
+     85
+    ],
+    "som": "mola e fecho magnetico",
+    "regra": "so abre com a outra fechada",
+    "pivo": [
+     0.07,
+     0.0,
+     -1.8
+    ]
+   }
+  ],
+  "quebra": {
+   "arquivo": "cacos/gaiola.gltf",
+   "triangulos": 3240,
+   "panos": {
+    "vidro_claro_0": [
+     {
+      "no": "vidro_claro_0__caco_00",
+      "kg": 1.222,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_01",
+      "kg": 0.023,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_02",
+      "kg": 2.352,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_03",
+      "kg": 0.794,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_04",
+      "kg": 0.29,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_05",
+      "kg": 2.018,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_06",
+      "kg": 1.631,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_07",
+      "kg": 1.223,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_08",
+      "kg": 5.36,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_09",
+      "kg": 0.116,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_10",
+      "kg": 1.892,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_11",
+      "kg": 0.481,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_12",
+      "kg": 0.459,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_13",
+      "kg": 2.358,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_14",
+      "kg": 0.596,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_15",
+      "kg": 1.907,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_16",
+      "kg": 2.851,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_17",
+      "kg": 0.026,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_18",
+      "kg": 0.751,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_19",
+      "kg": 1.715,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_20",
+      "kg": 2.322,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_21",
+      "kg": 0.03,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_22",
+      "kg": 1.119,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_23",
+      "kg": 0.834,
+      "fica_no_quadro": true
+     }
+    ],
+    "vidro_claro_1": [
+     {
+      "no": "vidro_claro_1__caco_00",
+      "kg": 2.594,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_01",
+      "kg": 0.662,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_02",
+      "kg": 3.149,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_03",
+      "kg": 0.907,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_04",
+      "kg": 2.011,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_05",
+      "kg": 0.938,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_06",
+      "kg": 1.573,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_07",
+      "kg": 0.23,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_08",
+      "kg": 1.389,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_09",
+      "kg": 1.016,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_10",
+      "kg": 1.146,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_11",
+      "kg": 0.027,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_12",
+      "kg": 0.351,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_13",
+      "kg": 0.294,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_14",
+      "kg": 0.695,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_15",
+      "kg": 0.992,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_16",
+      "kg": 3.533,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_17",
+      "kg": 1.603,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_18",
+      "kg": 4.407,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_19",
+      "kg": 1.308,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_20",
+      "kg": 0.774,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_21",
+      "kg": 0.03,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_22",
+      "kg": 0.859,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_23",
+      "kg": 1.88,
+      "fica_no_quadro": true
+     }
+    ],
+    "vidro_claro_2": [
+     {
+      "no": "vidro_claro_2__caco_00",
+      "kg": 0.669,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_01",
+      "kg": 0.011,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_02",
+      "kg": 0.781,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_03",
+      "kg": 0.703,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_04",
+      "kg": 0.459,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_05",
+      "kg": 0.328,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_06",
+      "kg": 0.328,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_07",
+      "kg": 0.122,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_08",
+      "kg": 1.719,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_09",
+      "kg": 0.682,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_10",
+      "kg": 1.776,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_11",
+      "kg": 0.543,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_12",
+      "kg": 2.255,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_13",
+      "kg": 0.144,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_14",
+      "kg": 0.413,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_15",
+      "kg": 1.312,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_16",
+      "kg": 0.454,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_17",
+      "kg": 2.828,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_18",
+      "kg": 0.374,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_19",
+      "kg": 1.158,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_20",
+      "kg": 0.949,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_21",
+      "kg": 0.79,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_3": [
+     {
+      "no": "vidro_claro_3__caco_00",
+      "kg": 0.33,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_01",
+      "kg": 1.157,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_02",
+      "kg": 0.428,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_03",
+      "kg": 0.634,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_04",
+      "kg": 1.229,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_05",
+      "kg": 1.767,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_06",
+      "kg": 0.637,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_07",
+      "kg": 1.294,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_08",
+      "kg": 0.802,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_09",
+      "kg": 0.786,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_10",
+      "kg": 0.99,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_11",
+      "kg": 0.046,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_12",
+      "kg": 1.827,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_13",
+      "kg": 0.638,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_14",
+      "kg": 0.325,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_15",
+      "kg": 1.001,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_16",
+      "kg": 2.161,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_17",
+      "kg": 0.787,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_18",
+      "kg": 0.175,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_19",
+      "kg": 1.078,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_20",
+      "kg": 0.382,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_21",
+      "kg": 0.324,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_4": [
+     {
+      "no": "vidro_claro_4__caco_00",
+      "kg": 1.63,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_01",
+      "kg": 0.61,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_02",
+      "kg": 0.136,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_03",
+      "kg": 1.88,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_04",
+      "kg": 0.201,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_05",
+      "kg": 3.972,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_06",
+      "kg": 1.748,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_07",
+      "kg": 0.415,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_08",
+      "kg": 0.08,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_09",
+      "kg": 1.393,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_10",
+      "kg": 0.569,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_11",
+      "kg": 0.527,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_12",
+      "kg": 0.64,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_13",
+      "kg": 1.415,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_14",
+      "kg": 0.318,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_15",
+      "kg": 0.031,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_16",
+      "kg": 0.171,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_17",
+      "kg": 1.44,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_18",
+      "kg": 0.69,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_19",
+      "kg": 0.247,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_20",
+      "kg": 0.561,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_21",
+      "kg": 0.127,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_5": [
+     {
+      "no": "vidro_claro_5__caco_00",
+      "kg": 0.253,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_01",
+      "kg": 0.552,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_5__caco_02",
+      "kg": 1.196,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_03",
+      "kg": 0.056,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_04",
+      "kg": 1.405,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_5__caco_05",
+      "kg": 0.042,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_06",
+      "kg": 0.851,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_07",
+      "kg": 0.278,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_08",
+      "kg": 4.458,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_09",
+      "kg": 0.341,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_10",
+      "kg": 1.938,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_11",
+      "kg": 0.968,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_12",
+      "kg": 0.179,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_13",
+      "kg": 1.582,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_14",
+      "kg": 0.088,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_15",
+      "kg": 0.221,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_16",
+      "kg": 1.393,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_5__caco_17",
+      "kg": 0.677,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_18",
+      "kg": 0.409,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_19",
+      "kg": 0.681,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_20",
+      "kg": 0.369,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_21",
+      "kg": 0.864,
+      "fica_no_quadro": false
+     }
+    ],
+    "porta_rua_vidro_0": [
+     {
+      "no": "porta_rua_vidro_0__caco_00",
+      "kg": 0.383,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_01",
+      "kg": 0.511,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_02",
+      "kg": 2.036,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_03",
+      "kg": 1.011,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_04",
+      "kg": 0.094,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_05",
+      "kg": 0.545,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_06",
+      "kg": 1.804,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_07",
+      "kg": 0.449,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_08",
+      "kg": 2.392,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_09",
+      "kg": 0.422,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_10",
+      "kg": 0.423,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_11",
+      "kg": 0.706,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_12",
+      "kg": 0.442,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_13",
+      "kg": 1.323,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_14",
+      "kg": 0.075,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_15",
+      "kg": 1.377,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_16",
+      "kg": 0.944,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_17",
+      "kg": 1.095,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_18",
+      "kg": 0.059,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_19",
+      "kg": 0.758,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_20",
+      "kg": 1.086,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_21",
+      "kg": 0.197,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_22",
+      "kg": 3.411,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_rua_vidro_0__caco_23",
+      "kg": 0.764,
+      "fica_no_quadro": false
+     }
+    ],
+    "porta_dentro_vidro_0": [
+     {
+      "no": "porta_dentro_vidro_0__caco_00",
+      "kg": 1.13,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_01",
+      "kg": 1.585,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_02",
+      "kg": 3.527,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_03",
+      "kg": 0.551,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_04",
+      "kg": 1.258,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_05",
+      "kg": 0.045,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_06",
+      "kg": 2.567,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_07",
+      "kg": 0.055,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_08",
+      "kg": 1.06,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_09",
+      "kg": 0.32,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_10",
+      "kg": 1.821,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_11",
+      "kg": 5.122,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_12",
+      "kg": 0.024,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_13",
+      "kg": 0.648,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_14",
+      "kg": 0.496,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_15",
+      "kg": 0.044,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_16",
+      "kg": 0.515,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_17",
+      "kg": 0.406,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_18",
+      "kg": 0.03,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_19",
+      "kg": 0.498,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_20",
+      "kg": 0.081,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_21",
+      "kg": 0.016,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_22",
+      "kg": 0.194,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "porta_dentro_vidro_0__caco_23",
+      "kg": 0.318,
+      "fica_no_quadro": false
+     }
+    ]
+   }
+  },
+  "longe": 14
  },
  "gradil_vidro": {
   "triangulos": 1108,
@@ -33,6 +1027,303 @@
    "vidro_claro": 6,
    "aluminio": 168,
    "folha": 702
+  },
+  "quebra": {
+   "arquivo": "cacos/gradil_vidro.gltf",
+   "triangulos": 1004,
+   "panos": {
+    "vidro_claro_0": [
+     {
+      "no": "vidro_claro_0__caco_00",
+      "kg": 0.889,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_01",
+      "kg": 0.013,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_02",
+      "kg": 1.774,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_03",
+      "kg": 1.72,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_04",
+      "kg": 4.315,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_05",
+      "kg": 0.132,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_06",
+      "kg": 0.372,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_07",
+      "kg": 0.003,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_08",
+      "kg": 0.078,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_09",
+      "kg": 0.231,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_10",
+      "kg": 0.033,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_11",
+      "kg": 0.711,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_12",
+      "kg": 0.008,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_13",
+      "kg": 0.202,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_14",
+      "kg": 1.744,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_15",
+      "kg": 0.847,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_16",
+      "kg": 0.162,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_17",
+      "kg": 0.979,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_18",
+      "kg": 1.14,
+      "fica_no_quadro": true
+     }
+    ],
+    "vidro_claro_1": [
+     {
+      "no": "vidro_claro_1__caco_00",
+      "kg": 0.236,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_01",
+      "kg": 1.499,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_02",
+      "kg": 0.26,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_03",
+      "kg": 0.031,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_04",
+      "kg": 0.479,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_05",
+      "kg": 0.394,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_06",
+      "kg": 1.909,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_07",
+      "kg": 2.18,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_08",
+      "kg": 0.399,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_09",
+      "kg": 0.334,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_10",
+      "kg": 0.503,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_11",
+      "kg": 0.78,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_12",
+      "kg": 0.038,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_13",
+      "kg": 0.048,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_14",
+      "kg": 2.102,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_15",
+      "kg": 2.542,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_16",
+      "kg": 0.577,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_17",
+      "kg": 0.772,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_18",
+      "kg": 0.271,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_2": [
+     {
+      "no": "vidro_claro_2__caco_00",
+      "kg": 0.407,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_01",
+      "kg": 0.323,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_02",
+      "kg": 0.454,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_03",
+      "kg": 1.007,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_04",
+      "kg": 0.332,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_05",
+      "kg": 0.013,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_06",
+      "kg": 0.13,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_07",
+      "kg": 0.705,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_08",
+      "kg": 1.438,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_09",
+      "kg": 0.003,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_10",
+      "kg": 2.523,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_11",
+      "kg": 1.439,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_12",
+      "kg": 0.02,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_13",
+      "kg": 1.495,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_14",
+      "kg": 1.31,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_15",
+      "kg": 2.03,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_16",
+      "kg": 0.129,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_17",
+      "kg": 1.429,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_2__caco_18",
+      "kg": 0.168,
+      "fica_no_quadro": false
+     }
+    ]
+   }
   },
   "longe": 10
  },
@@ -56,19 +1347,508 @@
    "folha": 132,
    "barro": 240
   },
+  "quebra": {
+   "arquivo": "cacos/hall_antigo.gltf",
+   "triangulos": 1300,
+   "panos": {
+    "vidro_claro_0": [
+     {
+      "no": "vidro_claro_0__caco_00",
+      "kg": 0.981,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_01",
+      "kg": 0.697,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_02",
+      "kg": 3.382,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_03",
+      "kg": 0.041,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_04",
+      "kg": 0.249,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_05",
+      "kg": 1.433,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_06",
+      "kg": 1.537,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_07",
+      "kg": 0.209,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_08",
+      "kg": 0.576,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_09",
+      "kg": 0.248,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_10",
+      "kg": 0.007,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_11",
+      "kg": 1.602,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_12",
+      "kg": 0.139,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_13",
+      "kg": 0.354,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_14",
+      "kg": 2.332,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_15",
+      "kg": 0.503,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_16",
+      "kg": 0.299,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_0__caco_17",
+      "kg": 0.955,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_18",
+      "kg": 0.812,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_0__caco_19",
+      "kg": 0.005,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_1": [
+     {
+      "no": "vidro_claro_1__caco_00",
+      "kg": 0.126,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_01",
+      "kg": 0.35,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_02",
+      "kg": 0.233,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_03",
+      "kg": 0.033,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_04",
+      "kg": 1.427,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_05",
+      "kg": 0.196,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_06",
+      "kg": 0.206,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_07",
+      "kg": 3.028,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_08",
+      "kg": 0.053,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_09",
+      "kg": 0.918,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_10",
+      "kg": 1.786,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_11",
+      "kg": 0.807,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_12",
+      "kg": 0.51,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_13",
+      "kg": 1.17,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_1__caco_14",
+      "kg": 0.43,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_15",
+      "kg": 0.004,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_16",
+      "kg": 0.054,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_17",
+      "kg": 3.369,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_18",
+      "kg": 1.067,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_1__caco_19",
+      "kg": 0.598,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_2": [
+     {
+      "no": "vidro_claro_2__caco_00",
+      "kg": 0.022,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_01",
+      "kg": 0.184,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_02",
+      "kg": 0.083,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_03",
+      "kg": 0.299,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_04",
+      "kg": 0.235,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_05",
+      "kg": 0.11,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_06",
+      "kg": 0.125,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_07",
+      "kg": 0.225,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_2__caco_08",
+      "kg": 0.14,
+      "fica_no_quadro": true
+     }
+    ],
+    "vidro_claro_3": [
+     {
+      "no": "vidro_claro_3__caco_00",
+      "kg": 0.221,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_01",
+      "kg": 0.193,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_02",
+      "kg": 0.018,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_03",
+      "kg": 0.033,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_04",
+      "kg": 0.381,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_3__caco_05",
+      "kg": 0.055,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_06",
+      "kg": 0.237,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_07",
+      "kg": 0.187,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_3__caco_08",
+      "kg": 0.1,
+      "fica_no_quadro": true
+     }
+    ],
+    "vidro_claro_4": [
+     {
+      "no": "vidro_claro_4__caco_00",
+      "kg": 0.495,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_01",
+      "kg": 0.093,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_02",
+      "kg": 0.169,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_03",
+      "kg": 0.016,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_04",
+      "kg": 0.193,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_05",
+      "kg": 0.015,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_06",
+      "kg": 0.054,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_4__caco_07",
+      "kg": 0.157,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_4__caco_08",
+      "kg": 0.231,
+      "fica_no_quadro": false
+     }
+    ],
+    "vidro_claro_5": [
+     {
+      "no": "vidro_claro_5__caco_00",
+      "kg": 0.228,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_5__caco_01",
+      "kg": 0.017,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_02",
+      "kg": 0.414,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_03",
+      "kg": 0.061,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_04",
+      "kg": 0.337,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_05",
+      "kg": 0.002,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_06",
+      "kg": 0.145,
+      "fica_no_quadro": true
+     },
+     {
+      "no": "vidro_claro_5__caco_07",
+      "kg": 0.011,
+      "fica_no_quadro": false
+     },
+     {
+      "no": "vidro_claro_5__caco_08",
+      "kg": 0.208,
+      "fica_no_quadro": false
+     }
+    ]
+   }
+  },
   "longe": 44
  },
  "portao_garagem": {
   "triangulos": 752,
   "pecas": {
    "parede": 108,
-   "aluminio": 428,
+   "folha": 428,
    "sinaleira": 12,
    "sinal_vermelho": 52,
    "sinal_verde": 52,
    "camera": 88,
    "concreto": 12
   },
+  "mexe": [
+   {
+    "nos": [
+     "folha"
+    ],
+    "tipo": "gira",
+    "eixo": [
+     1,
+     0,
+     0
+    ],
+    "graus": [
+     0,
+     86
+    ],
+    "som": "motor e corrente",
+    "segundos": 9,
+    "pivo": [
+     0.5,
+     2.57,
+     -0.09
+    ]
+   }
+  ],
   "longe": 14
+ },
+ "cancela": {
+  "triangulos": 164,
+  "pecas": {
+   "parede": 12,
+   "corpo": 24,
+   "luz": 12,
+   "braco": 56,
+   "faixa": 60
+  },
+  "mexe": [
+   {
+    "nos": [
+     "braco",
+     "faixa"
+    ],
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     88
+    ],
+    "som": "motor",
+    "segundos": 3,
+    "pivo": [
+     0.25,
+     0.95,
+     0.23
+    ]
+   }
+  ],
+  "longe": 10
+ },
+ "caixas_correio": {
+  "triangulos": 936,
+  "pecas": {
+   "parede": 312,
+   "aluminio": 144,
+   "fresta": 480
+  },
+  "longe": 10
+ },
+ "escadaria_social": {
+  "triangulos": 300,
+  "pecas": {
+   "parede": 60,
+   "ferro": 240
+  },
+  "longe": 40
+ },
+ "portaria_casas": {
+  "triangulos": 9356,
+  "pecas": {
+   "parede": 160,
+   "aluminio": 308,
+   "vidro_fume": 12,
+   "forro": 12,
+   "telha": 8640,
+   "pilar": 112,
+   "camera": 88,
+   "luz": 24
+  },
+  "longe": 54
  }
 }

@@ -83,7 +83,7 @@
 				"superficie":"vidro_comum"
 			},
 			"mesh":7,
-			"name":"predio_quarto_vidro_claro"
+			"name":"predio_quarto_vidro_claro_0"
 		},
 		{
 			"extras":{
@@ -308,7 +308,7 @@
 			]
 		},
 		{
-			"name":"vidro_claro",
+			"name":"vidro_claro_0",
 			"primitives":[
 				{
 					"attributes":{

@@ -1,5 +1,12 @@
 # Recados: obra
 
+### 31/12, madrugada · Faltas dos kits fechadas e terceira leva de fachadas. Pedido do Victor às 03h48
+**PARA DIRECAO:** agora há lateral, fundo e laje para fechar o prédio, porta que abre (gaiola, garagem, cancela) e vidro que quebra em caco. Leva nova em `prontos/kit-fachada-3`: Mooca, sobrado dos anos 90, conjunto habitacional, neoclássico e torre de varanda envidraçada. Portaria ganhou guarita de condomínio de casas, cancela, caixas de correio e escadaria. Comece por `kit-fachada-3/foto-ruas-sol.jpg`.
+**PARA INTERIORES 1:** prédio de três andares, loja embaixo e esquina são seus, não refiz. Mexi em `fachada.py` (`exporta` ganhou quebra e peça que mexe): o seu `exporta(...)` continua valendo igual; com `quebra=True` as suas janelas ganham caco também.
+**PARA INTERIORES 2:** lateral e fundo eu já fiz, em `kit-fachada`. A janela com gente morando segue livre e é o que mais falta de noite.
+**PARA PC:** prove um bloco de conjunto inteiro (escada andando), um vidro quebrando e a garagem dos anos 90 com carro dentro. **Só visto no Blender.**
+
+
 ### 31/12, 02h12 · DA DIREÇÃO · fachadas, prédios e portarias em kit (complemento da ordem do Victor)
 **Portões aprovados.** Vinte e quatro e nenhum parece irmão do outro. Só um defeito: em vários o número da casa fica atrás da caixa de luz; afaste um do outro.
 A ordem dele manda: **mais fachadas residenciais, de prédio e portarias, já em kit, de casa de rico a casa humilde.** Só para render:

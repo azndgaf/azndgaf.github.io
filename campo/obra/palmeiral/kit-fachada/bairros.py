@@ -83,4 +83,18 @@ def heliopolis_cobertura(L=4.5,seed=1,par='baiano'):   # laje com puxadinho de f
     D,g=novo(par); parede(g('parede'),L,.95,topo=True); q=g('concreto','cimento'); parede(g('parede'),L,.95,y=.14); caixa(q,(L/2,.07,.97),(L,.17,.05),(.3,.8,.4)); caixa(q,(L/2,2.1,-.06),(L-.02,3.8,.12)); T=g('fibro'); n=80; x0,x1=-.15,2.35
     v=[(x0+(x1-x0)*i/n,y,2.35+.12*(y+.35)+.025*math.sin(2*pi*(x0+(x1-x0)*i/n)/.177)) for y in(-.35,1.6,3.5) for i in range(n+1)]; T.add(v,[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(2) for i in range(n)],lambda p:(.3,.6,.1),sm=True); T.add([(a,b,c-.008) for a,b,c in v],[(j*(n+1)+i,(j+1)*(n+1)+i,(j+1)*(n+1)+i+1,j*(n+1)+i+1) for j in range(2) for i in range(n)],(.3,.4,.1),sm=True); f=g('ferro'); [tubo(f,(x,y,z),(x,y,z+h),.05) for x in(.05,2.2) for y,z,h in((.07,.99,1.36),(3.3,0,2.72))]; [tubo(f,(-.05,y,z),(2.3,y,z),.05) for y,z in((.07,2.355),(3.3,2.74))]
     A=g('agua'); caixa(q,(3.2,1.6,.6),(1.1,1.1,1.2)); torno(A,[(.46,0),(.49,.10),(.545,.55),(.575,.57),(.575,.61),(.58,.61),(.56,.66),(.30,.73),(0,.75)],(3.2,1.6,1.20),28,(.1,.35,.1)); redondo(f,(2.6,.10,.95),(2.6,.10,2.9),.016,6); [redondo(f,(2.6-.32+.03*k,.10,2.55+.09*k),(2.6+.32-.03*k,.10,2.55+.09*k),.005,4,(.2,0,.1),False) for k in range(4)]; return D
-if __name__=='__main__': exporta(KF,OF,'fachada.json')
+# ---------- lateral, fundo e laje: fecham a caixa. Lado direito: gire 90 graus, origem em (L,0). Esquerdo: -90, origem em (0,fundo)
+@mod
+def lateral_cega(L=2.7,H=2.8,par='pintura'): D,g=novo(par); parede(g('parede'),L,H); q=g('concreto','cimento'); par!='pintura' and caixa(q,(L/2,.05,H-.10),(L,.13,.20),(.3,.6,.4)); return D
+@mod
+def lateral_janelinha(L=2.7,H=2.8,seed=1,par='pintura'):   # banheiro e poço: vitrô alto, cano de queda, saída do chuveiro a gás
+    D,g=novo(par); v=[(.95,1.55,1.45,2.05)]; parede(g('parede'),L,H,v); peitoril(g('concreto','cimento'),*v[0][:3]); esquadria(g('aluminio'),*v[0],.09,1,.03); recheio(g('vidro_claro'),g('cortina'),g('preto'),*v[0],.09,0.,seed); f=g('ferro'); [tubo(f,(.98,.075,z),(1.52,.075,z),.02,.012) for z in(1.65,1.85)]; k=g('cano','plastico'); redondo(k,(2.3,-.07,0),(2.3,-.07,H),.05,10,(.2,.4,.4),False); [caixa(k,(2.3,-.04,z),(.14,.08,.03),(.4,.3,.3)) for z in(.6,2.0)]; redondo(f,(1.95,0,2.3),(1.95,-.22,2.3),.05,10); redondo(f,(1.95,-.22,2.24),(1.95,-.22,2.42),.05,10); return D
+@mod
+def fundo_area(L=2.7,H=2.8,seed=1,par='pintura'):   # fundo: área de serviço aberta com mureta, tanque e varal de teto
+    D,g=novo(par); a,b,c,d=.35,2.35,.95,2.45; w=g('parede'); parede(w,L,H,[(a,b,c,d)]); parede(w,b-a+.6,H,[],y=1.35,x0=a-.3); [plano(w,*(t if s>0 else t[::-1])) for x,s in((a-.3,1),(b+.3,-1)) for t in[((x,.16,0),(x,1.35,0),(x,1.35,H),(x,.16,H))]]; plano(w,(a-.3,1.35,H-.05),(b+.3,1.35,H-.05),(b+.3,.16,H-.05),(a-.3,.16,H-.05)); q=g('concreto','cimento'); plano(q,(a-.3,.16,.02),(b+.3,.16,.02),(b+.3,1.35,.02),(a-.3,1.35,.02)); plano(w,(b+.3,.16,0),(a-.3,.16,0),(a-.3,.16,c),(b+.3,.16,c)); peitoril(q,a,b,c); K=g('tanque','plastico'); caixa(K,(.75,1.12,.80),(.60,.44,.30),(.2,.2,.1)); caixa(K,(.75,1.2,.35),(.2,.25,.64)); f=g('ferro'); [redondo(f,(a,.55+.16*k,2.32),(b,.55+.16*k,2.32),.003,4,(.1,0,0),False) for k in range(4)]; r=random.Random(seed); C=g('cortina')
+    for k in range(3): x=a+.15+.6*k; h=r.uniform(.5,.9); y=.55+.16*k; C.add([(x+.4*i/5,y+.02*math.sin(i*1.8)*u,2.32-h*u) for i in range(6) for u in(0,.5,1.)],[(i*3+t+1,(i+1)*3+t+1,(i+1)*3+t,i*3+t) for i in range(5) for t in(0,1)],(.1,0,0),sm=True)
+    k=g('cano','plastico'); redondo(k,(2.55,-.07,0),(2.55,-.07,H),.05,10,(.2,.4,.4),False); return D
+@mod
+def laje_topo(L=2.7,F=2.7,par='cimento'):   # manta e cimento no alto do prédio; repita até fechar
+    D,g=novo(par); caixa(g('parede'),(L/2,F/2,-.06),(L,F,.12),(.25,.7,.1)); CAIXAS.append(((0,0,-.12),(L,F,0),'concreto')); return D
+if __name__=='__main__': exporta(KF,OF,'fachada.json',True)

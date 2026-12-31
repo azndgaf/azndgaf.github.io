@@ -12,7 +12,9 @@
 				1,
 				2,
 				3,
-				4
+				4,
+				5,
+				6
 			]
 		}
 	],
@@ -47,13 +49,29 @@
 				"superficie":"vidro_comum"
 			},
 			"mesh":3,
-			"name":"gradil_vidro_vidro_claro"
+			"name":"gradil_vidro_vidro_claro_0"
+		},
+		{
+			"extras":{
+				"mat":"vidro_claro",
+				"superficie":"vidro_comum"
+			},
+			"mesh":4,
+			"name":"gradil_vidro_vidro_claro_1"
+		},
+		{
+			"extras":{
+				"mat":"vidro_claro",
+				"superficie":"vidro_comum"
+			},
+			"mesh":5,
+			"name":"gradil_vidro_vidro_claro_2"
 		},
 		{
 			"extras":{
 				"superficie":"reboco"
 			},
-			"mesh":4,
+			"mesh":6,
 			"name":"UCX_gradil_vidro_00"
 		}
 	],
@@ -101,6 +119,34 @@
 		{
 			"doubleSided":true,
 			"name":"MI_kit_vidro_claro",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.800000011920929,
+					0.800000011920929,
+					0.800000011920929,
+					1
+				],
+				"metallicFactor":0,
+				"roughnessFactor":0.5
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"MI_kit_vidro_claro.001",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.800000011920929,
+					0.800000011920929,
+					0.800000011920929,
+					1
+				],
+				"metallicFactor":0,
+				"roughnessFactor":0.5
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"MI_kit_vidro_claro.002",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
 					0.800000011920929,
@@ -160,7 +206,7 @@
 			]
 		},
 		{
-			"name":"vidro_claro",
+			"name":"vidro_claro_0",
 			"primitives":[
 				{
 					"attributes":{
@@ -175,14 +221,44 @@
 			]
 		},
 		{
-			"name":"u",
+			"name":"vidro_claro_1",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":20,
-						"NORMAL":21
+						"NORMAL":21,
+						"TEXCOORD_0":22,
+						"COLOR_0":23
 					},
-					"indices":22
+					"indices":19,
+					"material":4
+				}
+			]
+		},
+		{
+			"name":"vidro_claro_2",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":24,
+						"NORMAL":25,
+						"TEXCOORD_0":26,
+						"COLOR_0":27
+					},
+					"indices":19,
+					"material":5
+				}
+			]
+		},
+		{
+			"name":"u",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":28,
+						"NORMAL":29
+					},
+					"indices":30
 				}
 			]
 		}
@@ -314,9 +390,9 @@
 		{
 			"bufferView":15,
 			"componentType":5126,
-			"count":12,
+			"count":4,
 			"max":[
-				2.6449999809265137,
+				0.8849999904632568,
 				2.3499999046325684,
 				0
 			],
@@ -330,30 +406,100 @@
 		{
 			"bufferView":16,
 			"componentType":5126,
-			"count":12,
+			"count":4,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":17,
 			"componentType":5126,
-			"count":12,
+			"count":4,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":18,
 			"componentType":5123,
-			"count":12,
+			"count":4,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":19,
 			"componentType":5123,
-			"count":18,
+			"count":6,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":20,
+			"componentType":5126,
+			"count":4,
+			"max":[
+				1.7649999856948853,
+				2.3499999046325684,
+				0
+			],
+			"min":[
+				0.9350000023841858,
+				0.5,
+				0
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":21,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":22,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":23,
+			"componentType":5123,
+			"count":4,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":24,
+			"componentType":5126,
+			"count":4,
+			"max":[
+				2.6449999809265137,
+				2.3499999046325684,
+				0
+			],
+			"min":[
+				1.815000057220459,
+				0.5,
+				0
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":25,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":26,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":27,
+			"componentType":5123,
+			"count":4,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":28,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -369,13 +515,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":21,
+			"bufferView":29,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":22,
+			"bufferView":30,
 			"componentType":5123,
 			"count":36,
 			"type":"SCALAR"
@@ -474,56 +620,104 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":144,
+			"byteLength":48,
 			"byteOffset":81252,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":144,
-			"byteOffset":81396,
+			"byteLength":48,
+			"byteOffset":81300,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":96,
-			"byteOffset":81540,
+			"byteLength":32,
+			"byteOffset":81348,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":96,
-			"byteOffset":81636,
+			"byteLength":32,
+			"byteOffset":81380,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":36,
-			"byteOffset":81732,
+			"byteLength":12,
+			"byteOffset":81412,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":81768,
+			"byteLength":48,
+			"byteOffset":81424,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":81472,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":32,
+			"byteOffset":81520,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":32,
+			"byteOffset":81552,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":81584,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":81632,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":32,
+			"byteOffset":81680,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":32,
+			"byteOffset":81712,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":82056,
+			"byteOffset":81744,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":82032,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":82344,
+			"byteOffset":82320,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":82416,
+			"byteLength":82392,
 			"uri":"gradil_vidro.bin"
 		}
 	]
