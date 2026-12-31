@@ -1,0 +1,161 @@
+{
+ "LEIA": "Empilhe por z em metros; x corre para a direita. Cor e idade no mesmo sentido de kit-portao/cores.json.",
+ "jardins": [
+  {
+   "x": [
+    0,
+    6,
+    12
+   ],
+   "peca": [
+    "jardins_muro",
+    "jardins_portao",
+    "jardins_muro"
+   ],
+   "parede": [
+    "#cbc6b9",
+    "#7d6a58"
+   ],
+   "ferro": [
+    "#3d4a47",
+    "#2f3336"
+   ],
+   "idade": 0,
+   "limo": 0.5
+  },
+  {
+   "peca": "jardins_casa",
+   "recuo": 6.8,
+   "parede": [
+    "#a29e95"
+   ],
+   "madeira": [
+    "#7a5232"
+   ]
+  }
+ ],
+ "ipiranga": [
+  {
+   "peca": "ipiranga_sobrado",
+   "lote": 5,
+   "parede": [
+    "#b3a47f",
+    "#9ba49e",
+    "#a5806f",
+    "#bdb7a9"
+   ],
+   "madeira": [
+    "#46543f",
+    "#cfcabd",
+    "#5a402b",
+    "#34475a"
+   ],
+   "moldura": "#ddd8ca",
+   "idade": [
+    0.02,
+    0.13
+   ]
+  },
+  {
+   "peca": "ipiranga_mureta",
+   "recuo": -3
+  }
+ ],
+ "heliopolis": [
+  {
+   "empilha": [
+    [
+     "heliopolis_terreo",
+     0
+    ],
+    [
+     "heliopolis_andar",
+     2.7
+    ],
+    [
+     "heliopolis_andar",
+     5.4
+    ],
+    [
+     "heliopolis_cobertura",
+     8.1
+    ]
+   ],
+   "lote": 4,
+   "parede_terreo": [
+    "#95634a",
+    "#73878f",
+    "#b1a78a",
+    "#848b72",
+    "#9d8580"
+   ],
+   "parede_andar": [
+    "baiano",
+    "bloco",
+    "pintura"
+   ],
+   "idade": [
+    0.03,
+    0.16
+   ],
+   "limo": 1
+  }
+ ],
+ "vila": [
+  {
+   "terreo": "kit-portao (qualquer dos seis) em lote de 5 m, verga até 3,00",
+   "em_cima": [
+    "casa_janelas",
+    "casa_balaustre",
+    "casa_laje"
+   ],
+   "z": 3.0
+  }
+ ],
+ "predio_novo": [
+  {
+   "modulo": 3,
+   "andar": 3,
+   "terreo": "predio_pilotis",
+   "andares": [
+    "predio_quarto",
+    "predio_pilar",
+    "predio_sacada_vidro",
+    "predio_servico",
+    "predio_sacada_grade"
+   ],
+   "topo": "predio_topo",
+   "parede": [
+    "#d8d4c8",
+    "#8a5545",
+    "#6a6864"
+   ],
+   "frente": [
+    "portao_garagem",
+    "guarita",
+    "gaiola",
+    "gradil_vidro",
+    "gradil_ferro"
+   ],
+   "recuo_do_predio": 6
+  }
+ ],
+ "predio_antigo": [
+  {
+   "modulo": 3,
+   "andar": 3,
+   "terreo": "hall_antigo no meio",
+   "andares": [
+    "predio_quarto",
+    "predio_servico",
+    "predio_sacada_parede"
+   ],
+   "topo": "predio_topo",
+   "pastilha": [
+    "#8fa49c",
+    "#d9d2bf",
+    "#3c5a50"
+   ]
+  }
+ ]
+}

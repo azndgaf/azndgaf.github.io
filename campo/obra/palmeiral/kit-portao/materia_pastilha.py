@@ -1,0 +1,5 @@
+# Pastilha 2,5 x 2,5 de prédio dos anos 60/70. Neutra: a cor é número. 1,20 m que emenda. python3 materia_pastilha.py
+import os; exec(open(os.path.dirname(os.path.abspath(__file__))+'/materia_muro.py').read().split('a1,a2,a3,a4=')[0]); g=np.random.default_rng(41); n=48; t=M/n; i=(X/t).astype(int)%n; j=(Y/t).astype(int)%n; u=X%t; v=Y%t; a1,a2,a3=ru(.5,2.2),ru(.05,1.9),ru(.0035,1.3)
+tom=g.normal(1,.055,(n,n)); tom[g.random((n,n))<.04]*=.93; ix,iy,dz=[g.normal(0,s,(n,n)) for s in(.010,.010,.00012)]; falta=g.random((n,n))<.0009
+d=np.minimum(np.minimum(u,t-u),np.minimum(v,t-v))-.0011+.00018*a3; m=ss(0,.0007,d)*(1-falta[j,i]); H=m*(.0011+dz[j,i]+(u-t/2)*ix[j,i]+(v-t/2)*iy[j,i]-.0006*np.exp(-np.maximum(d,0)/.0012))+(1-m)*.00008*a3
+c=np.ones((N,N,3),'f4')*(lin('d9d7d0')*(tom[j,i]*(1+.02*a1+.015*a2))[...,None]); r=lin('8f8a7e')*(1+.12*a2+.10*a3)[...,None]; c=c*m[...,None]+r*(1-m[...,None]); w('T_kit_muro_pastilha.jpg',sr(c),92); w('T_kit_muro_pastilha_normal.jpg',nor(H)*.5+.5,92); print('ok pastilha')

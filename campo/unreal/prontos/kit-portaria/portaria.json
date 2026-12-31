@@ -1,0 +1,68 @@
+{
+ "guarita": {
+  "triangulos": 1326,
+  "pecas": {
+   "parede": 114,
+   "concreto": 24,
+   "aluminio": 192,
+   "vidro_fume": 6,
+   "preto": 2,
+   "luz": 48,
+   "campainha": 104,
+   "camera": 176,
+   "floreira": 12,
+   "folha": 648
+  }
+ },
+ "gaiola": {
+  "triangulos": 1076,
+  "pecas": {
+   "aluminio": 1000,
+   "vidro_claro": 16,
+   "concreto": 24,
+   "leitor": 24,
+   "luz": 12
+  }
+ },
+ "gradil_vidro": {
+  "triangulos": 1210,
+  "pecas": {
+   "parede": 256,
+   "vidro_claro": 6,
+   "aluminio": 168,
+   "folha": 780
+  }
+ },
+ "gradil_ferro": {
+  "triangulos": 568,
+  "pecas": {
+   "parede": 172,
+   "ferro": 396
+  }
+ },
+ "hall_antigo": {
+  "triangulos": 2704,
+  "pecas": {
+   "parede": 140,
+   "latao": 2032,
+   "vidro_claro": 12,
+   "hall": 10,
+   "luz": 36,
+   "concreto": 102,
+   "folha": 132,
+   "barro": 240
+  }
+ },
+ "portao_garagem": {
+  "triangulos": 752,
+  "pecas": {
+   "parede": 108,
+   "aluminio": 428,
+   "sinaleira": 12,
+   "sinal_vermelho": 52,
+   "sinal_verde": 52,
+   "camera": 88,
+   "concreto": 12
+  }
+ }
+}

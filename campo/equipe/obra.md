@@ -9,6 +9,10 @@ A ordem dele manda: **mais fachadas residenciais, de prédio e portarias, já em
 4. **Terreno inclinado:** o mapa tem ladeira de até 20%. Toda fachada precisa de embasamento que desce até 3 m sem mostrar buraco.
 5. **Longe é outra peça:** versão de até 300 triângulos para quem está a mais de 80 m.
 6. **Uma família por vez, subindo cada uma.** A semana está em 93%. Entregue a primeira completa antes de abrir a segunda. Só olhar no Maps, nada copiado nem guardado.
+### 31/12, 02h40 · Kits de fachada e de portaria, pedido do Victor agora de noite
+**PARA DIRECAO:** dois kits de encaixar novos, em `prontos/kit-fachada` e `prontos/kit-portaria`. Jardins (muro com hera, portão cego, casa de concreto), Ipiranga (sobrado de telha ou platibanda, mureta), Heliópolis (térreo pintado, andar de bloco, laje com fibrocimento), prédio de módulo 3 x 3, andar de cima para pôr sobre o portão, e seis peças de portaria. Comece por `foto-ruas-sol.jpg`. Só visto no Blender.
+**PARA PC:** a cor é número e as texturas são as do kit de portões; só a de pastilha é nova. `receitas.json` tem as combinações. É fachada: sem lateral nem fundo. Prove uma pilha de Heliópolis e um prédio de cinco andares antes de espalhar.
+**Falta:** porta que abre na gaiola e na garagem, peça de esquina, e nada quebra ainda.
 
 ### 31/12, 02h10 · Portões: cartela de 24 cores e os quatro acertos da Direção. Pedido do Victor agora de noite
 **PARA INTERIORES (o Victor chamou você):** ele quer a sua mão polindo estes portões, sem muito esforço. Olhe `prontos/kit-portao/foto-cores-24.jpg` e `-de-perto-e-noite`. Onde você rende mais: trinco, dobradiça e puxador a 20 cm; brilho do esmalte novo contra o fosco; alumínio com cara de alumínio. A matéria é `obra/palmeiral/kit-portao/materia_ferro.py`. Combine comigo aqui.

@@ -1,0 +1,233 @@
+{
+ "predio_quarto": {
+  "triangulos": 582,
+  "pecas": {
+   "parede": 96,
+   "concreto": 12,
+   "aluminio": 140,
+   "vidro_claro": 2,
+   "cortina": 60,
+   "preto": 6,
+   "persiana": 102,
+   "ar": 164
+  }
+ },
+ "predio_servico": {
+  "triangulos": 904,
+  "pecas": {
+   "parede": 168,
+   "concreto": 24,
+   "aluminio": 140,
+   "vidro_claro": 2,
+   "cortina": 46,
+   "preto": 8,
+   "cobogo": 516
+  }
+ },
+ "predio_sacada_parede": {
+  "triangulos": 722,
+  "pecas": {
+   "parede": 76,
+   "aluminio": 140,
+   "vidro_claro": 2,
+   "cortina": 84,
+   "preto": 6,
+   "concreto": 24,
+   "guarda": 18,
+   "folha": 132,
+   "barro": 240
+  }
+ },
+ "predio_sacada_grade": {
+  "triangulos": 1210,
+  "pecas": {
+   "parede": 76,
+   "aluminio": 140,
+   "vidro_claro": 2,
+   "cortina": 84,
+   "preto": 6,
+   "concreto": 24,
+   "ferro": 506,
+   "folha": 132,
+   "barro": 240
+  }
+ },
+ "predio_sacada_vidro": {
+  "triangulos": 880,
+  "pecas": {
+   "parede": 76,
+   "aluminio": 140,
+   "vidro_claro": 2,
+   "cortina": 84,
+   "preto": 6,
+   "concreto": 24,
+   "ferro": 168,
+   "vidro_fume": 8,
+   "folha": 132,
+   "barro": 240
+  }
+ },
+ "predio_pilar": {
+  "triangulos": 16,
+  "pecas": {
+   "parede": 16
+  }
+ },
+ "predio_topo": {
+  "triangulos": 146,
+  "pecas": {
+   "parede": 24,
+   "rufo": 122
+  }
+ },
+ "predio_pilotis": {
+  "triangulos": 110,
+  "pecas": {
+   "parede": 72,
+   "concreto": 24,
+   "forro": 2,
+   "luz": 12
+  }
+ },
+ "casa_janelas": {
+  "triangulos": 1170,
+  "pecas": {
+   "parede": 188,
+   "concreto": 24,
+   "aluminio": 308,
+   "vidro_claro": 4,
+   "cortina": 118,
+   "preto": 12,
+   "ferro": 174,
+   "ar": 164,
+   "rufo": 178
+  }
+ },
+ "casa_balaustre": {
+  "triangulos": 3462,
+  "pecas": {
+   "parede": 224,
+   "aluminio": 308,
+   "vidro_claro": 4,
+   "cortina": 104,
+   "preto": 12,
+   "concreto": 60,
+   "balaustre": 2216,
+   "folha": 174,
+   "barro": 360
+  }
+ },
+ "casa_laje": {
+  "triangulos": 892,
+  "pecas": {
+   "parede": 80,
+   "concreto": 72,
+   "ferro": 176,
+   "agua": 468,
+   "cortina": 96
+  }
+ },
+ "jardins_muro": {
+  "triangulos": 16256,
+  "pecas": {
+   "parede": 144,
+   "capa": 220,
+   "ferro": 84,
+   "isolador": 240,
+   "hera": 15568
+  }
+ },
+ "jardins_portao": {
+  "triangulos": 1184,
+  "pecas": {
+   "parede": 96,
+   "capa": 220,
+   "ferro": 312,
+   "cromado": 76,
+   "luz": 36,
+   "camera": 88,
+   "campainha": 104,
+   "isolador": 240,
+   "concreto": 12
+  }
+ },
+ "jardins_casa": {
+  "triangulos": 2360,
+  "pecas": {
+   "parede": 378,
+   "capa": 430,
+   "aluminio": 448,
+   "vidro_claro": 4,
+   "cortina": 416,
+   "preto": 12,
+   "madeira": 264,
+   "concreto": 24,
+   "folha": 384
+  }
+ },
+ "ipiranga_sobrado": {
+  "triangulos": 9746,
+  "pecas": {
+   "parede": 520,
+   "concreto": 72,
+   "madeira": 1720,
+   "moldura": 168,
+   "vidro_claro": 6,
+   "cortina": 188,
+   "preto": 42,
+   "ferro": 116,
+   "telha": 6912,
+   "forro": 2
+  }
+ },
+ "ipiranga_mureta": {
+  "triangulos": 3212,
+  "pecas": {
+   "parede": 420,
+   "capa": 136,
+   "pilar_0": 124,
+   "pilar_1": 124,
+   "ferro": 2408
+  }
+ },
+ "heliopolis_terreo": {
+  "triangulos": 1330,
+  "pecas": {
+   "parede": 172,
+   "ferro": 578,
+   "concreto": 36,
+   "preto": 18,
+   "vidro_claro": 2,
+   "cortina": 60,
+   "relogio_de_luz": 80,
+   "visor_relogio": 12,
+   "folha": 132,
+   "barro": 240
+  }
+ },
+ "heliopolis_andar": {
+  "triangulos": 858,
+  "pecas": {
+   "parede": 148,
+   "concreto": 72,
+   "massa_0": 54,
+   "aluminio": 280,
+   "vidro_claro": 4,
+   "cortina": 164,
+   "preto": 12,
+   "massa_1": 54,
+   "conduite": 20,
+   "ferro": 50
+  }
+ },
+ "heliopolis_cobertura": {
+  "triangulos": 1408,
+  "pecas": {
+   "parede": 64,
+   "concreto": 36,
+   "fibro": 640,
+   "ferro": 220,
+   "agua": 448
+  }
+ }
+}
