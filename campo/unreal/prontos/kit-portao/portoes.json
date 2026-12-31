@@ -1,0 +1,291 @@
+{
+ "basculante": {
+  "medida": {
+   "L": 3.0,
+   "H": 2.2
+  },
+  "muda": {
+   "L": "2,40 a 5,00 (duas_folhas, correr); 2,40 a 3,60 (basculante, aluminio); 3,00 a 5,00 (social); 1,00 a 3,20 (grade_lanca)",
+   "H": "1,60 a 2,60"
+  },
+  "triangulos": 4074,
+  "material": {
+   "cor": [
+    "#b9ab86",
+    "#8f8d7c"
+   ],
+   "idade": 0.1,
+   "camada": 0.05,
+   "metal": 0.0,
+   "limo": 0.35,
+   "lustro": 0.38
+  },
+  "mexe": [
+   {
+    "no": "folha",
+    "tipo": "gira",
+    "eixo": [
+     1,
+     0,
+     0
+    ],
+    "graus": [
+     0,
+     -86
+    ],
+    "desloca": "o pivô sobe até H-0,10 e entra 0,55 m",
+    "som": "contrapeso na caixa e batida seca"
+   }
+  ]
+ },
+ "duas_folhas": {
+  "medida": {
+   "L": 3.2,
+   "H": 2.4
+  },
+  "muda": {
+   "L": "2,40 a 5,00 (duas_folhas, correr); 2,40 a 3,60 (basculante, aluminio); 3,00 a 5,00 (social); 1,00 a 3,20 (grade_lanca)",
+   "H": "1,60 a 2,60"
+  },
+  "triangulos": 2474,
+  "material": {
+   "cor": [
+    "#7d868b",
+    "#7d868b"
+   ],
+   "idade": 0.13,
+   "camada": 0.0,
+   "metal": 1.0,
+   "limo": 1.0,
+   "lustro": 0.42
+  },
+  "mexe": [
+   {
+    "no": "folha_esq",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     100
+    ],
+    "som": "dobradiça seca, chapa que treme"
+   },
+   {
+    "no": "folha_dir",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     -100
+    ],
+    "som": "dobradiça seca, chapa que treme"
+   }
+  ]
+ },
+ "correr": {
+  "medida": {
+   "L": 3.4,
+   "H": 2.1
+  },
+  "muda": {
+   "L": "2,40 a 5,00 (duas_folhas, correr); 2,40 a 3,60 (basculante, aluminio); 3,00 a 5,00 (social); 1,00 a 3,20 (grade_lanca)",
+   "H": "1,60 a 2,60"
+  },
+  "triangulos": 1818,
+  "material": {
+   "cor": [
+    "#33617f",
+    "#a9b0a4"
+   ],
+   "idade": 0.2,
+   "camada": 0.17,
+   "metal": 0.0,
+   "limo": 0.7,
+   "lustro": 0.5
+  },
+  "mexe": [
+   {
+    "no": "folha",
+    "tipo": "corre",
+    "eixo": [
+     1,
+     0,
+     0
+    ],
+    "metros": [
+     0,
+     3.2
+    ],
+    "som": "roldana no trilho com areia"
+   }
+  ]
+ },
+ "social": {
+  "medida": {
+   "L": 3.6,
+   "H": 2.3
+  },
+  "muda": {
+   "L": "2,40 a 5,00 (duas_folhas, correr); 2,40 a 3,60 (basculante, aluminio); 3,00 a 5,00 (social); 1,00 a 3,20 (grade_lanca)",
+   "H": "1,60 a 2,60"
+  },
+  "triangulos": 3104,
+  "material": {
+   "cor": [
+    "#979fa2",
+    "#979fa2"
+   ],
+   "idade": 0.07,
+   "camada": 0.0,
+   "metal": 1.0,
+   "limo": 0.45,
+   "lustro": 0.34
+  },
+  "mexe": [
+   {
+    "no": "porta_social",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     95
+    ],
+    "som": "lata fina, mola de porta"
+   },
+   {
+    "no": "folha",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     -95
+    ],
+    "som": "lata fina, mola de porta"
+   },
+   {
+    "no": "macaneta",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": [
+     0,
+     35
+    ],
+    "filho_de": "porta_social"
+   }
+  ]
+ },
+ "grade_lanca": {
+  "medida": {
+   "L": 2.6,
+   "H": 1.9
+  },
+  "muda": {
+   "L": "2,40 a 5,00 (duas_folhas, correr); 2,40 a 3,60 (basculante, aluminio); 3,00 a 5,00 (social); 1,00 a 3,20 (grade_lanca)",
+   "H": "1,60 a 2,60"
+  },
+  "triangulos": 5886,
+  "material": {
+   "cor": [
+    "#3f4a45",
+    "#7b3a2c"
+   ],
+   "idade": 0.16,
+   "camada": 0.08,
+   "metal": 0.0,
+   "limo": 0.3,
+   "lustro": 0.45
+  },
+  "mexe": [
+   {
+    "no": "folha_esq",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     100
+    ],
+    "som": "ferro batendo em ferro, mola frouxa"
+   },
+   {
+    "no": "folha_dir",
+    "tipo": "gira",
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": [
+     0,
+     -100
+    ],
+    "som": "ferro batendo em ferro, mola frouxa"
+   }
+  ]
+ },
+ "aluminio": {
+  "medida": {
+   "L": 3.0,
+   "H": 2.2
+  },
+  "muda": {
+   "L": "2,40 a 5,00 (duas_folhas, correr); 2,40 a 3,60 (basculante, aluminio); 3,00 a 5,00 (social); 1,00 a 3,20 (grade_lanca)",
+   "H": "1,60 a 2,60"
+  },
+  "triangulos": 2748,
+  "material": {
+   "cor": [
+    "#d6d6d0",
+    "#d6d6d0"
+   ],
+   "idade": 0.0,
+   "camada": 0.0,
+   "metal": 0.0,
+   "limo": 0.25,
+   "lustro": 0.3
+  },
+  "mexe": [
+   {
+    "no": "folha",
+    "tipo": "corre",
+    "eixo": [
+     1,
+     0,
+     0
+    ],
+    "metros": [
+     0,
+     2.82
+    ],
+    "leva": [
+     "puxador",
+     "cremalheira"
+    ],
+    "som": "motor de portão, 9 s para abrir; solto do motor corre na mão"
+   }
+  ]
+ }
+}
