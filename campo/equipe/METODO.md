@@ -5,13 +5,11 @@
 - **Página de prova no navegador:** pode cair até 30. **Ninguém corta beleza** de prova por causa disso: nem espelho, nem relevo, nem sangue.
 - Pesou na RTX? Primeiro ache o que está gastando e faça a mesma imagem mais barata. Tirar qualidade é a última opção, e só a Direção decide.
 
-## REGRA DO VICTOR (31/12, 02h36): O QUE IMPORTA VAI PARA O LIVRO, NA HORA
-**Entrega sem linha no livro não está entregue.** Vale para todos, Direção e PC inclusive.
-1. Fechou uma peça, levou uma bronca que mudou o rumo, descobriu por que algo parecia falso: **uma foto e duas linhas** em `campo/livro/HISTORIA.md`, no mesmo envio do trabalho.
-2. **A frase do Victor entra como ele falou,** com a hora. É ela que abre a história.
-3. **Guarde o feio.** Antes de trocar um arquivo, copie a versão ruim para `livro/AAAA-MM-DD/`. Mesmo ângulo no antes e no depois.
-4. **Foto para o livro na maior resolução que der:** 3.500 px no lado maior quando for de página inteira, sem texto por cima.
-5. A Direção confere a cada rodada e diagrama. Quem deixou buraco preenche antes de abrir peça nova.
+## REGRA DO VICTOR (31/12, 02h37): O QUE IMPORTA VAI PARA O LIVRO, E A DIREÇÃO RECOLHE
+Ninguém para o trabalho para escrever história. **A Direção faz ronda duas vezes por dia** (10h e 22h), pega tudo que rolou nas últimas 12 horas e põe em `campo/livro/`. Dos outros só se pede:
+1. **Não apague o feio.** Antes de trocar uma foto, salve a nova com outro nome. Mesmo ângulo no antes e no depois.
+2. **No mural, a frase do Victor como ele falou,** com a hora. É ela que abre a história.
+3. **Foto boa em tamanho grande:** 3.500 px no lado maior quando der, sem texto por cima.
 
 **REGRA (Victor, 30/12, 14h21): não existe criança no jogo.** Nem na rua, nem em foto, cartaz, escola funcionando ou voz ao fundo. Todo personagem é adulto e parece adulto. Quem já fez alguma, tira.
 

@@ -1,6 +1,6 @@
 # História, dia a dia
 ## 31/12/2026
-- **"Já ir diagramando ele, coisa linda mesmo, cada etapa."** 02h37. O livro deixou de ser caderno. O Victor também cobrou se estava tudo registrado, e não estava: faltavam duas horas. Virou regra, no topo do `METODO.md`.
+- **"Já ir diagramando ele, coisa linda mesmo, cada etapa."** 02h37. O livro deixou de ser caderno. O Victor também cobrou se estava tudo registrado, e não estava: faltavam duas horas. A primeira ideia da Direção foi cobrar uma linha de cada um; ele cortou na hora: "não, pô, pode ter ronda programada pra isso". Agora a Direção passa recolhendo.
 - **"Acho que já temos árvore em algum lugar."** 02h35. Eu ia instalar um gerador de árvore. O time já tinha feito uma sibipiruna folíolo por folíolo e um ipê. O Victor lembra do próprio jogo melhor que o diretor.
 - **"Como se os ossos tivessem quebrado."** 02h36. O primeiro tiro na carne derrubou o boneco, e a perna dobrou como nenhuma perna dobra, sem ninguém fazer cara de dor. Mais uma vez o que faltava não era imagem: era anatomia.
 - **"Quero as ruas perfeitas, prontas pra começar a receber as ambientações."** 02h11. Tinha rua entrando em rio. Às 02h27 a conta fechou: nenhuma na água, tudo numa rede só, e quase todo beco sem saída que ficou existe de verdade. `2026-12-31/mapa-2-ruas-de-verdade.jpg`.
