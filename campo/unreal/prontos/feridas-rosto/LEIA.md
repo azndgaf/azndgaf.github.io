@@ -14,16 +14,27 @@ A cara é carne com osso embaixo. **Bate, a carne é espremida contra o osso, e 
 | **Testa** | o osso mais duro da cara | nada, ou galo. **A mão de quem bate é que sofre** | com quina abre e sangra muito |
 | **Bochecha e queixo** | carne grossa; queixo é alavanca | roxo; o queixo derruba | quase nunca abre |
 
-**Força que quebra metade das vezes** (medida em laboratório, relatório AD1099144 do exército americano): nariz de lado **115 N**, nariz de frente **616**, maçã **834**, maxilar **1226**, testa **2523**. Soco de boxeador amador de elite numa placa: jab 1645, direto 2425, cruzado 2624 (PLoS One, jan. 2023). **No rosto chega bem menos,** porque a cabeça foge. No jogo: `F = força do soco x 0,35 x acerto`, acerto de 0,2 (raspou) a 1 (em cheio). **0,35 é número nosso, para regular jogando.**
+**Força que quebra metade das vezes** (medida em laboratório, relatório AD1099144 do exército americano): nariz de lado **115 N**, nariz de frente **616**, maçã **834**, maxilar **1226**, testa **2523**. Soco de boxeador amador de elite numa placa: jab 1645, direto 2425, cruzado 2624 (PLoS One, jan. 2023). **No rosto chega bem menos,** porque a cabeça foge: `F = força do soco x 0,21 x acerto`, acerto de 0,2 (raspou) a 1 (em cheio). Quem não sabe se defender leva mais em cheio: some 0,45 ao acerto.
 
-**A conta de cada soco:**
+**A conta de cada soco** (regulada em 6 mil lutas sorteadas, `fonte/sorteio.py`):
 ```
-quebra  = 1/(1+exp(-(F/Fosso - 1)*5))        // Fosso da lista; mistura frente e lado pelo ângulo
-vasinho = 0.10 + 0.45*saturate(F/616)        // cada soco no nariz; o segundo no mesmo nariz soma 0.15
-corte   = saturate(F/900)*quina*(1+raspao)   // quina: supercílio .55, maçã .20, lábio .45, testa .12, queixo .08, bochecha .02
+Fnariz  = 616*(1 - 0.30*lado)                          // lado: 0 de frente, 1 de lado
+quebra  = 1/(1+exp(-(F/Fnariz - 1)*18))
+vasinho = 0.06 + 0.40*saturate(F/616) + 0.15*jaSangrou
+corte   = saturate(F/900)*quina*0.42                   // quina: supercílio .55, lábio .45, maçã .20, testa .12, queixo .08, nariz .06, bochecha .02
 ```
-Sorteia uma vez por soco. **Abriu, não fecha na briga;** outro soco ali abre mais e volta a sangrar. Cicatriz: quina x 1,5. Cotovelo, anel e quina de móvel: x 2.
+Sorteia uma vez por soco; quebrou, não sorteia vasinho. **Abriu, não fecha na briga;** outro soco ali abre mais e volta a sangrar. Cicatriz: quina x 1,5. Cotovelo, anel e quina de móvel: x 2.
 **Régua para saber se está certo.** Luta sem luva, 282 lutadores (PubMed 34380362): **98 cortes, 80 deles no rosto; só 6 narizes quebrados**, 2 órbitas, 2 dentes, 8 olhos roxos de verdade e 8 mãos quebradas. Ou seja: **corte é comum, nariz quebrado é raro.** Se no jogo o nariz quebra toda briga, está errado.
+**O que a conta dá:**
+| Luta | Sai com corte | Vasinho | Nariz quebrado |
+|---|---|---|---|
+| Lutador sem luva, 25 socos na cara | 36% (na vida real, 35%) | 46% | 3% (na vida real, 2%) |
+| Rua, sabe se defender, 10 socos | 9% | 15% | quase nunca |
+| Rua, não sabe se defender, 10 socos | 16% | 22% | quase nunca |
+| Soco de lutador em quem não sabe, 6 socos | 17% | 19% | 7% |
+
+**Botão `drama`** (1 a 3) multiplica corte e vasinho e soma no `quebra`: com 1 é a vida, e na vida a maioria das brigas de rua não sangra. **Comece com 2 e deixe o Victor escolher jogando.**
+A primeira versão desta conta quebrava o nariz em 71% das lutas. Não regule de cabeça: rode o sorteio.
 
 ## 2. Como o sangue de verdade se comporta (visto em foto de lutador e de sangramento comum)
 1. Sai de **uma narina**, fio de uns 3 mm, colado na pele. Não é bolha nem geleia.
