@@ -14,3 +14,10 @@
 2. **Fonte antes de publicar.** As ruas vieram de um arquivo de pesquisa da USP que não diz a licença nem a origem do traçado. Serviu para provar a ideia. **Os dados e as imagens não entram neste repositório** até serem trocados por OpenStreetMap (ODbL) ou GeoSampa (CC BY-SA), baixados direto. O script é o mesmo.
 3. Mão, faixas, viadutos em dois andares, ladeira de verdade, estrada da serra, trem e metrô.
 4. As praças verdes são quarteirões grandes sem rua por dentro: conferir uma a uma.
+
+## A ilha em 3D, cinza e vazia (31/12, 01h50)
+`ilha-3d/`: `relevo.py` (alturas), `lugares.py`, `app.js` (página). Sem prédio, para sentir tamanho e ladeira.
+- **Altura:** uns 70 pontos de altitude conhecida da cidade, de memória, mais a **inclinação de cada rua** que veio nos dados. As esquinas são resolvidas juntas; diferença de uns 1,2 ponto na inclinação. Trocar pelo terreno oficial do GeoSampa.
+- **Nível do mar a 711 m:** a Paulista fica a uns 100 m do mar do jogo, os rios quase no zero, a represa a 26.
+- **Tirar ruas repetidas foi testado e não compensa** (`poda.py`): corta 345 de 1.350 km, deixa rua sem saída e apaga as curvas do Sumaré. **O Victor gostou do tamanho.** Melhor ter três níveis de capricho por rua do que menos rua.
+- **Falta:** viaduto em dois andares, ponte de verdade (hoje é aterro), ruas da Baixada e de Diadema.
