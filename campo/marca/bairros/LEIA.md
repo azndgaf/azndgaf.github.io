@@ -6,7 +6,7 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 |---|---|---|---|
 | Grajaú | pixo riscado na hora, traço por traço (**aprovado**) | Pinheiros | **teste 31/12:** uma linha só desenha casarão, árvore, prédio, mural e bar, e acende o varal (a araucária antiga está em `pinheiros_antes`, no `bairros2.py`; animação no histórico do git) |
 | Jardins | hera crescendo embaixo do nome | Ibirapuera | parque-vitrine: o parque se arma, desce a redoma e vira bandeja chique, sem etiqueta (31/12; o antigo é `ibirapuera_antes`) |
-| Brás | cartaz de oferta escrito no pincel | Morumbi | pedra, e a luz acende letra por letra |
+| Brás | cartaz de oferta escrito no canetão, com a caneta em cena (31/12) | Morumbi | pedra, e a luz acende letra por letra |
 | Capão | bomb gordo, contorno e depois a cor | Paraisópolis | laje sobre laje, janela acendendo |
 | Paulista | antenas sobem e transmitem | Heliópolis | sol nasce, pipa passa |
 | Faria Lima | cada prédio cresce e puxa a seta do gráfico com ele (31/12) | Ipiranga | balaústre do centro para fora |
@@ -17,3 +17,11 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | Diadema | solda correndo | Baixada | sol se pondo no mar |
 
 **Letra:** pixo e bomb são nossos (`fonte/pixo.py`, `fonte/bomb.py`); as outras são fontes livres (OFL), com o nome delas em `letreiros.py`. **Falta:** passar para a Unreal, o som de cada um (lata chacoalhando, zumbido do neon, solda) e Tatuapé, se quiser separado.
+
+## Quando aparece (Victor, 31/12, 11h56)
+É a **descoberta do bairro**: a primeira vez que o jogador entra no lugar. No menu, em Jogo:
+**Nome do bairro ao chegar:** `Só na primeira vez` (padrão) · `Sempre` · `Nunca`
+- O jogo salva a lista de bairros descobertos em cada partida salva.
+- *Proposta da Direção:* em `Sempre`, a primeira visita toca inteira e as outras tocam uma versão curta, de 1,5 s. Só conta como entrada depois de 40 m para dentro, e o mesmo bairro espera 3 minutos para repetir, para não piscar andando na divisa.
+- Não aparece durante perseguição, tiroteio ou cena: espera acalmar.
+- `Nunca` também marca o bairro como descoberto no mapa.

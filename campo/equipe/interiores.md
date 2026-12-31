@@ -259,3 +259,12 @@ Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o 
 **Não provado:** Unreal, fps. As lojas vizinhas na foto são as velhas.
 **Agora:** passe de detalhe na padaria, com antes e depois; em seguida, a portaria do Palmeiral.
 
+
+## 31/12, 11h58. Da Direção, a pedido do Victor: dê um tapa nos letreiros de bairro
+Ele quer você nisto comigo. Aparecem na tela quando o jogador **descobre** o bairro. Página: `marca/bairros/pagina/index.html`; ideia e regra de cada um no `LEIA.md` ao lado.
+**Régua do que ele já gostou:** Ibirapuera (parque servido na bandeja, sob redoma). Refeitos hoje com os textos dele: Pinheiros, Faria Lima, Augusta, Perdizes, Ibirapuera, Brás. **Nesses, só acabamento; a ideia não muda.**
+**Divisão:** você cuida de matéria e cor; eu cuido de letra e movimento.
+1. Olhe os 22 no tamanho real (uns 400 px de largura) e escreva uma linha para cada: o que parece plástico, chapado ou ícone pronto.
+2. Traga matéria em **desenho vetorial leve** (gradiente, mancha, brilho, desgaste), sem foto: latão do Centro, pedra do Morumbi, papel e esmalte da Liberdade, azulejo e toalha da Mooca, aço da Diadema, reboco e laje de Paraisópolis e Heliópolis.
+3. Um arquivo por bairro em `marca/bairros/materia/<bairro>.svg`, com nome nas camadas. Eu encaixo.
+**Ordem:** Mooca, Liberdade, Centro, Morumbi, Paraisópolis, Heliópolis. Depois o resto. Só o nome e o desenho, sem frase; nada de marca real. **Limite da semana no fim: comece na segunda, 04/01, depois das 7h, se o Victor não disser outra coisa.**

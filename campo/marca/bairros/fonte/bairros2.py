@@ -18,6 +18,8 @@ D['jardins']=('Jardins',letras('Cormorant',84,'JARDINS',140,13,'font-weight="300
 # 4 bras: cartaz riscado na hora
 tr=['M205 78C203 110 201 142 197 178','M190 84C256 60 262 118 208 124','M208 124C280 116 276 188 192 178','M292 80C290 114 288 146 284 180','M276 86C344 60 346 122 294 128','M306 128C322 146 336 162 350 180','M362 180C372 142 384 108 396 78','M396 78C404 112 412 146 420 180','M372 148C388 144 400 143 414 143','M494 92C474 66 428 78 442 108C454 132 500 124 492 158C484 192 440 188 430 164']
 D['bras']=('Brás','<g class="cz"><path d="M160 46L530 38L534 210L164 216Z" fill="#0006" transform="translate(4 7)"/><path d="M160 46L530 38L534 210L164 216Z" fill="#ffd91a"/><path d="M160 46L530 38L534 210L164 216Z" fill="url(#papel)"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#pincel)"><g stroke="#d2141c" stroke-width="23">'+''.join(f'<path class="r" pathLength="1" d="{t}"/>' for t in tr)+'<path class="r" pathLength="1" d="M398 60L416 46" stroke-width="17"/></g><path class="r2" pathLength="1" d="M196 203C290 196 400 194 500 198" stroke="#1c3f9f" stroke-width="7"/></g>')
+import bras3
+D['bras_antes']=D['bras']; D['bras']=('Brás',bras3.bras())
 # 5 paulista: antenas
 def ant(x,h,w,i,n):
     q='';y=0
