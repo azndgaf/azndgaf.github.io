@@ -57,7 +57,7 @@ if (tm > .01) {
 }
 junta *= 1-unha; mse.g *= 1+junta*1.1*ForcaMao; mse.r *= 1+junta*.12*ForcaMao;
 float VERM = 0; if (dot(GolpeF,1) > .001) { float3 z = float3(dot(P-GolpeA,P-GolpeA),dot(P-GolpeB,P-GolpeB),dot(P-GolpeC,P-GolpeC)); VERM = saturate(dot(GolpeF, exp(-z*(1+.35*r1+.25*r2)/7.0))); mse.g += VERM*.40*(1-.6*Roxo); }      // onde pegou: sangue sobe na pele, borda torta
-float M = Melanina*pow(max(mse.r,.01)/.78,.85), S = .0094*pow(max(mse.g*Cora,.02)/.135,1.45);
+mse.g += FR*.10; float M = Melanina*pow(max(mse.r,.01)/.78,.85), S = .0094*pow(max(mse.g*Cora,.02)/.135,1.45);
 float2 u = float2(sqrt(saturate(M/.60))*127+.5, sqrt(saturate(S/.12))*63+.5)/float2(128,64);
 float3 c = pow((Texture2DSampleLevel(Lut,View.MaterialTextureBilinearClampedSampler,u,0).rgb+.055)/1.055,2.4);
 c *= 1-mse.b*float3(.24,.115,.035); c *= 1-ccl.r*float3(.17,.24,.27); c *= 1-ccl.b*float3(.46,.44,.38);
@@ -74,7 +74,12 @@ c *= 1-saturate(cab*lerp(.22+.62*fio,.62+.30*fio,Nuca))*float3(.80,.84,.86);
 Aspero = lerp(RB,.63-.25*opp.r,ForcaBrilho*Forca); Espelho = lerp(SB,.5-.32*ccl.r,ForcaBrilho*Forca);
 Aspero = lerp(Aspero,.30,unha*ForcaMao);
 float pescoco = smoothstep(Queixo+3,Queixo-3,P.z)*smoothstep(-1,-5,P.y-PontaNariz); // debaixo do queixo a cor passa a ser toda a nossa, senão o corpo de origem aparece
-return lerp(BC,c,max(Forca,max(tb,pescoco)*ForcaBraco));
+float3 cor = lerp(BC,c,max(Forca,max(tb,pescoco)*ForcaBraco));
+float br = saturate(FR*(1+.22*r2)); cor *= exp(-br*float3(.58,1.18,1.02));      // roxo escurece a pele, não pinta por cima
+cor = lerp(cor, float3(.115,.012,.010)*(1+.35*r2), saturate(FC*2.6));      /* fundo do corte, mais escuro embaixo da beirada de cima */ float eb = FE*lerp(1,1.25,FerA.x);
+cor = cor*exp(-eb*float3(3.3,14,14)) + float3(.044,.0017,.0015)*(1-exp(-eb*9))*lerp(1,.45,FerA.x);      // fino vermelho, grosso quase preto
+float mo = saturate((FE-.03)*9); Aspero = lerp(Aspero, lerp(v < 1700 ? .10 : .16,.45,FerA.x*saturate(1.3-FE*3)), mo); Espelho = lerp(Espelho,.5,mo); float fu = saturate(FC*2.6-.2); Aspero = lerp(Aspero,.34,fu); Espelho *= 1-.85*fu;      /* o fundo do corte nao espelha a janela: fica escuro, e o fio em volta brilha */
+return cor;
 '''
 RELEVO='''// relevo fino do Designer, 1 volta = 2 cm de pele, por posição: não depende do mapa da peça
 float3 wt = pow(abs(n0),4); wt /= wt.x+wt.y+wt.z; float fm = ForcaMicro*(1-dentro)*(1-.6*palma)*lerp(1,.35,tm);
@@ -87,13 +92,39 @@ float3 tg=normalize((p1*a2.y-p2*a1.y)*sg+1e-7), bt=normalize((p2*a1.x-p1*a2.x)*s
 // a ruga da bochecha dele é paralela demais: quebra a força dela em manchas, diferente em cada lado
 float boch = dentro*smoothstep(2.2,3.4,ax)*smoothstep(Queixo,Queixo+2,P.z)*smoothstep(Olho-1.2,Olho-2.6,P.z);
 float quebra = lerp(1, lerp(.25,1,saturate(.5+.8*ru.n(P*.95+float3(P.x>Meio?5:19,0,0)))), boch*QuebraRuga);
+float mo = saturate((FE-.03)*9); d += float3(-FG.x,0,FG.y)*.85/max(ForcaRelevo*Forca,.05); quebra *= 1-.75*mo;
 return normalize(float3(NB.xy*quebra+float2(dot(d,tg),dot(d,bt))*ForcaRelevo*Forca, NB.z));
 '''
 GOLPE='''// a carne do rosto: afunda onde pegou, atrasa embaixo do nariz (bochecha, boca, queixo) e incha. Os vetores chegam prontos, em cm no mundo
 float ax = abs(Pv.x-Meio); float3 q = Pv-SocaP; float3 o = SocaD*exp(-dot(q,q)/9.5)*smoothstep(Queixo-.5,Queixo+2,Pv.z);
 float mole = smoothstep(Nariz+3.2,Boca+.4,Pv.z)*smoothstep(Queixo+.2,Queixo+3.2,Pv.z)*smoothstep(8.2,6.2,ax)*smoothstep(FrenteOrelha,FrenteOrelha+4.5,Pv.y)*lerp(.75,1,smoothstep(.8,3.2,ax)); o += Mole*mole;
-float3 z = float3(dot(Pv-GolpeA,Pv-GolpeA),dot(Pv-GolpeB,Pv-GolpeB),dot(Pv-GolpeC,Pv-GolpeC)); o += Nw*dot(GolpeI, exp(-z/5.5)); return o;'''
-ZERADOS=('GolpeA','GolpeB','GolpeC','GolpeF','GolpeI','SocaP','SocaD','Mole')      # quem manda é o jogo; parado, tudo zero
+float3 z = float3(dot(Pv-GolpeA,Pv-GolpeA),dot(Pv-GolpeB,Pv-GolpeB),dot(Pv-GolpeC,Pv-GolpeC)); o += Nw*dot(GolpeI, exp(-z/5.5)); 
+/* inchaco pela folha (1 = 8 mm), sem mexer na beirada da palpebra, e o nariz quebrado em S: raiz volta, meio vai, ponta vai menos */
+if (dot(FerR,1)+dot(abs(NarizV),1) > .001) { float Ep = 640/Pup; float v = 200+(Pv.z>Nariz ? lerp(1000,1450,(Olho-Pv.z)/(Olho-Nariz)) : Pv.z>Boca ? lerp(1450,1660,(Nariz-Pv.z)/(Nariz-Boca)) : lerp(1660,2100,(Boca-Pv.z)/(Boca-Queixo))); float x = Pv.x-Meio; float2 u = float2(.5+x*Ep/2048, v/4096);
+ float a = Texture2DSampleLevel(Fe_corte,View.MaterialTextureBilinearClampedSampler,u,1).b, b = Texture2DSampleLevel(Fe_corte,View.MaterialTextureBilinearClampedSampler,float2(1-u.x,u.y),1).b; float2 ol = float2((ax-3.2)/1.7,(Pv.z-Olho)/.75); float abre = 1-exp(-dot(ol,ol)); float fr = smoothstep(FrenteOrelha+2,FrenteOrelha+4,Pv.y);
+ o += Nw*fr*(v < 1700 ? (x>0 ? a*FerR.z : b*FerR.w)*.55*abre : (FerL.y>0 ? a : b)*FerR.y*.38);
+ float t = (Olho-Pv.z)/(Olho-Nariz); float s3 = -.15*exp(-pow((t+.05)/.2,2)) + .40*exp(-pow((t-.42)/.26,2)) + .25*exp(-pow((t-1.)/.28,2)); o += NarizV*1.35*s3*smoothstep(2.3,.7,ax)*smoothstep(PontaNariz-3.8,PontaNariz-2.,Pv.y); }
+return o;'''
+FOLHAS=('corte','nariz','boca','sup')
+ZERADOS=('GolpeA','GolpeB','GolpeC','GolpeF','GolpeI','SocaP','SocaD','Mole','FerA','FerB','FerR','FerL','NarizV')      # quem manda é o jogo; parado, tudo zero
+FERIDA='''
+/* ferida do rosto, folhas de prontos/feridas-rosto na mesma regua da vista frente. FerA: secura, corte da boca, corte sup esq, corte sup dir. FerB: quanto o sangue ja correu (nariz, boca, sup esq, sup dir). FerR: roxo (mesma ordem). FerL: lado do nariz, lado da boca */
+struct FZ { float es(float2 a, float q){ return a.r*.8*saturate((q-a.g)/.05); } float ab(float r, float p){ return p > .01 ? saturate((r-(1-p))/p) : 0; } } fz;
+float FE = 0, FC = 0, FR = 0; float2 FG = 0; float2 fgx = ddx(uf), fgy = ddy(uf);
+[branch] if (dot(FerA.yzw,1)+dot(FerB,1)+dot(FerR,1) > .001 && P.y > FrenteOrelha+1.5 && dentro > .01) {
+ #define SG(t,u) Texture2DSampleGrad(t, View.MaterialTextureBilinearClampedSampler, u, fgx, fgy)
+ #define UE(o) (uf+(o))
+ #define UD(o) float2(1-uf.x-(o).x, uf.y+(o).y)
+ #define EST(o) max(max(fz.es(SG(Fe_nariz, FerL.x>0?UE(o):UD(o)).rg,FerB.x), fz.es(SG(Fe_boca, FerL.y>0?UE(o):UD(o)).rg,FerB.y)), max(fz.es(SG(Fe_sup,UE(o)).rg,FerB.z), fz.es(SG(Fe_sup,UD(o)).rg,FerB.w)))
+ float dx = (P.x-Meio)*Ep; float3 a = SG(Fe_corte,uf).rgb, b = SG(Fe_corte,float2(1-uf.x,uf.y)).rgb; float baixo = step(1700,v), le = step(145,dx), ld = step(145,-dx); float3 m = FerL.y>0 ? a : b;
+ FR = lerp(a.g*(1-le)*FerR.x + a.g*le*FerR.z + b.g*ld*FerR.w, m.g*FerR.y, baixo);
+ FC = lerp(fz.ab(a.r,FerA.z)*le + fz.ab(b.r,FerA.w)*ld, fz.ab(m.r,FerA.y), baixo);
+ float h = .03*Ep; float2 ox = float2(h/2048,0), oy = float2(0,h/4096); FE = EST(float2(0,0)); FG = float2(EST(ox)-FE, EST(oy)-FE)/.3; FG *= lerp(1.55,1,baixo);
+ FE = max(FE, FC*.25);
+ float nar = smoothstep(1655,1635,v)*smoothstep(-.55,-.25,n0.z); nar = max(nar, smoothstep(1660,1640,v)*smoothstep(PontaNariz-1.4,PontaNariz-1.,P.y)); FE *= 1-nar*(1-ld)*(1-le); FG *= 1-nar;      /* na ponta e na asa do nariz nada por fora: o sangue nasce dentro da narina */
+ float lim = smoothstep(.985,.86,ax > 0 ? abs(n0.x) : 0); FE *= lim; FC *= lim; FR *= lim; FG *= lim;
+}
+'''
 def nos(m,c):                                           # os nós deste material, por classe
     return [o for o in X.ObjectIterator(c) if o.get_path_name().startswith(m.get_path_name()+':') or o.get_outer()==m]
 def poe_na_mae(caminho):
@@ -117,6 +148,8 @@ def poe_na_mae(caminho):
             if str(n) not in('BaseColor','Normal','Roughness','Specular'): ML.connect_material_expressions(br,str(n),mk,str(n))
         s=novo(X.MaterialExpressionStaticSwitchParameter,x0+1500,0); s.set_editor_property('parameter_name','Pele viva'); s.set_editor_property('default_value',False); ML.connect_material_expressions(mk,'',s,'True'); ML.connect_material_expressions(raiz,'',s,'False'); ML.connect_material_property(s,'',MP.MP_MATERIAL_ATTRIBUTES)
     if 'Micro' not in F: t=novo(X.MaterialExpressionTextureObjectParameter,x0-500,-200); t.set_editor_property('parameter_name','Pele_Micro'); t.set_editor_property('texture',E.load_asset(T+'T_micro_antebraco_n')); t.set_editor_property('sampler_type',X.MaterialSamplerType.SAMPLERTYPE_NORMAL); F['Micro']=(t,'')
+    for n in FOLHAS:
+        if 'Fe_'+n not in F: t=novo(X.MaterialExpressionTextureObjectParameter,x0-900,FOLHAS.index(n)*200); t.set_editor_property('parameter_name','Pele_Fe_'+n); t.set_editor_property('texture',E.load_asset('/Game/Gente/Ferida/T_fe_'+n)); t.set_editor_property('sampler_type',X.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR); F['Fe_'+n]=(t,'')
     y=300
     for n,v in {**GERAL,**GENTE['ELE_2']}.items():
         if n not in F: s=novo(X.MaterialExpressionScalarParameter,x0-100,y); y+=90; s.set_editor_property('parameter_name','Pele '+n); s.set_editor_property('default_value',v); F[n]=(s,'')
@@ -128,12 +161,12 @@ def poe_na_mae(caminho):
     for n,c in (('P',X.MaterialExpressionPreSkinnedPosition),('Np',X.MaterialExpressionPreSkinnedNormal)): a=novo(c,x0,-900); v=novo(X.MaterialExpressionVertexInterpolator,x0+250,-900); ML.connect_material_expressions(a,'',v,''); F[n]=(v,'')
     F['UV']=(novo(X.MaterialExpressionTextureCoordinate,x0,-700),''); r=[]
     # dois nós: a cor original depende do relevo, então o relevo não pode depender da cor
-    for nome,cod,extra,saidas,liga in (('PeleViva cor',COMUM+COR,dict(BC=(br,'BaseColor'),RB=(br,'Roughness'),SB=(br,'Specular')),('Aspero','Espelho'),(('return','BaseColor'),('Aspero','Roughness'),('Espelho','Specular'))),('PeleViva relevo',COMUM+RELEVO,dict(NB=(br,'Normal')),(),(('','Normal'),)),('PeleViva golpe',GOLPE,{},(),(('','WorldPositionOffset'),))):
+    for nome,cod,extra,saidas,liga in (('PeleViva cor',COMUM+FERIDA+COR,dict(BC=(br,'BaseColor'),RB=(br,'Roughness'),SB=(br,'Specular')),('Aspero','Espelho'),(('return','BaseColor'),('Aspero','Roughness'),('Espelho','Specular'))),('PeleViva relevo',COMUM+FERIDA+RELEVO,dict(NB=(br,'Normal')),(),(('','Normal'),)),('PeleViva golpe',GOLPE,{},(),(('','WorldPositionOffset'),))):
         cu=novo(X.MaterialExpressionCustom,x0+600,0 if saidas else 600); cu.set_editor_property('description',nome); cu.set_editor_property('output_type',X.CustomMaterialOutputType.CMOT_FLOAT3); cu.set_editor_property('code',cod); I=[]; usa={n:v for n,v in {**F,**extra}.items() if re.search(r'\b%s\b'%n,cod)}
         for n in usa: i=X.CustomInput(); i.set_editor_property('input_name',n); I.append(i)
         cu.set_editor_property('inputs',I); O=[]
         for n in saidas: o=X.CustomOutput(); o.set_editor_property('output_name',n); o.set_editor_property('output_type',X.CustomMaterialOutputType.CMOT_FLOAT1); O.append(o)
-        cu.set_editor_property('additional_outputs',O); r+=[n for n,(e,s) in usa.items() if not ML.connect_material_expressions(e,s,cu,n)]+[a+'>'+b for a,b in liga if not ML.connect_material_expressions(cu,a,mk,b)]
+        cu.set_editor_property('additional_outputs',O); r+=[n for n,(e,s) in usa.items() if not ML.connect_material_expressions(e,'RGBA' if n in ('FerA','FerB','FerR') else s,cu,n)]+[a+'>'+b for a,b in liga if not ML.connect_material_expressions(cu,a,mk,b)]
     ML.recompile_material(m); return dict(sem_ligar=r)
 def veste(mi,q,cinema=None):                             # liga a pele na pessoa: mesmos números em toda parte dela
     r=ML.set_material_instance_static_switch_parameter_value(mi,'Pele viva',True); k=q.lower().replace('_','')

@@ -1,12 +1,13 @@
 # Soco em primeira pessoa, mão nua. Golpe portado de gelatina/src/soco.js: sai da guarda, recua um tico, acelera, encosta, para no corpo e volta.
 # Quem apanha: física nos ossos de cima com músculo puxando para a pose viva (Physical Animation). Nada de animação pronta.
 # Conta em cm. Câmera: (frente, direita, cima). Corpo: x esquerda dele, y frente, z cima.
-import math, random
+import json, math, os, random
 import unreal as U
 import arma_v9 as A
+from sangue import Sangue
 from arma_v9 import so, me, ve, pt, cr, tam, un, qm, qi, qv, qe, quadro, mistura, entre, suave, base
 OMBRO, OLHO = A.OMBRO, A.OLHO
-GUARDA = {-1: ((33., -11.5, -17.5), (.60, .30, .74), (.50, -.80, -.10)), 1: ((26., 12.5, -18.5), (.52, -.30, .80), (.45, .82, -.10))}      # punho, para onde o nó aponta, para onde o dorso olha
+GUARDA = {-1: ((28.5, -11.5, -18.), (.60, .30, .74), (.50, -.80, -.10)), 1: ((22., 12.5, -18.5), (.52, -.30, .80), (.45, .82, -.10))}      # punho, para onde o nó aponta, para onde o dorso olha
 BAIXO = {-1: ((20., -20., -58.), (.8, .1, -.5), (.2, -.9, 0)), 1: ((18., 20., -58.), (.8, -.1, -.5), (.2, .9, 0))}
 TEMPO = dict(jab=.095, direto=.125, cruzado=.165); MASSA = dict(jab=1.7, direto=2.9, cruzado=3.1); VOLTA = dict(jab=.22, direto=.30, cruzado=.30); ALCANCE = 88.
 # massa de cada parte, kg (corpo de 76), e músculo: (força, freio) da junta. O pescoço amolece no golpe e volta
@@ -24,43 +25,94 @@ def punho_fechado(M):                                    # cada dedo dobra na ju
     M.punho = F; M.QH = qi(quadro(f, n)); M.no = tam(me(R['middle_01'][0], R['hand'][0]))+1.6
 JUNTAS = {'spine_02': ('pelvis', (22., 22., 12.)), 'spine_04': ('spine_02', (18., 18., 25.)), 'neck_01': ('spine_04', (30., 30., 35.)), 'head': ('neck_01', (34., 34., 45.)), 'clavicle*': ('spine_04', (14., 14., 10.)), 'upperarm*': ('clavicle*', (85., 85., 60.)), 'lowerarm*': ('upperarm*', (65., 65., 50.)), 'hand*': ('lowerarm*', (50., 50., 30.)), 'thigh*': ('pelvis', (70., 70., 35.)), 'calf*': ('thigh*', (70., 70., 15.)), 'foot*': ('calf*', (30., 30., 20.)), 'ball*': ('foot*', (25., 25., 10.))}      # osso: (pai, graus de balanço, balanço e torção em volta da pose viva)
 # onde o rosto machuca, de gelatina/src/rosto.js, nas medidas do ELE 2 (corpo em repouso, cm): sempre em cima do osso, nunca ao acaso. (lugar, alcance, quanto incha em cm)
-ZONA = dict(nariz=((0, 12.3, 167.4), 2.7, .05), supE=((2.7, 10.4, 173.9), 2.5, .12), supD=((-2.7, 10.4, 173.9), 2.5, .12), macaE=((4.6, 8.6, 168.9), 2.6, .30), macaD=((-4.6, 8.6, 168.9), 2.6, .30), boca=((0, 11.4, 164.3), 2.6, .22), queixo=((0, 10.4, 161.), 2.4, .08), mandE=((5.6, 5.6, 162.8), 3., .28), mandD=((-5.6, 5.6, 162.8), 3., .28), testa=((0, 10.8, 177.), 3.6, .14))
+ZONA = dict(nariz=((0, 12.3, 167.4), 2.7, 0.), supE=((2.7, 10.4, 173.9), 2.5, 0.), supD=((-2.7, 10.4, 173.9), 2.5, 0.), macaE=((4.6, 8.6, 168.9), 2.6, .30), macaD=((-4.6, 8.6, 168.9), 2.6, .30), boca=((0, 11.4, 164.3), 2.6, 0.), queixo=((0, 10.4, 161.), 2.4, .08), mandE=((5.6, 5.6, 162.8), 3., .28), mandD=((-5.6, 5.6, 162.8), 3., .28), testa=((0, 10.8, 177.), 3.6, .14))
+# quanto cada parte aguenta, em joules somados (gelatina/src/rosto.js, acertado pela folha do Designer): até encher; e em que ponto dela abre
+CHEIO = dict(nariz=97., boca=95., supE=115., supD=115.); ABRE = dict(nariz=.30, boca=.50, supE=.60, supD=.60); PARTES = ('nariz', 'boca', 'supE', 'supD')
 class Carne:                                             # marca e balanço do rosto: o material só desenha, a conta é aqui
-    def __init__(s, rosto):
-        s.f = rosto; s.mi = [rosto.create_dynamic_material_instance(i) for i in range(rosto.get_num_materials()) if rosto.get_material(i) and 'Face_Skin' in rosto.get_material(i).get_name()]; s.E = {}; s.v = [None]*3; s.t = s.nasce = 0.; s.afunda = None; s.mole = A.Mola(8.5, .17, 3); s.dorme = True
+    def __init__(s, rosto, q='ELE_2'):
+        s.f = rosto; s.Z = zonas(q); s.mi = [rosto.create_dynamic_material_instance(i) for i in range(rosto.get_num_materials()) if rosto.get_material(i) and 'Face_Skin' in rosto.get_material(i).get_name()]; s.E = {}; s.v = [None]*3; s.t = s.nasce = 0.; s.afunda = None; s.mole = A.Mola(8.5, .17, 3); s.dorme = True; s.abriu = {}; s.corre = dict.fromkeys(PARTES, 0.); s.roxo = dict.fromkeys(PARTES, 0.); s.corte = dict.fromkeys(PARTES, 0.); s.lado = [1., 1.]; s.torto = 0.; s.torto_alvo = 0.; s.olho = (0, 0); s.anima = None; s.velho = {}; s.estala = False
         T = U.Transform(); i = rosto.get_bone_index('head'); n = 'head'
         while i >= 0: T = U.MathLibrary.compose_transforms(T, rosto.get_ref_pose_transform(i)); n = str(rosto.get_parent_bone(n)); i = rosto.get_bone_index(n) if n not in ('None', '') else -1
         s.rep = T; U.log('SOCO: rosto com %d peles, cabeca em repouso %s' % (len(s.mi), [round(x, 1) for x in T.translation.to_tuple()]))
     def local(s, P): return U.MathLibrary.transform_location(s.rep, U.MathLibrary.inverse_transform_location(s.f.get_socket_transform('head'), P)).to_tuple()
+    def herda(s, v):                                     # o motor trocou a peça do rosto: a cara continua contando a briga
+        for k in ('E', 'v', 't', 'nasce', 'abriu', 'corre', 'roxo', 'corte', 'lado', 'torto', 'torto_alvo'): setattr(s, k, getattr(v, k))
+        s.dorme = v.dorme and not v.E
+    def mundo(s, p): return U.MathLibrary.transform_location(s.f.get_socket_transform('head'), U.MathLibrary.inverse_transform_location(s.rep, U.Vector(*p)))
     def leva(s, P, D, J, E):
-        p = s.local(P); w = sorted(((math.exp(-(tam(me(p, c))/(3.2+r*.35))**2), n) for n, (c, r, _) in ZONA.items()), reverse=True); soma = max(1., sum(x for x, _ in w[:3])); s.dorme = False
+        p = s.local(P); w = sorted(((math.exp(-(tam(me(p, c))/(3.2+r*.35))**2), n) for n, (c, r, _) in s.Z.items()), reverse=True); soma = max(1., sum(x for x, _ in w[:3])); s.dorme = False
         for x, n in w[:2]:
             if x < .12: continue
             s.E[n] = s.E.get(n, 0.)+E*x/soma; k = next((q for q in s.v if q and q['n'] == n), None)
-            if not k: k = dict(n=n, f=0., i=0., p=tuple(a+random.uniform(-.35, .35) for a in ZONA[n][0]), t=s.t); j = next((i for i, q in enumerate(s.v) if q is None), min(range(3), key=lambda i: (s.v[i] or dict(t=0))['t'])); s.v[j] = k
+            if not k: k = dict(n=n, f=0., i=0., p=tuple(a+random.uniform(-.35, .35) for a in s.Z[n][0]), t=s.t); j = next((i for i, q in enumerate(s.v) if q is None), min(range(3), key=lambda i: (s.v[i] or dict(t=0))['t'])); s.v[j] = k
             k['t'] = s.t
-        s.nasce = s.nasce or s.t; F = min(1.2, J/14.); z = ZONA[w[0][1]][0] if w[0][0] > .12 else p; s.afunda = (s.t, D*(1.5*F), z); s.mole.chuta(*(x*70*F for x in D.to_tuple())); s.mole.v[2] += 9*F; return w[0][1] if w[0][0] > .12 else 'cranio'      # nuca e lado da cabeça: balança, mas não marca o rosto
+        s.soma(w, soma, E, p, D)
+        s.nasce = s.nasce or s.t; F = min(1.2, J/14.); z = s.Z[w[0][1]][0] if w[0][0] > .12 else p; s.afunda = (s.t, D*(1.5*F), z); s.mole.chuta(*(x*70*F for x in D.to_tuple())); s.mole.v[2] += 9*F; return w[0][1] if w[0][0] > .12 else 'cranio'      # nuca e lado da cabeça: balança, mas não marca o rosto
+    def pancada(s, n):                                   # o queixo bate o lábio no dente; a maçã incha o olho do mesmo lado
+        e = s.E.get(n, 0.)+(.35*sum(s.E.get(k, 0.) for k in ('mandE', 'mandD', 'queixo')) if n == 'boca' else 0.); return min(1., e/CHEIO[n])
+    def soma(s, w, soma, E, p, D):
+        perto = {n: x/soma for x, n in w}; ant = s.pancada('nariz'); d = U.MathLibrary.transform_direction(s.rep, U.MathLibrary.inverse_transform_direction(s.f.get_socket_transform('head'), D))
+        for n in PARTES:
+            if n in s.abriu: s.corre[n] = min(1., s.corre[n]+.05*perto[n])      # bateu de novo onde já sangra: solta mais
+            elif s.pancada(n) >= ABRE[n]:
+                s.abriu[n] = s.t; i = dict(nariz=0, boca=1).get(n)
+                if i is not None: s.lado[i] = 1. if p[0] > 0 else -1.
+                U.log('SOCO: abriu %s aos %.0f J' % (n, s.E.get(n, 0.)))
+        if not s.torto_alvo and s.pancada('nariz') >= .85 and perto['nariz'] > .2 and abs(d.x) > .4: s.torto_alvo = 1. if d.x > 0 else -1.; s.estala = True; U.log('SOCO: quebrou o nariz para %s' % ('esquerda' if d.x > 0 else 'direita'))
+    def ferida(s, dt, vet):
+        ult = max([s.t-t for t in s.abriu.values()]+[0.]); q = lambda n: tuple(n[k] for k in PARTES)
+        for n in PARTES:
+            p = s.pancada(n); s.roxo[n] += (p**1.15-s.roxo[n])*(1-math.exp(-dt/5.))
+            if n not in s.abriu: continue
+            c = s.corre[n]; fim = min(1., .45+.55*(p-ABRE[n])/(1-ABRE[n])+(.3 if n == 'nariz' and s.torto_alvo else 0.)); g = s.t-s.abriu[n]
+            s.corte[n] += (min(1., .45+.55*(p-ABRE[n])/(1-ABRE[n]))-s.corte[n])*(1-math.exp(-dt/.05))
+            if c < fim and g > (.25 if n == 'nariz' else .5): s.corre[n] = min(fim, c+dt*(.13 if c < .4 else .022)*(1.8 if n == 'nariz' and s.torto_alvo else 1.))      # demora meio segundo para encher, desce ligeiro e vai parando
+        s.torto += (s.torto_alvo-s.torto)*(1-math.exp(-dt/.018)); V4 = lambda t: U.LinearColor(*t); h = s.f.get_socket_transform('head'); x = U.MathLibrary.transform_direction(h, U.MathLibrary.inverse_transform_direction(s.rep, U.Vector(1, 0, 0)))*s.torto
+        vet['FerA'] = V4((max(0., min(1., (ult-60)/600.)), s.corte['boca'], s.corte['supE'], s.corte['supD'])); vet['FerB'] = V4(q(s.corre)); vet['FerR'] = V4(q(s.roxo)); vet['FerL'] = V4((s.lado[0], s.lado[1], 0, 0)); vet['NarizV'] = V4((x.x, x.y, x.z, 0))
+        g = lambda l: min(1., s.roxo['sup'+l]+.45*min(1., s.E.get('maca'+l, 0.)/140.)); o = tuple(2 if g(l) > .72 else 1 if g(l) > .34 else 0 for l in 'ED'); o = (2, 2) if o in ((1, 2), (2, 1)) else o
+        if o != s.olho and s.anima:                      # a pálpebra incha em dois graus: troca a animação do rosto no mesmo instante
+            a = U.load_asset(s.anima+'_e%dd%d' % o)
+            if a: s.olho = o; t = s.f.get_position(); s.f.play_animation(a, True); s.f.set_position(t, False); U.log('SOCO: olho inchado %s' % (o,))
     def passo(s, dt):
         if s.dorme: return
         s.t += dt; n = max(1, math.ceil(dt/.004)); [s.mole.passo(dt/n) for _ in range(n)]; vet = {}; FF, II = [0.]*3, [0.]*3; V = lambda t: U.LinearColor(t[0], t[1], t[2], 0)
         for i, k in enumerate(s.v):
             if not k: continue
-            e = s.E[k['n']]; k['f'] += (min(1., e/55.)-k['f'])*(1-math.exp(-dt*2.2)); k['i'] += (min(1., e/110.)*ZONA[k['n']][2]-k['i'])*(1-math.exp(-dt/9.)); FF[i], II[i] = k['f'], k['i']; vet['Golpe'+'ABC'[i]] = V(k['p'])
+            e = s.E[k['n']]; k['f'] += (min(1., e/55.)-k['f'])*(1-math.exp(-dt*2.2)); k['i'] += (min(1., e/110.)*s.Z[k['n']][2]-k['i'])*(1-math.exp(-dt/9.)); FF[i], II[i] = k['f'], k['i']; vet['Golpe'+'ABC'[i]] = V(k['p'])
         a = 0.
         if s.afunda: t0, d, z = s.afunda; u = s.t-t0; a = (1-math.exp(-u/.007))*math.exp(-u/.055); vet['SocaP'] = V(z); vet['SocaD'] = V((d*a).to_tuple())
         if a < .004 and s.afunda and s.t-s.afunda[0] > .3: s.afunda = None; vet['SocaD'] = V((0, 0, 0))
-        vet['Mole'] = V(tuple(max(-1.1, min(1.1, x)) for x in s.mole.x)); vet['GolpeF'], vet['GolpeI'] = V(FF), V(II); rx = max(0., min(1., (s.t-s.nasce-6)/30.))
+        vet['Mole'] = V(tuple(max(-1.1, min(1.1, x)) for x in s.mole.x)); vet['GolpeF'], vet['GolpeI'] = V(FF), V(II); rx = max(0., min(1., (s.t-s.nasce-6)/30.)); s.ferida(dt, vet); vet = {k: v for k, v in vet.items() if s.velho.get(k) != v.to_tuple()}; s.velho.update({k: v.to_tuple() for k, v in vet.items()})
         for m in s.mi:
             for k, v in vet.items(): m.set_vector_parameter_value('Pele '+k, v)
             m.set_scalar_parameter_value('Pele Roxo', rx)
+# as medidas de cada rosto (Olho, Nariz, Boca, Queixo, ponta do nariz), as mesmas da pele: os lugares do ELE 2 escorregam para o rosto de cada um
+REGUA = dict(ELE_2=(171.85, 166.78, 164.65, 160.3, 13.04), ELE_3=(165.74, 160.73, 159.2, 152.9, 13.27))
+def zonas(q):
+    a, b = REGUA['ELE_2'], REGUA.get(q, REGUA['ELE_2'])
+    def z(v):
+        if v >= a[0]: return b[0]+v-a[0]
+        for i in range(3):
+            if v >= a[i+1]: return b[i+1]+(v-a[i+1])*(b[i]-b[i+1])/(a[i]-a[i+1])
+        return b[3]+v-a[3]
+    return {n: ((c[0], c[1]+b[4]-a[4], z(c[2])), r, i) for n, (c, r, i) in ZONA.items()}
+# o caminho da mão, do Movimento (movimento/soco.json): olho parado, x frente, y esquerda, z cima, em mm; aqui vira (frente, direita, cima) em cm
+def curvas():
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'movimento', 'soco.json'), encoding='utf8')); r = {}
+    for n, g in d['golpes'].items(): r[n] = dict(t=[q[0] for q in g['errou']['quadros']], p=[(q[1][0]/10, -q[1][1]/10, q[1][2]/10) for q in g['errou']['quadros']], T=g['contato_s'], v=g['velocidade_no_contato_m_s'], ms=[x/1000 for x in g['depois_do_contato']['ms']], anda=[x/10 for x in g['depois_do_contato']['anda_mm']]); TEMPO[n], VOLTA[n] = g['contato_s'], g['volta_s']
+    return r
+def le(T, V, t):
+    if t >= T[-1]: return V[-1]
+    i = max(0, next(k for k, x in enumerate(T) if x > t)-1); u = (t-T[i])/(T[i+1]-T[i]); a, b = V[i], V[i+1]; return tuple(A.mi(x, y, max(0, u)) for x, y in zip(a, b)) if isinstance(a, tuple) else A.mi(a, b, max(0, u))
 class Alvo:                                              # quem apanha
-    def __init__(s, w, a, corpo, rosto):
+    def __init__(s, w, a, corpo, rosto, q='ELE_2'):
         s.w, s.a, s.b, s.f = w, a, corpo, rosto; s.t = 9.; s.peso = 0.; s.no_chao = None; s.levou = 0.; b = corpo
         b.set_collision_enabled(U.CollisionEnabled.QUERY_AND_PHYSICS); b.set_collision_object_type(U.CollisionChannel.ECC_PHYSICS_BODY); b.set_collision_response_to_all_channels(U.CollisionResponseType.ECR_IGNORE); b.set_collision_response_to_channel(U.CollisionChannel.ECC_WORLD_STATIC, U.CollisionResponseType.ECR_BLOCK)
         n = [str(b.get_bone_name(i)) for i in range(b.get_num_bones())]; s.ossos = [o for o in KG if o in n]
         for o in s.ossos: b.set_mass_override_in_kg(o, KG[o], True)
         s.pa = a.call_method('AddComponentByClass', args=(U.PhysicalAnimationComponent, False, U.Transform(), False)); s.pa.set_skeletal_mesh_component(b); s.musculo(1., 1.)
-        s.juntas(); rosto.set_tick_group(U.TickingGroup.TG_POST_PHYSICS); rosto.add_tick_prerequisite_component(b); s.carne = Carne(rosto); s.aquece = .5; s.nuca = 1.; b.set_enable_gravity(False); b.set_all_bodies_below_simulate_physics('spine_01', True, True); b.set_all_bodies_below_physics_blend_weight('spine_01', 0., False, True)      # o rosto copia o pescoço depois da física, no mesmo quadro
+        s.juntas(); rosto.set_tick_group(U.TickingGroup.TG_POST_PHYSICS); rosto.add_tick_prerequisite_component(b); s.carne = Carne(rosto, q); s.sg = Sangue(w, a, corpo); s.pinga = 0.; s.aquece = .5; s.nuca = 1.; b.set_enable_gravity(False); b.set_all_bodies_below_simulate_physics('spine_01', True, True); b.set_all_bodies_below_physics_blend_weight('spine_01', 0., False, True)      # o rosto copia o pescoço depois da física, no mesmo quadro
+    def herda(s, v): s.carne.herda(v.carne); s.sg.herda(v.sg); s.levou = v.levou
     def juntas(s):                                       # o esqueleto de física veio de outro corpo (braço de 23,8 cm): solta as juntas dele e faz uma nova em cada osso, no lugar certo
         I = U.ConstraintInstanceBlueprintLibrary; L, F, LF = U.AngularConstraintMotion.ACM_LIMITED, U.AngularConstraintMotion.ACM_FREE, U.LinearConstraintMotion.LCM_FREE; s.J = {}
         for c in s.b.get_constraints(True): I.set_orientation_drive_slerp(c, False); I.set_angular_velocity_drive_slerp(c, False); I.set_linear_limits(c, LF, LF, LF, 0.); I.set_angular_limits(c, F, 0., F, 0., F, 0.)
@@ -86,10 +138,16 @@ class Alvo:                                              # quem apanha
         s.acorda(); cab = osso in ('head', 'neck_01', 'neck_02'); s.nuca = .28 if cab else 1.; s.musculo(1., s.nuca); s.levou += J
         if cab: s.b.set_physics_max_angular_velocity_in_degrees(1700., False, 'head'); s.b.add_impulse_at_location(D*(J*100.*.34), P, 'head'); s.b.add_impulse(D*(J*100.*.44), 'head', False); s.b.add_impulse(D*(J*100.*.22), 'spine_04', False)
         else: s.b.add_impulse_at_location(D*(J*100.*.9), P, osso)
+        if cab and any(s.carne.corre[n] > .15 for n in ('nariz', 'boca')): s.sg.respingo(s.carne.mundo((0, 12.5, s.carne.Z['boca'][0][2])), D, J)
         s.onde = s.carne.leva(P, D, J, E) if cab else osso      # o tronco vai um pouco atrás da cabeça
         return cab
     def passo(s, dt):
-        s.carne.passo(dt)
+        s.carne.passo(dt); s.sg.passo(dt); c = s.carne; mol = max(c.corre['nariz'], c.corre['boca'])
+        if mol > .8:                                     # o fio chegou no queixo: junta e pinga, no peito ou no chão
+            s.pinga -= dt
+            if s.pinga <= 0:
+                s.pinga = (.8 if c.torto_alvo else 1.7)*(.6+random.random()*.9); P = c.mundo((random.uniform(-1.6, 1.6)+c.lado[0], 11.2, c.Z['queixo'][0][2]-1.2)); s.sg.gota(P, U.Vector(random.uniform(-6, 6), random.uniform(-3, 9), 0), .42)
+                if random.random() < .6: f = U.MathLibrary.transform_direction(s.a.get_actor_transform(), U.Vector(0, 1, 0)); s.sg.pano(P+U.Vector(0, 0, -random.uniform(9, 24))+f*3., f)
         if s.aquece > 0:                                 # a primeira vez o músculo demora a pegar: acorda sem ninguém ver
             s.aquece -= dt
             if s.aquece <= 0: s.b.set_all_bodies_below_simulate_physics('spine_01', False, True)
@@ -101,6 +159,7 @@ class Alvo:                                              # quem apanha
         if s.t > 2.2:
             s.peso = max(0., 1-(s.t-2.2)/.8); s.b.set_all_bodies_below_physics_blend_weight('spine_01', suave(s.peso), False, True)
             if s.peso <= 0: s.b.set_all_bodies_below_simulate_physics('spine_01', False, True)
+CURVA = curvas()
 class Soco:
     def __init__(s, w, pc, arma):
         s.w, s.pc, s.ar = w, pc, arma; s.on = False; s.sobe = 0.; s.t = 0.; s.vez = 0; s.fila = None; s.para = 0.; s.esc = 1.; s.tranco = A.Mola(5.2, .5, 3); s.giro = A.Mola(6., .75, 1); s.posto = (0., 0., 0.); s.anda = s.pas = 0.; s.yaw = None; s.vy = 0.; s.ev = []
@@ -110,7 +169,7 @@ class Soco:
     def da(s, lado, tipo, alvo):
         m = s.m[lado]
         if s.sobe < .6 or m['fase'] in (1, 2) or (m['fase'] == 3 and m['t'] < .13) or any(o['fase'] == 1 for o in s.m.values()): s.fila = (lado, tipo, s.t); return False
-        m.update(fase=1, t=0., tipo=tipo, alvo=alvo, vel=0., T=TEMPO[tipo], p0=m['p'], q0=m['q']); s.fila = None; s.giro.chuta(lado*(-1.1 if tipo == 'jab' else -2.6)); s.som('vento', .25); return True
+        m.update(fase=1, t=0., tipo=tipo, alvo=alvo, vel=0., T=TEMPO[tipo]*random.uniform(.96, 1.05), p0=m['p'], q0=m['q']); s.fila = None; s.giro.chuta(lado*(-1.1 if tipo == 'jab' else -2.6)); s.som('vento', .25); return True
     def som(s, n, v, tom=1.):
         L = s.__dict__.setdefault('sons', {}); c = random.choice(SOM[n]) if n in SOM else None
         if c and c not in L: L[c] = U.load_asset(c)
@@ -140,16 +199,18 @@ class Soco:
                     if gan: d = un((.54, -l*.84, .03)); P = so(P, (3.5, l*5.5, 0)) if perto else P
                     fim = me(P, ve(d, m['M'].no-.6)); e = -.10*math.sin(u/.16*math.pi) if u < .16 else ((u-.16)/.84)**2.2; pos = so(ve(m['p0'], 1-max(e, 0)), ve(fim, max(e, 0)))
                     if e < 0: pos = so(pos, (e*30, 0, 0))
+                    cv = CURVA.get(tp)
+                    if cv: C0, CT, CC = cv['p'][0], le(cv['t'], cv['p'], cv['T']), le(cv['t'], cv['p'], u*cv['T']); e = min(1, tam(me(CC, C0))/tam(me(CT, C0))); pos = so(so(m['p0'], me(CC, C0)), ve(me(me(fim, m['p0']), me(CT, C0)), e))      # caminho de gente, puxado para onde ele mirou
                     if gan: pos = so(pos, ve((-2., l*20., 3.), math.sin(max(e, 0)*math.pi)))
                     q1 = s.vira(d, (.1, l*.75, .65) if gan else (0, l*.60, .80)); m['vel'] = max(m['vel']*.5, tam(me(pos, m['p']))/max(dt, .001)/100) if u < 1 else m['vel']; m['p'] = pos; m['q'] = mistura(m['q0'], q1, suave(min(1, u*1.15))); m['d'] = d; alv = suave(max(e, 0)); cot = alv if gan else .35*alv
                     if u >= 1:
-                        m.update(fase=2, t=0., pf=pos, pegou=bool(perto)); vel = max(3., min(9., m['vel'] or 5.))
+                        m.update(fase=2, t=0., pf=pos, pegou=bool(perto)); vel = max(3., min(9., m['vel'] or 5.)) if not cv else cv['v']*max(.75, min(1.08, tam(me(fim, m['p0']))/tam(me(le(cv['t'], cv['p'], cv['T']), cv['p'][0]))))*random.uniform(.96, 1.05)      # de perto o braço não chega na velocidade cheia
                         if perto:
-                            mf = MASSA[tp]; cab = h[2] in ('head', 'neck_01', 'neck_02'); mt = 6.4 if cab else 32.; J = mf*vel*mt/(mf+mt); D = F*d[0]+Rr*d[1]+C_*d[2]; quem.leva(h[0], D, h[2], J, .5*mf*mt/(mf+mt)*vel*vel, tp); s.para = .035+.03*min(1, J/12); s.tranco.chuta(-7*d[0], 6*d[1], -4.); s.som('carne', min(1, .45+J/25), 1.18-.012*J if cab else .72); J > 14 and cab and s.som('osso', .35); s.ev.append(dict(onde=quem.onde, t=round(s.t, 3), tipo=tp, osso=h[2], vel=round(vel, 1), J=round(J, 1), ponto=[round(x, 1) for x in h[0].to_tuple()]))
+                            mf = MASSA[tp]; cab = h[2] in ('head', 'neck_01', 'neck_02'); mt = 6.4 if cab else 32.; J = mf*vel*mt/(mf+mt); D = F*d[0]+Rr*d[1]+C_*d[2]; quem.leva(h[0], D, h[2], J, .5*mf*mt/(mf+mt)*vel*vel, tp); s.para = .035+.03*min(1, J/12); s.tranco.chuta(-7*d[0], 6*d[1], -4.); s.som('carne', min(1, .45+J/25), 1.18-.012*J if cab else .72); J > 14 and cab and s.som('osso', .35); quem.carne.estala and s.som('osso', .9, 1.25); quem.carne.estala = False; s.ev.append(dict(onde=quem.onde, t=round(s.t, 3), tipo=tp, osso=h[2], vel=round(vel, 1), J=round(J, 1), ponto=[round(x, 1) for x in h[0].to_tuple()]))
                             U.log('SOCO: %s em %s, %.1f m/s, %.1f kg.m/s' % (tp, h[2], vel, J))
                         else: s.giro.chuta(-l*1.2)
                 elif m['fase'] == 2:
-                    a = .045 if m['pegou'] else .02; m['p'] = so(m['pf'], ve(m['d'], ((6. if m['tipo'] == 'cruzado' else 3.) if m['pegou'] else 4.5)*math.sin(min(1, m['t']/a)*1.57))); alv = 1.; cot = 1. if gan else .35
+                    a = .045 if m['pegou'] else .02; m['p'] = so(m['pf'], ve(m['d'], ((6. if m['tipo'] == 'cruzado' else 3.) if m['pegou'] else 4.5)*math.sin(min(1, m['t']/a)*1.57)) if not (m['pegou'] and m['tipo'] in CURVA) else ve(m['d'], min(4.4, le(CURVA[m['tipo']]['ms'], CURVA[m['tipo']]['anda'], m['t'])))); alv = 1.; cot = 1. if gan else .35
                     if m['t'] > a: m.update(fase=3, t=0., pf=m['p'], qf=m['q'])
                 else:
                     u = min(1, m['t']/VOLTA[tp]); e = suave(u); m['p'] = so(so(ve(m['pf'], 1-e), ve(G, e)), (0, 0, -3.5*math.sin(u*math.pi))); m['q'] = mistura(m['qf'], Q, e); alv = 1-e; cot = (1. if gan else .35)*(1-e)

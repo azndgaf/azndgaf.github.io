@@ -1,6 +1,6 @@
 # Partida do mapa pequeno "Teste de pancada": ELE 2 e ELE 3 vestidos, respirando, olhando e piscando. Abre com -game, sem editor.
 # Tudo que é vínculo (roupa no corpo, movimento no rosto) se liga aqui: gravado no mapa ele se perde ao reabrir.
-import json, math, os, sys, traceback
+import ctypes, json, math, os, sys, traceback
 import unreal as X
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fatia1')); import arma_v9, soco
 QUEM = ('ELE_2', 'ELE_3'); ANIMA = '/Game/Gente/Anima/AS_%s_%s'; ROUPA = '/Game/Gente/Roupa/%s/SK_ele_veste2'
@@ -29,6 +29,11 @@ def liga(w):
     p = X.GameplayStatics.get_player_pawn(w, 0); m = p.get_component_by_class(X.FloatingPawnMovement)
     if m: m.set_editor_property('max_speed', 130.); m.set_editor_property('acceleration', 500.); m.set_editor_property('deceleration', 700.)
     olha(w, (0., 215.), (0., 158.)); S['ok'] = True; X.log('PANCADA: ligada')
+def saiu(w):                                             # Esc, perguntado ao jogo e ao Windows (só com a janela do jogo na frente)
+    u = ctypes.windll.user32; n = ctypes.c_ulong(0); u.GetWindowThreadProcessId(ctypes.c_void_p(u.GetForegroundWindow()), ctypes.byref(n)); t = u.GetAsyncKeyState(0x1B)
+    v = X.GameplayStatics.get_player_controller(w, 0).was_input_key_just_pressed(ESC); r = v or (n.value == os.getpid() and bool(t & 0x8001))
+    if r: X.log('PANCADA: Esc (jogo %s, windows %s)' % (v, hex(t & 0xffff)))
+    return r
 def cuida():                                             # a cada quadro: o motor trocou a peça do corpo? religa tudo no mesmo instante do movimento
     for q in QUEM:
         a, b, _ = S['gente'][q]; r, ini = S['pano'][q]
@@ -71,7 +76,7 @@ def passeio(w, dt):
     anda(w); p = X.GameplayStatics.get_player_pawn(w, 0); l = p.get_actor_location(); k = S.setdefault('k', dict(t=0., foto=0, perto=999., q=[], fora=0)); k['t'] += dt; k['q'].append(dt)
     x, y = PONTOS[int(k['t']/6.) % len(PONTOS)]; v = X.Vector(x-l.x, y-l.y, 0.)
     if v.length() > 5: p.add_movement_input(v.normal(), 1., False)
-    q = 'ELE_2' if os.environ.get('PANCADA_BRIGA') else QUEM[int(k['t']/12.) % 2]; c = S['gente'][q][2].get_socket_location('head'); X.GameplayStatics.get_player_controller(w, 0).set_control_rotation(X.MathLibrary.find_look_at_rotation(l, c))
+    q = QUEM[int(k['t'] > 110)] if os.environ.get('PANCADA_BRIGA') else QUEM[int(k['t']/12.) % 2]; c = S['gente'][q][2].get_socket_location('head'); X.GameplayStatics.get_player_controller(w, 0).set_control_rotation(X.MathLibrary.find_look_at_rotation(l, c))
     k['perto'] = min([k['perto']]+[math.hypot(l.x-a.get_actor_location().x, l.y-a.get_actor_location().y) for a, _, _ in S['gente'].values()]); k['fora'] += l.x < SALA[0]-9 or l.x > SALA[1]+9 or l.y < SALA[2]-9 or l.y > SALA[3]+9
     if k['t'] > 10+k['foto']*15: k['foto'] += 1; X.SystemLibrary.execute_console_command(w, 'Shot')
     if k['t'] > float(os.environ['PANCADA_ANDA']) and not k.get('fim'):
@@ -140,17 +145,20 @@ def luta(w, dt, esq=None, dir_=None, tipo=None):
     if not a or a.on or a.saque >= .02: return
     k = S.get('soco')
     if not k: k = S['soco'] = soco.Soco(w, pc, a); S['apanha'] = {}
-    q = 'ELE_2'; g = S['gente'][q]
-    if q not in S['apanha'] or S['apanha'][q].b != g[1]: S['apanha'][q] = soco.Alvo(w, *g)
+    for q in QUEM:
+        g = S['gente'][q]
+        if q in S['apanha'] and S['apanha'][q].b == g[1]: continue
+        velho = S['apanha'].get(q); S['apanha'][q] = soco.Alvo(w, *g, q); velho and S['apanha'][q].herda(velho); S['apanha'][q].carne.anima = ANIMA % (q, 'rosto')
     r = pc.get_control_rotation(); r = X.Rotator(roll=0, pitch=r.pitch-k.posto[0], yaw=r.yaw-k.posto[1]); vy = 0. if k.yaw is None else ((r.yaw-k.yaw+180) % 360-180)/max(dt, .004); k.vy += (vy-k.vy)*min(1, dt*18); k.yaw = r.yaw
     ce = pc.was_input_key_just_pressed(TEC['LeftMouseButton']) if esq is None else esq; cd = pc.was_input_key_just_pressed(TEC['RightMouseButton']) if dir_ is None else dir_
+    if (ce or cd) and esq is None: X.log('PANCADA: botao %s' % ('esquerdo' if ce else 'direito'))
     if ce or cd: k.ult = k.t; k.da(-1 if ce else 1, tipo or ('cruzado' if abs(k.vy) > 110 else 'jab' if ce else 'direto'), None)
     k.passo(dt, X.GameplayStatics.get_player_camera_manager(w, 0).get_camera_location(), r, list(S['apanha'].values()), livre(w) < 95 or k.t-getattr(k, 'ult', -9.) < 4)
     c = k.camera(); k.posto = c; pc.set_control_rotation(X.Rotator(roll=c[2], pitch=r.pitch+c[0], yaw=r.yaw+c[1])); f = 50.+30.*k.sobe; S['fov'] = S.get('fov', 50.)
     if abs(f-S['fov']) > .05: S['fov'] = f; pc.fov(f) if hasattr(pc, 'fov') else X.SystemLibrary.execute_console_command(w, 'fov %.2f' % f)
 # prova do soco: (nome, mão, tipo, onde mira em relação à cabeça, instantes depois do clique)
 GOLPES = [('jab', -1, 'jab', (0, 0, 0), (.05, .085, .13, .20, .32)), ('direto', 1, 'direto', (0, 0, 0), (.07, .12, .17, .25, .45)), ('cruzado', -1, 'cruzado', (0, 0, -2), (.08, .16, .21, .30, .50)), ('barriga', 1, 'direto', (0, 0, -48), (.13, .22)), ('jab de novo', -1, 'jab', (0, 0, 0), (.13, .30))]
-if os.environ.get('PANCADA_SOCO') == 'mede': GOLPES = [('%s %d' % (t, i), m, t, (0, 0, 0), ()) for t, m in (('jab', -1), ('direto', 1), ('cruzado', -1)) for i in range(4)]      # sem foto: a pausa da foto não pode mexer na física
+if os.environ.get('PANCADA_SOCO') == 'mede': GOLPES = [('%s %d' % (t, i), m, t, (0, 0, 0), ()) for t, m in (('jab', -1), ('direto', 1), ('cruzado', -1)) for i in range(3)]+[('barriga', 1, 'direto', (0, 0, -48), ())]      # sem foto: a pausa da foto não pode mexer na física
 def prova_soco(w, dt):
     k = S.get('soco'); X.GameplayStatics.get_player_controller(w, 0); S['t'] += dt; i = S['i']; g = S['gente']['ELE_2']; cab = g[2].get_socket_location('head'); cb = g[1].get_socket_location('head')
     if S['foto'] == 0: S['cab'] = cab; S['foto'] = 1; S['clicou'] = False; S['j'] = 0; S['para'] = 0; S['tc'] = 0.; S['mx'] = [0., 0., 0.]
@@ -168,6 +176,29 @@ def prova_soco(w, dt):
         S['tc'] += 0. if cl else dt2; S['mx'][0] = max(S['mx'][0], (cab-S['cab']).length()); S['mx'][1] = max(S['mx'][1], (cab-cb).length()); S['r'].setdefault(n, []).append([round(S['tc'], 3)]+[round(x, 1) for x in (cab-S['cab']).to_tuple()]+[round((cab-cb).length(), 2)])
         if S['j'] < len(inst) and S['tc'] >= inst[S['j']]: S['para'] = .001; S['bateu'] = False; X.GameplayStatics.set_global_time_dilation(w, .0001)
         elif S['j'] >= len(inst) and S['tc'] > 3.4: S['r'][n+'_max'] = [round(x, 2) for x in S['mx']]; S.update(t=0., i=i+1, foto=0)
+# prova da ferida: soma as pancadas nas partes certas, corre o tempo da carne e fotografa de perto, de frente e de lado
+FERE = [('poucos', [('nariz', 32.)], 5.), ('meio', [('nariz', 30.), ('boca', 62.), ('supE', 80.), ('macaE', 40.)], 14.), ('quebrado', [('nariz', 45.), ('boca', 40.), ('supE', 45.), ('macaE', 60.)], 45.)]
+def prova_ferida(w, dt):
+    S['t'] += dt; luta(w, dt, False, False); a = S['apanha'].get('ELE_2') if 'apanha' in S else None; i = S['i']
+    if not a or S['t'] < (10. if i == 0 and not S.get('fv') else 0): return
+    if len(FERE)*2 <= i < len(FERE)*2+2:                 # quinze segundos pingando: camiseta e chão
+        if S.get('fv') != i: S['fv'] = i; S['t'] = 0.; S['foto'] = 0; S['esp'] = 15. if i == len(FERE)*2 else 2.; X.SystemLibrary.execute_console_command(w, 'obj gc')
+        olha(w, ((62., 105.), (62., 95.))[i % 2], ((62., 148.), (62., 0.))[i % 2], 160., (0., 22.)[i % 2]); X.SystemLibrary.execute_console_command(w, 'fov 42')
+        if S['t'] > S['esp'] and not S['foto']: S['foto'] = 1; X.SystemLibrary.execute_console_command(w, 'Shot')
+        if S['t'] > S['esp']+.6: S['i'] += 1
+        return
+    if i >= len(FERE)*2+2: X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False); return
+    c = a.carne; n, L, seg = FERE[i//2]
+    if S.get('fv') != i:
+        S['fv'] = i; S['t'] = 0.; S['foto'] = 0
+        if i % 2 == 0:
+            h = c.f.get_socket_transform('head'); M = X.MathLibrary; mundo_ = lambda p: M.transform_location(h, M.inverse_transform_location(c.rep, X.Vector(*p))); D = M.transform_direction(h, M.inverse_transform_direction(c.rep, X.Vector(-.7, -.7, 0)))
+            for z, e in L: c.leva(mundo_(soco.ZONA[z][0]), D, 4., e)
+            for _ in range(int(seg*20)): c.passo(.05)
+    olha(w, (62.+(0., 34.)[i % 2], (56., 44.)[i % 2]), (62., 166.5), 168.)
+    X.SystemLibrary.execute_console_command(w, 'fov 34')
+    if S['t'] > 2.2 and not S['foto']: S['foto'] = 1; X.SystemLibrary.execute_console_command(w, 'Shot')
+    if S['t'] > 2.8: S['i'] += 1
 # prova do músculo: só acorda a física, sem soco, e mede quanto cada osso sai do lugar
 VARIA = ['solto', 'local', 'local fraco', 'mundo']
 def prova_musculo(w, dt):
@@ -205,7 +236,7 @@ def passo(dt):
                 if fim: json.dump(S['soco'].ev, open(os.path.join(S['prova'], 'briga.json'), 'w'))
                 if not fim: return
                 anda(w); luta(w, dt)
-                if X.GameplayStatics.get_player_controller(w, 0).was_input_key_just_pressed(ESC): X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False)
+                if saiu(w): X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False)
                 return
             if a and h > 8 and not a.on: a.liga(True)
             if a and a.balas < 1 and not a.camara and a.tRec is None and a.t-a.ult > .5: a.recarrega(); S['rec'] = S.get('rec', 0)+1
@@ -214,9 +245,9 @@ def passo(dt):
         elif os.environ.get('PANCADA_V9'): prova_v9(w, dt); return
         elif os.environ.get('PANCADA_SOCO'):
             if not S.get('v9'): olha(w, (0., 215.), (0., 158.)); v9(w, dt, False, False); return
-            (prova_musculo if os.environ['PANCADA_SOCO'] == 'musculo' else prova_soco)(w, dt); return
+            dict(musculo=prova_musculo, ferida=prova_ferida).get(os.environ['PANCADA_SOCO'], prova_soco)(w, dt); return
         elif S['prova']: prova(w, dt); return
         anda(w); v9(w, dt); luta(w, dt)
-        if X.GameplayStatics.get_player_controller(w, 0).was_input_key_just_pressed(ESC): X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False)
+        if saiu(w): X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False)
     except Exception: X.log_error('PANCADA: '+traceback.format_exc()[-900:]); X.unregister_slate_post_tick_callback(G_)
 G_ = X.register_slate_post_tick_callback(passo)

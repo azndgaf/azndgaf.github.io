@@ -2,7 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-####### 00h06 · V9: mão de apoio nova e ferrolho. Soco: tranco certo, ainda NÃO é "pronto"
+####### 31/12, 00h52: SOCO COM MACHUCADO PRONTO PARA O VICTOR JOGAR
+- **Entrou:** vermelho, inchaço, roxo, corte no supercílio, lábio cortado, nariz que quebra e sangra, olho fechando, sangue pingando na camiseta e no chão. ELE 2 e ELE 3 apanham. Curvas do soco do Movimento em uso. Mesma sala da V9.
+- **Joguei 3 min:** 147 golpes, 52,3 quadros, 1% pior 35,9, placa 5.443 MB, 81 °C. Ninguém caiu, clique e Esc testados. Fotos `soco-feridas.jpg` e `soco-luta-3min.jpg`.
+- **Defeito que achei e corrigi:** a mancha da camiseta virava a raiz do boneco e ele despencava em pedaços. Agora a mancha é do mundo e só acompanha o peito.
+- **O que achei ruim:** 48 engasgos em 3 min (antes do sangue eram 13); memória perto do limite de 5,5 GB; mancha escura na camiseta quando a mão chega perto; nariz torto aparece pouco de frente; gotas do chão iguais demais; ele não levanta a mão nem reage ao soco na barriga.
+- **Ainda é a conta antiga:** a resistência por pessoa e as folhas da volta 5 não entraram. O nariz quebra mais do que a sua régua manda.
+- **Biblioteca grátis:** o Victor autorizou. As duas são grátis e CC-BY 4.0 (uso em jogo vendido, com crédito). **TRAVADO:** a Fab pede aceitar contrato e o Sketchfab pede entrar na conta; é com o Victor.
+- **Agora:** engasgos, conta da resistência com a contagem de 100 socos, corte que enche e transborda.
+
+## 00h06 · V9: mão de apoio nova e ferrolho. Soco: tranco certo, ainda NÃO é "pronto"
 **V9, feito:** pose `esquerda_apoio` nova. O pulso esquerdo no quadril caiu de 34 para **15 graus**, sem mexer em ombro nem cotovelo. **Engatilhar:** ela vem sem bala na agulha, o primeiro clique puxa o ferrolho, **E** puxa quando quiser, e bala que já estava na agulha pula fora e sai da conta. Recarga e coice com os números novos. 58 qps, 4.998 MB. Foto `v9-mao-apoio-ferrolho.jpg`.
 **V9, falta:** no puxar, o pulso esquerdo dobra **54 graus** (o LEIA pede até 43); a bala que pula ainda usa a cápsula vazia. Não testei a tecla E com a mão, só o clique pela prova.
 **Soco, feito:** jab, direto e cruzado no ELE 2. A cabeça anda **9, 11 e 17 cm**, igual em quatro repetições de cada, e volta à pose em até 2 s. A pele fica vermelha onde pegou, a bochecha atrasa e balança, som de carne e osso. Soco na nuca balança e não marca o rosto. 3 minutos de briga, 109 golpes: 54,9 qps, 1% pior 45,1, 13 travadas, 5.186 MB, 81 °C. Foto `soco-tranco.jpg`.
