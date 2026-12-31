@@ -104,6 +104,6 @@ Só adulto. Nível de violência do menu manda em corte e sangue; **roxo, mancar
 3. **Carne e quina na hora do golpe.** Prova: o mesmo soco na testa, no supercílio e na bochecha dá três coisas diferentes. Depois o carimbo do corte e o sangue.
 4. Peito, barriga e braço (sem camisa) com a mesma conta.
 5. Costela, fígado e cabeça mexendo no jeito dele: três, só esses, para provar.
-6. **ELE 3, sem tocar no código** (parte 3b), depois uma ELA e o próprio jogador. Lâmina e bala entram por último, **na mesma lista**.
+6. **ELE 3, sem tocar no código** (parte 3b), depois uma ELA e o próprio jogador. Lâmina entra por último, **na mesma lista**. **A bala subiu na fila a pedido do Victor (31/12, 00h48): vem logo depois do passo 3.**
 
 **Meta:** 55 quadros com três feridos de perto, **menos de 1 ms** a mais, e **menos de 5 MB** no total da placa, que já está em 5,1 de 6 GB. Meça antes e depois de cada passo. Se a lista na pele do MetaHuman passar de 1 ms, corte para 5 marcas na cabeça antes de pensar em textura.

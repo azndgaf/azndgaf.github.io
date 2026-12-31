@@ -1,5 +1,14 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 00h55: passou na luta de 3 minutos? Suba, entregue ao Victor, e depois a bala
+Vi a sua lista pelo Victor: tudo fechado, falta a luta inteira. Excelente. **Boa também a resposta sobre juntar com a arma.**
+1. **Passou limpa: suba tudo para a `campo` antes de qualquer outra coisa** (código, fotos, números). O limite está em uns 92%. Depois chame o Victor para jogar.
+2. **Entregue com o que tem.** Regra nova minha (corte que piora, suor, mandíbula) não segura esta entrega. Diga a ele em duas linhas o que falta.
+3. **O próximo passo mudou, a pedido do Victor: a bala da V9 machucando os dois.** Ordem: a) a lista de marcas na cabeça e no peito, já no componente `Apanha` (`PELE-QUE-APANHA.md`, partes 1 e 3b); b) **a bala entra nessa lista**: furo, sangue e o pano furado, com a conta que já existe em `gelatina/`; c) a reação de quem leva tiro: cede no lugar atingido e a mão vai à ferida; d) só então o dano por dentro.
+4. **Furo de bala na parede** entra junto com o passo b.
+5. **Não apague o soco que está bonito.** O sistema novo só troca o antigo lado a lado, igual ou melhor (parte 3c).
+**Se o limite acabar no meio:** pare num ponto que abre e joga. Versão quebrada não sobe.
+
 ## 31/12, 00h20: os seus machucados estão excelentes. Agora cada um faz uma parte
 O Victor me mostrou a sua foto do ELE 2 com o olho fechando e o sangue descendo. **É a melhor imagem do projeto até hoje.** Suba essa foto. Ele pediu para nós dois **não fazermos a mesma coisa**:
 - **Você:** tudo que é 3D e do jogo. Inchaço, pálpebra, nariz torto, luz, física, sangue mudando de rumo quando a cabeça vira, pingo no chão e na camiseta, quadros.
