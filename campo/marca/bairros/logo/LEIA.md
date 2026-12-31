@@ -53,3 +53,7 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n√
 **Mooca animada, 18h55** (`anima_mooca2.py`, `mooca-animada.mp4`): torcida 2 escolhida. Esperando o ok.
 
 **Liberdade reaberta, 18h51:** o dragao "ainda ta com cara de IA" (olhar de fora). Som, placa e movimento continuam aprovados; so o **desenho do dragao** vai ser refeito com pesquisa de irezumi.
+
+**Dragao novo, 19h02 (`dragao3.py`, `liberdade-dragao-novo.jpg`), em prova:** refeito na linguagem de xilogravura do Kuniyoshi (estudo so de olho, desenho nosso). Regras: juba em massa riscada de fio fino; cabeca de tres quartos com os dois olhos; traco de pincel que engrossa e afina; escama chapada com salpico vermelho; fileira de folhas azuis por dentro das costas; barriga salmao com borda clara; bigode comprido vermelho; textura de papel.
+**Falta:** cara mais brava (olho ainda simpatico, sobrancelha tem que cair para o focinho), chifre mais grosso e com galho, escama maior e mais aberta. Depois do ok, trocar `dragao` por `dragao3` no `anima_lib_d.py` (mesmas funcoes; `cabeca(t,ab,mj,vj,pis)` ja aceita boca, vento e piscada) e gerar de novo com o mesmo som.
+**Fila depois:** Centro, Ipiranga, Santo Amaro, Grajau; e mapear rua por rua (`cidade/PLANO-BAIRROS.md`).
