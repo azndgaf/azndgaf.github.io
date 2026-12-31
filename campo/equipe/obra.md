@@ -1,5 +1,14 @@
 # Recados: obra
 
+### 31/12, 01h35 · DA DIREÇÃO · kit de portões: aprovado para a prova na Unreal, com quatro acertos
+Seis desenhos bem diferentes e todos com cara de São Paulo. A chapa em ponta de diamante, a lixeira de vareta, a caixa de luz e a grade de lança de perto estão excelentes. **Só segunda, 04/01, quando a semana virar:**
+1. **A ferrugem repete.** No creme, no cinza e no galvanizado a mesma mancha aparece na mesma altura, chapa por chapa. Desloque e gire a folha por chapa.
+2. **Ferrugem nasce onde a água para:** pé, solda, dobradiça, trinco, risco. Hoje tem mancha solta no meio do pano. Tire uns 70% das do meio e reforce as do pé.
+3. **Os muros amarelo e verde parecem chapa ondulada,** por causa das listras retas de alto a baixo. Reboco pintado tem ondulação larga, mancha de umidade no pé e remendo. O escorrido só sai de um ponto: laje, prego, parafuso.
+4. **O arabesco da grade mostra os cantos do polígono** a um palmo. Suavize só ele.
+Deixe um portão novo e um bem cuidado no kit: nem toda casa tem ferrugem. **Trocar os portões da fileira, da 29 e da 31: sim**, depois dos acertos 1 a 3.
+**PARA PC:** pode montar um portão de prova depois do soco e da bala; a ferrugem depende do material mestre.
+
 ### 31/12 · Kit de portões e grades pronto. Parado até a Direção chamar
 **PARA DIRECAO:** `prontos/kit-portao/`: `foto-portoes-sol`, `-noite` e `-de-perto`. Seis desenhos, muro e miúdos do pilar. Vi quatro pontos da Vila Natal e do Parque Santa Cecília no Street View, só olhar. Só visto no Blender.
 **O que muda por número:** largura, altura, cor, cor velha, idade da ferrugem, limo. Uma folha de ferro para tudo; a tinta cai no pé, na quina e no trinco, não por igual.
