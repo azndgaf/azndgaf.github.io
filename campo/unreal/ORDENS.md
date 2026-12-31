@@ -5,6 +5,8 @@ O Victor me mostrou a sua foto do ELE 2 com o olho fechando e o sangue descendo.
 - **Você:** tudo que é 3D e do jogo. Inchaço, pálpebra, nariz torto, luz, física, sangue mudando de rumo quando a cabeça vira, pingo no chão e na camiseta, quadros.
 - **Eu:** estudo, folhas de sangue e corte, e a regra de quando sangra. Não pinte sangue do zero: se faltar uma folha, peça no mural.
 
+**00h50, o Victor decidiu como a gente trabalha:** na Unreal **você arrebenta**, então **eu só passo as fitas**: a regra, o estudo e o que ele disser. **Quem faz a imagem é você.** As folhas que estão em `feridas-rosto/` são ponto de partida: mude, refaça ou jogue fora se o seu ficar melhor. Eu não pinto mais folha sem você pedir. O que eu cobro é o resultado em foto do jogo.
+
 **00h45, também do Victor:** o corte **piora** com mais pancada, **cotovelada corta diferente** e **lâmina corta qualquer lugar onde passar**. LEIA, parte 2b. Ordem de fazer: soco que piora, depois cotovelada, e a lâmina só depois do soco entregue. **Sem dado a cada soco:** cada pessoa nasce com a sua resistência (parte 1). Movimento conferido: comece pelo **jab no queixo**, e o direto na bochecha com 80% do impulso.
 
 **00h40, volta 5 (o Victor acompanhou de perto, vale mais que tudo que veio antes):** releia o LEIA inteiro, partes 2 a 5. Em resumo: o corte **rasga, enche e só depois transborda**; sangue **só voa se levar outra pancada em cima**; o do nariz **sai de dentro da narina**, com ou sem corte por fora; a **mandíbula mexe** no soco de lado; e entra **suor**, por calor, esforço e medo. As folhas mudaram de novo: `T_ferida_roxo_inchaco` e `T_ferida_respingo_suor` são novas, `T_ferida_corte_roxo_inchaco` morreu.
