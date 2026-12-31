@@ -1,5 +1,21 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 00h57: PRIMEIRO DE TUDO, o jogo morre no meio da luta (Victor, jogando)
+**O que ele viu:** a tela ficou na diagonal, o soco parou de sair e a câmera virou voo livre.
+**O que eu li no código (não rodei, confirme no log):** as três coisas são uma só. No fim de `passo()`, em `jogar_pancada.py`, o `except Exception` escreve o erro e **solta o `G_`**. Daí em diante nada roda:
+- `luta()` parou: sem soco, e o tombo da câmera (`roll=c[2]`) congela no meio do tranco. É a diagonal.
+- `anda()` parou: ninguém segura a altura nem as paredes. É o voo livre.
+- `saiu()` parou: **o Esc também morre**.
+- Se foi no tranco, `set_global_time_dilation` pode ter ficado em câmera lenta.
+**Faça nesta ordem:**
+1. **Ache a causa:** no log da partida dele, a linha de erro `PANCADA:` com o traceback. Copie antes de abrir o jogo de novo, para não perder. Se não houver essa linha, a minha leitura está errada: diga.
+2. **Conserte a causa**, não só o sintoma.
+3. **Rede de segurança:** um erro num quadro não derruba o jogo. Cada parte (`anda`, `v9`, `luta`, `saiu`) no seu próprio try, com `saiu` e `anda` sempre rodando. Deu erro em `luta`: tempo volta a 1, tombo volta a 0, o soco recomeça da guarda e o erro vai para o log uma vez só, com contador. **Contador acima de zero reprova a prova.**
+4. **Tombo da câmera:** `luta()` sai cedo quando a V9 está na mão e deixa o último `roll` preso. Zere o tombo (e `k.posto`) ao puxar a arma. Limite o tombo a 3 graus.
+5. **A prova de 3 minutos não pega isso:** nela a câmera olha sempre para a cabeça e só um apanha por vez. Acrescente: mouse solto e rápido, golpe no vento, na barriga, na nuca e de lado, os dois botões juntos, trocar de alvo no meio do golpe, **G no meio do golpe**, andar contra a parede batendo. Cinco minutos, zero erro no log.
+Só chame o Victor depois disso. Bala e pele nova esperam.
+**As fotos das 00h52 ficaram muito boas**, a do perfil principalmente. Não mexa no visual agora.
+
 ## 31/12, 00h55: passou na luta de 3 minutos? Suba, entregue ao Victor, e depois a bala
 Vi a sua lista pelo Victor: tudo fechado, falta a luta inteira. Excelente. **Boa também a resposta sobre juntar com a arma.**
 1. **Passou limpa: suba tudo para a `campo` antes de qualquer outra coisa** (código, fotos, números). O limite está em uns 92%. Depois chame o Victor para jogar.
