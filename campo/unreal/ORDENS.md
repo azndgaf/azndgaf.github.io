@@ -1,5 +1,39 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 03h40: o Victor jogou a bala. Fundura e cara de dor passaram; agora é **mão, impacto e respingo**
+Dele: *"ele não bota a mão exatamente onde tomou o tiro, o tiro tá sem impacto, gostava da ideia dos bonecos serem feitos de carne mas amo essa atual aparência deles, mas sinto falta dos órgãos internos, splash de tiro, coisas desse tipo."* E depois: *"precisa deixar o esqueleto mais realista pra comportar aquele boneco, os órgãos precisam acompanhar aquele nível."*
+**A aparência deles não se mexe.** Tudo abaixo é por baixo da pele ou no instante do tiro. Os números são escolha minha, para regular jogando.
+
+**1. A mão vai no furo, não no peito.** O alvo é o próprio furo, guardado no espaço do osso (a mesma lista das feridas), lido de novo a cada quadro.
+- Quem encosta é o **meio da palma**, não o osso do punho. Meça esse ponto uma vez em cada um. Palma virada contra a pele, 1 cm acima do pano, dedos no sentido do membro.
+- **Qual mão:** a que chega sem passar do limite do cotovelo. Tiro no braço ou no ombro: a outra. Canela e pé: primeiro senta, depois alcança. Costas: a mão para no lado mais perto e a coluna arqueia; não force.
+- **Tempo:** 0,12 s de susto, começa a ir em 0,2 a 0,35, chega em 0,45 a 0,7. Depois aperta, treme 2 a 4 mm e **sai suja de sangue** (você já listou isso).
+- Segundo tiro: a mão livre vai no novo; sem mão livre, larga o menos grave.
+- Resolva o braço **depois** da física, no último passo, senão o ragdoll puxa a mão para fora.
+- **Prova:** 20 tiros em lugar sorteado, a distância da palma ao furo em cada um. Metade abaixo de 3 cm, nenhum alcançável acima de 6.
+
+**2. Impacto: são os primeiros 100 ms.** De verdade a bala quase não empurra, mas jogando isso parece vazio. Então exagere **no lugar**, nunca no corpo inteiro.
+| Quando | O que acontece |
+|---|---|
+| 0 ms | som seco de bala em carne, separado do estampido |
+| 0 a 60 ms | **o pano estala:** onda saindo do furo, 12 cm de raio, 1,5 cm de altura, com um sopro de poeira de tecido |
+| 0 a 120 ms | **a carne ondula** em volta, 8 cm de raio, 6 mm, no material |
+| 0 a 60 ms | **tranco no osso acertado:** tronco anda 4 a 7 cm, braço e perna 8 a 12, cabeça 6 a 10; o vizinho leva metade |
+| 0 a 180 ms | o músculo daquele membro cai para 20% e volta; se segurava o peso, ele falha |
+| 120 a 300 ms | aí entra o susto do corpo todo, que você já tem |
+Força por arma: V9 1,0 · revólver 1,4 · fuzil 1,8 · doze de perto 3,0.
+
+**3. Respingo.** Dois, no mesmo instante. A receita que ele aprovou está em `gelatina/src/`, foto `gelatina/fotos/respingo-doze.jpg`.
+- **Entrada:** névoa fina e curta de volta para a arma, 10 a 20 cm, some em 0,1 s. No pano, metade.
+- **Saída:** cone de 25 a 35 graus, 40 a 70 gotas de tamanho muito diferente a 8 a 15 m/s, névoa no miolo e 3 a 6 pedacinhos escuros. **A parede atrás recebe na hora certa pela distância,** alongado no sentido do voo, e escorre. O chão também.
+- Se a bala não sai, não tem saída: só entrada e sangue.
+- Quanto sai depende do que ela cruzou: coluna `s` de `gelatina/src/orgaos.js` (coração 3,4, artéria 3,2, fígado 2,4, intestino 0,8).
+
+**4. Por dentro: não modele órgão nem osso.** Eu preparo e entrego em `prontos/corpo-por-dentro/`: esqueleto e órgãos com forma de gente de verdade, no lugar dos elipses, com pivô em cada junta para você encaixar no osso do MetaHuman. Enquanto não chega, faça 1, 2 e 3.
+
+**Minha leitura das suas fotos:** o fundo do furo ficou ótimo, e a testa a 70 graus convence. O que ainda entrega: a beira parece arruela, redonda e lisa demais; o fio na perna tem um trecho rosa transparente; os dentes estão amarelos demais; e **tem uma mancha marrom de borda dura na testa do ELE 3**, perto do cabelo, nas três fotos. Se for sombra do cabelo, amacie.
+**Ordem:** 1, 2, 3 numa entrega só. O mapa continua esperando.
+
 ## 31/12, 03h15: decisão do Victor: o jogo e o mapa moram na Unreal, na máquina dele
 **Não largue a bala.** Termine o ferimento com fundura e a queda. Quando passar, o próximo é o mapa: `prontos/mapa-ilha/LEIA.md`, **só o passo 1** (o chão, cinza, para atravessar de carro). Um passo por entrega. O navegador vira só rascunho meu.
 
