@@ -75,3 +75,11 @@
 149190 | <title>Freesound - tiger roar by videog |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/149/149190_2688492-hq.mp3
 458903 | <title>Freesound - Lion roars 1.wav by eardeer |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/458/458903_2155630-hq.mp3
 202876 | <title>Freesound - African savanna 2.wav by AugustSandberg |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/202/202876_1934171-hq.mp3
+72833 | <title>Freesound - shortwave  squeal.wav by parabolix |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/72/72833_1036771-hq.mp3
+403239 | <title>Freesound - Old Radio Tuning Wave by The-Sacha-Rush |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/403/403239_685248-hq.mp3
+167191 | <title>Freesound - FM RADIO SWEEP.wav by jordanielmills |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/167/167191_1657645-hq.mp3
+553530 | <title>Freesound - old radio Channel search sound effect by Garuda1982 |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/553/553530_2061858-hq.mp3
+196461 | <title>Freesound - Football-crowd-GOAL.wav by paulw2k |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/196/196461_755728-hq.mp3
+397434 | <title>Freesound - Crowd Cheer by FoolBoyMedia |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/397/397434_4019029-hq.mp3
+189821 | <title>Freesound - Goal! by blaukreuz |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/189/189821_623488-hq.mp3
+237684 | <title>Freesound - Football Crowd - Near miss ooh 2 - Southampton Vs Hull at Saint Mary&#x27;s Stadium.wav by Quistard |       1 creativecommons.org/licenses/by/3.0  | https://cdn.freesound.org/previews/237/237684_2378802-hq.mp3
