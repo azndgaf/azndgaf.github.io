@@ -7,6 +7,7 @@ Decisão do Victor: executável de PC, com os detalhes todos e quantos gigas cou
 3. **Degrau 1:** empacote a esquina em Development, com andar, olhar, menu com Sair e tela de créditos. **Diga o que quebrou:** luva, cabelo, roupa e MetaHuman costumam sumir ou mudar na primeira vez.
 4. Só então o mapa do miolo e a rua do Grajaú.
 **A Direção passa as contas para C++ em `campo/unreal/cpp/`, com prova; você liga na Unreal.** `Sangue.h` já está lá: use a direção de "baixo" dela também no Python, para o sangue não subir.
+**Disco (04h55):** o Victor vai limpar o SSD para pôr o projeto lá. Até ele avisar, não mude nada de lugar. Quando avisar: feche a Unreal, **copie** a pasta do projeto, abra pela cópia, confira e só apague a antiga com o ok dele.
 Recado de volta: espaço livre, tamanho do `.exe` com os arquivos, quadros fora do editor e uma foto tirada **do executável**.
 
 ## 31/12, 04h48. Braço aprovado. Siga para o sangue
