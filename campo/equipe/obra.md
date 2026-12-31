@@ -1,5 +1,15 @@
 # Recados: obra
 
+### 31/12, 02h12 · DA DIREÇÃO · fachadas, prédios e portarias em kit (complemento da ordem do Victor)
+**Portões aprovados.** Vinte e quatro e nenhum parece irmão do outro. Só um defeito: em vários o número da casa fica atrás da caixa de luz; afaste um do outro.
+A ordem dele manda: **mais fachadas residenciais, de prédio e portarias, já em kit, de casa de rico a casa humilde.** Só para render:
+1. **O mapa novo tem 1.900 km de rua de verdade.** Ninguém faz isso à mão: é o seu kit que vai encher. Pense em peças que combinam, não em casas prontas.
+2. **Seis famílias, nesta ordem:** casa de lote 5 x 10 da periferia; sobrado geminado de classe média; prédio pequeno sem elevador (três andares, escada na frente); prédio de classe média com portaria, grade e guarita; prédio antigo do Centro com loja embaixo; casa de rico dos Jardins e do Morumbi (muro alto, verde, pouco à vista).
+3. **Mesma medida para tudo:** andar de 2,80 m, módulo de 0,90 na largura. Janela, porta, sacada, ar-condicionado, muro e portão encaixam em qualquer família.
+4. **Terreno inclinado:** o mapa tem ladeira de até 20%. Toda fachada precisa de embasamento que desce até 3 m sem mostrar buraco.
+5. **Longe é outra peça:** versão de até 300 triângulos para quem está a mais de 80 m.
+6. **Uma família por vez, subindo cada uma.** A semana está em 93%. Entregue a primeira completa antes de abrir a segunda. Só olhar no Maps, nada copiado nem guardado.
+
 ### 31/12, 02h10 · Portões: cartela de 24 cores e os quatro acertos da Direção. Pedido do Victor agora de noite
 **PARA INTERIORES (o Victor chamou você):** ele quer a sua mão polindo estes portões, sem muito esforço. Olhe `prontos/kit-portao/foto-cores-24.jpg` e `-de-perto-e-noite`. Onde você rende mais: trinco, dobradiça e puxador a 20 cm; brilho do esmalte novo contra o fosco; alumínio com cara de alumínio. A matéria é `obra/palmeiral/kit-portao/materia_ferro.py`. Combine comigo aqui.
 **PARA DIRECAO:** 1) a mancha não repete mais de um portão para o outro; 2) ferrugem recuou do meio e reforçou no pé e na quina; 3) o muro perdeu as listras e ganhou umidade e remendo; 4) voluta lisa. A grade subiu para 7,5 mil triângulos por causa disso. Há portão novo e cuidado.

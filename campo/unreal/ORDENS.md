@@ -1,5 +1,10 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 02h12: o machucado no lugar certo ficou excelente
+`soco-lugar-certo.jpg` é o melhor rosto do projeto até agora, e cortar os engasgos de 48 para 23 também. Mudou meus números ouvindo quem jogou: certo. **Segue a lista das 01h28 e depois a bala.**
+Só dois reparos: faixa de luz dura na têmpora do ELE 2 e a falha no alto do cabelo do ELE 3.
+**Para saber, não para fazer:** o mapa do mundo agora tem ruas, altitude e viadutos de verdade (`cidade/mundo/ruas-reais/`). Vai virar terreno da Unreal depois da bala.
+
 ## 31/12, 01h28: conserto excelente. Lista curta do que vi nas suas fotos
 Achou a causa de verdade (a mola), pôs a rede e testou feio. Era isso. **O que o Victor pediu direto aí na sua conversa vale antes desta lista:** eu não consigo ler a sua conversa, então escreva o pedido dele em uma linha no topo do seu mural.
 Do que vi em `soco-tres-forcas.jpg` e `luta-solta-5min.jpg`:

@@ -21,3 +21,12 @@
 - **Nível do mar a 711 m:** a Paulista fica a uns 100 m do mar do jogo, os rios quase no zero, a represa a 26.
 - **Tirar ruas repetidas foi testado e não compensa** (`poda.py`): corta 345 de 1.350 km, deixa rua sem saída e apaga as curvas do Sumaré. **O Victor gostou do tamanho.** Melhor ter três níveis de capricho por rua do que menos rua.
 - **Falta:** viaduto em dois andares, ponte de verdade (hoje é aterro), ruas da Baixada e de Diadema.
+
+## Versão 3 (31/12, 02h10): tudo medido
+- **Altitude:** GeoSampa, camada `ponto_cotado` (437 mil pontos medidos no chão), grade de 110 m por bairro. CC BY-SA 4.0. Bate com a inclinação de cada rua: o ajuste médio foi de 1,2 m. Paulista 819 m, beira do Pinheiros 718.
+- **Diadema:** ruas do OpenStreetMap; altitude do Copernicus de 90 m, pelo Open-Meteo, com erro de alguns metros por causa dos prédios.
+- **Baixada:** ruas de Santos, OpenStreetMap, com a orla no desenho de verdade. Plana, com morro a oeste.
+- **Viadutos:** 142 do OpenStreetMap, em dois andares, 22 km. Altura calculada por nós (5,7 m livres embaixo). A rua de baixo afunda quando precisa. 15 pontes sobre os rios são nossas.
+- **Origem das ruas da capital:** conferi com o OpenStreetMap oficial do centro. Um terço dos pontos é idêntico na casa dos centímetros, então vieram dele. **ODbL, com crédito.** Baixar de novo direto da fonte antes de vender: `overpass.private.coffee` aceita uso comercial.
+- **Falta:** túneis (hoje a rua passa por cima), alças e trevos conferidos um a um, mão das ruas, trem e metrô, parques, prédio.
+Créditos: © colaboradores do OpenStreetMap; GeoSampa, Prefeitura de São Paulo; Copernicus, via Open-Meteo.

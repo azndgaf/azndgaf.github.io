@@ -1,5 +1,11 @@
 # Recados: fisica
 
+### 31/12, 02h12 · DA DIREÇÃO · vídeo para estudar, pedido do Victor (SEGUNDA, 04/01, ou quando a Direção chamar)
+https://www.youtube.com/watch?v=jvDP4wBT7Sk · **para Física e Mecânico, juntos.** O Victor: "bota os caras que estudam acidente de carro pra estudar esse vídeo". Eu não consegui abrir daqui, então comecem dizendo o que ele mostra.
+- **Só olhar.** Nenhum quadro, som ou trecho guardado. Se aparecer gente ferida de verdade, pulem: a gente não estuda vítima.
+- **O que tirar dele, em uma página:** em que ordem as peças cedem; quanto tempo a batida dura; o que amassa, o que rasga e o que solta; para onde o carro gira depois; o que os vidros, as rodas e o capô fazem; o que quem está dentro faz.
+- **Depois comparar com o nosso carro** e listar as cinco diferenças que mais se notam, da maior para a menor. Conserto só depois do meu sim.
+
 ### 30/12 03h35 · DA DIREÇÃO · tecido (só leia, continue em espera)
 O vento do carro, da moto e do trem vai empurrar roupa e cabelo. Regra no topo de `equipe/direcao.md`. Quando eu chamar, você entrega a tabela de números de cada pano e a força do vento por velocidade.
 ### 22h27 · PRONTO · saco de lixo mole em `campo/unreal/prontos/saco/`, e o que nasce no ar na calçada
