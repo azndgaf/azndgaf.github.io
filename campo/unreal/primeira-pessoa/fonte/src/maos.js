@@ -33,7 +33,7 @@ const MCP = PUL.clone().addScaledVector(dF, 15);
 const frame = (d, h) => { const y = h.clone().addScaledVector(d, -h.dot(d)).normalize(), z = d.clone().cross(y); return M4().makeBasis(d, y, z); }, FU = frame(dU, H0).invert(), FF = frame(dF, H0).invert();
 const em = (P, R, C) => M4().makeTranslation(P.x, P.y, P.z).multiply(R).multiply(M4().makeTranslation(-C.x, -C.y, -C.z));
 // conforto: 35 para cada lado de cima a baixo, 28 para o dedinho, 14 para o polegar. Passou disso, custa caro
-const custo = r => { const a = r.fe / (r.fe > 0 ? 40 : 38), b = r.ru / (r.ru > 0 ? 14 : 28), n = a * a + b * b; return .35 * n + 1.5 * Math.max(0, Math.sqrt(n) - 1) ** 2; };
+const custo = r => { const a = (r.fe - 12) / (r.fe > 12 ? 30 : 45), b = (r.ru + 2) / (r.ru > -2 ? 14 : 18), n = a * a + b * b; /* antebraço e dorso numa linha só */ return .8 * n + 1.5 * Math.max(0, Math.sqrt(n) - 1) ** 2; };
 export class Braco {
   constructor(cena, lado) { // lado: 'E' ou 'D'. A direita é a esquerda no espelho
     this.e = lado === 'E' ? 1 : -1; this.lado = lado; this.onda = onda[lado].o; this.forca = onda[lado].f.value; this.M = N.map(() => M4()); this.ossos = N.map(() => { const b = new T.Bone(); b.matrixAutoUpdate = b.matrixWorldAutoUpdate = false; return b; }); this.esq = new T.Skeleton(this.ossos, N.map(() => M4())); this.g = new T.Group(); cena.add(this.g);

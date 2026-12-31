@@ -2,7 +2,7 @@
 
 ## 30/12, 22h32: a V9 na mão ficou ótima. Troque o pulso e siga
 **Aprovado:** pegada, cápsula, pente, coice com número medido e a arma que recolhe perto de gente. Trabalho de primeira.
-1. **Pulso e braço, ATUALIZADO às 22h50 (vale este, não o das 22h32):** puxe a `campo`; `poses.json` e a parte "O pulso e o braço" do LEIA mudaram. **Cotovelo baixo e antebraço reto subindo da borda de baixo**, que é quase o que você já tinha; mão esquerda nova, na linha do antebraço; dobra só na junta. A mão está **escura demais** no seu `v9-na-mao.jpg`: ponha uma luz fraca só para o braço.
+1. **Pulso e braço, versão final das 22h55 (as anteriores não valem):** puxe a `campo`; `poses.json` e "O pulso e o braço" do LEIA. **Antebraço e dorso da mão numa linha só, subindo perto de 30 graus**; cotovelo baixo e aberto; braço quase esticado; dobra só na junta. Compare com `primeira-pessoa/fotos/pulso-de-gente.jpg`. A mão está **escura demais** no seu `v9-na-mao.jpg`: ponha uma luz fraca só para o braço.
 2. **Tendão no máximo 0,9 mm** e nunca atravessando a dobra.
 3. Depois a ordem das 21h58 continua: ombro da camiseta, braço do ELE 3, soco no ELE 2. Furo de bala na parede fica depois do soco.
 

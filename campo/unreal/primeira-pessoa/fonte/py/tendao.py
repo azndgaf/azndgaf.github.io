@@ -21,7 +21,7 @@ for r,al,la in((.15,2.1,.17),(1.15,1.5,.21),(-1.95,1.3,.22)): R[:,2]=np.maximum(
 c=pul*.28+cot*.72; R[:,3]+=monte(c-dp*3.2-rad*1.0,((ea,5.5),(rad,2.6),(dp,3.5)),3.2,-dp); R[:,3]+=monte(c+rad*3.4+dp*.8,((ea,5.),(rad,3.),(dp,2.2)),2.8,rad); R[:,3]+=monte(c+dp*3.2-rad*.4,((ea,5.),(rad,2.2),(dp,3.)),2.2,dp)
 fd=(MC[1]*.55+pm*.45); lf=nor(dp*.7+rad*.5); R[:,3]+=monte(pele(fd*.6+pul*.4+lf*1.2,lf),((u,1.7),(rad,1.1),(dp,1.6)),2.4,lf); th=(pm+H[N.index('polegar_a')])/2-dp*1.0; R[:,3]+=monte(th,((u,1.9),(rad,1.5),(dp,1.5)),1.8,-dp)
 # a cinta do punho (retináculo) segura os tendões no osso: no dorso eles somem antes da dobra; na palma só aparecem acima dela
-S_=(X-pul)@ea; cinta=sm(-2.2,-4.6,S_); R[:,0]*=cinta*.85; R[:,1]*=cinta*.80; palmar=sm(.4,2.2,S_); R[:,2]*=palmar*.55
+S_=(X-pul)@ea; cinta=.28*sm(5.,1.5,S_)+.72*sm(-2.2,-4.6,S_); R[:,0]*=cinta*.85; R[:,1]*=cinta*.80; palmar=sm(.4,2.2,S_); R[:,2]*=palmar*.55
 e=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]]; n=len(X); g=np.maximum(np.bincount(e.ravel(),minlength=n),1)
 for _ in range(6): R=.5*R+.5*np.stack([(np.bincount(e[:,0],R[e[:,1],j],n)+np.bincount(e[:,1],R[e[:,0],j],n))/g for j in range(4)],1)
 # inclinação na superfície: mínimos quadrados com os vizinhos, em mm por mm
