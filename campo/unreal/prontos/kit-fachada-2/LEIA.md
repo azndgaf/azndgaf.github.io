@@ -58,9 +58,9 @@ Vale tudo o que está em `../kit-fachada/LEIA.md` (origem, encaixe, cor do vért
 | `periferia_escada` | corredor com 16 degraus até a laje, portãozinho, varal | 942 | 192 |
 | `placa_em_pe` | placa vazia saindo da parede | 156 | 10 |
 | `praia_andar` | varanda em onda: cadeira, cortina de vidro, toldo ou rede, pela semente | 2026 | 46 |
-| `praia_pilotis` | térreo solto, coluna em V, canteiro | 866 | 12 |
+| `praia_pilotis` | térreo solto, coluna em V, canteiro | 866 | 16 |
 | `praia_topo` | mureta e pérgola | 442 | 2 |
-| `morumbi_casa` | pedra e vidro embaixo, caixa de madeira em balanço, piscina | 10780 | 110 |
+| `morumbi_casa` | pedra e vidro embaixo, caixa de madeira em balanço, piscina | 10780 | 112 |
 
 **Não tem:** porta que abre, quebra, lateral e fundo. Pesadas: `morumbi_casa`, `morumbi_muro`, `morumbi_entrada` e `tres_escada`; Nanite ou uso contado.
 

@@ -9,7 +9,8 @@
 			"name":"Scene",
 			"nodes":[
 				0,
-				1
+				1,
+				2
 			]
 		}
 	],
@@ -29,6 +30,14 @@
 			},
 			"mesh":1,
 			"name":"praia_pilotis_longe_pastilha"
+		},
+		{
+			"extras":{
+				"mat":"pintura2",
+				"superficie":"reboco"
+			},
+			"mesh":2,
+			"name":"praia_pilotis_longe_pintura2"
 		}
 	],
 	"materials":[
@@ -47,6 +56,19 @@
 		},
 		{
 			"name":"MI_kit_pastilha",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.800000011920929,
+					0.800000011920929,
+					0.800000011920929,
+					1
+				],
+				"metallicFactor":0,
+				"roughnessFactor":0.5
+			}
+		},
+		{
+			"name":"MI_kit_pintura2",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
 					0.800000011920929,
@@ -87,6 +109,21 @@
 					},
 					"indices":9,
 					"material":1
+				}
+			]
+		},
+		{
+			"name":"praia_pilotis_longe_pintura2",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":10,
+						"NORMAL":11,
+						"TEXCOORD_0":12,
+						"COLOR_0":13
+					},
+					"indices":14,
+					"material":2
 				}
 			]
 		}
@@ -173,6 +210,47 @@
 			"componentType":5123,
 			"count":6,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":10,
+			"componentType":5126,
+			"count":8,
+			"max":[
+				3.7899999618530273,
+				2.700000047683716,
+				-0.20000000298023224
+			],
+			"min":[
+				1.6100000143051147,
+				0,
+				-0.20000000298023224
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":11,
+			"componentType":5126,
+			"count":8,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":12,
+			"componentType":5126,
+			"count":8,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":13,
+			"componentType":5123,
+			"count":8,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":14,
+			"componentType":5123,
+			"count":12,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -235,11 +313,41 @@
 			"byteLength":12,
 			"byteOffset":1020,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":96,
+			"byteOffset":1032,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":96,
+			"byteOffset":1128,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":64,
+			"byteOffset":1224,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":64,
+			"byteOffset":1288,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":24,
+			"byteOffset":1352,
+			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":1032,
+			"byteLength":1376,
 			"uri":"praia_pilotis_longe.bin"
 		}
 	]

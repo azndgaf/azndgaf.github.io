@@ -337,7 +337,7 @@
  },
  "praia_pilotis": {
   "triangulos": 866,
-  "longe": 12,
+  "longe": 16,
   "pecas": {
    "parede": 132,
    "coluna": 48,
@@ -358,7 +358,7 @@
  },
  "morumbi_casa": {
   "triangulos": 10780,
-  "longe": 110,
+  "longe": 112,
   "pecas": {
    "parede": 332,
    "pedra": 6936,

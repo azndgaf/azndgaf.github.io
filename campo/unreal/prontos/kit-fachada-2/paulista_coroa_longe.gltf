@@ -8,43 +8,21 @@
 		{
 			"name":"Scene",
 			"nodes":[
-				0,
-				1
+				0
 			]
 		}
 	],
 	"nodes":[
 		{
 			"extras":{
-				"mat":"aluminio",
-				"superficie":"aco"
-			},
-			"mesh":0,
-			"name":"paulista_coroa_longe_aluminio"
-		},
-		{
-			"extras":{
 				"mat":"vidro_opaco",
 				"superficie":"vidro_temperado"
 			},
-			"mesh":1,
+			"mesh":0,
 			"name":"paulista_coroa_longe_vidro_opaco"
 		}
 	],
 	"materials":[
-		{
-			"name":"MI_kit_aluminio",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.800000011920929,
-					0.800000011920929,
-					0.800000011920929,
-					1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.5
-			}
-		},
 		{
 			"name":"MI_kit_vidro_opaco",
 			"pbrMetallicRoughness":{
@@ -61,7 +39,7 @@
 	],
 	"meshes":[
 		{
-			"name":"paulista_coroa_longe_aluminio",
+			"name":"paulista_coroa_longe_vidro_opaco",
 			"primitives":[
 				{
 					"attributes":{
@@ -74,36 +52,21 @@
 					"material":0
 				}
 			]
-		},
-		{
-			"name":"paulista_coroa_longe_vidro_opaco",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":5,
-						"NORMAL":6,
-						"TEXCOORD_0":7,
-						"COLOR_0":8
-					},
-					"indices":4,
-					"material":1
-				}
-			]
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":4,
+			"count":8,
 			"max":[
 				2.700000047683716,
 				3.4000000953674316,
-				-0.10000000149011612
+				0
 			],
 			"min":[
 				0,
-				0.800000011920929,
+				0,
 				-0.10000000149011612
 			],
 			"type":"VEC3"
@@ -111,123 +74,64 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":4,
+			"count":8,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":4,
+			"count":8,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":4,
+			"count":8,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":6,
+			"count":12,
 			"type":"SCALAR"
-		},
-		{
-			"bufferView":5,
-			"componentType":5126,
-			"count":4,
-			"max":[
-				2.700000047683716,
-				0.800000011920929,
-				0
-			],
-			"min":[
-				0,
-				0,
-				0
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":6,
-			"componentType":5126,
-			"count":4,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":7,
-			"componentType":5126,
-			"count":4,
-			"type":"VEC2"
-		},
-		{
-			"bufferView":8,
-			"componentType":5123,
-			"count":4,
-			"normalized":true,
-			"type":"VEC4"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":48,
+			"byteLength":96,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":48,
-			"byteOffset":48,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":32,
+			"byteLength":96,
 			"byteOffset":96,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":32,
-			"byteOffset":128,
+			"byteLength":64,
+			"byteOffset":192,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":12,
-			"byteOffset":160,
+			"byteLength":64,
+			"byteOffset":256,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":24,
+			"byteOffset":320,
 			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":48,
-			"byteOffset":172,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":48,
-			"byteOffset":220,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":32,
-			"byteOffset":268,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":32,
-			"byteOffset":300,
-			"target":34962
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":332,
+			"byteLength":344,
 			"uri":"paulista_coroa_longe.bin"
 		}
 	]

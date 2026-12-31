@@ -329,7 +329,7 @@
 						"TEXCOORD_0":35,
 						"COLOR_0":36
 					},
-					"indices":37,
+					"indices":13,
 					"material":7
 				}
 			]
@@ -339,10 +339,10 @@
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":38,
-						"NORMAL":39,
-						"TEXCOORD_0":40,
-						"COLOR_0":41
+						"POSITION":37,
+						"NORMAL":38,
+						"TEXCOORD_0":39,
+						"COLOR_0":40
 					},
 					"indices":18,
 					"material":8
@@ -629,11 +629,11 @@
 		{
 			"bufferView":33,
 			"componentType":5126,
-			"count":8,
+			"count":12,
 			"max":[
 				13.100000381469727,
-				2.6500000953674316,
-				-0.10000000149011612
+				6.159999847412109,
+				0.699999988079071
 			],
 			"min":[
 				4.949999809265137,
@@ -645,30 +645,24 @@
 		{
 			"bufferView":34,
 			"componentType":5126,
-			"count":8,
+			"count":12,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":35,
 			"componentType":5126,
-			"count":8,
+			"count":12,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":36,
 			"componentType":5123,
-			"count":8,
+			"count":12,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":37,
-			"componentType":5123,
-			"count":12,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":38,
 			"componentType":5126,
 			"count":4,
 			"max":[
@@ -684,19 +678,19 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":39,
+			"bufferView":38,
 			"componentType":5126,
 			"count":4,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":40,
+			"bufferView":39,
 			"componentType":5126,
 			"count":4,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":41,
+			"bufferView":40,
 			"componentType":5123,
 			"count":4,
 			"normalized":true,
@@ -904,62 +898,56 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":96,
+			"byteLength":144,
 			"byteOffset":8824,
 			"target":34962
 		},
 		{
 			"buffer":0,
+			"byteLength":144,
+			"byteOffset":8968,
+			"target":34962
+		},
+		{
+			"buffer":0,
 			"byteLength":96,
-			"byteOffset":8920,
+			"byteOffset":9112,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":64,
-			"byteOffset":9016,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":64,
-			"byteOffset":9080,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":24,
-			"byteOffset":9144,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":48,
-			"byteOffset":9168,
+			"byteLength":96,
+			"byteOffset":9208,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":9216,
+			"byteOffset":9304,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":9352,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":9264,
+			"byteOffset":9400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":9296,
+			"byteOffset":9432,
 			"target":34962
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":9328,
+			"byteLength":9464,
 			"uri":"morumbi_casa_longe.bin"
 		}
 	]
