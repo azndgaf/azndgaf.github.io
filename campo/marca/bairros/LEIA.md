@@ -11,7 +11,7 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | Paulista | a letra I é a antena: sobe, o nome sai de trás dela, os faróis correm embaixo (31/12) | Heliópolis | sol nasce, pipa passa |
 | Faria Lima | torres de vidro crescem e puxam a seta; o pingo do i é a alta da bolsa (31/12) | Ipiranga | balaústre do centro para fora |
 | Augusta | neon velho: letra S falha e solta faísca, A cansado, metade do risco queimada (31/12) | Mooca | futebol de bairro: muro de estádio velho, torcida, bandeira grená e a bola de capotão que crava e vira o O (31/12). Sem escudo nem nome de clube |
-| Centro | leque de latão, pombos, e embaixo da marquise quem mora na rua: barracas, gente dormindo, cachorro, carroça (31/12). Pequeno e quieto, sem piada | Santo Amaro | painel de ônibus, ponto por ponto |
+| Centro | leque de latão, pombos, e embaixo da marquise quem mora na rua: barracas, gente dormindo, cachorro, carroça (31/12). Pequeno e quieto, sem piada | Santo Amaro | o ônibus chega lotado, freia, a turma vai junto, e o nome corre no letreiro dele (31/12). Pintura nossa, sem empresa nem número de linha |
 | Liberdade | as três luminárias acendem | Interlagos | cinco luzes vermelhas e largada |
 | Perdizes | placa enferrujada pendurada direito; o parafuso cede, ela cai, a borda torta vira ladeira e o bairro sobe nela, com o estudante a pé (31/12) | Santana | asas abrem |
 | Diadema | solda correndo | Baixada | sol se pondo no mar |
