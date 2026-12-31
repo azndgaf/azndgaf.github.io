@@ -64,7 +64,7 @@ D['pinheiros_antes']=D['pinheiros']; D['pinheiros']=('Pinheiros',pinheiros3.pinh
 mq='M118 146C84 104 156 62 218 80C268 95 282 54 346 48C414 42 420 78 470 68C536 55 556 104 528 142C504 178 446 160 398 172C330 190 306 162 248 173C186 184 138 172 118 146Z'
 D['ibirapuera']=('Ibirapuera',f'<path class="ma" d="{mq}" fill="#1c7d4c"/><path class="ct" pathLength="1" d="{mq}" fill="none" stroke="#f7f5ec" stroke-width="3.4"/>'+C('Righteous',62,'Ibirapuera',137,'class="nm" fill="#f9f7ef"',322)+''.join(f'<path class="ag" d="M{300-w} {200+j*7}q{w/4} -5 {w/2} 0t{w/2} 0t{w/2} 0t{w/2} 0" fill="none" stroke="#a7e0ee" stroke-width="2" stroke-linecap="round"/>' for j,w in enumerate((120,84,46))))
 import ibira3
-D['ibirapuera_antes']=D['ibirapuera']; D['ibirapuera']=('Ibirapuera',ibira3.ibirapuera(letras('Righteous',54,'Ibirapuera',190,.4,'fill="#f9f7ef"')))
+D['ibirapuera_antes']=D['ibirapuera']; D['ibirapuera']=('Ibirapuera',ibira3.ibirapuera(letras('Righteous',54,'Ibirapuera',198,.4,'fill="#f9f7ef"')))
 # 13 morumbi: pedra e luz
 r=random.Random(9); pd=''
 for j in range(9):
