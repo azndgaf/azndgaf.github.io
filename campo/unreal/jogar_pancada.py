@@ -156,15 +156,15 @@ def luta(w, dt, esq=None, dir_=None, tipo=None):
         g = S['gente'][q]
         if q in S['apanha'] and S['apanha'][q].b == g[1]: continue
         velho = S['apanha'].get(q); S['apanha'][q] = soco.Alvo(w, *g, q); velho and S['apanha'][q].herda(velho); S['apanha'][q].carne.anima = ANIMA % (q, 'rosto')
-    r = pc.get_control_rotation(); r = X.Rotator(roll=0, pitch=r.pitch-k.posto[0], yaw=r.yaw-k.posto[1]); vy = 0. if k.yaw is None else ((r.yaw-k.yaw+180) % 360-180)/max(dt, .004); k.vy += (vy-k.vy)*min(1, dt*18); k.yaw = r.yaw
+    r = pc.get_control_rotation(); r = X.Rotator(roll=0, pitch=r.pitch-k.posto[0], yaw=r.yaw-k.posto[1]); vy = 0. if k.yaw is None else ((r.yaw-k.yaw+180) % 360-180)/max(dt, .004); k.vy += (vy-k.vy)*min(1, dt*18); k.yaw = r.yaw; k.vira_ = max(abs(k.vy), getattr(k, 'vira_', 0.)*math.exp(-dt*7)); gira = k.vira_ > 75      # virou o olhar no golpe: cruzado
     ce, cd = bool(esq), bool(dir_)
     if esq is None:                                      # apertou: arma o braço; soltou: bate com a força que juntou
         for l, n in ((-1, 'LeftMouseButton'), (1, 'RightMouseButton')):
             if aperto(pc, n) and not k.segura: k.segura[l] = k.real; k.ult = k.t      # os dois juntos: vale o primeiro
             if l in k.segura:
                 k.ult = k.t
-                if not segura(pc, n): f = k.carga(l); tp = 'cruzado' if abs(k.vy) > 110 else 'jab' if l < 0 else 'direto'; X.log('PANCADA: botao %s, carga %.2f' % ('esquerdo' if l < 0 else 'direito', f)); k.solta(l, tp)
-    if ce or cd: k.ult = k.t; k.da(-1 if ce else 1, tipo or ('cruzado' if abs(k.vy) > 110 else 'jab' if ce else 'direto'), None, S.get('carga', .75))
+                if not segura(pc, n): f = k.carga(l); tp = 'cruzado' if gira else 'jab' if l < 0 else 'direto'; X.log('PANCADA: botao %s, carga %.2f' % ('esquerdo' if l < 0 else 'direito', f)); k.solta(l, tp)
+    if ce or cd: k.ult = k.t; k.da(-1 if ce else 1, tipo or ('cruzado' if gira else 'jab' if ce else 'direto'), None, S.get('carga', .75))
     k.passo(dt, X.GameplayStatics.get_player_camera_manager(w, 0).get_camera_location(), r, list(S['apanha'].values()), livre(w) < 95 or k.t-getattr(k, 'ult', -9.) < 4)
     c = k.camera(); k.posto = c; pc.set_control_rotation(X.Rotator(roll=c[2], pitch=r.pitch+c[0], yaw=r.yaw+c[1])); f = 50.+30.*k.sobe; S['fov'] = S.get('fov', 50.)
     if abs(f-S['fov']) > .05: S['fov'] = f; pc.fov(f) if hasattr(pc, 'fov') else X.SystemLibrary.execute_console_command(w, 'fov %.2f' % f)
@@ -216,6 +216,25 @@ def prova_ferida(w, dt):
     X.SystemLibrary.execute_console_command(w, 'fov 34')
     if S['t'] > 2.2 and not S['foto']: S['foto'] = 1; X.SystemLibrary.execute_console_command(w, 'Shot')
     if S['t'] > 2.8: S['i'] += 1
+# prova do lugar: cada golpe pelo caminho dele, no lugar mirado, e a cara fotografada. (quem, limpa antes, golpes (tipo, lado, mira em cm, energia), segundos depois, câmera)
+LUGAR = [('ELE_2', 1, [('direto', 1, (3.5, 169.), 75.)], .6, 26), ('ELE_2', 0, [('cruzado', -1, (3., 168.), 90.)]*2, 9., 30), ('ELE_2', 1, [('jab', -1, (-2.4, 173.8), 30.)]*3+[('direto', 1, (-2.4, 173.8), 75.)], 9., -26),
+         ('ELE_3', 1, [('direto', 1, (3.5, 163.), 75.)], .6, 26), ('ELE_3', 0, [('cruzado', -1, (3., 162.), 90.)]*2, 9., 30), ('ELE_3', 1, [('direto', 1, (0., 161.5), 75.), ('direto', 1, (.5, 157.), 75.), ('cruzado', 1, (-3., 162.), 90.)], 14., -14)]
+def prova_lugar(w, dt):
+    S['t'] += dt; luta(w, dt, False, False); i = S['i']
+    if 'apanha' not in S or S['t'] < (10. if 'lg' not in S else 0): return
+    if i >= len(LUGAR): X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False); return
+    q, novo, L, seg, cam = LUGAR[i]; a = S['apanha'][q]; c = a.carne; x0 = S['gente'][q][0].get_actor_location().x; cab = S['gente'][q][2].get_socket_location('head')
+    if S.get('lg') != i:
+        import random; random.seed(3+i); S['lg'] = i; S['t'] = 0.; S['foto'] = 0; h = c.f.get_socket_transform('head'); M = X.MathLibrary; W = lambda v: M.transform_direction(h, M.inverse_transform_direction(c.rep, X.Vector(*v)))
+        if novo:
+            n = soco.Carne(c.f, q); n.anima = c.anima; a.carne = c = n
+        for tipo, l, (mx, mz), E in L:
+            d = {'cruzado': (-.84 if l < 0 else .84, -.54, .03)}.get(tipo, (.10*l, -.99, .05)); F = W((0, -1, 0)); D = W(d); P = c.encosta(c.mundo((mx, 9.5, mz)), D, F, tipo == 'cruzado')
+            X.log('LUGAR %s %s mirou %s pegou %s em %s' % (q, tipo, (mx, mz), [round(v, 1) for v in c.local(P)] if P else None, P and c.leva(P, D, math.sqrt(2*E*2.), E, tipo))); [c.passo(.02) for _ in range(20)]
+        for _ in range(int(seg*20)): c.passo(.05)
+    an = math.radians(cam); olha(w, (cab.x+46*math.sin(an), cab.y+46*math.cos(an)+4), (cab.x, cab.z+3), cab.z+4, cab.y+4); X.SystemLibrary.execute_console_command(w, 'fov 34')
+    if S['t'] > 1.6 and not S['foto']: S['foto'] = 1; X.SystemLibrary.execute_console_command(w, 'Shot')
+    if S['t'] > 2.1: S['i'] += 1
 # prova do músculo: só acorda a física, sem soco, e mede quanto cada osso sai do lugar
 VARIA = ['solto', 'local', 'local fraco', 'mundo']
 def prova_musculo(w, dt):
@@ -291,7 +310,7 @@ def passo(dt):
         elif os.environ.get('PANCADA_V9'): prova_v9(w, dt); return
         elif os.environ.get('PANCADA_SOCO'):
             if not S.get('v9'): olha(w, (0., 215.), (0., 158.)); v9(w, dt, False, False); return
-            dict(musculo=prova_musculo, ferida=prova_ferida).get(os.environ['PANCADA_SOCO'], prova_soco)(w, dt); return
+            dict(lugar=prova_lugar, musculo=prova_musculo, ferida=prova_ferida).get(os.environ['PANCADA_SOCO'], prova_soco)(w, dt); return
         elif S['prova'] and not os.environ.get('PANCADA_DOIDO'): prova(w, dt); return
         if os.environ.get('PANCADA_DOIDO'): parte('robo', lambda: doido(w, dt))
         parte('saiu', lambda: saiu(w) and X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False))

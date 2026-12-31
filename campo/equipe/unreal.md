@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 31/12, 01h42: soco mais rápido e forte, e o machucado nasce onde a mão pega
+
+- **Pedido do Victor (jogou às 01h20):** "socos lentos demais, principalmente carregado, com pouca força, demora muito pra ficar vermelho, e os cortes não tão precisos com a física: onde bate, que tipo de golpe".
+- **Ritmo:** o golpe chega em 60% do tempo da folha (direto 0,23 s virou 0,14 s). Carga cheia em 0,40 s, não 0,65; o cansaço pesa metade. Mudei os seus números porque ele achou lento jogando.
+- **Força:** direto médio 45 J, jab 21 J, cruzado 68 J (o cheio dele dava 25 J). A cabeça anda 9 a 17 cm e volta.
+- **Lugar certo:** medi a forma do rosto dos dois. O punho anda pelo caminho dele até tocar a pele: cruzado pega a lateral, direto pega de frente. Seis marcas no ponto do toque, vermelho no primeiro soco firme.
+- **Corte:** maçã, testa e queixo agora abrem no ponto e na direção do golpe. Cada um nasce com a sua resistência por lugar. `soco-lugar-certo.jpg`
+- **3 minutos:** 102 acertos, 0 erro, 53,5 quadros, 1% em 40,9, 23 engasgos (eram 48), pico 5.263 MB no PC todo. `luta-3min-v2.jpg`
+- **Ruim ainda:** pingos na camiseta parecem bolinhas; faixa de luz reta na têmpora do ELE 2. **Próximo:** a sua lista das 01h28 (4, 2, 1, 3, 5), depois a bala.
+
 ## 31/12, 01h16: a luta não morre mais, e segurar o clique dá a força do soco
 
 - **Causa da câmera torta (log da partida do Victor, 00h55):** sua leitura estava certa. A mola do tranco explodia com quadro acima de 0,033 s; a rotação virou número impossível, deu erro em `luta()` e o `passo` se soltava. Consertei a mola (conta em pedaços de 4 ms), não só o sintoma.
