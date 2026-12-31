@@ -18,7 +18,23 @@ const tr=(q,t,d,e=IO,p=0)=>{$$(q,R).forEach(x=>{x.style.strokeDasharray='1.001 2
 const op=[{opacity:0},{opacity:1}],sob=y=>[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}];
 const timer=(f,t)=>{const i=setTimeout(f,t);loops.push({cancel:()=>clearTimeout(i)})};
 const V={
-grajau(){const r=$$('.r',R),L=r.map(x=>x.getTotalLength());let t=250;r.forEach((x,i)=>{x.style.strokeDasharray='1.001 2';x.style.strokeLinecap='butt';const d=30+L[i]*.05;an(x,[{strokeDashoffset:1.001},{strokeDashoffset:0}],t,d,'cubic-bezier(.45,.1,.5,1)');t+=d+(i%4==3?26:8)});an('.pg',[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],t*.6,2600,'cubic-bezier(.1,.6,.3,1)',420)},
+grajau(){const r=$$('.r',R),T0=620,HY=48,V=.86,SAL=62,K=[];an('.mur',[{opacity:0,transform:'translateY(46px)'},{opacity:1,transform:'none'}],0,520,S);
+ // o rolinho anda de verdade por cima do risco; a mascara abre junto. ele fica na laje e segura o cabo
+ let t=T0,ult=null;r.forEach(x=>{const L=x.getTotalLength(),D=Math.max(60,L*V);if(ult!==null)t+=SAL;const n=Math.max(4,Math.round(D/22));for(let q=0;q<=n;q++){const p=x.getPointAtLength(L*q/n);K.push([t+D*q/n,p.x,p.y])}
+  x.style.strokeDasharray='1.002 2';x.style.strokeLinecap='butt';an(x,[{strokeDashoffset:1.002},{strokeDashoffset:0}],t,D,'linear');t+=D;ult=1});
+ const FIM=t,D=FIM-T0,fx=K.map(([a],i)=>{let s=0,n=0;K.forEach(([b,x])=>{const w=Math.max(0,1-Math.abs(a-b)/330);s+=w*x;n+=w});return s/n});
+ an('.rolo',K.map(([a,x,y])=>({opacity:1,transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`,offset:(a-T0)/D})),T0,D,'linear');
+ an('.cabo',K.map(([a,x,y],i)=>({transform:`rotate(${(Math.atan2(fx[i]-x,Math.max(26,y-HY+4))*57.3).toFixed(1)}deg)`,offset:(a-T0)/D})),T0,D,'linear');
+ const F=K.map(([a],i)=>({opacity:1,transform:`translate(${fx[i].toFixed(1)}px,${(44-Math.abs(Math.sin(fx[i]*.16))*1.6).toFixed(1)}px)`,offset:(a-T0)/D}));an('.cara',F,T0,D,'linear');an('.cara',[{opacity:0},{opacity:1}],T0-180,180,'ease');
+ // luz da viatura na parede: larga o rolinho e vaza
+ const SU=FIM+260,XF=fx[fx.length-1],YF=K[K.length-1][2],XR=K[K.length-1][1],so=a=>a.forEach(q=>q.effect.updateTiming({fill:'forwards'}));
+ $$('.s1,.s2',R).forEach(x=>x.style.opacity=0);for(const [c,dl] of [['.s1',0],['.s2',150]])so(an(c,[{opacity:0},{opacity:.95,offset:.05},{opacity:0,offset:.13},{opacity:0,offset:.2},{opacity:.95,offset:.25},{opacity:0,offset:.33},{opacity:0,offset:.42},{opacity:.7,offset:.47},{opacity:0,offset:.56},{opacity:0,offset:.66},{opacity:.4,offset:.71},{opacity:0,offset:.8},{opacity:0}],SU,2000+dl,'linear'));
+ $('.co',R).style.opacity=0;so(an('.ag',[{opacity:1},{opacity:0}],SU+260,1,'linear'));so(an('.co',[{opacity:0},{opacity:1}],SU+260,1,'linear'));
+ so(an('.cara',[{opacity:1,transform:`translate(${XF}px,44px)`},{opacity:1,transform:`translate(${Math.min(500,XF+40)}px,41px)`,offset:.3},{opacity:1,transform:`translate(${XF+110}px,4px)`,offset:.62},{opacity:0,transform:`translate(${XF+190}px,110px)`}],SU+260,760,'linear'));
+ for(const [c,a,b] of [['.p1a',26,-58],['.p2a',-34,44]])so(an(c,[0,1,2,3,4,5,6].map(q=>({transform:`rotate(${q%2?b:a}deg)`}))  ,SU+260,760,'linear'));
+ so(an('.rolo',[{opacity:1,transform:`translate(${XR}px,${YF}px)`},{opacity:1,transform:`translate(${XR+16}px,${YF+60}px) rotate(50deg)`,offset:.6},{opacity:0,transform:`translate(${XR+26}px,${YF+170}px) rotate(120deg)`}],SU+240,560,'cubic-bezier(.5,0,.9,.6)'));
+ an('.pg',[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],T0+900,2400,'cubic-bezier(.1,.6,.3,1)',330);
+ la('.rp',[{transform:'skewX(-5deg)'},{transform:'skewX(8deg)'},{transform:'skewX(-5deg)'}],300,1900,'ease-in-out',210)},
 jardins(){an('.he',[{clipPath:'inset(100% 0 -5% 0)'},{clipPath:'inset(-5% 0 -5% 0)'}],100,900,S);an('.q',[{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],650,1100,S,90);tr('.fe',1300,700,IO,90);$('.rai',R).style.opacity=0;la('.rai',[{opacity:0,transform:'none'},{opacity:0,offset:.62},{opacity:1,offset:.63},{opacity:.2,offset:.65},{opacity:1,offset:.67},{opacity:0,offset:.7},{opacity:0}],2100,2600,'linear');
  // a camera acha voce, para e fica olhando
  an('.cam',[{opacity:0,transform:'rotate(24deg)'},{opacity:1,transform:'rotate(24deg)',offset:.12},{opacity:1,transform:'rotate(-14deg)',offset:.55},{opacity:1,transform:'rotate(-14deg)',offset:.68},{opacity:1,transform:'rotate(-34deg)'}],1500,2000,'ease-in-out');la('.led',[{opacity:1},{opacity:1,offset:.5},{opacity:.1,offset:.52},{opacity:.1}],1600,900,'linear')},
