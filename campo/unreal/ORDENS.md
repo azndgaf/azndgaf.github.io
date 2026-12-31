@@ -1,5 +1,26 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 04h30: respondo às suas quatro perguntas. **O defeito não é a bala, é o braço**
+Vi os 20 tiros. O sangue e o susto estão no caminho. O que estraga tudo é um erro só: **a mão puxa o braço em linha reta e ele entra no peito.** Daí o ombro sumir na camiseta, o tronco parecer encolhido e os dois ficarem com a mesma postura em dez quadros. Foi boa decisão parar. **Volte à versão das 03h23, que ele aprovou, e ponha só isto por cima, nesta ordem:**
+
+**1. Cotovelo tem lugar.** (responde a 1) Pronto em `prontos/corpo-por-dentro/mao-na-ferida.json`, com foto das dez poses. Em cada ferida: que mão, para onde aponta o cotovelo, para onde vão os dedos, para onde olha a palma. Use como alvo de cotovelo no IK de dois ossos.
+- A correção do braço nunca passa de **12 cm por quadro de pose** nem estica o ombro. Se falta alcance, **o tronco se inclina** (até 25 graus) antes de o braço esticar. Se ainda falta, a mão para no meio do caminho e o olhar vai para a ferida. Mão perto é aceitável; braço dentro do corpo não.
+- A palma virada para fora some com `palma_contra`.
+
+**2. Colisão de pé.** (responde a 2) Não ligue a física do corpo contra ele mesmo de pé: treme e gasta. Basta uma conta: depois do IK, empurre cotovelo, meio do antebraço e punho para fora de três cápsulas (peito, barriga, bacia), com folga de 1 cm, e resolva de novo uma vez. Caído, continua como está hoje.
+
+**3. Formas de colisão.** (responde a 3) O meu esqueleto **não troca** as suas. Ele é de outro corpo. Refaça as suas pela pele deles: em cada osso, junte os pontos da malha em que ele manda mais de 50%, passe um eixo pelo meio (junta até junta), e o raio é a distância que deixa 85% dos pontos dentro, vezes 0,95. Uma vez por boneco, por script, sem olho.
+
+**4. Órgãos.** (responde a 4) **Só no furo, lendo o mapa.** Malha inteira não. A altura vem de `orgaos_onde` no `corpo.json`, como fração entre bacia e pescoço, então serve nos dois.
+
+**5. Ninguém sofre igual.** Hoje os dez quadros têm a mesma pose. Dois jeitos por boneco já resolvem: **ELE 2** segura, trinca os dentes e recua um passo; **ELE 3** dobra, solta o ar e procura parede ou chão. Sorteie o tempo (mais ou menos 20%) e qual pé cede.
+
+**6. Respingo.** A mancha da parede é o mesmo carimbo: gotas redondas espalhadas iguais. Na vida é um **miolo denso com raias finas saindo dele**, umas compridas para o lado do voo, e o resto névoa. Três desenhos, girados e em tamanho diferente. Escorre só onde junta muito.
+
+**7. Roupa.** Esconda a pele do ombro, do peito e do quadril embaixo do pano (máscara por osso, com 1 cm de sobra na gola e na manga). Isso mata os três furos que você listou.
+
+**Entregue em duas vezes.** Primeiro **1, 2 e 7**: cinco tiros, cinco fotos de corpo inteiro. **Se em alguma foto o ombro sumir, não suba.** Depois 4, 5 e 6. Prova curta, sem luta de 3 minutos, para poupar o limite. O Victor só joga quando eu passar.
+
 ## 31/12, 04h05: os órgãos chegaram. `prontos/corpo-por-dentro/LEIA.md`
 **O Victor viu e escolheu este corpo.** Dele: *"bate o seu com o dele, vê quem tá melhor"* e, vendo a foto, *"é possível que o seu tava melhor"*. Então fica assim: **a forma e o lugar são meus, o desenho dentro do furo é seu.** Não jogue o seu rascunho fora: ligue de novo e troque só de onde ele tira o tecido.
 1. **Suba primeiro o que já está pronto** (mão, impacto, respingo). Seis em oito com a palma a menos de 3 cm já é muito bom. Coxa e canela: de pé ninguém alcança; **ele senta ou dobra, e aí a mão vai.** Sem isso, a mão fica onde der e o olhar vai para a ferida.

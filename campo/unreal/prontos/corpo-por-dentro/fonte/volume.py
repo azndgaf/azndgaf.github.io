@@ -21,4 +21,5 @@ if __name__=='__main__':
     pinta('osso',B); pinta('miolo do osso',dentro); pinta('cartilagem',cheio(ca+G['discos']+G['garganta'])); pinta('dente',cheio(G['dentes_cima']+G['dentes_baixo'],fecha=0)); pinta('cerebro',cheio(m=M_('cerebro'))|cheio(m=M_('cerebelo')))
     cc=nd.binary_closing(Vv==ID['cerebro'],iterations=6)&(Vv==ID['gordura']); Vv[cc]=ID['cerebro']; pinta('olho',cheio(acha('sclera$|vitreous'))); big=lambda s,mn:[p['id'] for p in sis(s) if np.subtract(p['bounds'][1],p['bounds'][0]).max()>mn and not re.search('skin|network|hepatovenous|penis',N(p))]
     pinta('veia',cheio(big('venous',.02),fecha=0)&~B); pinta('arteria',cheio(big('arterial',.02),fecha=0)&~B); tr=cheio(m=M_('traqueia')); pinta('cartilagem',tr); pinta('ar',nd.binary_erosion(tr,iterations=1)); pinta('nervo',cheio(acha('optic nerve|spinal cord|medulla oblongata')))
+    X_=lo[0]+np.arange(S[0])*q; Y_=lo[1]+np.arange(S[1])*q; Z_=lo[2]+np.arange(S[2])*q; fora=(np.abs(X_)<.062)[:,None,None]&((Y_>.70)&(Y_<.905))[None,:,None]&(Z_[None,None,:]>(.052+.10*np.clip(Y_-.845,0,1))[None,:,None]); Vv[fora]=0
     np.savez_compressed('volume.npz',V=Vv); print('MB',Vv.nbytes/1e6)

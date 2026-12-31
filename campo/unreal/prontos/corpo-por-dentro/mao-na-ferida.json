@@ -1,0 +1,227 @@
+[
+ {
+  "onde": "peito, lado esquerdo",
+  "mao": "direita",
+  "cotovelo_para": [
+   0.67,
+   -0.05,
+   0.74
+  ],
+  "dedos_para": [
+   -0.96,
+   -0.25,
+   -0.1
+  ],
+  "palma_contra": [
+   0.16,
+   -0.23,
+   -0.96
+  ],
+  "cotovelo_graus": 129,
+  "punho_graus": 18,
+  "entra_no_tronco_cm": 0.0
+ },
+ {
+  "onde": "peito, meio",
+  "mao": "direita",
+  "cotovelo_para": [
+   0.87,
+   -0.12,
+   0.49
+  ],
+  "dedos_para": [
+   -0.97,
+   0.26,
+   -0.01
+  ],
+  "palma_contra": [
+   -0.01,
+   -0.08,
+   -1.0
+  ],
+  "cotovelo_graus": 127,
+  "punho_graus": 30,
+  "entra_no_tronco_cm": 0.1
+ },
+ {
+  "onde": "barriga, meio",
+  "mao": "direita",
+  "cotovelo_para": [
+   0.84,
+   -0.12,
+   0.53
+  ],
+  "dedos_para": [
+   -0.87,
+   -0.5,
+   0.03
+  ],
+  "palma_contra": [
+   0.0,
+   -0.06,
+   -1.0
+  ],
+  "cotovelo_graus": 95,
+  "punho_graus": 9,
+  "entra_no_tronco_cm": 0.2
+ },
+ {
+  "onde": "barriga, lado esquerdo",
+  "mao": "esquerda",
+  "cotovelo_para": [
+   0.94,
+   -0.19,
+   -0.27
+  ],
+  "dedos_para": [
+   -0.7,
+   -0.5,
+   0.52
+  ],
+  "palma_contra": [
+   -0.56,
+   -0.08,
+   -0.83
+  ],
+  "cotovelo_graus": 109,
+  "punho_graus": 10,
+  "entra_no_tronco_cm": 0.0
+ },
+ {
+  "onde": "flanco esquerdo",
+  "mao": "esquerda",
+  "cotovelo_para": [
+   0.7,
+   0.12,
+   0.7
+  ],
+  "dedos_para": [
+   -0.16,
+   -0.71,
+   -0.69
+  ],
+  "palma_contra": [
+   -0.98,
+   0.02,
+   0.21
+  ],
+  "cotovelo_graus": 121,
+  "punho_graus": 29,
+  "entra_no_tronco_cm": 0.0
+ },
+ {
+  "onde": "ombro esquerdo",
+  "mao": "direita",
+  "cotovelo_para": [
+   0.36,
+   -0.13,
+   0.92
+  ],
+  "dedos_para": [
+   -0.84,
+   -0.0,
+   -0.55
+  ],
+  "palma_contra": [
+   0.48,
+   -0.5,
+   -0.72
+  ],
+  "cotovelo_graus": 122,
+  "punho_graus": 9,
+  "entra_no_tronco_cm": 0.2
+ },
+ {
+  "onde": "pescoço",
+  "mao": "direita",
+  "cotovelo_para": [
+   0.4,
+   -0.22,
+   0.89
+  ],
+  "dedos_para": [
+   -0.72,
+   0.5,
+   -0.48
+  ],
+  "palma_contra": [
+   0.56,
+   0.02,
+   -0.83
+  ],
+  "cotovelo_graus": 144,
+  "punho_graus": 17,
+  "entra_no_tronco_cm": 0.1
+ },
+ {
+  "onde": "quadril esquerdo",
+  "mao": "esquerda",
+  "cotovelo_para": [
+   1.0,
+   -0.05,
+   0.06
+  ],
+  "dedos_para": [
+   -0.68,
+   -0.7,
+   0.21
+  ],
+  "palma_contra": [
+   -0.39,
+   0.11,
+   -0.92
+  ],
+  "cotovelo_graus": 76,
+  "punho_graus": 8,
+  "entra_no_tronco_cm": 0.1
+ },
+ {
+  "onde": "testa",
+  "mao": "direita",
+  "cotovelo_para": [
+   0.08,
+   -0.45,
+   0.89
+  ],
+  "dedos_para": [
+   -0.4,
+   0.82,
+   -0.42
+  ],
+  "palma_contra": [
+   0.28,
+   -0.33,
+   -0.9
+  ],
+  "cotovelo_graus": 114,
+  "punho_graus": 4,
+  "entra_no_tronco_cm": 0.1
+ },
+ {
+  "onde": "costas, lado esquerdo",
+  "mao": "esquerda",
+  "cotovelo_para": [
+   0.89,
+   -0.11,
+   -0.44
+  ],
+  "dedos_para": [
+   -0.32,
+   -0.95,
+   -0.02
+  ],
+  "palma_contra": [
+   -0.62,
+   0.2,
+   0.76
+  ],
+  "cotovelo_graus": 130,
+  "punho_graus": 54,
+  "entra_no_tronco_cm": 0.0
+ },
+ {
+  "onde": "coxa esquerda",
+  "alcanca": false,
+  "faltam_cm": 10
+ }
+]

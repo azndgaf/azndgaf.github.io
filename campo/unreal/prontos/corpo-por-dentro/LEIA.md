@@ -34,3 +34,10 @@ Textura: cinza 8 bits, **sem compressão, sem sRGB, sem mip, filtro nearest**. M
 ## Limites
 O mapa é um corpo de homem magro só. Vaso com menos de 2 cm de comprimento ficou de fora. No mapa, a gordura entre os órgãos inclui o que não tinha peça. Costela à frente do pulmão tem uns 6 mm de folga. Partes íntimas não entraram nas malhas.
 Fonte: `fonte/`.
+
+## Mão na ferida: para onde vai o cotovelo (`mao-na-ferida.json`, foto `foto-mao-na-ferida.jpg`)
+Resolvido no corpo medido: palma na pele, dedos assentados, braço fora do tronco, punho abaixo de 60 graus. Direções no espaço do **tronco**, no lado da mão que age: **x = para fora do ombro dela, y = para cima, z = para a frente**.
+- `cotovelo_para`: o alvo de cotovelo (pole vector). É o que faltava. Conte a partir do meio da linha ombro-punho.
+- `dedos_para`, `palma_contra`: giram a mão. `cotovelo_graus`: quanto ele dobra, para conferir.
+- Lado direito do corpo: espelhe. Entre dois lugares da lista, misture os dois mais perto do furo.
+- Coxa: de pé faltam 10 cm para a palma. Incline o tronco uns 25 graus e dobre o joelho, ou sente. Canela só sentado.
