@@ -14,8 +14,8 @@ class Livre:
     def __call__(s,x): return np.full(len(x),5.)
 if __name__=='__main__':
     # apoio: a palma tapa o vão esquerdo do cabo, os dedos passam por cima dos dedos da direita, o polegar aponta para a frente
-    p0=np.r_[raiz((.86,-.16,-.46),(-.46,0,-.88),(-26,38,-60)),[.1,.2,0,.1,.1],[.55,0,.8,.45]*1,[.6,0,.8,.45],[.65,0,.8,.45],[.7,0,.8,.45]]
-    AP={k:(46,60,28) for k in K[1:]}; al=lambda k:(lambda M,p:[junto(M),[(p[2]+36)*.16],natural(p,AP,.55),(c_(M,PO)-np.array([16,20,-17]))*.13*k,(c_(M,P1)-np.array([-8,-34,-52]))*.06*k,(c_(M,P2)-np.array([-16,-36,-66]))*.06*k,(c_(M,P3)-np.array([-24,-36,-80]))*.06*k,(c_(M,P4)-np.array([-30,-34,-93]))*.06*k])
+    p0=np.r_[raiz((.93,-.22,-.28),(-.28,0,-.96),(-28,40,-62)),[.1,.2,0,.1,.1],[.6,0,.85,.4],[.75,0,.85,.5],[.85,0,.7,.55],[.95,0,.9,.55]]
+    AP=dict(indicador=(46,56,34),medio=(50,60,37),anelar=(54,62,39),minimo=(58,62,39)); al=lambda k:(lambda M,p:[junto(M),[(p[2]+56)*.22,(p[1]-62)*.10],natural(p,AP),(c_(M,PO)-np.array([10,20,-18]))*.13*k,(c_(M,P1)-np.array([-10,-34,-50]))*.06*k,(c_(M,P2)-np.array([-16,-36,-66]))*.06*k,(c_(M,P3)-np.array([-24,-36,-80]))*.06*k,(c_(M,P4)-np.array([-34,-34,-96]))*.06*k])
     p1=resolve(p0,Livre(),[],al(1.6),w_pr=.35,it=50); print('livre',p1.round(2).tolist()); q=p1.copy()
     C=[(polpa(k+'_'+s),-.4,1.) for k in K[1:] for s in 'bc']+[(palma(28,10,13),-.5,1.5),(palma(58,4,12),-.3,1.),(PO,-.3,1.)]
     p1=resolve(p1,G,C,al(1.),prior=q,w_pr=.35,it=60); p1=resolve(p1,G,C,al(.4),prior=p1,w_pr=.2,it=60); np.savez('/home/claude/pov/esquerda.npz',apoio=p1); print(p1.round(2).tolist())

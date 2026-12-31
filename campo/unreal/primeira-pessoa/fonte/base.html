@@ -1,7 +1,9 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>V9 na Mão</title>
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#151615;color:#f1efe8;font:500 16px/1.35 Archivo,"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-#tela{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#tela{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+#mira{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;--a:6px;will-change:transform}#mira i{position:absolute;background:#fff;box-shadow:0 0 0 1px #000a;border-radius:1px}#mira i:nth-child(1){width:2px;height:8px;left:-1px;top:calc(-8px - var(--a))}#mira i:nth-child(2){width:2px;height:8px;left:-1px;top:var(--a)}#mira i:nth-child(3){width:8px;height:2px;top:-1px;left:calc(-8px - var(--a))}#mira i:nth-child(4){width:8px;height:2px;top:-1px;left:var(--a)}#mira i:nth-child(5){width:3px;height:3px;left:-1.5px;top:-1.5px;border-radius:50%}
+#mira.pegou i{animation:p .22s}@keyframes p{0%,60%{background:#ff5a3c}}
 #ajuda{position:fixed;left:18px;top:14px;color:#e4e1d6;text-shadow:0 1px 5px #000b;max-width:34ch;pointer-events:none;transition:opacity .6s}#ajuda h1{font-size:19px;font-weight:700;margin-bottom:4px}#ajuda p{font-size:15px}
 #balas{position:fixed;right:22px;top:12px;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000c;pointer-events:none}
 #aviso{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#121413e8;padding:10px 18px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#aviso.on{opacity:1}
@@ -10,6 +12,7 @@
 #atirar{display:none}@media(hover:none){#atirar{display:block;background:#b8321f}kbd{display:none}}
 #carga{position:fixed;inset:0;display:grid;place-items:center;background:#151615;font-size:18px;z-index:3}
 </style></head><body><canvas id="tela" aria-label="Vista em primeira pessoa segurando a pistola V9"></canvas>
+<div id="mira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div id="ajuda"><h1>V9 na Mão</h1><p>Clique para atirar. Segure o botão direito ou Shift para mirar. W A S D anda. Esc mostra os botões.</p></div><div id="balas"></div><div id="aviso" role="status"></div>
 <div id="painel"><button id="atirar">Atirar</button><button id="mirar">Mirar</button><button id="recarrega">Recarregar<kbd>R</kbd></button><button id="olhar">Olhar a arma<kbd>F</kbd></button><button id="uma" aria-pressed="false">Uma mão<kbd>Q</kbd></button><button id="lento" aria-pressed="false">Câmera lenta<kbd>C</kbd></button><button id="trava">Travar<kbd>T</kbd></button><button id="pele">Cor da pele<kbd>P</kbd></button><button id="som">Som ligado</button></div>
 <div id="carga">Vestindo as mãos…</div>

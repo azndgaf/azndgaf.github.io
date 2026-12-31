@@ -10,7 +10,21 @@ O programa procura a pose em que a pele **encosta** na arma sem entrar, dentro d
 | dedo médio, do nó à ponta | 108 mm | cerca de 106 |
 | indicador | 94 mm | cerca de 93 |
 | V9 comprida e alta | 189 x 130 mm | tamanho real de pistola média |
-**Regra que consertou tudo:** ao fechar num cabo, o dedo dobra mais na **junta do meio** do que na base e na ponta. A primeira versão dobrava só na base e parecia boneco.
+**As leis da mão (volta 2, 30/12).** O Victor testou: "os dedos tudo torto". Eu dobrava cada dedo no eixo da mão **aberta em leque**, e cada um por conta própria. Prove sempre com a mão fechando no ar, sem arma (`fonte/py/punho.py`).
+1. **Fechados, os dedos apontam para o mesmo ponto do pulso** (eatonhand.com, Orthobullets). Eixo por dedo em `CONV`.
+2. **Dedo fechado quase não abre para o lado.** Só o indicador, com a base reta, vai para o gatilho.
+3. **A ponta acompanha o meio:** perto de 0,7 grau para cada grau (J. Orthop. Surg. Res. 2008, 3:27).
+4. **Ninguém dobra sozinho:** o vizinho vai junto.
+5. **Alcance:** base 85, meio 110, ponta 65 graus.
+
+**O coice é uma briga entre a arma e a mão (volta 3, `fonte/src/coice.js`).** Uma conta só, com peso, alavanca e músculo; muda a arma, muda tudo.
+- **O pulo é decidido pelo aperto que já estava lá.** O músculo esticado responde em 25 a 50 ms e de novo em 50 a 100 ms (PLoS One 2016, e0163854): a arma já está no alto. O reflexo só traz de volta. Por isso o aperto sobe **antes** do tiro: descanso, dedo no gatilho, mira.
+- **V9, três toques:** empurrão, ferrolho batendo atrás (é aqui que o cano sobe) e ferrolho fechando (o cano mergulha). Ferrolho no fundo em 18 ms, fechado em 62.
+- **Primeiro a arma anda na mão, depois a mão anda:** 1 grau e 1,3 mm de carne amassando. Sem isso parece colada.
+- **Mão mole, pulo maior.** Medido, duas mãos firmes: 4,9 graus; moles: 6,6; uma mão: 10,7.
+- **Cada arma tem um efeito** (pronto para usar em `ARMAS`, falta ver com o modelo de cada uma): `.38` um tapa só, sem mergulho, rola na palma; `doze` empurra o ombro e o tronco 4,6 cm; `fuzil` curto no ombro, com a tremida do ferrolho pesado. Números do jogo.
+**Tendões e músculos (`fonte/py/tendao.py`).** Relevo de verdade na pele, em quatro grupos: tendão do indicador, dos outros dedos, do punho e músculo. O do indicador salta com o dedo esticado e **some quando ele aperta o gatilho**. Os do punho saltam com o aperto e com o tranco. Músculo duro treme menos. Na Unreal: quatro formas (morph) mais mapa de relevo, movidas pelos mesmos quatro números.
+**Mira na tela:** mostra para onde o cano aponta de verdade, abre com movimento e coice, some ao mirar.
 **Pegada:** vão entre polegar e indicador colado no rabo do cabo, bem alto; três dedos na frente; a esquerda tapa o vão do lado, dedos por cima dos dedos, os dois polegares para a frente; indicador deitado no corpo da arma até a hora do tiro.
 **Pente:** palma para cima, base no meio da mão, indicador subindo pela frente. **Ferrolho:** mão por cima, polegar para o peito, mindinho para o cano, **cotovelo abre**.
 

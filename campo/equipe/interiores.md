@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12 · DA DIREÇÃO · para depois dos rostos
+Na mão de perto, o vinco do pulso aparece como **fio claro** em volta, e a palma rosada acaba em linha. Vinco é sombra, e a troca de cor leva uns 2 cm.
+
 ### 30/12, 21h50 · PRONTO PARA O PC · folhas novas do ELE 2 e do ELE 3
 **Olhe:** `../unreal/prontos/pele-viva/fotos/rosto/ele2-em-cima-ele3-embaixo-no-molde.jpg` e `folhas-em-cima-dos-dois.jpg`.
 **PC:** pegue as folhas **deste envio** (as anteriores a ele tinham a têmpora reta; as de `d342ead0`, quebradas). Meia página para cada um em `ele2/RECEITA.md` e `ele3/RECEITA.md`; como pôr em `ROSTO.md`. `Melanina`: **0,275** e **0,108**.

@@ -4,11 +4,18 @@ z=np.load('/home/claude/pov/osso.npz'); X=z['X']*10; F=z['F']; W=z['W']; N=[str(
 K=['polegar','indicador','medio','anelar','minimo']; IM=N.index('mao'); H0=H[IM].copy()
 l=np.load('/tmp/pv/linhas.npz'); TH=dict(zip(K,[92,15,22,10,-17])); VN=l['N']
 u_h=nor(T[IM]-H0); row=H[N.index('minimo_a')]-H[N.index('indicador_a')]; row=nor(row-u_h*(row@u_h)); dor=np.cross(row,u_h); DM=z['DM']; sinal=np.sign(dor@DM); dor=dor*sinal      # moldura da mão: dedos, indicador->mínimo, dorso
-AX={}      # eixo de dobrar e de abrir de cada junta (no repouso)
+AX={}; LEQUE={}      # eixos: a base dobra em torno da fileira de nós; o meio e a ponta, no mesmo plano, depois de tirar o leque da mão aberta
+CONV=dict(indicador=-3.,medio=1.,anelar=7.,minimo=15.)      # graus: os dedos fechados apontam para o mesmo ponto do pulso
+def gira(v,e,a): return Ro.from_rotvec(np.asarray(e)*a).apply(v)
+sg=1.
 for k in K:
     P_=l[k]*10; ax=nor(P_[1]-P_[8]); e1=nor(np.array([1.,0,.1])-ax*(ax@np.array([1.,0,.1]))); e2=np.cross(ax,e1); a=np.radians(TH[k]); d=e1*np.cos(a)+e2*np.sin(a)
-    for s in 'abc':
-        i=N.index(k+'_'+s); dr=nor(T[i]-H[i]); do=nor(d-dr*(d@dr)); AX[i]=(np.cross(do,dr),do,dr)      # girar + em torno do 1o = fechar
+    if k=='polegar':
+        for s in 'abc': i=N.index(k+'_'+s); dr=nor(T[i]-H[i]); do=nor(d-dr*(d@dr)); AX[i]=(np.cross(do,dr),do,dr)
+        continue
+    i=N.index(k+'_a'); dr=nor(T[i]-H[i]); LEQUE[k]=np.arctan2(np.cross(u_h,dr)@dor,(dr@u_h)); eixo=np.cross(dor,u_h); eixo=gira(eixo,dor,np.radians(CONV[k])); AX[i]=(eixo,dor,dr)
+    ev=gira(eixo,dor,LEQUE[k])      # o mesmo eixo, visto no dedo aberto
+    for s in 'bc': i=N.index(k+'_'+s); dr=nor(T[i]-H[i]); e=nor(ev-dr*(ev@dr)); AX[i]=(e,np.cross(dr,e),dr)
 MAOS=[IM]+[N.index(k+'_'+s) for k in K for s in 'abc']
 def quats(p):
     """p: 6 da raiz + 4 por dedo (dobra a, abre, dobra b, dobra c) + 5 do polegar (dobra a, abre, gira, dobra b, dobra c)"""
@@ -16,7 +23,7 @@ def quats(p):
     for k in K:
         a,b,c=[N.index(k+'_'+s) for s in 'abc']
         if k=='polegar': f,ab,tw,g,h=p[j:j+5]; j+=5; R[a]=Ro.from_rotvec(AX[a][1]*ab)*Ro.from_rotvec(AX[a][2]*tw)*Ro.from_rotvec(AX[a][0]*f)
-        else: f,ab,g,h=p[j:j+4]; j+=4; R[a]=Ro.from_rotvec(AX[a][1]*ab)*Ro.from_rotvec(AX[a][0]*f)
+        else: f,ab,g,h=p[j:j+4]; j+=4; R[a]=Ro.from_rotvec(AX[a][0]*f)*Ro.from_rotvec(AX[a][1]*(ab-LEQUE[k]))
         R[b]=Ro.from_rotvec(AX[b][0]*g); R[c]=Ro.from_rotvec(AX[c][0]*h)
     return R
 def fk(p):
@@ -53,18 +60,21 @@ def palma(cu,cr,raio):      # disco na palma, em mm da moldura da mão
 # dobra que a mão parada já tem, para falar em ângulo de verdade
 REP={}
 for k in K[1:]:
-    a,b,c=[N.index(k+'_'+q) for q in 'abc']; g=lambda x,y,i:np.arctan2(np.cross(x,y)@AX[i][0],x@y); REP[k]=(g(u_h,AX[a][2],a),g(AX[a][2],AX[b][2],b),g(AX[b][2],AX[c][2],c))
-def natural(p,alvo,w=1.):      # alvo por dedo em graus: base, meio, ponta. Vizinhos dobram parecido; a ponta segue o meio
-    r=[]; V=[]
-    for i,k in enumerate(K[1:]):
-        q=p[11+i*4:15+i*4]; v=np.array([q[0],q[2],q[3]])+REP[k]; V.append(v)
-        if k in alvo: r+=list((v-np.radians(alvo[k]))*np.array([2.2,3.4,3.6])*w)
-    for i in(1,2): r+=list((V[i+1]-V[i])*np.array([1.2,1.6,1.4])*w)
-    return np.array(r)
-SA=dict(f=(-.15,1.75),ab=(-.30,.30),g=(0.,1.95),h=(0.,1.35)); SP=[(-.7,1.0),(-.9,.9),(-.9,.9),(-.25,1.1),(-.35,1.4)]
-lo=[-400]*3+[-7]*3+[a for a,b in SP]+[-.45,-.28,-.25,-.15]*4; hi=[400]*3+[7]*3+[b for a,b in SP]+[1.5,.28,1.8,1.2]*4
+    a,b,c=[N.index(k+'_'+q) for q in 'abc']; g=lambda x,y,i:np.arctan2(np.cross(x,y)@AX[i][0],x@y); REP[k]=(g(u_h,gira(AX[a][2],dor,-LEQUE[k]),a),g(AX[a][2],AX[b][2],b),g(AX[b][2],AX[c][2],c))
+def natural(p,alvo,w=1.):
+    """Lei da mão. alvo por dedo em graus: base, meio, ponta. 1) ninguém dobra sozinho: a diferença entre vizinhos segue a do alvo; 2) a ponta faz uns 65% do meio; 3) dedo fechado não abre para o lado (ligamento esticado); 4) dentro do que a junta alcança"""
+    V=[];A=[];B=[]
+    for i,k in enumerate(K[1:]): q=p[11+i*4:15+i*4]; V.append(np.array([q[0],q[2],q[3]])+REP[k]); A.append(np.radians(alvo[k])); B.append(q[1])
+    V=np.array(V);A=np.array(A);B=np.array(B); r=[((V-A)*np.array([1.5,1.7,1.2])*w).ravel()]; lk=alvo.get('_solto',())
+    for i in range(3):
+        if i in lk: continue
+        r.append(((V[i+1]-V[i])-(A[i+1]-A[i]))*np.array([5.5,5.5,4.]))
+    r.append((V[:,2]-(A[:,2]/np.maximum(A[:,1],.2))*V[:,1])*4.5); r.append(B*(np.array([1.2,9,9,9])+np.array([14,9,9,9])*np.clip(V[:,0]-np.array([.6,0,0,0]),0,1.4))); r.append((p[6:11]-np.array(alvo.get('_pol',(.05,.05,0,.2,.2))))*np.array([.8,.8,1.6,3.2,3.2])); r.append(np.minimum(V[:,1]-np.radians(8),0)*8); r.append(np.maximum(V[:,0]-np.radians(80),0)*12)
+    return np.concatenate(r)
+SA=dict(f=(-.15,1.75),ab=(-.30,.30),g=(0.,1.95),h=(0.,1.35)); SP=[(-.7,1.0),(-.9,.9),(-.55,.55),(-.12,1.0),(-.2,1.3)]
+lo=[-400]*3+[-7]*3+[a for a,b in SP]+[-.45,-.32,-.25,-.2]+[-.45,-.14,-.25,-.2]*3; hi=[400]*3+[7]*3+[b for a,b in SP]+[1.45,.32,1.8,1.2]+[1.45,.14,1.8,1.2]*3
 def resolve(p0,sdf,cont,extra=lambda M,p:[],prior=None,w_pr=.6,folga=1.2,it=60,verb=1):
-    p0=np.clip(p0,np.array(lo)+1e-3,np.array(hi)-1e-3); prior=p0.copy() if prior is None else prior; es=np.array([14.]*3+[.22]*3+[.5]*5+[.6,.12,.6,.5]*4); xs,ws=X[S],W[S]; ci=[(rng.choice(c,min(len(c),24),replace=False) if len(c)>24 else c,al,k) for c,al,k in cont]
+    p0=np.clip(p0,np.array(lo)+1e-3,np.array(hi)-1e-3); prior=p0.copy() if prior is None else prior; es=np.array([14.]*3+[.22]*3+[.5]*5+[.6,.10,.6,.5]*4); xs,ws=X[S],W[S]; ci=[(rng.choice(c,min(len(c),24),replace=False) if len(c)>24 else c,al,k) for c,al,k in cont]
     def f(p):
         M=fk(p); d=sdf(pele(M,xs,ws)); r=[np.minimum(d+folga,0)*.55]
         for c,al,k in ci: q=pele(M,X[c],W[c]); r.append((np.clip(sdf(q),-3,25)-al)*k/np.sqrt(len(c))*2.2)
