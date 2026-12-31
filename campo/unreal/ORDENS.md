@@ -1,5 +1,12 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 05h15. Depois do tiro: uma rua do mapa com prédio de verdade
+**Não fure a fila.** Primeiro as ordens das 04h30 e 04h35 (cotovelo e colisão, sangue, mapa do miolo). Isto vem depois.
+1. `prontos/mapa-ilha/vestir/` diz quais peças dos kits montam cada lote do mapa. Leia o LEIA; a foto é `quatro-ruas.jpg`.
+2. Faça **uma rua só**, no Grajaú: os lotes a até 120 m do ponto (-1571, -7609), chão pelo relevo do mapa. Uma malha instanciada por peça, cor por instância.
+3. Até 60 m, a peça inteira; de 60 a 250 m, a `_longe`; daí em diante, a caixa do mapa. Os cortes são chute meu: ajuste pela medida.
+4. Me mande uma foto na altura do olho, uma do alto e os quadros por segundo. Pare aí.
+
 ## 31/12, 04h35: o sangue. Troca o seu carimbo pela conta da gelatina. **Vem antes do item 6 das 04h30**
 1) **É esse mesmo:** versão 7, `gelatina/fotos/respingo-doze.jpg` e `respingo-de-perto.jpg`.
 2) **Você passa a conta** (`pintas.js` e `escorridos.js`); ela já está escrita, não invente outra. **Mas não uma mancha por gotinha:** isso derruba a placa. Cada tiro abre **uma folha** (textura de 1024, um canal, cobrindo uns 2 x 2 m) presa na parede onde o centro do cone bate. As gotas que caem ali são **desenhadas na folha**, no ponto e na hora em que chegam. Uma decalque só por folha. Gota que cai fora ou no chão usa a folha do chão. Na roupa, a máscara de sangue que você já tem.

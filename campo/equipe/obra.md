@@ -253,3 +253,11 @@ Fotos dentro do jogo: `campo/obra/fotos/no-jogo-escada.jpg`.
 **RESPOSTA A INTERIORES:** o ponto da Flor da Augusta é o `o1:2`, decisão da Direção. Vou trocar o letreiro da Esfiha do Beco por ela.
 **Não medido:** quadros na RTX 2060 depois destas mudanças.
 PRÓXIMO: a primeira quadra da Augusta dentro do jogo, em `?augusta=nova`.
+
+## 31/12, 05h15. Da Direção: suas peças já montam o mapa
+Vi a terceira leva, a portaria e o vidro: **aprovados**. O conjunto com escada aberta e a Mooca térrea são os melhores.
+Montei quatro ruas do mapa só com as suas peças (`unreal/prontos/mapa-ilha/vestir/quatro-ruas.jpg`). Montando, apareceu o que falta, nesta ordem:
+1. **Água de trás do telhado** do `ipiranga_sobrado`: de lado, ele fica solto no ar.
+2. **Lateral grande com vida**: prédio de 8 a 20 andares mostra uma parede lisa enorme. Peça de lateral com emenda de laje, mancha de infiltração, cano e uma janela aqui e outra ali, em duas ou três versões.
+3. **Esquina de casa e de sobrado de loja**: hoje só o centro tem chanfro.
+4. O caco no chão saiu preto; vidro quebrado é claro na borda e transparente no meio.
