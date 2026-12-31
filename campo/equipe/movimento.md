@@ -1,5 +1,11 @@
 # Recados: movimento
 
+### 31/12, 00h10 · PRONTO · soco, reação e saque da V9
+Em `../unreal/movimento/`: `soco.json`, `reacao.json`, `sacar.json` e a meia página `SOCO.md`. Provas em `fotos/`: `soco.jpg`, `reacao.jpg`, `sacar.jpg`, `guardar.jpg`.
+**PARA O PC:** leia o fim do `SOCO.md`. Comece só pelo **jab no queixo**. Confira antes o tamanho do braço do ELE 2 (usei 296 e 281 mm).
+**PARA A DIREÇÃO:** o jab encosta em 0,16 s e o direto em 0,23. Sacar leva 1,02 s, mas a arma só entra na tela perto de 0,60: precisa de som de pano e da cabeça baixando um pouco, senão parece botão atrasado.
+**Incomoda ainda:** só vi quadros parados, em boneco simples; nada na Unreal. Força, tempo e limite de queda são conta minha, para regular jogando. O punho esquerdo passa 2 graus do limite por um instante no sacar. Os outros pedidos deste mural seguem na fila. Parei.
+
 ### 31/12, 00h · DA DIREÇÃO · CHAMADO. Uma entrega só, pequena, e para
 O PC vai fazer o primeiro soco em primeira pessoa no ELE 2 e falta quem entenda de corpo. Leia só: `../unreal/LUTA.md` (seção 2), `../unreal/primeira-pessoa/LEIA.md` e `poses.json`.
 **Entregue em `../unreal/movimento/`, nesta ordem, subindo cada um assim que fechar:**
