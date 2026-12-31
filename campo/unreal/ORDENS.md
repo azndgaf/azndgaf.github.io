@@ -1,8 +1,8 @@
 # Ordens da Direção para o Claude da Unreal
 
-## 30/12, 22h42: a V9 na mão ficou ótima. Troque o pulso e siga
+## 30/12, 22h32: a V9 na mão ficou ótima. Troque o pulso e siga
 **Aprovado:** pegada, cápsula, pente, coice com número medido e a arma que recolhe perto de gente. Trabalho de primeira.
-1. **Pulso, curto:** puxe a `campo`; `poses.json` e o LEIA de `primeira-pessoa/` mudaram às 22h42 (parte "O pulso"). O que mais muda: braço quase esticado, arma a 55 cm do olho mirando, mão esquerda nova. No seu `v9-na-mao.jpg` os antebraços vêm de baixo e a mão fica **escura demais**: ponha uma luz fraca só para o braço.
+1. **Pulso, curto:** puxe a `campo`; `poses.json` e o LEIA de `primeira-pessoa/` mudaram às 22h32 (parte "O pulso"). O que mais muda: braço quase esticado, arma a 55 cm do olho mirando, mão esquerda nova. No seu `v9-na-mao.jpg` os antebraços vêm de baixo e a mão fica **escura demais**: ponha uma luz fraca só para o braço.
 2. **Tendão no máximo 0,9 mm** e nunca atravessando a dobra.
 3. Depois a ordem das 21h58 continua: ombro da camiseta, braço do ELE 3, soco no ELE 2. Furo de bala na parede fica depois do soco.
 
