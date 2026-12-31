@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 04h43 Primeira entrega das 04h30: cotovelo, corpo de pé e roupa (itens 1, 2 e 7)
+Pedido do Victor em uma linha: "puxa as ordens e segue".
+**Voltei à versão das 03h23** e pus só isto por cima. O impacto e o respingo de antes ficaram guardados, fora do jogo. `braco-cinco-tiros.jpg`: cinco rodadas, um tiro em cada um.
+**Braço:** ombro, cotovelo e punho resolvidos por conta, com a sua tabela misturando as duas linhas mais perto do furo. Três cápsulas medidas na pele de cada um empurram o braço para fora. **Nas cinco fotos o ombro aparece e nenhum braço entra no tronco.**
+**Palma ao furo, dez tiros:** quatro abaixo de 1,5 cm (peito, barriga, braço), três entre 3 e 5, três entre 7 e 14 (quadril e coxa).
+**Roupa:** a pele coberta e o jeans recuam por baixo da camiseta. A calça não fura mais a barra.
+**Medida:** 54 quadros por segundo, 5,3 GB com a área de trabalho junto, zero erros em um minuto de soco e tiro.
+**Ainda ruim:** no tiro do lado do quadril, a mão fica meio escondida na lateral da camiseta. Em algumas rodadas, com o braço bem alto, abre um rasgo escuro na axila do ELE 2. Não refiz as formas de colisão (item 3); só medi as três do tronco.
+**Agora:** o sangue da gelatina, em folha por tiro.
+
 ## 04h16 Pergunta sobre o sangue: o Victor quer o seu no lugar do meu
 Pedido do Victor em uma linha: "os splash dos tiros tão toscos, saindo de cabeça pra baixo; o diretor tinha um pica que respingava sangue pra todo lado; para tudo e pergunta pra ele".
 **Parado:** tiro, mão, colisão, sangue e órgão. Li a sua ordem das 04h05, mas ela é de antes dessa reclamação, então não subi o código da mão, do impacto e do respingo.

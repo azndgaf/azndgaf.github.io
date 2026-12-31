@@ -383,6 +383,108 @@ def prova_custo(w, dt):
             f = z.ferido; f.guarda = getattr(f, 'guarda', None) or list(f.marcas); f.marcas = list(f.guarda) if n % 2 == 0 else [None]*len(f.marcas); [f.escreve(i) for i in range(len(f.marcas))]
         if n == 0: X.SystemLibrary.execute_console_command(w, 'Shot')
     if n >= 0 and u > .8: c['m'][int(n % 2 == 0)].append(dt)
+# prova da mão: cada tiro num lugar, mede a palma até o furo. (quem, osso, lado, altura, de onde vem em graus)
+MAO = [('ELE_2', 'spine_04', 9, 4, 0), ('ELE_3', 'spine_02', -9, 0, 0), None, ('ELE_2', 'thigh_l', 1, -14, 0), ('ELE_3', 'upperarm_r', 0, -8, 0), None, ('ELE_2', 'spine_02', -4, -6, 0), ('ELE_3', 'calf_r', 0, -12, 0), None, ('ELE_2', 'spine_04', -7, -4, 180), ('ELE_3', 'spine_04', 0, 8, 0)]
+def prova_mao(w, dt):
+    S['t'] += dt; luta(w, dt, False, False); i = S['i']; cv = lambda c: X.SystemLibrary.execute_console_command(w, c)
+    if 'apanha' not in S or (S['t'] < 7. and 'lg' not in S): return
+    if i >= len(MAO): X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False); return
+    nova = S.get('lg') != i
+    if nova: S['lg'] = i; S['t'] = 0.; S['foto'] = 0
+    if MAO[i] is None:
+        if nova: novos(w)
+        if S['t'] > 1.: S['i'] += 1
+        return
+    q, o, dx, dz, g = MAO[i]; z = S['apanha'][q]; x = S['gente'][q][0].get_actor_location().x
+    if nova: p = z.b.get_socket_location(o)+X.Vector(dx, 0, dz); D = X.Vector(-math.sin(math.radians(g)), -math.cos(math.radians(g)), 0); S['bala'].atira(p-D*110., D)
+    olha(w, (x+30, 135.), (x, 112. if o[:4] not in ('thig', 'calf') else 88.), 135., 5.); cv('fov 60')
+    for n, a in enumerate((.10, .30, 2.2)):
+        if S['foto'] == n and S['t'] > a: S['foto'] += 1; cv('Shot')
+    if S['foto'] > 2 and S['t'] > 2.7: X.log('MAO %s %s: %s' % (q, o, {l: (v['i'], v['por'], round(v.get('na_pele', -1), 1), round(v.get('erro', -1), 1)) for l, v in z.ferido.maos.vai.items()})); S['i'] += 1
+# prova do miolo: vários tiros no mesmo lugar, pela frente e pelas costas, e a câmera a dois palmos
+# prova curta da Direção: cinco rodadas, um tiro em cada pessoa, uma foto de corpo inteiro. (osso, lado, altura) no ELE 2 e no ELE 3
+CINCO = [(('spine_04', 8, 3), ('spine_02', -5, 0)), (('upperarm_l', 0, -9), ('spine_04', -8, 3)), (('spine_02', 7, -3), ('upperarm_r', 0, -9)), (('pelvis', 10, 2), ('lowerarm_l', 0, -8)), (('thigh_r', 0, -12), ('pelvis', -9, 2))]
+def prova_cinco(w, dt):
+    S['t'] += dt; luta(w, dt, False, False); i = S['i']; cv = lambda c: X.SystemLibrary.execute_console_command(w, c)
+    if 'apanha' not in S or (S['t'] < 7. and 'lg' not in S): return
+    if S.get('lg') != i:
+        S['lg'] = i; S['t'] = 0.; S['foto'] = 0; S['pior'] = {}; i and novos(w)
+        if i >= len(CINCO): X.log('CINCO FIM'); X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False)
+        return
+    olha(w, (0., 255.), (0., 84.), 112., -20.); cv('fov 62')
+    if S['foto'] == 0 and S['t'] > .9:
+        S['foto'] = 1
+        for q, (o, dx, dz) in zip(('ELE_2', 'ELE_3'), CINCO[i]): z = S['apanha'][q]; p = z.b.get_socket_location(o)+X.Vector(dx, 0, dz); S['bala'].atira(p+X.Vector(0, 100, 0), X.Vector(0, -1, 0))
+    for q in ('ELE_2', 'ELE_3'):
+        for l, v in S['apanha'][q].ferido.maos.vai.items():
+            if S['t'] > 1.6: S['pior'][q+l] = max(S['pior'].get(q+l, -99), v.get('dentro', -99))
+    if S['foto'] == 1 and S['t'] > 3.3: S['foto'] = 2; cv('Shot')
+    if S['t'] > 3.5:
+        for q in ('ELE_2', 'ELE_3'): f = S['apanha'][q].ferido; X.log('CINCO %s %s de_pe=%s mao=%s dentro=%s incl=%.1f' % (q, f.onde.get(0), f.caido is None, {l: (round(v.get('erro', -1), 1), 'cot %.1f' % v.get('cot', -1)) for l, v in f.maos.vai.items()}, {k: round(x, 1) for k, x in S['pior'].items() if k[:5] == q}, f.maos.incl)); [X.log('CINCO DBG %s %s' % (l, v['dbg'])) for l, v in f.maos.vai.items() if 'dbg' in v]
+        S['i'] += 1
+MIOLO = [('ELE_2', 'spine_04', -8, -2, 1, 0), ('ELE_3', 'spine_02', 3, 0, 1, 0), None, ('ELE_2', 'spine_04', 7, 2, 1, 1), ('ELE_3', 'spine_02', -5, 2, 4, 1), None, ('ELE_2', 'spine_04', -8, -2, 4, 0), ('ELE_3', 'lowerarm_l', 0, -5, 2, 0), None, ('ELE_2', 'thigh_l', 0, -14, 3, 0), ('ELE_3', 'spine_02', 3, 0, 4, 0)]
+def prova_miolo(w, dt):
+    S['t'] += dt; luta(w, dt, False, False); i = S['i']; cv = lambda c: X.SystemLibrary.execute_console_command(w, c)
+    if 'apanha' not in S or (S['t'] < 7. and 'lg' not in S): return
+    if i >= len(MIOLO): X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False); return
+    nova = S.get('lg') != i
+    if nova: S['lg'] = i; S['t'] = 0.; S['foto'] = 0
+    if MIOLO[i] is None:
+        if nova: novos(w)
+        if S['t'] > .8: S['i'] += 1
+        return
+    q, o, dx, dz, n, tras = MIOLO[i]; z = S['apanha'][q]; f = z.ferido
+    if nova:
+        p = z.b.get_socket_location(o)+X.Vector(dx, 0, dz)
+        for k in range(n): c = X.Vector(p.x+(0, 1.3, -.6, .5)[k], p.y+110., p.z+(0, .5, 1.2, -1.1)[k]); S['bala'].atira(c, X.Vector(0, -1, 0))
+        f.maos.vai = {}; f.maos.larga()
+    f.cai = None; f.morto = False; f.maos.vai = {}
+    W, r = f.osso(f.onde[0]); m = f.marcas[0]; V_ = lambda v: X.Vector(*v[:3]); lv = lambda v: X.MathLibrary.transform_location(W, X.MathLibrary.inverse_transform_location(r, v)); a, b = lv(V_(m[0])), lv(V_(m[0])+V_(m[1])); P = b if tras else a; D = (b-a).normal()*(1. if tras else -1.); L = D.cross(X.Vector(0, 0, 1)).normal(); k = 0 if S['t'] < 1.1 else 1; g = math.radians((8, 42)[k])
+    O = P+(D*math.cos(g)+L*math.sin(g))*24.; X.GameplayStatics.get_player_pawn(w, 0).set_actor_location(O, False, True); X.GameplayStatics.get_player_controller(w, 0).set_control_rotation(X.MathLibrary.find_look_at_rotation(O, P)); cv('fov 32')
+    if S['foto'] == k and S['t'] > (.9, 1.7)[k]: S['foto'] += 1; cv('Shot')
+    if S['foto'] > 1 and S['t'] > 2.: S['i'] += 1
+# vinte tiros sorteados, um em cada pessoa por rodada: palma até o furo e quanto o osso andou
+def prova_vinte(w, dt):
+    S['t'] += dt; luta(w, dt, False, False); i = S['i']; cv = lambda c: X.SystemLibrary.execute_console_command(w, c)
+    if 'apanha' not in S or (S['t'] < 7. and 'lg' not in S): return
+    import random as rd
+    if S.get('lg') != i:
+        if i == 0: rd.seed(int(os.environ.get('SORTE', 7)))
+        S['lg'] = i; S['t'] = 0.; S['foto'] = 0; i and novos(w)
+        if i >= 10: X.log('VINTE FIM'); X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False)
+        return
+    olha(w, (0., 200.), (0., 105.), 128., -20.); cv('fov 72')
+    if S['foto'] == 0 and S['t'] > .9:
+        S['foto'] = 1; S['v'] = []
+        for q in ('ELE_2', 'ELE_3'):
+            z = S['apanha'][q]; o = rd.choice(['spine_04', 'spine_04', 'spine_02', 'spine_02', 'pelvis', 'thigh_l', 'thigh_r', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'calf_r']); n = z.ferido.n; g = math.radians(rd.choice((0, 0, 20, -25, 180))); D = X.Vector(-math.sin(g), -math.cos(g), 0); b = o[:4] in ('spin', 'pelv'); p = z.b.get_socket_location(o)+X.Vector(rd.uniform(-9, 9) if b else 0, 0, rd.uniform(-5, 5) if b else -9); S['bala'].atira(p-D*100., D); S['v'].append((q, o, round(math.degrees(g)), z.ferido.n > n))
+    if S['foto'] == 1 and S['t'] > 3.3: S['foto'] = 2; cv('Shot')
+    if S['t'] > 3.5:
+        for q, o, g, foi in S['v']:
+            f = S['apanha'][q].ferido; M_ = f.maos; r = [(l, round(v.get('erro', -1), 1), v['por'], round(v.get('dentro', -99), 1)) for l, v in M_.vai.items()]; X.log('VINTE %s %s %d acertou=%s caiu=%s andou=%.1f %s' % (q, f.onde.get(0, o), g, foi, f.caido is not None, getattr(f, 'andou', -1), r))
+        if os.environ.get('MAODBG'):
+            z = S['apanha']['ELE_2']; f = z.ferido
+            for l in f.maos.vai:
+                c, d, n = f.maos.palma(l); v = f.maos.vai[l]; P, N = f.maos.ferida(v['i']); X.log('DBG %s alvo-palma=%s cot=%s ombro=%s comp=%s guia=%s rg=%s' % (l, [round(a-b, 1) for a, b in zip(P, c)], [round(x) for x in S['bala'].angulos(f)['lowerarm'+l][0]], [round(z.J[o+l].get_current_swing1()) if 0 else 0 for o in ('upperarm',)], [round(x, 1) for x in f.maos.ombro(l)[0]]+[round(f.maos.ombro(l)[1], 1)], z.guia, z.rg)); X.log('DBG lim '+str([(o, [round(x) for x in (z.J[o+l].get_current_swing1(), z.J[o+l].get_current_swing2(), z.J[o+l].get_current_twist())]) for o in ('clavicle', 'upperarm', 'lowerarm', 'hand')]))
+        S['i'] += 1
+IMPACTO = [('ELE_2', 'spine_04', 5, 0, 0), ('ELE_3', 'spine_02', 4, 0, 0), None, ('ELE_2', 'thigh_r', 0, -10, 0), ('ELE_3', 'upperarm_l', 0, -6, 0)]
+def prova_impacto(w, dt):
+    S['t'] += dt; luta(w, dt*(.12 if S.get('lento') else 1.), False, False); i = S['i']; cv = lambda c: X.SystemLibrary.execute_console_command(w, c)
+    if 'apanha' not in S or (S['t'] < 7. and 'lg' not in S): return
+    if i >= len(IMPACTO): X.unregister_slate_post_tick_callback(G_); X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False); return
+    nova = S.get('lg') != i
+    if nova: S['lg'] = i; S['t'] = 0.; S['foto'] = -1
+    if IMPACTO[i] is None:
+        if nova: novos(w)
+        if S['t'] > 1.: S['i'] += 1
+        return
+    q, o, dx, dz, g = IMPACTO[i]; z = S['apanha'][q]; x = S['gente'][q][0].get_actor_location().x; olha(w, (x+(150 if x > 0 else 175), 95.), (x+12, 118.), 135., -45.); cv('fov 72')
+    if S['foto'] < 0:
+        if S['t'] < .5: return
+        S['foto'] = 0; S['t'] = 0.; p = z.b.get_socket_location(o)+X.Vector(dx, 0, dz); D = X.Vector(-.25, -1, 0).normal(); S['bala'].atira(p-D*110., D); X.GameplayStatics.set_global_time_dilation(w, .12); S['lento'] = 1; return
+    for n, a in enumerate((.03, .09, .18, .40, 1.0, 4.)):
+        if S['foto'] == n and S['t'] > (a/.12 if n < 4 else .40/.12+a-.40): S['foto'] += 1; cv('Shot'); n == 3 and (X.GameplayStatics.set_global_time_dilation(w, 1.), S.pop('lento', 0))
+    if S['foto'] > 5 and S['t'] > 7.3: S['i'] += 1
 REAGE = [('ELE_2', (0., 166.), 'direto', 1, 0), ('ELE_3', (3.5, 162.), 'cruzado', -1, 35), ('ELE_2', None, 'direto', 1, 40)]; QUANDO = (.12, .30, .60, 1.6, 4.4, 8.0)
 def prova_reage(w, dt):
     S['t'] += dt; luta(w, dt, False, False); i = S['i']
@@ -475,7 +577,7 @@ def passo(dt):
         elif os.environ.get('PANCADA_V9'): prova_v9(w, dt); return
         elif os.environ.get('PANCADA_SOCO'):
             if not S.get('v9'): olha(w, (0., 215.), (0., 158.)); v9(w, dt, False, False); return
-            dict(custo=prova_custo, fundo=prova_fundo, queda=prova_queda, cano=prova_cano, tiro=prova_tiro, nuca=prova_nuca, reage=prova_reage, lugar=prova_lugar, musculo=prova_musculo, ferida=prova_ferida).get(os.environ['PANCADA_SOCO'], prova_soco)(w, dt); return
+            dict(cinco=prova_cinco, vinte=prova_vinte, miolo=prova_miolo, impacto=prova_impacto, mao=prova_mao, custo=prova_custo, fundo=prova_fundo, queda=prova_queda, cano=prova_cano, tiro=prova_tiro, nuca=prova_nuca, reage=prova_reage, lugar=prova_lugar, musculo=prova_musculo, ferida=prova_ferida).get(os.environ['PANCADA_SOCO'], prova_soco)(w, dt); return
         elif S['prova'] and not os.environ.get('PANCADA_DOIDO'): prova(w, dt); return
         if os.environ.get('PANCADA_DOIDO'): parte('robo', lambda: doido(w, dt))
         parte('saiu', lambda: saiu(w) and X.SystemLibrary.quit_game(w, None, X.QuitPreference.QUIT, False))

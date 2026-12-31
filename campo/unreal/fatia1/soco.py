@@ -144,7 +144,7 @@ def pega(n):                                              # cada arquivo se carr
     if n not in GUARDADO: GUARDADO[n] = U.load_asset(n)
     return GUARDADO[n]
 class Alvo:                                              # quem apanha
-    ferido = None; fraco = ()                            # bala.py: o que o tiro fez, e o braço que não obedece mais
+    guia = (); frouxo = (); ferido = None; fraco = ()                            # bala.py: o que o tiro fez, e o braço que não obedece mais
     tiro = lambda s: bool(s.ferido and s.ferido.n and s.rg and len(s.rg['m'])+(s.rg['m'] == 'c') > 1 or s.ferido and s.ferido.cai is not None)
     def __init__(s, w, a, corpo, rosto, q='ELE_2'):
         s.w, s.a, s.b, s.f = w, a, corpo, rosto; s.q = q; s.rg = None; s.vai = None; s.t = 9.; s.peso = 0.; s.no_chao = None; s.levou = 0.; b = corpo
@@ -197,7 +197,7 @@ class Alvo:                                              # quem apanha
         for o in s.ossos:
             p = [v for c, v in MUSCULO.items() if o.startswith(c)]
             if not p: continue
-            g = (.35 if o[:5] in ('upper', 'lower', 'hand_') and o[-2:] in s.fraco else 1.)*k*(nuca if o in ('head', 'neck_01', 'neck_02') else 1.8 if s.rg and o[:5] == 'spine' else 1); d = U.PhysicalAnimationData()
+            g = (.36 if o in s.frouxo else 1.)*(.10 if o[:5] in ('upper', 'lower', 'hand_') and (o[-2:] in s.guia or 'f'+o[-2:] in s.guia) else .30 if o[:5] == 'clavi' and o[-2:] in s.guia else .35 if o[:5] in ('upper', 'lower', 'hand_') and o[-2:] in s.fraco else 1.)*k*(nuca if o in ('head', 'neck_01', 'neck_02') else 1.8 if s.rg and o[:5] == 'spine' else 1); d = U.PhysicalAnimationData()
             for c, v in dict(is_local_simulation=local, orientation_strength=p[0][0]*g, angular_velocity_strength=p[0][1]*max(.35, math.sqrt(g))*(2.1 if s.rg and o[:5] in ('upper', 'lower', 'clavi', 'hand_') else 1.5 if s.rg and o[:5] == 'spine' else 1.) if g > 0 else 0., position_strength=0., velocity_strength=0., max_linear_force=0., max_angular_force=0.).items(): d.set_editor_property(c, v)
             s.pa.apply_physical_animation_settings(o, d)
     doi_ = 0.

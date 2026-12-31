@@ -3,10 +3,10 @@
 # Bala fura, não arremessa: quem cai, cai porque a perna falha. Só adulto.
 import json, math, os, random
 import unreal as U
-import bala_mat, soco
+import bala_mat, soco, mao
 from sangue import bate
 from arma_v9 import so, me, ve, pt, cr, tam, un, qm, qi
-M = U.MathLibrary; FORMA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'corpo_forma.json'))); AC, AS = U.AngularConstraintMotion, U.AttachmentRule
+M = U.MathLibrary; FORMA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'corpo_forma.json'))); AC, AS = U.AngularConstraintMotion, U.AttachmentRule; mao.Maos.FORMA = FORMA; BARRA = mao.Maos.BARRA = dict(ELE_2=78.7, ELE_3=73.6)      # altura da barra da camiseta em repouso, medida na malha
 GRUPO = lambda o: 'cabeca' if o == 'head' else 'braco'+o[-2:] if o[:5] in ('upper', 'lower', 'hand_') else 'perna'+o[-2:] if o[:4] in ('thig', 'calf', 'foot') else 'tronco'
 SAI = dict(cabeca=.75, braco=.95, perna=.80, tronco=.55); PESO = 2.6*2.0      # kg·m/s da 9 mm, duas vezes o real
 V = lambda p: U.Vector(*p)
@@ -34,10 +34,11 @@ JUNTINHO = [('thigh_l', 'spine_02'), ('thigh_r', 'spine_02'), ('upperarm_l', 'sp
 gq = lambda T: T.rotation
 class Ferido:                                            # o que a bala fez nesta pessoa
     def __init__(s, z, roupa):
-        s.z = z; s.marcas = [None]*bala_mat.N; s.n = 0; s.tronco = s.pernas = 0; s.bracos = set(); s.cai = None; s.caido = None; s.morto = False; s.vida = 1.; s.poca = None; s.t = 0.; s.pinga = []; s.rep = {}; s.vk = 1.; s.baixo = {}; s.onde = {}; s.liga(roupa)
+        s.z = z; s.marcas = [None]*bala_mat.N; s.n = 0; s.tronco = s.pernas = 0; s.bracos = set(); s.cai = None; s.caido = None; s.morto = False; s.vida = 1.; s.poca = None; s.t = 0.; s.pinga = []; s.rep = {}; s.vk = 1.; s.baixo = {}; s.onde = {}; s.normais = {}; s.frente = {}; s.maos = mao.Maos(z); s.liga(roupa)
     def liga(s, roupa):                                  # as peles e os panos que recebem os números
         s.roupa = roupa; s.mi = [(m, 'Pele ') for m in s.z.carne.mi]
         for c in (s.z.b, roupa): s.mi += [(c.create_dynamic_material_instance(i), 'Pele ' if c is s.z.b else '') for i in range(c.get_num_materials()) if c.get_material(i)]
+        s.encolhe(4.5); j = roupa.get_material(0); j and [j.set_scalar_parameter_value(n, v) for n, v in (('Recua', 4.5), ('Barra', BARRA[s.z.q]))]      # a pele e o jeans que ficam debaixo da camiseta recuam: nada fura o pano
         [s.escreve(i) for i in range(bala_mat.N) if s.marcas[i]]
     def encolhe(s, cm):                                  # caído, o ombro torce mais que a roupa: a pele coberta recua para não furar a camiseta
         [m.set_scalar_parameter_value('Pele SobPano', cm) for m, n in s.mi if n]
@@ -73,7 +74,7 @@ class Bala:
     def cuida(s, q, z, roupa):                           # a pessoa nova, ou a mesma com a peça trocada pelo motor
         f = s.F.get(q)
         if f is None: f = s.F[q] = Ferido(z, roupa); s.juntas(f, 'lowerarm*')
-        elif f.z is not z: f.z = z; f.rep = {}; f.__dict__.pop('livres', None); s.juntas(f, 'lowerarm*'); f.liga(roupa); z.ferido = f; f.caido is not None and s.derruba(f, f.morto)
+        elif f.z is not z: f.z = z; f.rep = {}; f.__dict__.pop('livres', None); s.juntas(f, 'lowerarm*'); f.liga(roupa); z.ferido = f; f.maos.zera(z); f.caido is not None and s.derruba(f, f.morto)
         z.ferido = f
     def parede(s, O, D, ate=2500.):
         for fino in (False, True):                       # parede sem colisão simples: vale a forma dela mesma
@@ -98,7 +99,7 @@ class Bala:
         ator = next(iter(s.F.values())).z.a; s.pecas = []; bola = U.load_asset('/Engine/BasicShapes/Cube'); mat = U.load_asset('/Game/GenteTeste/MI_cinza')
         for _ in range(12): c = ator.call_method('AddComponentByClass', args=(U.StaticMeshComponent, True, U.Transform(), False)); c.set_mobility(U.ComponentMobility.MOVABLE); c.set_static_mesh(bola); mat and c.set_material(0, mat); c.set_collision_enabled(U.CollisionEnabled.NO_COLLISION); c.set_cast_shadow(False); c.set_visibility(False, False); s.pecas.append(c)
     def fura(s, f, c, O, D, saiu):
-        z, (t0, t1, o, p, d, g) = f.z, c; i = f.n % bala_mat.N; f.n += 1; f.baixo.pop(i, None); f.onde[i] = o; f.marcas[i] = ((*p, s.agora()), (*ve(d, t1-t0), (1. if saiu else 0.)+random.uniform(.05, .85))); f.caido is not None and f.caido > 1.3 and f.deita(s.agora(), i); f.escreve(i); E, X = O+D*t0, O+D*t1; r = lambda k: random.uniform(-k, k)
+        z, (t0, t1, o, p, d, g) = f.z, c; i = f.n % bala_mat.N; f.n += 1; f.baixo.pop(i, None); f.onde[i] = o; f.normais[i] = mao.normal(FORMA[z.q], o, p, d); f.frente[i] = False; f.marcas[i] = ((*p, s.agora()), (*ve(d, t1-t0), (1. if saiu else 0.)+random.uniform(.05, .85))); f.caido is not None and f.caido > 1.3 and f.deita(s.agora(), i); f.escreve(i); E, X = O+D*t0, O+D*t1; r = lambda k: random.uniform(-k, k)
         # respingo: pouco para trás, leque fino e curto para o lado da saída
         for _ in range(2): z.sg.gota(E-D*1., D*-random.uniform(40, 120)+U.Vector(r(45), r(45), r(40)+15), random.uniform(.10, .18))
         if saiu:
@@ -120,7 +121,7 @@ class Bala:
         elif g[:5] == 'perna': f.pernas += 1; f.modo = 'p'+l[1]; f.cai = R(12., 21.) if f.pernas == 1 else .12
         else: f.bracos.add(l); z.fraco = set(f.bracos); f.modo = 'a'+l[1]; f.cai = None if len(f.bracos) < 2 and antes is None else R(9., 18.)
         if antes is not None: f.cai = min(antes, f.cai if f.cai is not None else antes)
-        z.vai = (.22, f.modo); f.tonto = 0.; z.nuca = 1.; z.musculo(f.vk, 1.)
+        z.vai = (.22, f.modo); f.tonto = 0.; f.maos.escolhe((f.n-1) % bala_mat.N); z.nuca = 1.; z.musculo(f.vk, 1.)
     def derruba(s, f, morto):                            # o corpo inteiro vira física: a perna falha e ele cai do jeito dele
         z = f.z; b = z.b; f.caido = 0.; f.fica = random.uniform(25., 60.) if not morto else 0.; U.log('BALA: %s cai %s' % (z.q, 'morto' if morto else 'vivo')); z.vai = None
         b.set_collision_response_to_channel(U.CollisionChannel.ECC_WORLD_DYNAMIC, U.CollisionResponseType.ECR_BLOCK)
@@ -152,10 +153,10 @@ class Bala:
             pai, d, y, h, a, b, lado, torce = s.eixos(f, o); D = [qm(Q(W), qi(Q(r))) for W, r in (f.osso(pai), f.osso(o))]; q = qm(qi(D[0]), D[1]); c = pt(q[:3], d); n = math.hypot(c, q[3]) or 1.; tw = tuple(ve(d, c/n))+(q[3]/n,); gt = (math.degrees(2*math.atan2(c, q[3]))+180) % 360-180; q = qm(q, qi(tw)); q = q if q[3] >= 0 else tuple(-x for x in q); n = math.sqrt(sum(x*x for x in q[:3])); g = math.degrees(2*math.atan2(n, q[3])); e = ve(q[:3], g/n) if n > 1e-6 else (0., 0., 0.); m = (pt(e, h), pt(e, y), gt);      # primeiro separa o giro em volta do osso, como a junta faz
             R[o] = (m, max(a-m[0], m[0]-b, abs(m[1])-lado, abs(m[2])-torce))
         return R
-    def apaga(s, f): f.morto = True; f.vk = 0.; f.z.musculo(0., 1.); f.z.b.set_play_rate(0.); f.z.f.play_animation(soco.pega('/Game/Gente/Anima/AS_%s_apagado' % f.z.q), True)      # quem morreu não pisca nem respira: olho meio aberto, queixo solto
+    def apaga(s, f): f.maos.larga(); f.morto = True; f.vk = 0.; f.z.musculo(0., 1.); f.z.b.set_play_rate(0.); f.z.f.play_animation(soco.pega('/Game/Gente/Anima/AS_%s_apagado' % f.z.q), True)      # quem morreu não pisca nem respira: olho meio aberto, queixo solto
     def passo(s, dt):
         for q, f in s.F.items():
-            z = f.z; f.t += dt
+            z = f.z; f.t += dt; f.maos.passo(dt)
             for x in f.pinga:                            # goteja da ferida: rápido no começo, depois rareia
                 x[2] -= dt
                 if x[2] <= 0 and x[3] < 26:
@@ -196,5 +197,5 @@ class Bala:
         if a[2] <= 0 and a[1] < 70: a[2] = .1; r = 2.+(24. if f.morto or f.tronco else 13.)*(1-math.exp(-a[1]/15.)); a[0].set_editor_property('decal_size', U.Vector(3., r, r*1.22))
     def limpa(s):
         for a in s.furos: a.destroy_component(None)
-        for f in s.F.values(): f.poca and f.poca[0].destroy_component(None)
+        for f in s.F.values(): f.maos.fim(); f.z.guia = set(); f.poca and f.poca[0].destroy_component(None)
         s.furos = []; s.F = {}
