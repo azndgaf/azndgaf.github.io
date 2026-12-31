@@ -1,7 +1,7 @@
 // Predios: uma caixa por lote, com a fachada desenhada na conta (janela, laje, tijolo, vidro). De perto quem manda e a peca do kit, na Unreal
 import * as T from 'three';import{abreGz}from'./arvores.js';
 export async function erguer({cena,U,COM}){const a=new Int16Array(await abreGz(window.PREDB)),n=a.length/10,CEL=512,G=new Map(),raiz=new T.Group();window.PREDB=null;
-for(let i=0;i<n;i++){const x=a[i*10]/4,z=-a[i*10+1]/4,k=Math.floor(x/CEL)+','+Math.floor(z/CEL);let l=G.get(k);if(!l)G.set(k,l=[]);l.push(i)}
+for(let i=0;i<n;i++){const x=a[i*10]/4,z=-a[i*10+1]/3,k=Math.floor(x/CEL)+','+Math.floor(z/CEL);let l=G.get(k);if(!l)G.set(k,l=[]);l.push(i)}
 const cx=new T.BoxGeometry(1,1,1);cx.translate(0,.5,0);
 const mat=new T.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 A,B;attribute vec2 C;varying vec3 P,L,N;varying vec4 S;varying vec2 F;void main(){float c=cos(A.w),s=sin(A.w);vec3 t=vec3(position.x*B.x,position.y*(B.z+B.w)-B.w,position.z*B.y);L=t;S=B;F=C;vec3 e=vec3(c,0.,-s),d=vec3(s,0.,c);N=e*normal.x+d*normal.z+vec3(0,1,0)*normal.y;P=A.xyz+e*t.x+d*t.z+vec3(0,t.y,0);vec3 n_=normal;L=t;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
 fragmentShader:`varying vec3 P,L,N;varying vec4 S;varying vec2 F;${COM}
@@ -30,6 +30,6 @@ void main(){float f=floor(F.x+.5),s=floor(F.y+.5)/255.,D=length(P-cam);vec3 n=no
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});
-for(const[k,l]of G){const A=new Float32Array(l.length*4),B=new Float32Array(l.length*4),C=new Float32Array(l.length*2),bb=new T.Box3();l.forEach((i,j)=>{const o=i*10,x=a[o]/4,z=-a[o+1]/4,y=a[o+2]/40,h=a[o+7]/50;A.set([x,y,z,a[o+4]/10000+Math.PI/2],j*4);B.set([a[o+5]/50,a[o+6]/50,h,a[o+3]/40],j*4);C.set([a[o+8],a[o+9]],j*2);bb.expandByPoint(new T.Vector3(x-25,y-6,z-25));bb.expandByPoint(new T.Vector3(x+25,y+h,z+25))});
+for(const[k,l]of G){const A=new Float32Array(l.length*4),B=new Float32Array(l.length*4),C=new Float32Array(l.length*2),bb=new T.Box3();l.forEach((i,j)=>{const o=i*10,x=a[o]/4,z=-a[o+1]/3,y=a[o+2]/40,h=a[o+7]/50;A.set([x,y,z,a[o+4]/10000+Math.PI/2],j*4);B.set([a[o+5]/50,a[o+6]/50,h,a[o+3]/40],j*4);C.set([a[o+8],a[o+9]],j*2);bb.expandByPoint(new T.Vector3(x-25,y-6,z-25));bb.expandByPoint(new T.Vector3(x+25,y+h,z+25))});
  const g=new T.InstancedBufferGeometry();g.index=cx.index;g.attributes.position=cx.attributes.position;g.attributes.normal=cx.attributes.normal;g.setAttribute('A',new T.InstancedBufferAttribute(A,4));g.setAttribute('B',new T.InstancedBufferAttribute(B,4));g.setAttribute('C',new T.InstancedBufferAttribute(C,2));g.instanceCount=l.length;g.boundingSphere=bb.getBoundingSphere(new T.Sphere());raiz.add(new T.Mesh(g,mat))}
 cena.add(raiz);return{raiz,n}}

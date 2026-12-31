@@ -1,6 +1,8 @@
 # História, dia a dia
 ## 31/12/2026
 
+**04h50. A cidade ficou de pé.** Às 04h28 eram dois bairros; vinte minutos depois, os 18 e a Baixada: **148.530 prédios**, cada um no seu lote, da família certa para o lugar, sem pisar na calçada. O Designer disse o que mora onde, a Direção escreveu quem põe. (`2026-12-31/cidade-de-pe.jpg`, `grajau-de-pe.jpg`)
+
 **04h20. Os bairros ganharam nome na tela.** O Victor: *"cada bairro tem que ter um tipo de logo quando você entra nele"*. Primeira volta em tinta de rolo saiu podre (*"as letras tão podres ainda, você pode fazer melhor"*). A segunda ficou gótica: *"odiei esse pixo do Grajaú, nada a ver com pixo"*. A terceira nasceu de olhar agenda e folhinha: traço de uma grossura só, cada risco puxado separado e passando do encontro, perninha na ponta, nome entre aspas. *"Essa ficou ok."* São 22 letreiros, com a Faria Lima, cada um com a sua animação. (`../marca/bairros/`)
 
 **04h05. O corpo ganhou miolo.** *"Os órgãos precisam acompanhar aquele nível de realismo."* Os elipses saíram; entrou um corpo inteiro de ressonância, livre com crédito: 206 ossos, 402 músculos, artéria e veia até o dedo. Os pulmões foram esculpidos por nós dentro das costelas. E um mapa de 3 em 3 mm diz ao furo de bala o que existe ali. (`../unreal/prontos/corpo-por-dentro/`)

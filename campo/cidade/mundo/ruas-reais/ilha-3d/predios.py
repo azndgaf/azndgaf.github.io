@@ -3,8 +3,8 @@ import numpy as np,pickle,json,math,gzip,base64,sys
 from scipy.ndimage import map_coordinates,gaussian_filter as gf
 from shapely import contains_xy
 from shapely.ops import unary_union
-FAZ=sys.argv[1].split(',') if len(sys.argv)>1 else ['grajau','paulista_augusta']
-b=json.load(open('base.json')); T=np.load('terra.npz'); lab=T['lab']; terra=T['terra']; ids=b['ids']; p,x0,y1=b['p'],b['x0'],b['y1']; H,W=terra.shape; d1=np.load('d1.npy').astype(np.float32); rng=np.random.default_rng(21)
+FAZ=sys.argv[1].split(',') if len(sys.argv)>1 else None
+b=json.load(open('base.json')); T=np.load('terra.npz'); lab=T['lab']; terra=T['terra']; baix=T['baix']; ids=b['ids']; p,x0,y1=b['p'],b['x0'],b['y1']; H,W=terra.shape; d1=np.load('d1.npy').astype(np.float32); rng=np.random.default_rng(21)
 am=lambda A,x,y:A[np.clip(((y1-np.asarray(y))/p).astype(int),0,H-1),np.clip(((np.asarray(x)-x0)/p).astype(int),0,W-1)]
 ad=lambda x,y:map_coordinates(d1,[(y1-np.asarray(y))/p-.5,(np.asarray(x)-x0)/p-.5],order=1,mode='nearest')
 g=8.; W2,H2=int(W*p/g),int(H*p/g); zt=np.fromfile('z.f32',np.float32).reshape(H2,W2); az=lambda x,y:map_coordinates(zt,[(y1-np.asarray(y))/g-.5,(np.asarray(x)-x0)/g-.5],order=1,mode='nearest')
@@ -22,8 +22,8 @@ def livre(c,u,n,w,d,marca=False):
 R=[]; RK=dict(ARTERIAL=0,DIVISA=0,COLETORA=1,LOCAL=2); S=[]
 for c,t,l in MA['ar']:
     if t or c not in RK: continue
-    m=l[len(l)//2]; k=ids[int(am(lab,*m))]; q=np.hypot(*np.diff(l,axis=0).T).sum()
-    if k in FAZ and q>14: S.append((RK[c],-q,k,c,l))
+    m=l[len(l)//2]; k='baixada' if bool(am(baix,*m)) else ids[int(am(lab,*m))]; q=np.hypot(*np.diff(l,axis=0).T).sum()
+    if (FAZ is None or k in FAZ) and k in BQ and q>14: S.append((RK[c],-q,k,c,l))
 S.sort(key=lambda s:s[:2]); print('ruas',len(S)); cont={}
 for _,_,k,c,l in S:
     B=BQ[k]; mist=dict(B['mistura']); rs=B['resto']; [mist.__setitem__(r_,B['resto_pct']/len(rs)) for r_ in rs]; d=np.r_[0,np.cumsum(np.hypot(*np.diff(l,axis=0).T))]; L=d[-1]; m=l[len(l)//2]
@@ -36,7 +36,7 @@ for _,_,k,c,l in S:
         while s<L-3:
             f=fav if rng.random()<.45 else rng.choice(no,p=pr); q=F[f]; w=rng.uniform(*q['lote_m']); w=round(w/.9)*.9; va=VAO.get(f,0.)
             if s+w>L-1: 
-                w=L-1-s; f='sobrado_loja' if 'sobrado_loja' in mist and c!='LOCAL' else ('lote5' if k=='grajau' else 'antigo')
+                w=L-1-s; f='sobrado_loja' if 'sobrado_loja' in mist and c!='LOCAL' else next((a for a in('lote5','laje','geminado','antigo','muro_rico','praia') if a in mist),'antigo')
                 if w<4.2: break
                 w=min(w,F[f]['lote_m'][1]); va=0
             i=min(np.searchsorted(d,s+w/2)-1,len(l)-2); i=max(i,0); u=(l[i+1]-l[i])/(d[i+1]-d[i]+1e-9); ce=l[i]+u*(s+w/2-d[i]); n=np.array([-u[1],u[0]])*lado; W_=w-va; rec=rng.uniform(*F[f]['recuo_m']) if f in F else 0
@@ -50,6 +50,6 @@ for _,_,k,c,l in S:
                 R.append((fr[0]+n[0]*de/2,fr[1]+n[1]*de/2,zf,zf-zm+.6,math.atan2(-n[1],-n[0]),W_,de,alt,FN.index(f),rng.integers(256))); cont[(k,f)]=cont.get((k,f),0)+1; s+=w+(.0 if f in('laje','lote5','sobrado_loja','centro','antigo','geminado','brise') else .4)
             else: s+=min(w,4.5)
 R=np.array(R); print('predios',len(R)); print({f'{a}:{c}':n for (a,c),n in sorted(cont.items())})
-q=np.zeros((len(R),10),np.int16); q[:,0]=np.round(R[:,0]*4); q[:,1]=np.round(R[:,1]*4); q[:,2]=np.round(R[:,2]*40); q[:,3]=np.round(R[:,3]*40); q[:,4]=np.round(R[:,4]*10000); q[:,5]=np.round(R[:,5]*50); q[:,6]=np.round(R[:,6]*50); q[:,7]=np.round(R[:,7]*50); q[:,8]=R[:,8]; q[:,9]=R[:,9]
+q=np.zeros((len(R),10),np.int16); q[:,0]=np.round(R[:,0]*4-0); q[:,1]=np.round(R[:,1]*3); q[:,2]=np.round(R[:,2]*40); q[:,3]=np.round(R[:,3]*40); q[:,4]=np.round(R[:,4]*10000); q[:,5]=np.round(R[:,5]*50); q[:,6]=np.round(R[:,6]*50); q[:,7]=np.round(R[:,7]*50); q[:,8]=R[:,8]; q[:,9]=R[:,9]
 z=gzip.compress(q.tobytes(),9); open('dist/d/predios.js','w').write("window.PREDB='"+base64.b64encode(z).decode()+"';"); print('KB',len(z)//1024)
 json.dump(dict(leia='x leste, y norte, z chao na frente (m). desce = quanto o pe desce ate o ponto mais baixo. giro = para onde a frente olha, em radianos, de leste para norte. centro e o meio da caixa.',campos=['x','y','z','desce','giro','largura','fundo','altura','familia','semente'],familias=FN,lotes=[[round(float(v),2) for v in r] for r in R]),open('predios.json','w'),separators=(',',':'))
