@@ -130,7 +130,7 @@ def prova_v9(w, dt):
     elif n == 'volta': ok = a.tRec is None and S['t'] > .8
     else: ok = a.tRec is not None and a.t-a.tRec >= q
     if i == 0: S['q'].append(dt)
-    if ok: S['para'] = .001; z = sorted(S['q'][-200:]); S['r'][n] = dict(fps=round(len(z)/sum(z), 1), punho=[round(x, 2) for x in (a.d.tw, a.d.dobra, a.e.tw, a.e.dobra)], s=round(a.s, 2))
+    if ok: S['para'] = .001; z = sorted(S['q'][-200:]); S['r'][n] = dict(fps=round(len(z)/sum(z), 1), punho=[round(x, 2) for x in (a.d.tw, a.d.fe, a.d.ru, a.e.tw, a.e.fe, a.e.ru)], s=round(a.s, 2))
 def passo(dt):
     try:
         w = S.get('w') or mundo()

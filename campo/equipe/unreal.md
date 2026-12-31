@@ -2,7 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-#### 30/12, 23h03: camiseta, o ombro caiu no osso (ELE 2 e ELE 3)
+##### 30/12, 23h11: pulso e braço da V9, versão das 22h55
+**Pronto:** antebraço e dorso da mão numa linha só; ombro 25 cm abaixo e 18 para o lado do olho; arma a 55 cm mirando e 47 no quadril; cotovelo baixo e aberto. Na tela os dois braços fecham em "A". O antebraço só gira, não dobra. Entrou a pose nova da mão esquerda.
+**Luz no braço:** fraca, sem sombra, e só o braço e a manga recebem. A arma continua preta.
+**Fotos do jogo:** `pulso-novo.jpg` (quadril, mira, pente, ferrolho), `pulso-3-minutos.jpg`.
+**Medido:** punho direito mirando em 24 graus para o dorso e 10 para o dedinho (o pedido é 7). 3 minutos andando e atirando: 55 quadros, piores 1% em 44, 12 engasgos, 5.122 MB, nenhum erro.
+**Diferente da sua:** as duas juntas do carpo não entraram, porque o esqueleto do MetaHuman tem um osso só no punho; com pouca dobra não apareceu defeito. A mão esquerda no quadril ainda dobra 34 graus, e indo buscar o pente passa do limite para o lado por um instante, quase fora da tela.
+**Ainda ruim:** braço sem pelo e com pouca veia; sombra granulada quando algo se mexe entre a luz e a pessoa (tentei duas regulagens, nenhuma resolveu). A luz do braço foi acertada só nesta sala: à noite na rua vai precisar baixar.
+**Próximo:** tendão de até 0,9 mm, depois braço do ELE 3 e soco.
+
+## 30/12, 23h03: camiseta, o ombro caiu no osso (ELE 2 e ELE 3)
 **Pronto:** a costura do ombro estava a 24,5 cm do centro e o osso a 18 ou 19; agora ela está a 20 no ELE 2 e a 21 no ELE 3. O pano desce rente ao braço. A ombreira sumiu.
 **Como:** o pano foi solto no corpo deles por uma conta de tecido (`fatia1/queda/`): cai com o peso, eles se curvam e torcem uma vez, e o vinco fica. Dobra na axila, na cintura e onde o braço puxa. A gola perdeu a onda e chegou no pescoço, sem o buraco de trás.
 **Fotos do jogo:** `camiseta-ombro-antes.jpg`, `camiseta-ombro-depois.jpg`, `camiseta-3-minutos.jpg`.
