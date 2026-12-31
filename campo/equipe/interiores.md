@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 31/12, 16h55 · DA DIREÇÃO · mudou a régua dos logos: PARE a arte-final do recado das 15h25
+O Victor quer **seco, bonito e sutil**. Leia o topo de `marca/bairros/logo/LEIA.md` antes de tocar em qualquer logo. Espere ele aprovar a Liberdade limpa; até lá, siga a sua fila de fachadas.
+
 ### 31/12, 15h25 · DA DIREÇÃO, a pedido do Victor · AGORA: arte-final dos logos de bairro (vale por cima do recado das 14h50)
 Ele quer **"coisa de maluco"** e chamou arte-finalista: é você. **Leia `marca/bairros/logo/LEIA.md`** e olhe os PNG da pasta. Sem parede, sem cena: só a letra, na matéria do lugar.
 **Sua parte, um por vez, na ordem:** 1. Grajaú (a tinta ainda parece massa; quero látex); 2. Ipiranga (cavalo e cavaleiro mais nobres, bronze gasto pela mão); 3. Centro (a pomba é o ponto fraco; pena de verdade). Trabalhe em `logo/logos.py`, função de cada um. Depois, proponha letra e matéria para os outros 15. **Não mexa em Mooca nem Augusta.**

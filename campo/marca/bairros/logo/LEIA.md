@@ -1,3 +1,14 @@
+# LEIA ISTO PRIMEIRO: a regra seca (31/12, 16h55)
+O Victor recusou o yakissoba e as lanternas grandes: **"muito exagerado, não minimalista, nem bonito, nem sutil"**. Vale para os 22:
+1. **A letra faz tudo.** Fonte livre de estúdio bom, espaçada no olho. Metade dos bairros não precisa de enfeite nenhum.
+2. **Face quase lisa**, uma matéria só, contorno escuro fino, sombra curta. Nada de relevo gordo, brilho de plástico nem fio de ouro.
+3. **No máximo um objeto**, do tamanho de uma letra, tirado da rua de verdade.
+4. **Animação de um gesto só**, curta. Nada voa, nada explode.
+5. **Parado e aprovado primeiro; animar depois.**
+Quem faz: `seco.py`. O que está em `arquivo/` e as tabelas abaixo são tentativas antigas.
+
+---
+
 # Logos de bairro, linguagem final em teste (31/12, 15h25)
 Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "não pode ficar IA like", "animação maneira que combine", "coisa de maluco". Régua dele: a Augusta, porque **tem personalidade, reflete o bairro e é bem feita**.
 
