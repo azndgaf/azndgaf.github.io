@@ -7,6 +7,7 @@ O Victor recusou o yakissoba e as lanternas grandes: **"muito exagerado, não mi
 5. **Parado e aprovado primeiro; animar depois.**
 **Correção das 16h54:** o seco demais também caiu ("tá muito pobre", "não gostei de nenhum"). O ponto certo é o da Augusta: **uma peça só, que existe na rua daquele bairro, com o nome nela, matéria de verdade, luz própria e um defeito.** Nem feira, nem só letra. Liberdade em prova: a tábua do poste é o letreiro (`placa_lib.py`).
 **Liberdade, 17h40:** a tábua foi aprovada ("ok legal") e ele pediu um **dragão japonês de tatuagem** ao fundo (o primeiro saiu "medieval": focinho comprido e escama miúda; não voltar a isso). `dragao.py`. Som em `som_lib.py`, sintetizado por nós: frase curta própria em escala japonesa, taiko e rugido. **Cada bairro terá um som**, com opção própria no menu (primeira vez, sempre, nunca), separada da imagem: `unreal/cpp/Bairro.h`. Nada foi aberto na Unreal.
+**Som, 17h50:** ele quer o motivo clássico mesmo, devagar, e rugido de bicho de verdade. `som_lib2.py` + `rugido-N.flac`. Três versões esperando o ouvido dele; a frase própria está em `arquivo/`.
 Quem faz: `seco.py`. O que está em `arquivo/` e as tabelas abaixo são tentativas antigas.
 
 ---
