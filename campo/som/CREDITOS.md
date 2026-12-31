@@ -1111,5 +1111,6 @@ Cortadas, filtradas e emendadas.
 - [Hissing.m4a by TheScarlettWitch89](https://freesound.org/s/415287/), CC BY: panela-de-pressao
 
 ## Efeitos feitos no ElevenLabs (plano pago do Victor, 30/12/2026)
-- `marca/bairros/logo/rugido-1.flac`, `rugido-2.flac`, `rugido-3.flac` (letreiro da Liberdade, 31/12/2026, 24 creditos).
+- `marca/bairros/logo/amostras/` (xilofone, koto, gongo, dois leoes; letreiro da Liberdade, 31/12/2026).
+- `marca/bairros/logo/arquivo/rugido-1.flac`, `rugido-2.flac`, `rugido-3.flac` (letreiro da Liberdade, 31/12/2026, 24 creditos).
 - `arma/pistola-pente-cai-1.flac`, `arma/pistola-pente-cai-2.flac`, `arma/pistola-raspa-1.flac`. Custam uns 2 créditos cada: usar quando não houver gravação livre boa.
