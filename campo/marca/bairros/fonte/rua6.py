@@ -1,0 +1,58 @@
+# Terceira volta, 31/12, 13h25. Regua do Victor: Baixada, Jardins e Bras. As letras sao a coisa, e alguma coisa acontece
+import math,random,re
+from rua5 import M,P,G,d,lg,rg,bl,grao,mis,chanfro,palavra,bloco3,dobra,box,Polygon,LineString,Point,unary_union,AF,f_,Qt,corta
+def santana():   # Campo de Marte: o teco-teco escreve o nome com fumaca no ceu
+    a=lambda x:f'C{x+8} 124 {x+16} 111 {x+27} 115C{x+13} 106 {x+2} 114 {x+2} 131C{x+2} 152 {x+23} 152 {x+28} 130L{x+30} 113C{x+27} 130 {x+26} 151 {x+36} 150C{x+43} 149 {x+46} 142 {x+49} 134'
+    n=lambda x:f'C{x+3} 124 {x+5} 113 {x+10} 113C{x+12} 122 {x+9} 138 {x+7} 151C{x+9} 130 {x+17} 111 {x+26} 113C{x+34} 115 {x+28} 140 {x+31} 146C{x+34} 152 {x+40} 148 {x+44} 136'
+    t=lambda x:f'C{x+7} 122 {x+11} 98 {x+13} 78C{x+12} 100 {x+9} 124 {x+10} 138C{x+11} 154 {x+24} 151 {x+31} 135'
+    x=196; p='M190 86C188 62 150 60 151 86C152 108 193 106 193 131C193 156 148 158 143 134'; q=f'M{x} 136'+a(x); x+=49; q+=n(x); x+=44; tx=x; q+=t(x); x+=31; q+=a(x); x+=49; q+=n(x); x+=44; q+=a(x); c=f'M{tx-5} 105C{tx+8} 101 {tx+20} 102 {tx+33} 100'; T=[p,q,c]; dx=300-(143+x+49)/2
+    from bras3 import amostra
+    def am(s): return amostra(s.replace('L',' ') if False else re.sub(r'L(-?[\d.]+) (-?[\d.]+)',lambda m:f'C{m[1]} {m[2]} {m[1]} {m[2]} {m[1]} {m[2]}',s),14)
+    r=random.Random(3); me='';som='';luz=''
+    for i,s in enumerate(T):
+        s=re.sub(r'L(-?[\d.]+) (-?[\d.]+)',lambda m:f'C{m[1]} {m[2]} {m[1]} {m[2]} {m[1]} {m[2]}',s); T[i]=s; ls=LineString(am(s)); k=0; S1=S2=''
+        me+=f'<mask id="sf{i}" maskUnits="userSpaceOnUse" x="90" y="20" width="430" height="180"><path class="rr" pathLength="1" d="{s}" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round"/></mask>'
+        while k<ls.length:
+            z=ls.interpolate(k); R=r.uniform(3.0,4.7)*(1.15 if i==0 else 1); X,Y=z.x+r.uniform(-1.0,1.0),z.y+r.uniform(-1.0,1.0); S1+=f'<circle cx="{X+1.5:.1f}" cy="{Y+3:.1f}" r="{R+.8:.1f}"/>'; S2+=f'<circle cx="{X-.4:.1f}" cy="{Y-.8:.1f}" r="{R:.1f}"/>'; k+=2.0
+        som+=f'<g mask="url(#sf{i})">{S1}</g>'; luz+=f'<g mask="url(#sf{i})">{S2}</g>'
+    df='<filter id="sf_f" filterUnits="userSpaceOnUse" x="70" y="20" width="460" height="190"><feTurbulence type="fractalNoise" baseFrequency=".10" numOctaves="4" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6.5" xChannelSelector="R" yChannelSelector="G" result="a"/><feGaussianBlur in="a" stdDeviation=".7"/></filter>'
+    av='<g class="aviao"><g transform="scale(.86)"><path d="M-17 0C-12 -3.500 8 -4.500 15 -1.500C17 -.500 17 1.500 15 2.500C8 5 -10 4 -17 1Z" fill="#fff" stroke="#16243d" stroke-width="1.200"/><path d="M-1 -3L4 -17H8.500L7.500 -3ZM-1 3L4 17H8.500L7.500 3Z" fill="#e8372c" stroke="#16243d" stroke-width="1.200" stroke-linejoin="round"/><path d="M-16 -1L-19 -7H-15.500L-11 -1ZM-16 1.500L-19 7.500H-15.500L-11 1.500Z" fill="#e8372c" stroke="#16243d" stroke-width="1"/><path d="M2 -2.600C5 -4 9 -3.500 11 -2L10 2C7 3 4 2.800 2 2Z" fill="#7cc4e8" stroke="#16243d" stroke-width=".8"/><path class="hel" d="M17 -8V9" stroke="#f3f5f7" stroke-width="2" opacity=".7"/></g></g>'
+    return f'<defs>{df}{me}</defs><g transform="translate({dx*1.24-72:.1f} -26) scale(1.24)"><g class="fumo" filter="url(#sf_f)"><g fill="#24466e" opacity=".7">{som}</g><g fill="#dfe8f1" transform="translate(.6 1.1)">{luz}</g><g fill="#fff" transform="translate(-.5 -.7)">{luz}</g></g>{av}</g>'
+def farialima():   # o nome é a rua: cada letra uma torre de vidro, e a seta sobe de topo em topo
+    r=random.Random(2); e=11.5; W=33; B=190; H=[58,72,64,86,76,100,90,118,136]; X=0; s=''; df=lg('fx_g',(0,'#f4ffff'),(.35,'#bfe9f3'),(.75,'#7fc3d8'),(1,'#4c97b3'),ex='gradientUnits="userSpaceOnUse"',v=(0,52,0,190))+lg('fx_l',(0,'#1f5a74'),(1,'#04121d'),ex='gradientUnits="userSpaceOnUse"',v=(0,52,0,190))+lg('fx_r',(0,'#fff',0),(.45,'#fff',.0),(.5,'#fff',.55),(.62,'#fff',.12),(.7,'#fff',0),v=(0,0,1,.5)); pts=[]; L=[]
+    def let(c,h):
+        y=-h
+        if c=='F': return unary_union([box(0,y,e,0),box(0,y,W-2,y+e),box(0,y*.52-e/2,W-7,y*.52+e/2)])
+        if c=='A': return Polygon([(0,0),(0,y+9),(9,y),(W-9+2,y),(W+2,y+9),(W+2,0),(W+2-e,0),(W+2-e,y*.34),(e,y*.34),(e,0)]).difference(box(e,y+e,W+2-e,y*.34-e*.9))
+        if c=='R': return unary_union([Polygon([(0,0),(0,y),(W-8,y),(W,y+8),(W,y*.5-3),(W-6,y*.5+4),(W+2,0),(W+2-e-2,0),(W-14,y*.5+5),(e,y*.5+5),(e,0)])]).difference(box(e,y+e,W-e,y*.5-e*.55))
+        if c=='I': return box(0,y,e+1.5,0)
+        if c=='L': return unary_union([box(0,y,e,0),box(0,-e,W-3,0)])
+        if c=='M': return Polygon([(0,0),(0,y),(e,y),(W/2+4,y*.52),(W+8-e,y),(W+8,y),(W+8,0),(W+8-e,0),(W+8-e,y*.60),(W/2+7,y*.24),(W/2+1,y*.24),(e,y*.60),(e,0)])
+    for i,(c,h) in enumerate(zip('FARIALIMA',H)): g=let(c,h); L.append((g,X,h)); X+=g.bounds[2]+11+(13 if i==4 else 0)
+    x0=300-(X-11)/2
+    for i,(g,x,h) in enumerate(L):
+        g=AF.translate(g,x0+x,B); b=g.bounds; q=bloco3(g,7,-3.2); k=f'fx{i}'; df+=f'<clipPath id="{k}"><path clip-rule="evenodd" d="{d(g)}"/></clipPath>'; an=f'<path d="{"".join(f"M{b[0]:.1f} {y:.1f}H{b[2]:.1f}" for y in [B-5.6*n for n in range(1,int(h/5.6)+1)])}" stroke="#2a6c86" stroke-width=".8" opacity=".6"/><path d="{"".join(f"M{b[0]+3.83*n:.1f} {b[1]:.1f}V{B}" for n in range(1,14))}" stroke="#1a5871" stroke-width=".7" opacity=".55"/>'
+        for n in range(int(h/5.6)):
+            for m in range(int((b[2]-b[0])/3.83)):
+                if r.random()<.10: an+=f'<rect class="jn" x="{b[0]+3.83*m+.5:.1f}" y="{B-5.6*(n+1)+.8:.1f}" width="2.900" height="4.100" fill="{"#ffcf5e" if r.random()<.55 else "#1f5f7a"}" opacity="{r.uniform(.75,1):.2f}"/>'
+        s+=f'<g class="pr"><g class="bq">{P(unary_union([q,g]).buffer(2.2,join_style=2),f_("#04141f"))}{P(q,f_("url(#fx_l)"))}{P(g,f_("url(#fx_g)"))}<g clip-path="url(#{k})">{an}<rect x="{b[0]-6:.1f}" y="{b[1]:.1f}" width="{b[2]-b[0]+12:.1f}" height="{h}" fill="url(#fx_r)"/></g>{P(g.difference(AF.translate(g,1,1)),f_("#f4feff")+" opacity=%s.9%s"%(Qt,Qt))}</g></g>'; pts.append(((b[0]+b[2])/2+3,b[1]-15))
+    pl='M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in pts); s+=f'<path class="ch0" d="M104 190.500H496" stroke="#dffaff" stroke-width="1.600" opacity=".85"/><path class="gr" d="{pl}" fill="none" stroke="#2fe38a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" filter="url(#brfl)"/><g class="se"><path d="M-13 -10L9 0L-13 10L-8 0Z" fill="#2fe38a" stroke="#2fe38a" stroke-width="2" stroke-linejoin="round"/></g>'
+    return f'<defs>{df}</defs>{s}'
+def pinheiros(rua):   # a lousa do bar na calcada: o giz desenha a rua inteira e escreve o nome
+    r=random.Random(5); df='<filter id="giz" filterUnits="userSpaceOnUse" x="90" y="10" width="420" height="200" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".8 .55" numOctaves="3" seed="6" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -.28" result="m"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="m" operator="in"/></filter>'+lg('ls_m',(0,'#a8713f'),(.5,'#7c4e28'),(1,'#5a361a'))+grao('ls_v','.012 .4',3,5,1.6,(.16,.08,.02),-.62)+grao('ls_p','.012 .03',4,8,1.3,(.92,.95,.90),-.66)+lg('ls_f',(0,'#33413c'),(1,'#1c2623'))
+    fora=box(112,30,488,202); den=box(121,39,479,193); mold=fora.buffer(2,join_style=1).difference(den); pe=unary_union([Polygon([(124,198),(138,198),(130,222),(116,222)]),Polygon([(462,198),(476,198),(484,222),(470,222)])])
+    s=f'<g class="lou">{P(pe.buffer(1.4),f_("#1d1008"))}{P(pe,f_("#6b4322"))}{P(fora.buffer(3.6),f_("#1d1008"))}{P(fora.buffer(2),f_("url(#ls_m)"))}<g filter="url(#ls_v)">{P(mold)}</g>{P(den,f_("url(#ls_f)"))}<g filter="url(#ls_p)" opacity=".5">{P(den)}</g><path d="M121 39H479M121 39V193" stroke="#000" stroke-width="3" opacity=".45"/><path d="M112 30L121 39M488 30L479 39M112 202L121 193M488 202L479 193" stroke="#2a170a" stroke-width="1.200"/></g>'
+    L=palavra('Gloo','Pinheiros',63,300,184,.8); nm=''
+    for i,g in enumerate(L):
+        k=f'lsk{i}'; df+=f'<clipPath id="{k}"><path clip-rule="evenodd" d="{d(g)}"/></clipPath>'; b=g.bounds; hx=''.join(f'M{x:.1f} {b[3]+2:.1f}l{(b[3]-b[1])*.7+6:.1f} {-(b[3]-b[1])-6:.1f}' for x in [b[0]-44+2.5*n for n in range(int((b[2]-b[0]+50)/2.5))]); som=AF.translate(g,2.8,2.6).difference(g.buffer(1)); nm+=f'<g class="q">{P(som,f_("#f0b95a")+" opacity=%s.95%s"%(Qt,Qt))}<g clip-path="url(#{k})">{P(g,f_("#f3efe2")+" opacity=%s.90%s"%(Qt,Qt))}<path d="{hx}" stroke="#fff" stroke-width="1.300" fill="none" opacity=".8"/></g>{P(g,"fill=%snone%s stroke=%s#fffdf5%s stroke-width=%s1.800%s"%((Qt,)*6))}</g>'
+    return f'<defs>{df}</defs>{s}<g transform="translate(66.6 42) scale(.778)">'+rua.replace('class="cor"','class="cor" opacity=".72" filter="url(#giz)"').replace('class="ru"','class="ru" filter="url(#giz)"').replace('class="jl"','class="jl"')+f'</g><g filter="url(#giz)">{nm}</g><g class="tco"><path d="M452 196l17 -3 1.500 5 -17 3z" fill="#f4f1e6"/></g>'
+def interlagos():   # pedaco da pista: nome pintado no asfalto, zebra, e o carro que passa e deixa borracha
+    o=M.B['interlagos'](); i,j=corta(o,'largada','letra'); lar=o[i:j]; df=o[:i]; r=random.Random(8)
+    pista=Polygon([(122,76),(500,76),(480,176),(100,176)]); z=''
+    for n in range(19): x=100+n*20; z+=f'<path d="M{x} 176L{x+20} 176L{x+16.8} 192L{x-3.2:.1f} 192Z" fill="{"#d8231f" if n%2==0 else "#f4f1ea"}"/>'
+    zeb=Polygon([(100,176),(480,176),(476.8,192),(96.8,192)])
+    L=palavra('Kan','INTERLAGOS',69,0,0,-.4); a0=L[0].bounds[0]; a1=L[-1].bounds[2]; k=346/(a1-a0); T=unary_union([AF.translate(AF.scale(g,k,1.12,origin=(0,0)),300-173-a0*k-2,152) for g in L]); T=AF.skew(T,xs=-3,origin=(300,152)); x0,y0,x1,y1=T.bounds; fx=unary_union([Polygon([(x0-30,y),(x0+(x1-x0)*q,y+h*.5),(x0-30,y+h)]) for y,h,q in((y0+11,5,.44),(y0+23,5.4,.34),(y0+35,5,.24))]); C=T.difference(fx)
+    dx=''.join([grao('as_1','.9 .9',2,3,1.6,(.75,.75,.75),-.98),grao('as_2','.03 .06',4,7,1.6,(0,0,0),-.62),grao('as_3','.28 .34',4,9,3.0,(.16,.16,.17),-1.86),lg('as_f',(0,'#54575c'),(1,'#36383c'))])
+    bor=''.join(f'<path class="bo" pathLength="1" d="{q}" fill="none" stroke="#0d0d0f" stroke-width="{w}" opacity="{p}"/>' for q,w,p in(('M96 163C210 160 300 152 380 128C420 116 460 100 512 92',7,.72),('M92 172C214 170 310 164 392 140C432 128 470 112 512 106',7,.66)))
+    F=lambda c:f'<g class="{c}"><path d="M-46 8C-44 2 -34 1 -26 0L-14 -1C-10 -8 0 -10 6 -8L12 -2L40 2C46 3 50 6 50 9V12H-46Z" fill="#e0261f"/><path d="M-12 -2C-8 -8 0 -9 5 -7L9 -2Z" fill="#101318"/><path d="M-50 -7H-38V-3H-42V6H-46V-3H-50Z" fill="#15171b"/><path d="M42 11H58V14H42Z" fill="#15171b"/><path d="M-30 4H30" stroke="#fff" stroke-width="2.400"/><circle cx="-31" cy="9" r="9" fill="#101113"/><circle cx="-31" cy="9" r="4" fill="#9aa1a8"/><circle cx="34" cy="10" r="8" fill="#101113"/><circle cx="34" cy="10" r="3.500" fill="#9aa1a8"/><path d="M-60 0H-150M-56 6H-190M-60 11H-130" stroke="#ff6a5a" stroke-width="2.600" stroke-linecap="round" opacity=".55"/></g>'
+    return df.replace('</defs>',dx+f'<clipPath id="as_k"><path d="{d(unary_union([pista,zeb]))}"/></clipPath></defs>',1)+f'<g transform="translate(0 -8)">{lar}</g><g class="pis">{P(unary_union([pista,zeb]).buffer(2.4,join_style=2),f_("#0b0c0e"))}{P(pista,f_("url(#as_f)"))}<g filter="url(#as_1)" opacity=".55">{P(pista)}</g><g filter="url(#as_2)">{P(pista)}</g>{z}<g filter="url(#as_2)">{P(zeb)}</g><path d="M123 81H498" stroke="#f1eee6" stroke-width="2.600" opacity=".85"/></g><g class="nm">{P(AF.translate(C,.8,1.2),f_("#17181b")+" opacity=%s.5%s"%(Qt,Qt))}{P(C,f_("#ffd21c"))}<g filter="url(#as_3)">{P(C)}</g></g><g clip-path="url(#as_k)">{bor}</g>'+F('caro')
