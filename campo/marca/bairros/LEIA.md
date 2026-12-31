@@ -7,7 +7,7 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | Grajaú | pixo riscado na hora, traço por traço (**aprovado**) | Pinheiros | **teste 31/12:** uma linha só desenha casarão, árvore, prédio, mural e bar, e acende o varal (a araucária antiga está em `pinheiros_antes`, no `bairros2.py`; animação no histórico do git) |
 | Jardins | hera crescendo embaixo do nome | Ibirapuera | parque-vitrine: o parque se arma, desce a redoma e vira bandeja chique, sem etiqueta (31/12; o antigo é `ibirapuera_antes`) |
 | Brás | cartaz de oferta escrito no canetão, com a caneta em cena (31/12) | Morumbi | pedra, e a luz acende letra por letra |
-| Capão | bomb gordo, contorno e depois a cor | Paraisópolis | laje sobre laje, janela acendendo |
+| Capão | bomb sendo feito: risco claro, spray gordo em vai e volta letra por letra, degradê, traço grosso, filete, X e escorrido (31/12) | Paraisópolis | laje sobre laje, janela acendendo |
 | Paulista | antenas sobem e transmitem | Heliópolis | sol nasce, pipa passa |
 | Faria Lima | cada prédio cresce e puxa a seta do gráfico com ele (31/12) | Ipiranga | balaústre do centro para fora |
 | Augusta | neon velho: letra S falha e solta faísca, A cansado, metade do risco queimada (31/12) | Mooca | letra de cantina e o rabisco |
