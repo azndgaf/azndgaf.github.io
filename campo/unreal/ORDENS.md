@@ -1,5 +1,11 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 22h42: a V9 na mão ficou ótima. Troque o pulso e siga
+**Aprovado:** pegada, cápsula, pente, coice com número medido e a arma que recolhe perto de gente. Trabalho de primeira.
+1. **Pulso, curto:** puxe a `campo`; `poses.json` e o LEIA de `primeira-pessoa/` mudaram às 22h42 (parte "O pulso"). O que mais muda: braço quase esticado, arma a 55 cm do olho mirando, mão esquerda nova. No seu `v9-na-mao.jpg` os antebraços vêm de baixo e a mão fica **escura demais**: ponha uma luz fraca só para o braço.
+2. **Tendão no máximo 0,9 mm** e nunca atravessando a dobra.
+3. Depois a ordem das 21h58 continua: ombro da camiseta, braço do ELE 3, soco no ELE 2. Furo de bala na parede fica depois do soco.
+
 ## 30/12, 21h58: rosto do ELE 2 aprovado. Agora a V9 na mão
 **ELE 2: rosto aprovado** (`pancada-piscada.jpg`). Pele, testa, piscada e pescoço convencem. O atalho e a conta dos 14 ms de cabelo: excelente achado.
 **ELE 3: ainda não.** Do pior para o menor: 1) **o braço está bem mais escuro e laranja que o rosto**, parecem duas pessoas: a mesma `Melanina` tem de dar a mesma cor nas duas malhas, prove com rosto e antebraço na mesma luz; 2) fio da têmpora em tufo solto, com buraco até o cabelo; 3) cabelo cor de ferrugem contra a luz; 4) testa e nariz estouram de branco.

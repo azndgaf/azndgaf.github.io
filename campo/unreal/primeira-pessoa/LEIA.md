@@ -24,6 +24,12 @@ O programa procura a pose em que a pele **encosta** na arma sem entrar, dentro d
 - **Mão mole, pulo maior.** Medido, duas mãos firmes: 4,9 graus; moles: 6,6; uma mão: 10,7.
 - **Cada arma tem um efeito** (pronto para usar em `ARMAS`, falta ver com o modelo de cada uma): `.38` um tapa só, sem mergulho, rola na palma; `doze` empurra o ombro e o tronco 4,6 cm; `fuzil` curto no ombro, com a tremida do ferrolho pesado. Números do jogo.
 **Tendões e músculos (`fonte/py/tendao.py`).** Relevo de verdade na pele, em quatro grupos: tendão do indicador, dos outros dedos, do punho e músculo. O do indicador salta com o dedo esticado e **some quando ele aperta o gatilho**. Os do punho saltam com o aperto e com o tranco. Músculo duro treme menos. Na Unreal: quatro formas (morph) mais mapa de relevo, movidas pelos mesmos quatro números.
+**O pulso (volta 4, 22h40).** O Victor reprovou duas vezes. Eram quatro erros:
+1. **O braço vinha de baixo.** O punho quebrava 53 graus na direita e 70 na esquerda. Braço quase esticado na altura do ombro, arma longe do rosto (55 cm), antebraço atrás da arma. Hoje, mirando: direita 40 para o dorso e 3 de lado; esquerda 19 para o dorso e 27 para o dedinho. **Limites:** 40 para o dorso, 38 para a palma, 28 para o dedinho, 14 para o polegar. Passou disso, mexa no ombro ou no cotovelo, nunca no punho.
+2. **O pulso era redondo.** Agora 6,0 por 4,1 cm (fundo perto de 0,7 da largura), com o caroço da ulna no dorso, lado do dedinho. Conta em `fonte/py/punhos.py`.
+3. **Dobrava num ponto só.** São duas fileiras de ossinhos: dois ossos a mais (`carpo1`, `carpo2`) dividem a dobra em três e espalham por uns 7 cm. Na Unreal, use os ossos corretivos do punho do MetaHuman ou dois auxiliares.
+4. **Tendão demais virou cabo derretido.** Uma cinta segura o tendão no osso: no dorso ele some antes da dobra; na palma só aparece acima dela, e pouco. Relevo máximo de 0,9 mm.
+**Dobra de pele é sombra,** nunca fio claro.
 **Mira na tela:** mostra para onde o cano aponta de verdade, abre com movimento e coice, some ao mirar.
 **Pegada:** vão entre polegar e indicador colado no rabo do cabo, bem alto; três dedos na frente; a esquerda tapa o vão do lado, dedos por cima dos dedos, os dois polegares para a frente; indicador deitado no corpo da arma até a hora do tiro.
 **Pente:** palma para cima, base no meio da mão, indicador subindo pela frente. **Ferrolho:** mão por cima, polegar para o peito, mindinho para o cano, **cotovelo abre**.

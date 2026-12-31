@@ -3,5 +3,6 @@
 - **A mão.** Primeiro o polegar atravessava o ferrolho (`mao-1`). Oito tentativas depois, a pegada (`mao-7`) e a galeria (`mao-8`). O Victor, no meio: "estuda mais aí essa anatomia das mãos na arma". Foi essa cobrança que achou o erro: a gente dobrava o dedo na junta errada.
 - **"Os dedos tudo torto."** 21h21, o Victor testou e reprovou. A prova foi fechar a mão no ar, sem arma: o indicador já cruzava. Depois da anatomia, `mao-9`.
 - **"Como os tendões se tensionam."** 21h42, ele pediu o que quase ninguém repara. Descoberta: ninguém segura o coice reagindo; a mão que segura já estava segurando. `mao-10`.
+- **"O pulso ainda tá bizarro."** 22h08. Medindo, o punho esquerdo quebrava 70 graus. Às 22h28 ele aponta a dobra: "essa dobra tá bizarra". Os tendões que tinham acabado de entrar eram fortes demais. `mao-11`. No meio disso, às 22h24, a V9 disparou pela primeira vez na mão dentro da Unreal: `mao-12`.
 - **Os rostos.** De "cada rosto feio, já falei que quero realismo" para "ele já fez um trabalho ABSURDO nos bonecos", no mesmo dia. Foto: `../unreal/fotos/ele2-ele3-so-a-cara.jpg`.
 - **SetemBrechó e Outlet do Dudinha.** Nomes do Victor para as duas primeiras lojas.

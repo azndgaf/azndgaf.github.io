@@ -16,12 +16,14 @@ def dorsal(k,al):      # do nó do dedo ao dorso do pulso e daí para o antebra�
 R=np.zeros((len(X),4))
 R[:,0]=corda(dorsal(1,.55),.20,1.35,dp,(1.0,2.4))
 for k,a in((2,.25),(3,-.05),(4,-.45)): R[:,1]=np.maximum(R[:,1],corda(dorsal(k,a),.19,[0,0,1.45,1.25,1.05][k],dp,(1.0,2.4)))
-pm=H[N.index('polegar_b')]; ld=nor(rad*.75+dp*.65); R[:,1]=np.maximum(R[:,1],corda([pele(pm+ld*1.2,ld),pele((pm+pul)/2+ld*1.8,ld),pele(pul+rad*2.3+dp*.9,ld),pele(pul+ea*3+rad*2.2+dp*1.4,ld)],.21,1.5,ld,(1.,1.6)))
+pm=H[N.index('polegar_b')]; ld=nor(rad*.75+dp*.65); R[:,1]=np.maximum(R[:,1],corda([pele(pm+ld*1.2,ld),pele((pm+pul)/2+ld*1.8,ld),pele(pul+rad*2.3+dp*.9,ld),pele(pul+ea*3+rad*2.2+dp*1.4,ld)],.23,.95,ld,(1.,2.4)))
 for r,al,la in((.15,2.1,.17),(1.15,1.5,.21),(-1.95,1.3,.22)): R[:,2]=np.maximum(R[:,2],corda([pele(pul-ea*.6-dp*2+rad*r*.8,-dp),pele(pul+ea*2.2-dp*2.2+rad*r,-dp),pele(pul+ea*5-dp*2.6+rad*r*.95,-dp),pele(pul+ea*8.5-dp*3+rad*r*.8,-dp)],la,al,-dp,(1.0,4.)))
 c=pul*.28+cot*.72; R[:,3]+=monte(c-dp*3.2-rad*1.0,((ea,5.5),(rad,2.6),(dp,3.5)),3.2,-dp); R[:,3]+=monte(c+rad*3.4+dp*.8,((ea,5.),(rad,3.),(dp,2.2)),2.8,rad); R[:,3]+=monte(c+dp*3.2-rad*.4,((ea,5.),(rad,2.2),(dp,3.)),2.2,dp)
 fd=(MC[1]*.55+pm*.45); lf=nor(dp*.7+rad*.5); R[:,3]+=monte(pele(fd*.6+pul*.4+lf*1.2,lf),((u,1.7),(rad,1.1),(dp,1.6)),2.4,lf); th=(pm+H[N.index('polegar_a')])/2-dp*1.0; R[:,3]+=monte(th,((u,1.9),(rad,1.5),(dp,1.5)),1.8,-dp)
+# a cinta do punho (retináculo) segura os tendões no osso: no dorso eles somem antes da dobra; na palma só aparecem acima dela
+S_=(X-pul)@ea; cinta=sm(-2.2,-4.6,S_); R[:,0]*=cinta*.85; R[:,1]*=cinta*.80; palmar=sm(.4,2.2,S_); R[:,2]*=palmar*.55
 e=np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,3]],F[:,[3,0]]]; n=len(X); g=np.maximum(np.bincount(e.ravel(),minlength=n),1)
-for _ in range(3): R=.5*R+.5*np.stack([(np.bincount(e[:,0],R[e[:,1],j],n)+np.bincount(e[:,1],R[e[:,0],j],n))/g for j in range(4)],1)
+for _ in range(6): R=.5*R+.5*np.stack([(np.bincount(e[:,0],R[e[:,1],j],n)+np.bincount(e[:,1],R[e[:,0],j],n))/g for j in range(4)],1)
 # inclinação na superfície: mínimos quadrados com os vizinhos, em mm por mm
 G=np.zeros((n,4,3)); A=np.zeros((n,3,3)); B=np.zeros((n,3,4))
 for a,b in((0,1),(1,0)): d=(X[e[:,b]]-X[e[:,a]])*10; h=R[e[:,b]]-R[e[:,a]]; np.add.at(A,e[:,a],d[:,:,None]*d[:,None,:]); np.add.at(B,e[:,a],d[:,:,None]*h[:,None,:])
