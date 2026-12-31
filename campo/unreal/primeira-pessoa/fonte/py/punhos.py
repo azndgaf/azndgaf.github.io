@@ -14,14 +14,15 @@ def forma(p):
     w=sm(-2.6,-.4,s)*sm(15.,9.,s); k=np.sqrt(np.clip(ALVO(s)*lg/fd,.6,1.05)); kd=1+(k**1.7-1)*w; kr=1+(k**-.30-1)*w; r2=cr+(r-cr)*kr; d2=cd+(d-cd)*kd; o=q-np.outer(r,rad)-np.outer(d,dp)+np.outer(r2,rad)+np.outer(d2,dp)
     # caroço da ulna: dorso, lado do dedinho, 1,6 cm acima da dobra. Ossinho do rádio, do lado do polegar
     lgv=nor(np.stack([r2-cr,d2-cd],1)); lado=lambda a:sm(.35,1.,lgv@np.array([np.cos(a),np.sin(a)])); u=np.outer(lgv[:,0],rad)*0+lgv[:,:1]*rad+lgv[:,1:]*dp
-    b=.17*np.exp(-((s-1.9)/1.15)**2)*lado(np.radians(142))-.10*np.exp(-((s-.9)/1.1)**2)*lado(np.radians(8))+.20*np.exp(-((s+2.1)/1.1)**2)*lado(np.radians(22))-.07*np.exp(-((s-.1)/.7)**2)*lado(np.radians(100)); R=np.hypot(r2-cr,d2-cd)
+    b=.24*np.exp(-((s-1.7)/.95)**2)*lado(np.radians(142))-.10*np.exp(-((s-.9)/1.1)**2)*lado(np.radians(8))+.20*np.exp(-((s+2.1)/1.1)**2)*lado(np.radians(22))-.07*np.exp(-((s-.1)/.7)**2)*lado(np.radians(100)); R=np.hypot(r2-cr,d2-cd)
     return pul+o+u*(b*np.clip(R/2.,0,1.2))[:,None]
 def normal(p,n):
     a=nor(np.cross(n,np.where(abs(n[:,:1])<.8,[[1.,0,0]],[[0,1.,0]]))); b=np.cross(n,a); e=.02; f0=forma(p); m=nor(np.cross(forma(p+a*e)-f0,forma(p+b*e)-f0)); return m*np.sign((m*n).sum(1))[:,None]
 # pesos: mão + antebraço viram mão, dois ossos do carpo e antebraço, ao longo de 6 cm
 def peso(p,W):
-    s=(p-pul)@ea; iM,iA=N.index('mao'),N.index('ante2'); T=W[:,iM]+W[:,iA]; g=np.clip((s+3.8)/8.0,0,1); g=g*g*(3-2*g)*3   # 0 mão, 1 carpo de cima, 2 carpo de baixo, 3 antebraço
-    f=[np.clip(1-abs(g-i),0,1) for i in range(4)]; perto=sm(7.2,5.0,abs(s-.2)); O=np.c_[W,np.zeros((len(W),2))]; O[:,iM]=T*f[0]*perto+W[:,iM]*(1-perto); O[:,iA]=T*f[3]*perto+W[:,iA]*(1-perto); O[:,-2]=T*f[1]*perto; O[:,-1]=T*f[2]*perto; return O
+    # antebraço é osso até a junta: ele não dobra. Mão rígida, fileira de ossinhos no meio, antebraço rígido. Dobra em 3,6 cm
+    s=(p-pul)@ea; iM,iA=N.index('mao'),N.index('ante2'); T=W[:,iM]+W[:,iA]; c=-.75; l=1.75; fm=sm(c+.15,c-l,s); fa=sm(c-.15,c+l,s); perto=sm(5.2,3.6,abs(s-c)); O=np.c_[W,np.zeros((len(W),2))]
+    O[:,iM]=T*fm*perto+W[:,iM]*(1-perto); O[:,iA]=T*fa*perto+W[:,iA]*(1-perto); O[:,-2]=T*(1-fm-fa)*perto; return O
 if __name__=='__main__':
     Y=forma(X)
     for s in(-2,-1,0,1,2,3,4,6,8,12):
