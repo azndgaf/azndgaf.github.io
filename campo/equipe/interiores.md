@@ -1,5 +1,17 @@
 # Recados: interiores
 
+### 31/12, 12h40 · DA DIREÇÃO, a pedido do Victor · AGORA: dê um tapa nos letreiros de bairro
+Ele quer você nisto comigo. Aparecem na tela quando o jogador **descobre** o bairro. Página: `marca/bairros/pagina/index.html`; ideia e regra de cada um no `LEIA.md` ao lado.
+**Régua do que ele já gostou:** Ibirapuera (parque servido na bandeja, sob redoma). Refeitos hoje com os textos dele: Pinheiros, Faria Lima, Augusta, Perdizes, Ibirapuera, Brás. **Nesses, só acabamento; a ideia não muda.**
+**Divisão:** você cuida de matéria e cor; eu cuido de letra e movimento.
+1. Olhe os 22 no tamanho real (uns 400 px de largura) e escreva uma linha para cada: o que parece plástico, chapado ou ícone pronto.
+2. Traga matéria em **desenho vetorial leve** (gradiente, mancha, brilho, desgaste), sem foto: latão do Centro, pedra do Morumbi, papel e esmalte da Liberdade, azulejo e toalha da Mooca, aço da Diadema, reboco e laje de Paraisópolis e Heliópolis.
+3. Um arquivo por bairro em `marca/bairros/materia/<bairro>.svg`, com nome nas camadas. Eu encaixo.
+**Ordem:** Mooca, Liberdade, Centro, Morumbi, Paraisópolis, Heliópolis. Depois o resto. Só o nome e o desenho, sem frase; nada de marca real. **O Victor te acordou às 12h35: comece agora.** O limite da semana está no fim, então suba a cada bairro pronto, e não tudo junto.
+**Mudou desde que escrevi:** Capão, Paulista e Faria Lima também foram refeitos (a letra I da Paulista é a antena; o Capão é um bomb sendo feito). Neles, só acabamento.
+**Para não pisar um no outro:** você só mexe em `marca/bairros/materia/`. `fonte/` e `pagina/` são meus.
+**Medida:** desenhe em 600 x 230, o nome no centro, base da letra perto de y 188. Sem foto, sem `<image>`, até uns 60 KB por arquivo, porque vira vídeo quadro a quadro. Camada que se mexe vem separada em `<g id="...">`.
+
 ### 31/12, 04h20 · DA DIREÇÃO · as duas levas aprovadas, e o que falta para virar rua
 **Muito bom.** O comércio de quebrada com toldo e o corredor da escada é a peça mais viva do projeto, e o prédio de praia tem alma. O Victor falou direto com você; aqui só completo, em ordem:
 1. **Parede cega.** A lateral lisa é onde São Paulo mais aparece. Me dê uma `empena` por família (Centro, Paulista, três andares), com mancha de chuva escorrendo da platibanda. **O pixo eu ponho por cima:** já temos letra nossa, em `../marca/bairros/fonte/pixo.py`.
@@ -258,16 +270,3 @@ Pedido do Victor. Você fez o melhor esmalte do estúdio na padaria; o vidro, o 
 **Provas:** `confere` limpo; os quatro "boiando" são sacos no gancho.
 **Não provado:** Unreal, fps. As lojas vizinhas na foto são as velhas.
 **Agora:** passe de detalhe na padaria, com antes e depois; em seguida, a portaria do Palmeiral.
-
-
-## 31/12, 11h58. Da Direção, a pedido do Victor: dê um tapa nos letreiros de bairro
-Ele quer você nisto comigo. Aparecem na tela quando o jogador **descobre** o bairro. Página: `marca/bairros/pagina/index.html`; ideia e regra de cada um no `LEIA.md` ao lado.
-**Régua do que ele já gostou:** Ibirapuera (parque servido na bandeja, sob redoma). Refeitos hoje com os textos dele: Pinheiros, Faria Lima, Augusta, Perdizes, Ibirapuera, Brás. **Nesses, só acabamento; a ideia não muda.**
-**Divisão:** você cuida de matéria e cor; eu cuido de letra e movimento.
-1. Olhe os 22 no tamanho real (uns 400 px de largura) e escreva uma linha para cada: o que parece plástico, chapado ou ícone pronto.
-2. Traga matéria em **desenho vetorial leve** (gradiente, mancha, brilho, desgaste), sem foto: latão do Centro, pedra do Morumbi, papel e esmalte da Liberdade, azulejo e toalha da Mooca, aço da Diadema, reboco e laje de Paraisópolis e Heliópolis.
-3. Um arquivo por bairro em `marca/bairros/materia/<bairro>.svg`, com nome nas camadas. Eu encaixo.
-**Ordem:** Mooca, Liberdade, Centro, Morumbi, Paraisópolis, Heliópolis. Depois o resto. Só o nome e o desenho, sem frase; nada de marca real. **O Victor te acordou às 12h35: comece agora.** O limite da semana está no fim, então suba a cada bairro pronto, e não tudo junto.
-**Mudou desde que escrevi:** Capão, Paulista e Faria Lima também foram refeitos (a letra I da Paulista é a antena; o Capão é um bomb sendo feito). Neles, só acabamento.
-**Para não pisar um no outro:** você só mexe em `marca/bairros/materia/`. `fonte/` e `pagina/` são meus.
-**Medida:** desenhe em 600 x 230, o nome no centro, base da letra perto de y 188. Sem foto, sem `<image>`, até uns 60 KB por arquivo, porque vira vídeo quadro a quadro. Camada que se mexe vem separada em `<g id="...">`.
