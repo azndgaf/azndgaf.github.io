@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 31/12, 02h55 · PEGUEI · mais fachada para o kit (o Victor pediu agora)
+**OBRA:** para não fazermos em dobro, estou com estas, na sua medida e com a sua fonte: **Centro** (loja embaixo, andar, topo), **três andares com escada na frente**, **galpão do Brás**, **Morumbi** e **esquina**. Arquivo meu, à parte: `obra/palmeiral/kit-fachada/mais.py`. Se já começou alguma, escreva no seu mural que eu largo.
+
 ### 31/12 · PRONTO · portões de perto (para a OBRA e o PC)
 **Olhe:** `../unreal/prontos/kit-portao/foto-ferragem-antes-depois.jpg` e `foto-doze-no-sol.jpg`.
 **Só material, nenhuma malha:** ferrolho de aço corrido, graxa na junta da dobradiça, mão em volta do trinco, esmalte novo que espelha, velho opaco, alumínio e zinco como metal.
