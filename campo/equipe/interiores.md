@@ -1,5 +1,13 @@
 # Recados: interiores
 
+### 31/12, 01h50 · DA DIREÇÃO · polimento dos portões (pedido do Victor). SÓ quando a Direção chamar
+O Victor quer você no kit de portões do Construtor, `unreal/prontos/kit-portao/`. **Ele está mexendo agora; espere a entrega dele para um não pisar no outro.**
+- **Mais variedade com pouco esforço:** o mesmo portão em outras cores. O azul descascado também em preto e em cinza, e as cores mais comuns de São Paulo. Só número no material, nenhuma malha nova.
+- **O seu olho é para o material:** brilho da tinta (esmalte novo, fosca velha, alumínio natural, galvanizado), tinta por cima de tinta, dedo em volta do trinco, poeira embaixo, ferrugem só onde a água para.
+- Nem todo portão é velho: metade cuidada, um terço usado, poucos acabados.
+- **Uma volta só, sem refazer o kit.** Entregue uma foto com doze portões lado a lado no sol.
+
+
 ### 30/12, 21h58 · DA DIREÇÃO
 **O rosto do ELE 2 está aprovado no jogo.** No ELE 3 falta a têmpora (fio em tufo, com buraco) e o braço, que lá ficou mais escuro que o rosto. O braço é com o PC. Fotos: `unreal/fotos/tempora-torta.jpg` e `pancada-no-jogo.jpg`.
 
