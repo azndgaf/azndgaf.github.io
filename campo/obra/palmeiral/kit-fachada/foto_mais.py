@@ -1,12 +1,17 @@
 # Ruas de prova das peças novas. RUA=centro|tres|bras|morumbi python3 foto_mais.py saida largura altura amostras camera [noite]
-import sys,os,json; AF_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AF_); from mais import *; from mathutils import Vector as V; import portoes as K
+import sys,os,json; AF_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AF_); from mais2 import *; from mathutils import Vector as V; import portoes as K
 out,W,Hh,am,cam=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; noite=len(sys.argv)>6; RUA=os.environ['RUA']; bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; B=basicos(noite); LZ=[]; cont=[0]
 T=open(AF_+'/foto_fachada.py').read(); exec(T[T.index("B.update(cobogo"):T.index("def tel()")]); B['telha']=folhagem('F_te','#4a2c20','#8a5a42'); exec(T[T.index("B['hera']="):T.index("def tel()")]) if 0 else None; exec(T[T.index("CO=["):T.index("R=random.Random({")].replace("c[m]=c.get(m) or (PM[m]() if m in PM else B[m])","c[m]=c.get(m) or (NM[m](n,k) if m in NM else PM[m]() if m in PM else B[m])")); R=random.Random(7)
 def pedra(n,k): a,b=k.get('pedra',('#6d5f4c','#b8a684')); m=folhagem(f'PE{n}',a,b); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.86; return m
 NM=dict(pedra=pedra,granito=lambda n,k:K_mat(f'G{n}',k.get('granito','#4b4744'),1.),aluminio_velho=lambda n,k:K.material(f'AV{n}',cor=k.get('porta','#7d8587'),velha='#8a8d88',idade=k.get('pi',.07),metal=0.,limo=.7,lustro=.42,camada=.03),letreiro=lambda n,k:K.material(f'LE{n}',cor=k.get('placa','#8f8a7c'),velha='#8a8d88',idade=.02,metal=0.,limo=.6,lustro=.4,camada=0.))
+NM.update(vidro_opaco=lambda n,k:liso(f'VO{n}',k.get('pele','#1d2b33'),.07,.35),pastilha2=lambda n,k:pastilha(f'A2{n}',k.get('moldura','#ddd8ca'),.6),pintura3=lambda n,k:mat_muro(f'P3{n}',k.get('guarda','#5f8f9a'),'#ddd8ca',k.get('idade',.02),.7,.02),madeira2=lambda n,k:K_mat(f'M2{n}','#8a7a66'),granito2=lambda n,k:K_mat(f'G2{n}','#6d6a66',1.),lona=lambda n,k:folhagem(f'LO{n}',*k.get('lona',('#c9c2b0','#2f5a4a'))),pedra_lisa=lambda n,k:K_mat(f'PL{n}',k.get('fundo','#8a7a62'),1.))
+B.update(piscina=liso('F_pi','#2f7f93',.03),terra=liso('F_tr','#33271d',.95))
 def cx(a,b,m): bpy.ops.mesh.primitive_cube_add(size=1,location=[(p+q)/2 for p,q in zip(a,b)]); o=bpy.context.object; o.scale=[max(1e-3,q-p) for p,q in zip(a,b)]; o.data.materials.append(m); return o
 chao=mat_muro('chao','#a8a297','#8f8a7c',.02,.4,0.); asf=liso('asf','#3b3b3d',.9); lj=mat_muro('laj','#b3aa98','#8f8a7c',.04,.9,.02); gr=liso('gr','#3c5128',.9)
 def rua(x0,x1,cal=2.6,y1=8): cx((x0,-cal,-.2),(x1,y1,0),chao); cx((x0-20,-22,-.3),(x1+20,-cal,-.14),asf)
+def lado(D):   # a mesma peça na rua do lado, girada 90
+    for p in D.values(): p.v=[np.array([-y,x,z]) for x,y,z in p.v]; p.piv=np.array([-p.piv[1],p.piv[0],p.piv[2]])
+    return D
 exec(open(AF_+'/ruas_mais.py').read())
 C=json.load(open(AF_+'/cam_mais.json'))[cam]; ca=bpy.data.cameras.new('c'); c=bpy.data.objects.new('c',ca); s.collection.objects.link(c); s.camera=c; c.location=C[0]; d=V(C[1])-V(C[0]); ca.shift_y=0; ca.lens=C[2]; ca.clip_start=.05
 if len(C)>3: d.z=0; ca.shift_y=C[3]      # objetiva de arquitetura: prumo reto

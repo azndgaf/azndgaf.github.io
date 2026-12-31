@@ -36,3 +36,42 @@ elif RUA=='morumbi':
     for t,(x0,n) in enumerate(((-1.5,9),(12.,7))):
         for fl in range(n): z=3.2+2.8*fl; [poe(pega('morumbi_torre',seed=fl*3+(fl//2)+t),x0+1.8+0*i,y0+t*3,z,cor='#d9d4c9' if t==0 else '#b9aa92',idade=0.,limo=.3,moldura='#e6e2d8',madeira='#5a402b',acesa=.55) for i in(0,)]; [poe(predio_pilar(.9,2.8,.12),x0+x_,y0+t*3,z,cor='#6b5a49' if t==0 else '#e0dbcf',idade=0.,limo=.3) for x_ in(0,.9,7.2,8.1)]
         cx((x0,y0+t*3+.2,0),(x0+9.,y0+t*3+12,3.2+2.8*n),lj); cx((x0-.2,y0+t*3-.3,3.2+2.8*n),(x0+9.2,y0+t*3+12,3.6+2.8*n),lj)
+elif RUA=='vidro':
+    cx((-40,-9,-.2),(70,40,0),chao); cx((-60,-70,-.3),(90,-9,-.14),asf); y0=3.; k1=dict(cor='#c9c6bf',idade=0.,limo=.3,pele='#22343d',alum='#8f9498',moldura='#d8d6d0'); n=15
+    for i in range(4): poe(pega('paulista_saguao',porta=i in(1,2)),i*5.4,y0,0,**k1)
+    for i in range(8):
+        for f in range(n): poe(pega('paulista_vidro',seed=i*31+f,luz=(R.random()<.45)),i*2.7,y0,5.6+2.8*f,**k1)
+        poe(pega('paulista_coroa'),i*2.7,y0,5.6+2.8*n,**k1)
+    for i in range(4):
+        for f in range(n): poe(lado(pega('paulista_vidro',seed=i*17+f+3)),21.6,y0+2.7*i,5.6+2.8*f,**k1)
+        poe(lado(pega('paulista_coroa')),21.6,y0+2.7*i,5.6+2.8*n,**k1)
+    [poe(lado(pega('paulista_saguao',porta=False)),21.6,y0+5.4*i,0,**k1) for i in range(2)]; cx((.05,y0+1.05,5.6),(21.6-1.05,y0+10.8,5.6+2.8*n+3),lj); cx((0,y0+4.3,0),(17,y0+10.8,5.6),lj); poe(pega('paulista_canteiro'),1.6,-3.2,0); poe(pega('paulista_canteiro'),14.6,-3.2,0)
+    k2=dict(cor='#aaa598',idade=0.,limo=.6,moldura='#c9c4b8',alum='#6f7274'); x0=-19.8
+    for i in range(6): poe(pega('paulista_saguao',porta=i==1),x0+i*5.4,1.0,0,**{**k2,'fundo':'#6b4a33'}) if i<3 else 0
+    for i in range(6):
+        for f in range(11): poe(pega('paulista_aleta',seed=i*7+f),x0+i*2.7,1.0,5.6+2.8*f,**k2)
+        poe(predio_topo(2.7,1.2),x0+i*2.7,1.0,5.6+30.8,**k2)
+    cx((x0,2.05,5.6),(x0+16.2,14,37),lj); cx((x0,5.3,0),(x0+16.2,14,5.6),lj); cx((x0+16.0,1.05,5.6),(x0+16.2,14,37),lj)
+elif RUA=='periferia':
+    rua(-8,30,1.8,1.); LO=[('#c9c2b0','#2f5a4a'),('#d9d2bf','#8e2f28'),('#d8d0b8','#2f4f86')]; x=0.
+    IT=[('periferia_comercio','#b7a983','periferia_sacada','#b7a983',2,0),('periferia_escada','#8f9a94',None,0,0,0),('periferia_comercio','#73878f',heliopolis_andar,'#ffffff',1,1),('T','#9d8580','periferia_sacada','#c9b39a',2,1),('periferia_escada','#a08a72',None,0,0,0),('periferia_comercio','#848b72','periferia_sacada','#848b72',1,2),('T','#95634a',heliopolis_andar,'#ffffff',2,1)]
+    for j,(t,c,u,cu,n,q) in enumerate(IT):
+        fe=('#5b2c27','#e0dcd0','#2f4339','#2f3336')[j%4]; kk=dict(idade=(.05,.11,.03,.08)[j%4],limo=1.,cam=.05,ferro=fe,lona=LO[j%3],moldura=('#d9c25a','#c9c2ac','#b0412f')[j%3],porta=('#7d8587','#5f7f93','#8a8d88')[j%3],acesa=.5); L=1.8 if 'escada' in t else 4.5
+        poe(heliopolis_terreo(4.5,2.8,j) if t=='T' else pega(t),x,0,0,c,**kk)
+        for f in range(n if u else 0):
+            fn=u if (f==0 or not isinstance(u,str)) else heliopolis_andar; D=pega(fn,seed=j+f) if isinstance(fn,str) else fn(4.5,2.8,j*2+f); poe(D,x,-.0 if f==0 else -.1,2.8*(f+1),cu if isinstance(fn,str) else '#ffffff',**kk)
+        if u: poe(heliopolis_cobertura(4.5,j),x,0,2.8*(n+1),'#ffffff'); cx((x+.01,.25,0),(x+L-.01,6.5,2.8*(n+1)),lj)
+        else: cx((x,6.5,0),(x+L,7,5.6),lj)
+        x+=L
+elif RUA=='praia':
+    cx((-30,-6,-.2),(50,20,0),chao); cx((-40,-16,-.3),(60,-6,-.14),asf); cx((-40,-40,-.3),(60,-16,-.1),liso('areia','#b8a27c',.95)); 
+    for j,(x0,n,m,c,mo,gu,gi) in enumerate(((-13.,9,2,'#c9d2cc','#e6e2d6','#86a3a6',0.),(0.,11,3,'#d9cdb4','#ece6d8','#b98f7d',1.8),(19.2,8,2,'#a9bcc2','#e6e2d6','#c9bb86',-.6))):
+        ja=set(bpy.data.objects); kk=dict(cor=c,idade=.02,limo=.7,moldura=mo,guarda=gu,lona=(('#d9d2bf','#2f6f8f'),('#e0d8c4','#b0412f'),('#e0d8c4','#3f7a5a'))[j],acesa=.5)
+        for i in range(m):
+            poe(pega('praia_pilotis'),x0+5.4*i,0,0,**kk); [poe(pega('praia_andar',seed=R.randrange(12)),x0+5.4*i,0,2.8*(f+1),**kk) for f in range(n)]; poe(pega('praia_topo'),x0+5.4*i,0,2.8*(n+1),**{**kk,'cor':mo})
+        cx((x0,.25,2.8),(x0+5.4*m,12,2.8*(n+1)),lj); cx((x0+.0,4.2,0),(x0+5.4*m,12,2.8),lj)
+        if gi:
+            import mathutils; P0=V((x0+5.4*m/2,0,0)); G=mathutils.Matrix.Translation(P0)@mathutils.Matrix.Rotation(math.radians(gi),4,'Y')@mathutils.Matrix.Translation(-P0); bpy.context.view_layer.update()
+            for o in set(bpy.data.objects)-ja: o.matrix_world=G@o.matrix_world
+elif RUA=='casa':
+    cx((-30,-30,-.3),(50,40,-.02),gr); poe(pega('morumbi_casa'),0,0,0,'#d8d2c4',idade=0.,limo=.3,moldura='#e6e2d8',madeira='#7a4f30',ferro='#23211f',acesa=1); cx((.2,.6,0),(14.2,7.9,2.98),lj); cx((2.7,.9,3.3),(14.7,6.9,6.1),lj)

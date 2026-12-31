@@ -207,5 +207,175 @@
    "cortina": 32,
    "preto": 6
   }
+ },
+ "paulista_vidro": {
+  "triangulos": 122,
+  "longe": 28,
+  "pecas": {
+   "parede": 32,
+   "aluminio": 72,
+   "vidro_fume": 4,
+   "laje": 12,
+   "preto": 2
+  }
+ },
+ "paulista_aleta": {
+  "triangulos": 630,
+  "longe": 74,
+  "pecas": {
+   "parede": 96,
+   "aleta": 120,
+   "aluminio": 336,
+   "vidro_fume": 6,
+   "persiana": 70,
+   "preto": 2
+  }
+ },
+ "paulista_saguao": {
+  "triangulos": 1002,
+  "longe": 78,
+  "pecas": {
+   "parede": 52,
+   "aluminio": 800,
+   "vidro_claro": 36,
+   "granito": 12,
+   "friso": 36,
+   "parede_fundo": 2,
+   "piso": 2,
+   "forro": 2,
+   "luz": 60
+  }
+ },
+ "paulista_coroa": {
+  "triangulos": 294,
+  "longe": 4,
+  "pecas": {
+   "parede": 4,
+   "aluminio": 288,
+   "preto": 2
+  }
+ },
+ "paulista_canteiro": {
+  "triangulos": 1008,
+  "longe": 30,
+  "pecas": {
+   "parede": 12,
+   "banco": 12,
+   "ferro": 36,
+   "terra": 12,
+   "folha": 936
+  }
+ },
+ "periferia_comercio": {
+  "triangulos": 1314,
+  "longe": 56,
+  "pecas": {
+   "parede": 122,
+   "aco_porta": 476,
+   "ferro": 214,
+   "preto": 12,
+   "latao": 28,
+   "faixa": 12,
+   "lona": 96,
+   "concreto": 12,
+   "relogio_de_luz": 80,
+   "visor_relogio": 12,
+   "lz": 180,
+   "lzv": 70
+  }
+ },
+ "periferia_sacada": {
+  "triangulos": 2550,
+  "longe": 46,
+  "pecas": {
+   "parede": 210,
+   "aluminio": 280,
+   "cortina": 108,
+   "concreto": 60,
+   "vidro_claro": 4,
+   "preto": 12,
+   "ferro": 1252,
+   "folha": 132,
+   "barro": 240,
+   "antena": 252
+  }
+ },
+ "periferia_escada": {
+  "triangulos": 942,
+  "longe": 192,
+  "pecas": {
+   "parede": 130,
+   "degraus": 204,
+   "ferro": 432,
+   "cortina": 72,
+   "campainha": 104
+  }
+ },
+ "placa_em_pe": {
+  "triangulos": 156,
+  "longe": 10,
+  "pecas": {
+   "parede": 12,
+   "ferro": 144
+  }
+ },
+ "praia_andar": {
+  "triangulos": 2026,
+  "longe": 46,
+  "pecas": {
+   "parede": 84,
+   "aluminio": 1384,
+   "vidro_claro": 18,
+   "cortina": 156,
+   "preto": 6,
+   "laje": 72,
+   "guarda": 96,
+   "divisa": 24,
+   "folha": 66,
+   "barro": 120
+  }
+ },
+ "praia_pilotis": {
+  "triangulos": 866,
+  "longe": 12,
+  "pecas": {
+   "parede": 132,
+   "coluna": 48,
+   "forro": 2,
+   "luz": 24,
+   "canteiro": 12,
+   "folha": 648
+  }
+ },
+ "praia_topo": {
+  "triangulos": 442,
+  "longe": 2,
+  "pecas": {
+   "parede": 44,
+   "rufo": 206,
+   "pergola": 192
+  }
+ },
+ "morumbi_casa": {
+  "triangulos": 10780,
+  "longe": 110,
+  "pecas": {
+   "parede": 332,
+   "pedra": 6936,
+   "esquadria": 628,
+   "vidro_claro": 16,
+   "cortina": 480,
+   "preto": 48,
+   "madeira": 1104,
+   "puxador": 28,
+   "caixa": 48,
+   "vidro_fume": 2,
+   "luz": 60,
+   "deck": 144,
+   "borda": 12,
+   "agua_": 12,
+   "folha": 810,
+   "barro": 120
+  }
  }
 }

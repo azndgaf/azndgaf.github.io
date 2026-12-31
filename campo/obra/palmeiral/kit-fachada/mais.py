@@ -103,8 +103,10 @@ def gira(D):
     c=2**-.5
     for p in D.values(): p.v=[np.array([c*(x-y),c*(x+y),z]) for x,y,z in p.v]; x,y,z=p.piv; p.piv=np.array([c*(x-y),c*(x+y),z])
     return D
+def apara(D):   # o fundo escuro da janela não pode passar da lateral do prédio
+    if 'preto' in D and D['preto'].v: X=[q[0] for q in D['parede'].v]; a,b=min(X)+.02,max(X)-.02; D['preto'].v=[np.array([min(b,max(a,x)),y,z]) for x,y,z in D['preto'].v]
 def pega(nome,**k):   # a peça pronta para a cena, já girada se for esquina
-    REG.clear(); GIRO[0]=0; D=KM[nome](**k); D=longe() if os.environ.get('LONGE') else D; return gira(D) if GIRO[0] else D
+    REG.clear(); GIRO[0]=0; D=KM[nome](**k); nome!='morumbi_casa' and apara(D); D=longe() if os.environ.get('LONGE') else D; return gira(D) if GIRO[0] else D
 def exporta_mais(nomes):
     os.makedirs(OM,exist_ok=True); J=OM+'mais.json'; FI=json.load(open(J)) if os.path.exists(J) else {}
     for nome in nomes:
