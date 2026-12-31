@@ -5,7 +5,7 @@ E=X.EditorAssetLibrary; ML=X.MaterialEditingLibrary; MP=X.MaterialProperty; T='/
 VISTA=('frente','esq','dir'); SUF=('mse','opp','ccl','n')
 GENTE={'ELE_2':dict(Melanina=.275,Olho=171.85,Nariz=166.78,Boca=164.65,Queixo=160.3,Pup=6.57,Meio=.035,PontaNariz=13.04,FrenteOrelha=.94,OmbroX=18.1,CotoveloX=36.4,PunhoX=50.84,PunhoY=16.58,PunhoZ=104.29),
        'ELE_3':dict(Melanina=.108,Olho=165.74,Nariz=160.73,Boca=159.2,Queixo=152.9,Pup=6.5,Meio=-.02,PontaNariz=13.27,FrenteOrelha=-.5,OmbroX=19.,CotoveloX=35.9,PunhoX=49.43,PunhoY=15.44,PunhoZ=100.72)}
-GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1,ForcaTendao=1.,Nuca=0.,Fecha=0.,MusculoD=0.,MusculoE=0.,Roxo=0.)
+GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1,ForcaTendao=1.,Nuca=0.,Fecha=0.,Coroa=0.,SobPano=0.,MusculoD=0.,MusculoE=0.,Roxo=0.)
 COMUM='''
 #define LE(t,u) Texture2DSample(t, View.MaterialTextureBilinearClampedSampler, u)
 float3 n0 = normalize(Np); float Ep = 640/Pup; float ax = abs(P.x-Meio);
@@ -69,13 +69,14 @@ float avz = Avanca*Ep/2048*(1+.6*r1); float cab = LE(frente_opp,uf+float2(sign(P
 if (Fecha > 0) for (int s=-2;s<=2;s++) { float2 o = float2(avz*.6, s*.7*Ep/4096); cab = max(cab, Fecha*(LE(esq_opp,ul+o).b*we + LE(dir_opp,ul+o).b*(1-we))*(1-wf)); }      // fecha a falha entre o tufo da têmpora e o cabelo
 cab *= smoothstep(Olho-1.6,Olho+.6,P.z)*dentro*Raspa;
 cab = max(cab, Nuca*smoothstep(FrenteOrelha-2.2,FrenteOrelha-4.2,P.y+.8*r1)*smoothstep(Boca-3.2,Boca+1.2,P.z+1.1*r1)); cab = max(cab, Nuca*smoothstep(FrenteOrelha+3.2,FrenteOrelha+.6,P.y+.9*r1)*smoothstep(Olho+.2,Olho+2.4,P.z+.6*r1));      // raiz atrás da orelha e na nuca
+cab = max(cab, Coroa*smoothstep(FrenteOrelha+9.5,FrenteOrelha+7.2,P.y+.7*r1)*smoothstep(Olho+5.2,Olho+7.4,P.z+.9*r1+.28*max(0,FrenteOrelha+2-P.y)));      // couro do alto da cabeça: raiz escura embaixo do fio
 float3 pf = P + .05*float3(ru.n(P*2.3),ru.n(P*2.3+5),ru.n(P*2.3+9)); float gir = ru.n(P*1.7+3)*.9; float2 hv = float2(pf.y+pf.x*sign(P.x)*.7, pf.z); hv = float2(hv.x*cos(gir)-hv.y*sin(gir), hv.x*sin(gir)+hv.y*cos(gir));
 float perto = saturate(1.4-length(fwidth(P))*30); float fio = lerp(.35, smoothstep(.18,.5,ru.n(float3(hv.x*24,hv.y*6,3))), perto);
 c *= 1-saturate(cab*lerp(.22+.62*fio,.62+.30*fio,Nuca))*float3(.80,.84,.86);
 Aspero = lerp(RB,.63-.25*opp.r,ForcaBrilho*Forca); Espelho = lerp(SB,.5-.32*ccl.r,ForcaBrilho*Forca);
 Aspero = lerp(Aspero,.30,unha*ForcaMao);
 float pescoco = smoothstep(Queixo+3,Queixo-3,P.z)*smoothstep(-1,-5,P.y-PontaNariz); // debaixo do queixo a cor passa a ser toda a nossa, senão o corpo de origem aparece
-float3 cor = lerp(BC,c,max(Forca,max(tb,pescoco)*ForcaBraco));
+float3 cor = lerp(BC,c,max(Forca,max(tb,pescoco)*ForcaBraco)); cor = lerp(cor, c*.6, saturate(cab*Coroa*1.25));      /* embaixo do cabelo a pele de origem nao vaza */
 float br = saturate(FR*(1+.22*r2)); cor *= exp(-br*float3(.58,1.18,1.02));      // roxo escurece a pele, não pinta por cima
 cor = lerp(cor, float3(.115,.012,.010)*(1+.35*r2), saturate(FC*2.6));      /* fundo do corte, mais escuro embaixo da beirada de cima */ float eb = FE*lerp(1,1.25,FerA.x);
 cor = cor*exp(-eb*float3(3.3,14,14)) + float3(.044,.0017,.0015)*(1-exp(-eb*9))*lerp(1,.45,FerA.x);      // fino vermelho, grosso quase preto
@@ -106,6 +107,8 @@ if (dot(FerR,1)+dot(abs(NarizV),1) > .001) { float Ep = 640/Pup; float v = 200+(
  float a = Texture2DSampleLevel(Fe_corte,View.MaterialTextureBilinearClampedSampler,u,1).b, b = Texture2DSampleLevel(Fe_corte,View.MaterialTextureBilinearClampedSampler,float2(1-u.x,u.y),1).b; float2 ol = float2((ax-3.2)/1.7,(Pv.z-Olho)/.75); float abre = 1-exp(-dot(ol,ol)); float fr = smoothstep(FrenteOrelha+2,FrenteOrelha+4,Pv.y);
  o += Nw*fr*(v < 1700 ? (x>0 ? a*FerR.z : b*FerR.w)*.55*abre : (FerL.y>0 ? a : b)*FerR.y*.38);
  float t = (Olho-Pv.z)/(Olho-Nariz); float s3 = -.15*exp(-pow((t+.05)/.2,2)) + .40*exp(-pow((t-.42)/.26,2)) + .25*exp(-pow((t-1.)/.28,2)); o += NarizV*1.35*s3*smoothstep(2.3,.7,ax)*smoothstep(PontaNariz-3.8,PontaNariz-2.,Pv.y); }
+/* pele debaixo da camiseta encolhe um pouco: com o braco erguido ela furava a manga */
+o -= Nw*SobPano*smoothstep(Queixo-13,Queixo-17,Pv.z)*smoothstep(CotoveloX-9.5,CotoveloX-12.5,ax);
 return o;'''
 FOLHAS=('corte','nariz','boca','sup')
 ZERADOS=('GolpeA','GolpeB','GolpeC','GolpeF','GolpeI','SocaP','SocaD','Mole','FerA','FerB','FerR','FerL','NarizV','GolpeG','GolpeH','GolpeK','GolpeF2','GolpeI2','TalhoA','TalhoB','TalhoDA','TalhoDB','TalhoC')      # quem manda é o jogo; parado, tudo zero

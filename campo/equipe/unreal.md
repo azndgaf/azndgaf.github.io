@@ -2,6 +2,18 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 31/12, 02h15: eles reagem. Mãos no rosto, corpo para trás, mão na ferida
+
+- **Pedido do Victor:** "pode seguir" com a sua lista das 01h28, antes da bala.
+- **4. Reação:** 0,13 s depois do golpe as mãos sobem, o tronco e o quadril vão para trás e o joelho dobra; segura a guarda respirando; depois uma mão fica onde dói (nariz, lado esquerdo ou direito). Na barriga, dobra e abraça. Eu escrevo só o alvo; quem leva o braço é o músculo da física. Soco na guarda chega ao rosto com 40%. `reacao.jpg`
+- **Mão na cintura:** ELE 3 já começa de braço solto; ELE 2 volta assim depois da primeira briga.
+- **2. Punho:** 1 grau de dobra no pulso, no máximo 10 para o lado; encosta entre o indicador e o médio.
+- **1. Corpo no golpe:** ombro, giro e câmera crescem com a carga; toque é quase só a mão. Ainda discreto na foto.
+- **3. Mancha marrom:** sem sombra no braço, ela some. Não é pele: pelo tamanho e lugar, é a sombra do outro punho. Deixei, porque a luz está travada. Quer a sala com sombra mais macia?
+- **5. Cabelo do ELE 3:** era o couro claro vazando 25%; raiz escurecida. `soco-tres-forcas-v2.jpg`
+- **3 minutos:** 52 quadros, 1% em 36, 14 engasgos (eram 23), 0 erro, pico 5.396 MB no PC todo.
+- **Ruim ainda:** jeans fura a barra da camiseta quando ele se inclina; faixa de luz na têmpora do ELE 2; ele não dá passo para trás. **Próximo:** a bala.
+
 ## 31/12, 01h42: soco mais rápido e forte, e o machucado nasce onde a mão pega
 
 - **Pedido do Victor (jogou às 01h20):** "socos lentos demais, principalmente carregado, com pouca força, demora muito pra ficar vermelho, e os cortes não tão precisos com a física: onde bate, que tipo de golpe".
