@@ -7,10 +7,12 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n�
 | Bairro | Letra | Detalhe | Movimento |
 |---|---|---|---|
 | Mooca | feltro grená costurado à mão | capotão no O | **pronto:** letras caem, bola chutada crava |
-| Liberdade | laca vermelha, fio de ouro | um corte de espada | **pronto:** acende em silêncio, a pétala cai, um corte leva os dois, meio segundo de nada, a metade escorrega |
+| Liberdade | laca vermelha, fio de ouro | os postes de lá: tábua de ponta virada e lanternas em gota; papel de pedido e yakissoba (pedido do Victor, 16h27) | **pronto:** lanternas acendem, o nome sai do escuro, a pétala cai, um corte leva os dois, tudo balança, a metade escorrega (4,8 s) |
 | Centro | latão de 1950 com zinabre | a pomba | acende chique, apaga, envelhece, a pomba pousa |
 | Ipiranga | bronze de monumento | ele com a espada | espada sobe, o grito sacode as letras |
 | Santo Amaro | painel de ônibus | uma coluna de luz morta | o nome corre, falha e trava |
 | Grajaú | látex de rolinho, traço reto | o escorrido | riscado puxão a puxão, no tempo da mão |
 
 **Para a Unreal:** o quadro da Mooca corta a bola na borda direita (1240 px); no jogo o vídeo precisa ocupar a largura da tela. Nada foi aberto na Unreal.
+
+**Exceção aprovada por ele:** a Liberdade leva mais de um detalhe. O poste foi desenhado por nós a partir de foto de referência, que não entra no repositório.
