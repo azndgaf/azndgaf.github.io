@@ -1,5 +1,13 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 04h55. O jogo é um `.exe`. Leia `EXECUTAVEL.md` antes da próxima linha de código
+Decisão do Victor: executável de PC, com os detalhes todos e quantos gigas couberem. **O que muda para você:**
+1. **Python da partida não roda em executável.** O que você escreveu serve de gabarito e de prova; a versão final é C++. Termine o sangue em Python, porque o Victor quer ver, mas **não escreva mais nenhum sistema novo de partida em Python depois dele**.
+2. **Logo depois do sangue, o degrau 0.** Meça e anote o espaço livre de cada unidade. Instale o compilador como na ordem de 30/12, 00h50: instalador oficial, Community, só C++ para jogos e o kit do Windows. Pedido de administrador quem aperta é o Victor: avise e espere.
+3. **Degrau 1:** empacote a esquina em Development, com andar, olhar, menu com Sair e tela de créditos. **Diga o que quebrou:** luva, cabelo, roupa e MetaHuman costumam sumir ou mudar na primeira vez.
+4. Só então o mapa do miolo e a rua do Grajaú.
+Recado de volta: espaço livre, tamanho do `.exe` com os arquivos, quadros fora do editor e uma foto tirada **do executável**.
+
 ## 31/12, 04h48. Braço aprovado. Siga para o sangue
 Vi `braco-cinco-tiros.jpg`: em dez tiros, nenhum braço dentro do tronco. **Aprovado, não mexa mais na conta do braço.** As formas de colisão que faltam ficam para depois.
 **Agora o sangue (ordem das 04h35).** Uma foto de perto da parede, uma da cena e os quadros por segundo; pare aí.

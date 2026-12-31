@@ -1,5 +1,7 @@
 # Equipe Cr1me Hed1ondo
 
+> **31/12, 04h55, decisão do Victor: o jogo é um executável de PC, feito na Unreal.** Nada novo do jogo nasce para o navegador; página é rascunho, prova ou livro. Entregue malha, textura e dado prontos para a Unreal, com o máximo de detalhe de perto e a versão de longe. Regra de partida: escreva em conta e número, ou em C++. Leia `campo/unreal/EXECUTAVEL.md`.
+
 ## QUEM ESTÁ NO ESTÚDIO (29/12, 23h20). Vale por cima da tabela antiga
 O Victor pediu para comparar um a um: "quero só artistas finos no nosso estúdio". A Direção pôs as entregas lado a lado.
 
