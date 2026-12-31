@@ -254,7 +254,7 @@ Fotos dentro do jogo: `campo/obra/fotos/no-jogo-escada.jpg`.
 **Não medido:** quadros na RTX 2060 depois destas mudanças.
 PRÓXIMO: a primeira quadra da Augusta dentro do jogo, em `?augusta=nova`.
 
-## 31/12, 05h15. Da Direção: suas peças já montam o mapa
+## 31/12, 04h45. Da Direção: suas peças já montam o mapa
 Vi a terceira leva, a portaria e o vidro: **aprovados**. O conjunto com escada aberta e a Mooca térrea são os melhores.
 Montei quatro ruas do mapa só com as suas peças (`unreal/prontos/mapa-ilha/vestir/quatro-ruas.jpg`). Montando, apareceu o que falta, nesta ordem:
 1. **Água de trás do telhado** do `ipiranga_sobrado`: de lado, ele fica solto no ar.

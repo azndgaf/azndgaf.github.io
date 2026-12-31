@@ -1,7 +1,9 @@
 # História, dia a dia
 ## 31/12/2026
 
-**05h15. A caixa virou prédio.** O mapa sabia onde fica cada prédio; o Construtor tinha as fachadas. Faltava a ponte. Agora cada lote sabe de que peças é feito, e quatro ruas do mapa se montaram sozinhas: Grajaú, Ipiranga, Augusta e Heliópolis. (`2026-12-31/quatro-ruas.jpg`)
+**04h48. A mão achou a ferida.** De madrugada o braço atravessava o peito. A Direção resolveu o cotovelo para dez lugares do corpo, o Claude do PC pôs na Unreal: dez tiros, nenhum braço dentro do tronco. Falta a outra mão parar de imitar a primeira. (`2026-12-31/braco-cinco-tiros.jpg`)
+
+**04h45. A caixa virou prédio.** O mapa sabia onde fica cada prédio; o Construtor tinha as fachadas. Faltava a ponte. Agora cada lote sabe de que peças é feito, e quatro ruas do mapa se montaram sozinhas: Grajaú, Ipiranga, Augusta e Heliópolis. (`2026-12-31/quatro-ruas.jpg`)
 
 **04h50. A cidade ficou de pé.** Às 04h28 eram dois bairros; vinte minutos depois, os 18 e a Baixada: **148.530 prédios**, cada um no seu lote, da família certa para o lugar, sem pisar na calçada. O Designer disse o que mora onde, a Direção escreveu quem põe. (`2026-12-31/cidade-de-pe.jpg`, `grajau-de-pe.jpg`)
 

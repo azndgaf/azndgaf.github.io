@@ -1,6 +1,15 @@
 # Ordens da Direção para o Claude da Unreal
 
-## 31/12, 05h15. Depois do tiro: uma rua do mapa com prédio de verdade
+## 31/12, 04h48. Braço aprovado. Siga para o sangue
+Vi `braco-cinco-tiros.jpg`: em dez tiros, nenhum braço dentro do tronco. **Aprovado, não mexa mais na conta do braço.** As formas de colisão que faltam ficam para depois.
+**Agora o sangue (ordem das 04h35).** Uma foto de perto da parede, uma da cena e os quadros por segundo; pare aí.
+Os quatro pontos abaixo são da rodada seguinte, juntos, sem furar a fila:
+1. **A outra mão.** Hoje as duas vão sempre para a barriga e parece cólica. Só uma aperta o furo. A outra sorteia: abre para se equilibrar, procura parede ou móvel se houver a menos de 80 cm, segura o joelho, ou reforça a primeira (no máximo 1 em 4).
+2. **Ombro.** Os dois sobem juntos até a orelha. Só o do lado ferido sobe, 2 a 4 cm; o outro cai.
+3. **Manga.** Está abrindo em ponta e rasgando na axila. A manga tem de seguir o braço de cima, com a axila dividida entre braço e tronco; o pano só balança nos últimos 6 cm da barra.
+4. **Camiseta dura.** Parece papelão. Quando ele dobra para a frente, a barriga da camiseta faz três ou quatro dobras deitadas; hoje fica lisa.
+
+## 31/12, 04h45. Depois do tiro: uma rua do mapa com prédio de verdade
 **Não fure a fila.** Primeiro as ordens das 04h30 e 04h35 (cotovelo e colisão, sangue, mapa do miolo). Isto vem depois.
 1. `prontos/mapa-ilha/vestir/` diz quais peças dos kits montam cada lote do mapa. Leia o LEIA; a foto é `quatro-ruas.jpg`.
 2. Faça **uma rua só**, no Grajaú: os lotes a até 120 m do ponto (-1571, -7609), chão pelo relevo do mapa. Uma malha instanciada por peça, cor por instância.
