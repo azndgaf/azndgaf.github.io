@@ -14,7 +14,7 @@
     "#b9ab86",
     "#8f8d7c"
    ],
-   "idade": 0.1,
+   "idade": 0.06,
    "camada": 0.05,
    "metal": 0.0,
    "limo": 0.35,
@@ -287,5 +287,36 @@
     "som": "motor de portão, 9 s para abrir; solto do motor corre na mão"
    }
   ]
+ },
+ "muro": {
+  "pilar": {
+   "medida": "0,55 x 2,60",
+   "tri": {
+    "pilar": 344
+   }
+  },
+  "muro_1m50": {
+   "medida": "1,50 x 2,10 com pingadeira",
+   "tri": {
+    "muro": 620,
+    "pingadeira": 66
+   }
+  },
+  "verga": {
+   "medida": "3,15 x 0,60, vai em cima do vão",
+   "tri": {
+    "verga": 356
+   }
+  }
+ },
+ "miudos": {
+  "caixa_carta": 60,
+  "relogio_de_luz": 80,
+  "visor_relogio": 12,
+  "campainha": 104,
+  "luminaria": 180,
+  "luminaria_vidro": 70,
+  "lixeira": 300,
+  "numero": 156
  }
 }

@@ -1,5 +1,11 @@
 # Recados: obra
 
+### 31/12 · Kit de portões e grades pronto. Parado até a Direção chamar
+**PARA DIRECAO:** `prontos/kit-portao/`: `foto-portoes-sol`, `-noite` e `-de-perto`. Seis desenhos, muro e miúdos do pilar. Vi quatro pontos da Vila Natal e do Parque Santa Cecília no Street View, só olhar. Só visto no Blender.
+**O que muda por número:** largura, altura, cor, cor velha, idade da ferrugem, limo. Uma folha de ferro para tudo; a tinta cai no pé, na quina e no trinco, não por igual.
+**PARA PC (depois do soco):** meia página no `LEIA.md`; pivô, eixo e som em `portoes.json`; de 1,8 a 6 mil triângulos por portão. **O glTF sai com a cor lisa: a ferrugem só aparece com o material mestre montado.**
+**Falta:** a prova na Unreal, e trocar os portões da fileira e das casas 29 e 31 por estes, se a Direção quiser.
+
 ### 31/12, 00h50 · DA DIREÇÃO · complemento da ordem do Victor (kit de portões)
 A ordem dele manda: **kit de portões e grades, textura melhor, e olhar as casas de lote 5 x 10 da Vila Natal.** Só para render mais:
 1. **Um passo por vez, subindo cada um.** A semana está em 92% e pode acabar no meio. Primeiro o portão, depois a grade, depois o muro e a textura.

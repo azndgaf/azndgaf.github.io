@@ -47,7 +47,7 @@ def basculante(L=3.0,H=2.2,seed=1):   # lambril em pé, duas fiadas de furo; sob
     r=random.Random(seed); b=batente(L,H); g=.012; f=P('folha',(L/2,.03,H*.62)); quadro(f,g,L-g,.03,H-.01,.03); w=L-2*g; am=[(r.uniform(.4,w-.4),r.uniform(.35,.8),r.uniform(.12,.2),r.uniform(.006,.014)) for _ in range(3)]; co=folha_cor(w,H,am,1.,(w*.5,1.0)); zt=H-.24; chapa(f,lambril(w),.035,zt,7,.008,co,am,x0=g); [furos(f,g,L-g,zt+.05+.10*k,.10,.024,.008,co) for k in(0,1)]
     for x in(L*.33,L*.67): tubo(f,(x,.045,.05),(x,.045,zt),.03)
     for x in(-.03,L+.03): caixa(b,(x,.075,H/2),(.10,.09,H-.04),(.3,.2,.3)); redondo(b,(x*.6+L*.2 if 0 else x,.03,H*.62),(x+(.05 if x<0 else -.05),.03,H*.62),.014,8,(.8,.9,1.))
-    tubo(f,(L/2-.09,-.014,.62),(L/2+.09,-.014,.62),.022,.022,.9); [tubo(f,(L/2+s*.09,.004,.62),(L/2+s*.09,-.02,.62),.02,.02,.9) for s in(-1,1)]; ferrolho(f,L-.12,-.004,.95); return dict(pecas=[b,f],mexe=[dict(no='folha',tipo='gira',eixo=[1,0,0],graus=[0,-86],desloca='o pivô sobe até H-0,10 e entra 0,55 m',som='contrapeso na caixa e batida seca')],cor=('#b9ab86','#8f8d7c'),idade=.10,camada=.05,metal=0.,limo=.35,lustro=.38)
+    tubo(f,(L/2-.09,-.014,.62),(L/2+.09,-.014,.62),.022,.022,.9); [tubo(f,(L/2+s*.09,.004,.62),(L/2+s*.09,-.02,.62),.02,.02,.9) for s in(-1,1)]; ferrolho(f,L-.12,-.004,.95); return dict(pecas=[b,f],mexe=[dict(no='folha',tipo='gira',eixo=[1,0,0],graus=[0,-86],desloca='o pivô sobe até H-0,10 e entra 0,55 m',som='contrapeso na caixa e batida seca')],cor=('#b9ab86','#8f8d7c'),idade=.06,camada=.05,metal=0.,limo=.35,lustro=.38)
 @portao
 def duas_folhas(L=3.2,H=2.4,seed=2):   # galvanizado de almofada em ponta de diamante, faixa de barra em cima, portinhola na folha da direita
     r=random.Random(seed); b=batente(L,H,w=.07); P2=[b]; mx_=[]; m=L/2

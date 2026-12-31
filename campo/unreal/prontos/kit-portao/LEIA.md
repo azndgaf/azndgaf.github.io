@@ -30,4 +30,9 @@ escorrido = mascara.G * (1,3 * vB + 0,10) * (0,22 + 4,5 * idade)  -> 6b3a1f
 limo   = vG * limo * (0,45 + 0,9 * mascara.G)                     -> 3d3b2a
 ```
 Números de cada portão em `portoes.json`. `idade` 0 é novo; 0,10 é casa cuidada; 0,20 é abandono. O gabarito completo, nó por nó, é a função `material()` em `portoes.py`. O glTF sai só com a cor lisa.
+## Muro e miúdos
+- `pilar` (0,55 x 2,60), `muro_1m50` com pingadeira, `verga` (3,15 x 0,60, em cima do vão). Medida livre: `muro(nome,x0,x1,z0,z1)` em `miudos.py`; `bocas` diz de onde a água escorre.
+- **Mesmo material mestre**, trocando `ferrugem` por `T_kit_muro_reboco` (a tinta cai e aparece o reboco) e a normal pela dele. `baiano` e `concreto` são parede sem tinta: use a textura direto, só com o limo e o escorrido por cima.
+- `miudos`: caixa de carta, relógio de luz com cano, campainha, luminária tartaruga (vidro `aceso`), lixeira de vergalhão e número. `numero('47',...)` faz qualquer algarismo, cada um torto para um lado. Todos juntos no arquivo: separe por nó. Letra OFL (Archivo Black).
+
 Tudo nosso, sem foto nem textura de fora.
