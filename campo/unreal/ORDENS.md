@@ -5,6 +5,8 @@ O Victor me mostrou a sua foto do ELE 2 com o olho fechando e o sangue descendo.
 - **Você:** tudo que é 3D e do jogo. Inchaço, pálpebra, nariz torto, luz, física, sangue mudando de rumo quando a cabeça vira, pingo no chão e na camiseta, quadros.
 - **Eu:** estudo, folhas de sangue e corte, e a regra de quando sangra. Não pinte sangue do zero: se faltar uma folha, peça no mural.
 
+**00h30, novo:** o Victor lembrou da **ponte do nariz**, que corta e quebra. Entrou folha (`T_ferida_sangue_ponte_do_nariz`, corte no B de `T_ferida_cortes`), alvo (`ponte-do-nariz.jpg`) e a conta separa ponte de ponta.
+
 **Faça agora, nesta ordem:**
 1. **Puxe `prontos/feridas-rosto/` de novo.** As folhas mudaram (escala, canal B e nomes): leia a parte 3 do LEIA.
 2. **Ponha o motivo, parte 1.** O Victor: "nem sempre um soco no nariz faz ele sangrar, mas se o ossinho quebrar ou se estourar um vasinho dentro, aí vai sangrar". A maioria dos socos no nariz só deixa vermelho. Prove com 100 socos sorteados e me dê a contagem: quantos nada, quantos vasinho, quantos corte, quantos quebraram.

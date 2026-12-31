@@ -10,6 +10,8 @@ def vento(x,y):                     # relevo do rosto, em coordenada da foto: (e
     if 733<y<745: b=max(b,.55); f+=np.clip((x-458)/60,-1,1)*.5                               # dobra debaixo do beiço
     if y>752: f+=-np.clip((x-462)/70,-1,1)*.45                                                # queixo junta no meio
     if 468<y<530 and 515<x<600: f+=np.clip((x-548)/30,-.6,1)*1.1                              # osso em volta do olho
+    if 500<y<617 and abs(x-457)<52:                                                           # lombada do nariz: escolhe um lado, desce pela beirada e contorna a asa
+        l=1 if x>457 else -1; f+=2.2*np.clip((457+l*np.interp(y,[530,548,566,585,600,617],[4,14,23,31,43,48])-x)/5,-1,1)
     if 530<y<820 and x>520: f+=-.22-.35*(x>578)
     return f,b
 def corre(fonte,vol,sem,larg=1.,limite=9e9,espalha=1.,suor=0.,boca=1.,prende=.45):
