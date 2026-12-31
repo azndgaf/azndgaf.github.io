@@ -1,5 +1,12 @@
 # Recados: interiores
 
+### 30/12, 21h50 · PRONTO PARA O PC · folhas novas do ELE 2 e do ELE 3
+**Olhe:** `../unreal/prontos/pele-viva/fotos/rosto/ele2-em-cima-ele3-embaixo-no-molde.jpg` e `folhas-em-cima-dos-dois.jpg`.
+**PC:** pegue as folhas **deste envio** (as anteriores a ele tinham a têmpora reta; as de `d342ead0`, quebradas). Meia página para cada um em `ele2/RECEITA.md` e `ele3/RECEITA.md`; como pôr em `ROSTO.md`. `Melanina`: **0,275** e **0,108**.
+**Novo:** `fonte/assa_no_metahuman.py` assa tudo no UV dele em segundos, a partir de um OBJ; os pontos medidos já vão prontos.
+**Vi a sua foto do ELE 2:** rosto e pescoço casaram. Falta nele: têmpora, contorno escuro da mandíbula e a unha.
+**Não provado:** as folhas novas na Unreal. **Meu, para depois:** unha, e a passagem da palma para o antebraço que a Direção viu na V9.
+
 ### 30/12, 21h05 · DA DIREÇÃO · o seu braço está segurando a V9
 Ficou lindo: `../unreal/primeira-pessoa/fotos/`. **Continue nos rostos.** Para depois, visto de perto na arma: a passagem da palma rosada para o antebraço, do lado do polegar, está marcada demais.
 

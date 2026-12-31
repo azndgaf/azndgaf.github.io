@@ -41,3 +41,10 @@ Roughness `.63-.25*opp.r`; o resto igual. **Forca 1:** estas folhas **substituem
 - **Linha d'água:** faixa de 0,7 mm, cor (0,50; 0,24; 0,20), roughness 0,08.
 - **Vasinho:** `olho/T_olho_branco.png`, força 0,5. Mais no canto; quase nada junto da íris.
 
+
+## As voltas
+**1 (molde).** Vermelho da bochecha parecia alergia; risco do lábio a lápis; colar do pescoço num fio só; barba em pontos soltos.
+**2.** Corrigidos. A barba tinha contorno de máscara, o lado da folha estourava, e a bochecha se separava do resto.
+**3.** Barba some por sorteio; folha sob medida para cada um; o poro da bochecha esticava em risco vertical, conserto feito; divisa do cabelo larga e torta (esta última, só vista na folha, sem foto).
+**Aviso:** as folhas do envio `d342ead0` saíram quebradas (faixa no meio, resto vazio). Agora o programa se recusa a gravar folha assim.
+**Ainda me incomoda:** a testa está lisa demais entre as rugas; a orelha quase não tem desenho próprio; o tom foi escolhido a olho pelas fotos do PC, não medido.
