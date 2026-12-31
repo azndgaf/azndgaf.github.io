@@ -3,7 +3,7 @@
  "familias": {
   "laje": {
    "nome": "Casa de laje e bloco à vista",
-   "pecas": "heliopolis_*",
+   "pecas": "heliopolis_*, periferia_*",
    "rua": "viela, ladeira, rua de bairro",
    "lote_m": [
     3.6,
@@ -268,7 +268,7 @@
   },
   "casa_moderna": {
    "nome": "Mansão de pedra e madeira",
-   "pecas": "morumbi_muro, morumbi_entrada (falta a casa)",
+   "pecas": "morumbi_muro, morumbi_entrada, morumbi_casa",
    "rua": "rua curva, ladeira",
    "lote_m": [
     20,
@@ -314,7 +314,7 @@
   },
   "vidro": {
    "nome": "Torre de escritório de vidro",
-   "pecas": null,
+   "pecas": "paulista_* (vidro ou aleta de concreto)",
    "rua": "avenida",
    "lote_m": [
     30,
@@ -338,7 +338,7 @@
   },
   "praia": {
    "nome": "Prédio de praia, alguns tortos",
-   "pecas": null,
+   "pecas": "praia_*",
    "rua": "avenida da praia, rua de trás",
    "lote_m": [
     16,

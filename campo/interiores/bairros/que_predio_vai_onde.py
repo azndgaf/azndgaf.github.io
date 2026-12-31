@@ -2,7 +2,7 @@
 import json,os; A=os.path.dirname(os.path.abspath(__file__))+'/'
 # id: nome, peças (None = falta), rua, lote (m), andares, recuo (m), térreo, nunca ao lado de
 F={
-'laje':('Casa de laje e bloco à vista','heliopolis_*','viela, ladeira, rua de bairro',(3.6,5.4),(1,4),(0,.5),'porta na calçada, um em cada seis é comércio',['muro_rico','torre_varanda','casa_moderna']),
+'laje':('Casa de laje e bloco à vista','heliopolis_*, periferia_*','viela, ladeira, rua de bairro',(3.6,5.4),(1,4),(0,.5),'porta na calçada, um em cada seis é comércio',['muro_rico','torre_varanda','casa_moderna']),
 'lote5':('Casa de lote 5 x 10 com portão','casa_* sobre kit-portao','rua de bairro, ladeira',(4.5,5.4),(1,3),(0,0),'portão de garagem no alinhamento',['muro_rico','torre_varanda']),
 'geminado':('Sobrado geminado com mureta','ipiranga_*','rua de bairro',(5.4,5.4),(2,2),(2.5,4),'mureta e jardim',['laje']),
 'conjunto':('Bloco de conjunto, quatro andares','palmeiral-* (peças próprias)','rua de dentro, coletora',(26,40),(4,5),(4,8),'grade em volta, térreo morado',['muro_rico','torre_varanda']),
@@ -14,10 +14,10 @@ F={
 'sobrado_loja':('Sobrado de comércio','centro_loja + casa_janelas','coletora, avenida de bairro',(5.4,8.1),(2,3),(0,0),'loja',['muro_rico']),
 'galpao':('Galpão de fábrica','bras_*','coletora, rua de bairro perto do trem',(10.8,32.4),(1,2),(0,0),'porta de aço larga',['muro_rico','torre_varanda']),
 'muro_rico':('Casa atrás de muro liso com hera','jardins_*','rua de bairro larga e plana',(18,30),(1,2),(5,8),'muro de 3,20',['laje','lote5','galpao','sobrado_loja']),
-'casa_moderna':('Mansão de pedra e madeira','morumbi_muro, morumbi_entrada (falta a casa)','rua curva, ladeira',(20,45),(2,3),(8,15),'muro de pedra, portão de ripa',['lote5','galpao','sobrado_loja']),
+'casa_moderna':('Mansão de pedra e madeira','morumbi_muro, morumbi_entrada, morumbi_casa','rua curva, ladeira',(20,45),(2,3),(8,15),'muro de pedra, portão de ripa',['lote5','galpao','sobrado_loja']),
 'torre_varanda':('Torre com varanda em arco','morumbi_torre, morumbi_entrada','avenida, rua curva',(27,45),(10,28),(9,15),'muro, portaria, jardim',['lote5','geminado','galpao']),
-'vidro':('Torre de escritório de vidro',None,'avenida',(30,60),(14,30),(5,12),'praça aberta, saguão alto',['laje','lote5','geminado','muro_rico']),
-'praia':('Prédio de praia, alguns tortos',None,'avenida da praia, rua de trás',(16,27),(8,18),(3,6),'pilotis, jardim',['laje','galpao']),
+'vidro':('Torre de escritório de vidro','paulista_* (vidro ou aleta de concreto)','avenida',(30,60),(14,30),(5,12),'praça aberta, saguão alto',['laje','lote5','geminado','muro_rico']),
+'praia':('Prédio de praia, alguns tortos','praia_*','avenida da praia, rua de trás',(16,27),(8,18),(3,6),'pilotis, jardim',['laje','galpao']),
 }
 # bairro: três que mandam em %, o resto sorteia em 'resto', a cara do lugar
 B={

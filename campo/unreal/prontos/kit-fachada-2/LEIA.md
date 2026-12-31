@@ -1,4 +1,4 @@
-# Kit de fachada 2: Centro, três andares, Brás, Morumbi e esquina
+# Kit de fachada 2: nove lugares, do Grajaú à Paulista
 **Só visto no Blender. Não abri na Unreal, não medi quadros e não passei a régua de luz.** Nada copiado: desenhado do zero sobre o tipo de prédio. Sem marca, nome nem número; a placa das lojas sai **vazia**, o nome é com a Marca.
 
 ## Como montar
@@ -8,6 +8,10 @@ Vale tudo o que está em `../kit-fachada/LEIA.md` (origem, encaixe, cor do vért
 - **Três andares:** o zero de `tres_entrada` é a soleira. Ela fica a 0,875 da calçada; a escada já desce cinco degraus e segue 1,30 abaixo, para ladeira.
 - **Esquina:** ocupa 1,80 x 1,80 em chanfro. Encoste onde acaba a fachada da frente; a da rua do lado começa em (+1,80, +1,80), girada 90 graus. Serve para a esquina da direita; na da esquerda, comece a conta pela outra rua.
 - **Morumbi:** a torre fica 9 m para dentro, com `predio_pilar` dos dois lados.
+- **Paulista:** `paulista_saguao` tem 5,60 de altura; os andares começam ali. O vidro de verdade vai na Unreal com reflexo: `vidro_opaco` é o peitoril, `vidro_fume` a janela. O saguão **não é entrável**.
+- **Periferia:** `periferia_escada` é entrável por fora: portãozinho parado, 16 degraus de 17,5 por 27, patamar a 2,80. Ela vai 6,12 m para dentro do lote e precisa dos vizinhos dos dois lados.
+- **Praia:** a semente de `praia_andar` escolhe o que o morador fez da varanda (resto por 4). Só a semente 1 está no glTF; as outras três saem da fonte. Para o prédio torto, gire o **conjunto inteiro** de 0,5 a 2 graus, com o eixo no chão.
+- **Morumbi:** `morumbi_casa` tem 15 m de frente e balança 1,80 para a frente; 9 m atrás do muro. A água é um plano parado.
 - Cores e bairros em `receitas.json`.
 
 ## Materiais novos
@@ -17,6 +21,13 @@ Vale tudo o que está em `../kit-fachada/LEIA.md` (origem, encaixe, cor do vért
 | `letreiro` | chapa pintada, mesmo material, `idade` 0,02 |
 | `granito` | mesmo material sem metal, cor 4b4744, `idade` 0 |
 | `pintura2` | reboco da moldura, cor própria |
+| `vidro_opaco` | 22343d, rugosidade 0,07, metal 0,35 |
+| `lona` | listra: cor A ou B conforme `Col.R` (0 ou 1) |
+| `pintura3` | reboco da guarda da praia, cor própria |
+| `madeira2` | deck, 8a7a66 |
+| `granito2` | canteiro, 6d6a66 |
+| `pedra_lisa` | parede do saguão, 8a7a62 |
+| `piscina`, `terra` | água 2f7f93 lisa; terra 33271d |
 | `pedra` | cor entre dois tons, sorteada por lasca em `Col.R`, rugosidade 0,86 |
 
 | peça | o que tem | perto | longe |
@@ -37,7 +48,20 @@ Vale tudo o que está em `../kit-fachada/LEIA.md` (origem, encaixe, cor do vért
 | `esquina_andar` | chanfro | 2774 | 44 |
 | `esquina_topo` | chanfro | 1418 | 22 |
 | `esquina_brise` | chanfro | 378 | 74 |
+| `paulista_vidro` | pele de vidro, cada persiana numa altura | 122 | 28 |
+| `paulista_aleta` | aleta de concreto dos anos 70, ar-condicionado aqui e ali | 630 | 74 |
+| `paulista_saguao` | pé-direito duplo, coluna de granito, marquise; o fundo é parede de pedra a 4,20 m | 1002 | 78 |
+| `paulista_coroa` | andar das máquinas, veneziana | 294 | 4 |
+| `paulista_canteiro` | canteiro com banco corrido | 1008 | 30 |
+| `periferia_comercio` | porta de aço, porta da casa, toldo, faixa para pintar o nome | 1314 | 56 |
+| `periferia_sacada` | sacada de ferro com arco, parabólica | 2550 | 46 |
+| `periferia_escada` | corredor com 16 degraus até a laje, portãozinho, varal | 942 | 192 |
+| `placa_em_pe` | placa vazia saindo da parede | 156 | 10 |
+| `praia_andar` | varanda em onda: cadeira, cortina de vidro, toldo ou rede, pela semente | 2026 | 46 |
+| `praia_pilotis` | térreo solto, coluna em V, canteiro | 866 | 12 |
+| `praia_topo` | mureta e pérgola | 442 | 2 |
+| `morumbi_casa` | pedra e vidro embaixo, caixa de madeira em balanço, piscina | 10780 | 110 |
 
-**Não tem:** porta que abre, quebra, lateral e fundo. Pesadas: `morumbi_muro`, `morumbi_entrada` e `tres_escada`; Nanite ou uso contado.
+**Não tem:** porta que abre, quebra, lateral e fundo. Pesadas: `morumbi_casa`, `morumbi_muro`, `morumbi_entrada` e `tres_escada`; Nanite ou uso contado.
 
-Fonte: `campo/obra/palmeiral/kit-fachada/mais.py` (medida e semente por número) e `foto_mais.py`. Fotos: `foto-bairros-sol.jpg`, `foto-bairros-noite.jpg` e `foto-perto-e-longe.jpg` (à direita, a versão de longe).
+Fonte: `campo/obra/palmeiral/kit-fachada/mais.py` e `mais2.py` (medida e semente por número), `foto_mais.py`. Fotos: `foto-bairros-sol.jpg`, `foto-bairros-noite.jpg`, `foto-bairros2-sol.jpg`, `foto-bairros2-noite.jpg` e as duas `perto-e-longe` (à direita, a versão de longe).

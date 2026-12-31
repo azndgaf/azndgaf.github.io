@@ -180,5 +180,145 @@
   ],
   "idade": 0,
   "limo": 0.35
+ },
+ "paulista_vidro": {
+  "modulo": 2.7,
+  "terreo": [
+   "paulista_saguao (5,40; porta=True só nos do meio)",
+   0
+  ],
+  "andar": [
+   "paulista_vidro",
+   5.6,
+   "mais 2.8 por andar, de 12 a 28; varie a semente"
+  ],
+  "topo": "paulista_coroa",
+  "frente": "paulista_canteiro solto na praça",
+  "recuo": [
+   5,
+   12
+  ],
+  "pele": [
+   "#22343d",
+   "#2b2f33",
+   "#3a4640"
+  ],
+  "lateral": "as mesmas peças a 90 graus"
+ },
+ "paulista_concreto": {
+  "modulo": 2.7,
+  "terreo": [
+   "paulista_saguao",
+   0
+  ],
+  "andar": [
+   "paulista_aleta",
+   5.6,
+   "mais 2.8 por andar, de 8 a 16"
+  ],
+  "topo": "predio_topo",
+  "parede": [
+   "#aaa598"
+  ],
+  "moldura": [
+   "#c9c4b8",
+   "#a39d92"
+  ]
+ },
+ "periferia": {
+  "lote": 4.5,
+  "corredor": "periferia_escada (1,80) entre dois lotes",
+  "terreo": [
+   "periferia_comercio (um em cada seis; na coletora, metade)",
+   "heliopolis_terreo"
+  ],
+  "em_cima": [
+   "periferia_sacada",
+   "heliopolis_andar"
+  ],
+  "topo": "heliopolis_cobertura",
+  "parede": [
+   "#b7a983",
+   "#73878f",
+   "#848b72",
+   "#9d8580",
+   "#95634a"
+  ],
+  "faixa": [
+   "#d9c25a",
+   "#c9c2ac",
+   "#b0412f"
+  ],
+  "lona": [
+   [
+    "#c9c2b0",
+    "#2f5a4a"
+   ],
+   [
+    "#d9d2bf",
+    "#8e2f28"
+   ],
+   [
+    "#d8d0b8",
+    "#2f4f86"
+   ]
+  ],
+  "idade": [
+   0.03,
+   0.11
+  ],
+  "limo": 1
+ },
+ "praia": {
+  "modulo": 5.4,
+  "terreo": [
+   "praia_pilotis",
+   0
+  ],
+  "andar": [
+   "praia_andar",
+   2.8,
+   "mais 2.8 por andar, de 7 a 17; semente sorteada por varanda"
+  ],
+  "topo": "praia_topo",
+  "parede": [
+   "#c9d2cc",
+   "#d9cdb4",
+   "#a9bcc2"
+  ],
+  "guarda": [
+   "#86a3a6",
+   "#b98f7d",
+   "#c9bb86"
+  ],
+  "moldura": "#e6e2d6",
+  "inclina_graus": [
+   0,
+   0,
+   0,
+   0.6,
+   1.8
+  ]
+ },
+ "morumbi_casa": {
+  "peca": "morumbi_casa",
+  "recuo": 9,
+  "atras_de": [
+   "morumbi_muro",
+   "morumbi_entrada"
+  ],
+  "parede": [
+   "#d8d2c4"
+  ],
+  "moldura": "#e6e2d8",
+  "madeira": [
+   "#7a4f30",
+   "#5a402b"
+  ],
+  "idade": 0
+ },
+ "liberdade": {
+  "base": "centro_loja com casa_janelas em cima",
+  "acessorio": "placa_em_pe a partir de 3,40, saindo a 90 graus da parede"
  }
 }

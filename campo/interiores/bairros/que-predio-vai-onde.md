@@ -5,7 +5,7 @@
 
 | família | peças | mora em | rua | lote, m | andares | recuo, m | térreo | nunca ao lado de |
 |---|---|---|---|---|---|---|---|---|
-| **Casa de laje e bloco à vista** `laje` | heliopolis_* | Paraisópolis, Capão e Campo Limpo, Heliópolis, Grajaú, Diadema, (Baixada) | viela, ladeira, rua de bairro | 3,6 a 5,4 | 1 a 4 | 0 a 0,5 | porta na calçada, um em cada seis é comércio | muro_rico, torre_varanda, casa_moderna |
+| **Casa de laje e bloco à vista** `laje` | heliopolis_*, periferia_* | Paraisópolis, Capão e Campo Limpo, Heliópolis, Grajaú, Diadema, (Baixada) | viela, ladeira, rua de bairro | 3,6 a 5,4 | 1 a 4 | 0 a 0,5 | porta na calçada, um em cada seis é comércio | muro_rico, torre_varanda, casa_moderna |
 | **Casa de lote 5 x 10 com portão** `lote5` | casa_* sobre kit-portao | Paraisópolis, Capão e Campo Limpo, Santo Amaro, Interlagos, Grajaú, Diadema, (Heliópolis), (Ipiranga) | rua de bairro, ladeira | 4,5 a 5,4 | 1 a 3 | 0 | portão de garagem no alinhamento | muro_rico, torre_varanda |
 | **Sobrado geminado com mureta** `geminado` | ipiranga_* | Perdizes, Pinheiros, Ipiranga, Mooca e Tatuapé, Interlagos, Santana, Baixada, (Liberdade) | rua de bairro | 5,4 | 2 | 2,5 a 4 | mureta e jardim | laje |
 | **Bloco de conjunto, quatro andares** `conjunto` | palmeiral-* (peças próprias) | Capão e Campo Limpo, Heliópolis, Grajaú, (Diadema) | rua de dentro, coletora | 26 a 40 | 4 a 5 | 4 a 8 | grade em volta, térreo morado | muro_rico, torre_varanda |
@@ -17,10 +17,10 @@
 | **Sobrado de comércio** `sobrado_loja` | centro_loja + casa_janelas | Liberdade, Pinheiros, Paraisópolis, Heliópolis, Ipiranga, Santo Amaro, Santana, (Paulista e Augusta), (Jardins), (Centro), (Perdizes), (Capão e Campo Limpo), (Mooca e Tatuapé), (Interlagos), (Grajaú), (Diadema), (Baixada) | coletora, avenida de bairro | 5,4 a 8,1 | 2 a 3 | 0 | loja | muro_rico |
 | **Galpão de fábrica** `galpao` | bras_* | Mooca e Tatuapé, Santo Amaro, Diadema, (Ipiranga), (Baixada) | coletora, rua de bairro perto do trem | 10,8 a 32,4 | 1 a 2 | 0 | porta de aço larga | muro_rico, torre_varanda |
 | **Casa atrás de muro liso com hera** `muro_rico` | jardins_* | Jardins, Ibirapuera, (Morumbi), (Interlagos) | rua de bairro larga e plana | 18 a 30 | 1 a 2 | 5 a 8 | muro de 3,20 | laje, lote5, galpao, sobrado_loja |
-| **Mansão de pedra e madeira** `casa_moderna` | morumbi_muro, morumbi_entrada (falta a casa) | Morumbi | rua curva, ladeira | 20 a 45 | 2 a 3 | 8 a 15 | muro de pedra, portão de ripa | lote5, galpao, sobrado_loja |
+| **Mansão de pedra e madeira** `casa_moderna` | morumbi_muro, morumbi_entrada, morumbi_casa | Morumbi | rua curva, ladeira | 20 a 45 | 2 a 3 | 8 a 15 | muro de pedra, portão de ripa | lote5, galpao, sobrado_loja |
 | **Torre com varanda em arco** `torre_varanda` | morumbi_torre, morumbi_entrada | Ibirapuera, Morumbi, (Jardins) | avenida, rua curva | 27 a 45 | 10 a 28 | 9 a 15 | muro, portaria, jardim | lote5, geminado, galpao |
-| **Torre de escritório de vidro** `vidro` | **falta** | Paulista e Augusta, (Pinheiros), (Santo Amaro) | avenida | 30 a 60 | 14 a 30 | 5 a 12 | praça aberta, saguão alto | laje, lote5, geminado, muro_rico |
-| **Prédio de praia, alguns tortos** `praia` | **falta** | Baixada | avenida da praia, rua de trás | 16 a 27 | 8 a 18 | 3 a 6 | pilotis, jardim | laje, galpao |
+| **Torre de escritório de vidro** `vidro` | paulista_* (vidro ou aleta de concreto) | Paulista e Augusta, (Pinheiros), (Santo Amaro) | avenida | 30 a 60 | 14 a 30 | 5 a 12 | praça aberta, saguão alto | laje, lote5, geminado, muro_rico |
+| **Prédio de praia, alguns tortos** `praia` | praia_* | Baixada | avenida da praia, rua de trás | 16 a 27 | 8 a 18 | 3 a 6 | pilotis, jardim | laje, galpao |
 
 **2. Bairro**
 
