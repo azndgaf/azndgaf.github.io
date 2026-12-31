@@ -87,7 +87,7 @@
 			"mesh":7,
 			"name":"heliopolis_terreo_relogio_de_luz",
 			"translation":[
-				3.619999885559082,
+				4.019999980926514,
 				1.4500000476837158,
 				0
 			]
@@ -108,7 +108,7 @@
 			"mesh":9,
 			"name":"heliopolis_terreo_visor_relogio",
 			"translation":[
-				3.619999885559082,
+				4.019999980926514,
 				1.4500000476837158,
 				0
 			]
@@ -629,10 +629,10 @@
 		{
 			"bufferView":25,
 			"componentType":5126,
-			"count":146,
+			"count":168,
 			"max":[
-				4,
-				2.700000047683716,
+				4.5,
+				2.799999952316284,
 				0
 			],
 			"min":[
@@ -645,26 +645,26 @@
 		{
 			"bufferView":26,
 			"componentType":5126,
-			"count":146,
+			"count":168,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":27,
 			"componentType":5126,
-			"count":146,
+			"count":168,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":28,
 			"componentType":5123,
-			"count":146,
+			"count":168,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":29,
 			"componentType":5123,
-			"count":516,
+			"count":630,
 			"type":"SCALAR"
 		},
 		{
@@ -836,8 +836,8 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				4,
-				2.700000047683716,
+				4.5,
+				2.799999952316284,
 				0
 			],
 			"min":[
@@ -1013,176 +1013,176 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":1752,
+			"byteLength":2016,
 			"byteOffset":70356,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1752,
-			"byteOffset":72108,
+			"byteLength":2016,
+			"byteOffset":72372,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1168,
-			"byteOffset":73860,
+			"byteLength":1344,
+			"byteOffset":74388,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1168,
-			"byteOffset":75028,
+			"byteLength":1344,
+			"byteOffset":75732,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1032,
-			"byteOffset":76196,
+			"byteLength":1260,
+			"byteOffset":77076,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":77228,
+			"byteOffset":78336,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":77660,
+			"byteOffset":78768,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":78092,
+			"byteOffset":79200,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":78380,
+			"byteOffset":79488,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":108,
-			"byteOffset":78668,
+			"byteOffset":79776,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1536,
-			"byteOffset":78776,
+			"byteOffset":79884,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1536,
-			"byteOffset":80312,
+			"byteOffset":81420,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1024,
-			"byteOffset":81848,
+			"byteOffset":82956,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1024,
-			"byteOffset":82872,
+			"byteOffset":83980,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":83896,
+			"byteOffset":85004,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":84376,
+			"byteOffset":85484,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":84424,
+			"byteOffset":85532,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":84472,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":32,
-			"byteOffset":84504,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":12,
-			"byteOffset":84536,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":84548,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":84836,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":85124,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":85316,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":72,
-			"byteOffset":85508,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
 			"byteOffset":85580,
 			"target":34962
 		},
 		{
 			"buffer":0,
+			"byteLength":32,
+			"byteOffset":85612,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":12,
+			"byteOffset":85644,
+			"target":34963
+		},
+		{
+			"buffer":0,
 			"byteLength":288,
-			"byteOffset":85868,
+			"byteOffset":85656,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":85944,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":86232,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":86424,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":86156,
+			"byteOffset":86616,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":86688,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":86976,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":87264,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":86228,
+			"byteLength":87336,
 			"uri":"heliopolis_terreo.bin"
 		}
 	]

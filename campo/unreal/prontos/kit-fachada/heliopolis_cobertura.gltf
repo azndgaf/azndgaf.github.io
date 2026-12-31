@@ -270,7 +270,7 @@
 			"componentType":5126,
 			"count":72,
 			"max":[
-				4,
+				4.5,
 				1.2000000476837158,
 				0.014999999664723873
 			],
@@ -391,9 +391,9 @@
 		{
 			"bufferView":20,
 			"componentType":5126,
-			"count":54,
+			"count":60,
 			"max":[
-				4,
+				4.5,
 				0.949999988079071,
 				0
 			],
@@ -407,26 +407,26 @@
 		{
 			"bufferView":21,
 			"componentType":5126,
-			"count":54,
+			"count":60,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":22,
 			"componentType":5126,
-			"count":54,
+			"count":60,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":23,
 			"componentType":5123,
-			"count":54,
+			"count":60,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":24,
 			"componentType":5123,
-			"count":192,
+			"count":216,
 			"type":"SCALAR"
 		},
 		{
@@ -434,7 +434,7 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				4,
+				4.5,
 				0.949999988079071,
 				0
 			],
@@ -581,39 +581,33 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":648,
+			"byteLength":720,
 			"byteOffset":60704,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":648,
-			"byteOffset":61352,
+			"byteLength":720,
+			"byteOffset":61424,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":480,
+			"byteOffset":62144,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":480,
+			"byteOffset":62624,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":62000,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":432,
-			"byteOffset":62432,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":384,
-			"byteOffset":62864,
+			"byteOffset":63104,
 			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":63248,
-			"target":34962
 		},
 		{
 			"buffer":0,
@@ -623,14 +617,20 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
+			"byteLength":288,
 			"byteOffset":63824,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":64112,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":63896,
+			"byteLength":64184,
 			"uri":"heliopolis_cobertura.bin"
 		}
 	]

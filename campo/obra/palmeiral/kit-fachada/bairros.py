@@ -2,7 +2,7 @@
 from fachada import *
 MI.SUPM.update(baiano='tijolo',madeira='madeira',hera='folha',telha='ceramica',latao='aco',concreto_ap='concreto',tijolinho='tijolo',marmore='pedra',pintura2='reboco',galvanizado='aco',agua2='plastico',sinal_vermelho='vidro_comum',sinal_verde='vidro_comum')
 def telhado(p,L,z,sobe,fundo,y0=-.45,passo=.21,fiada=.38,x0=0.):   # capa e canal, fiada por fiada, com a boca à vista
-    n=round(L/passo); s=L/n; nf=round(fundo/fiada); m=8; an=math.atan2(sobe,fundo)
+    REG.append(('pano','telha',((x0,y0,z),(x0+L,y0,z),(x0+L,y0+fundo,z+sobe),(x0,y0+fundo,z+sobe)))); n=round(L/passo); s=L/n; nf=round(fundo/fiada); m=8; an=math.atan2(sobe,fundo)
     for k in range(nf):
         a,b=k*fiada,(k+1)*fiada+.05; v=[]
         for t,al in((a,.030),(b,.004)):
@@ -15,7 +15,7 @@ def veneziana(p,x0,x1,z0,z1,y,abre=0.,lado=1):   # folha de madeira com palheta;
         z=z0+.10+.045*k
         if abs(z-(z0+z1)/2)>.05: B((w/2,0,z),(w-.12,.040,.007),R)
 def hera(p,x0,x1,z0,z1,y,dens=150,seed=1,corte=None,g=.10):   # folha a folha, cheia no alto e rala embaixo
-    r=random.Random(seed); n=int((x1-x0)*(z1-z0)*dens)
+    r=random.Random(seed); n=int((x1-x0)*(z1-z0)*dens); corte is not None and REG.append(('pano','hera',((x0,y-.1,z1-(z1-z0)*.42),(x1,y-.1,z1-(z1-z0)*.42),(x1,y-.1,z1),(x0,y-.1,z1))))
     for _ in range(n):
         x,z=r.uniform(x0,x1),r.uniform(z0,z1); f=(z-z0)/(z1-z0)
         if corte and r.random()>corte(x,z,f): continue
@@ -28,22 +28,22 @@ def camera(p,x,y,z,s=1): caixa(p,(x,y-.01,z),(.07,.02,.07)); redondo(p,(x,y-.02,
 def balizador(q,A,x,y,z): caixa(q,(x,y-.05,z),(.10,.10,.20),(.2,.3,.2)); caixa(A,(x,y-.05,z-.104),(.07,.07,.008))
 # ---------- Jardins
 @mod
-def jardins_muro(L=6.,H=3.2,seed=1,par='pintura'):   # muro cego, hera que pende, cerca elétrica
+def jardins_muro(L=5.4,H=3.2,seed=1,par='pintura'):   # muro cego, hera que pende, cerca elétrica
     D,g=novo(par); w=g('parede'); parede(w,L,H,pe=True); D['capa']=pingadeira('capa',0,L,H,.08,.16); cerca(g('ferro'),g('isolador','plastico'),0,L,H+.05,.10); on=lambda x:.42+.30*math.sin(x*1.1+seed)+.16*math.sin(x*2.9+1); hera(g('hera'),0,L,.35,H+.12,0,430,seed,lambda x,z,f:1 if f>1-on(x)*.95 else .10*(f>1-on(x)*1.25),.16); hera(g('hera'),0,L,H-.02,H+.22,.06,420,seed+5,None,.20); return D
 @mod
-def jardins_portao(L=6.,H=3.2,seed=1,par='pintura'):   # carro 3,60 e gente 1,00, chapa cega com friso fino, luz de embutir, câmera
+def jardins_portao(L=6.3,H=3.2,seed=1,par='pintura'):   # carro 3,60 e gente 1,00, chapa cega com friso fino, luz de embutir, câmera
     D,g=novo(par); v=[(.45,4.05,.0,2.75),(4.55,5.55,.0,2.75)]; parede(g('parede'),L,H,v,pe=True); D['capa']=pingadeira('capa',0,L,H,.08,.16); f=g('ferro')
     for a,b,c,d in v:
         nz=7; h=(d-.04)/nz; [caixa(f,((a+b)/2,.09,.03+h*(k+.5)),(b-a-.02,.04,h-.012),(.10,.05+.25*(k==0),.12)) for k in range(nz)]; caixa(f,((a+b)/2,.115,(c+d)/2),(b-a,.02,d-.02),(.3,.3,.5))
     q=g('cromado','aluminio'); redondo(q,(4.72,.02,.55),(4.72,.02,2.1),.018,10); [redondo(q,(4.72,.02,z),(4.72,.07,z),.010,6) for z in(.7,1.95)]; [balizador(f,g('luz','aceso'),x,0,2.35) for x in(.22,4.30,5.78)]; camera(g('camera','plastico'),4.30,0,2.95,-1); D['campainha']=interfone(4.30,1.35,0.); cerca(f,g('isolador','plastico'),0,L,H+.05,.10); q=g('concreto','cimento'); caixa(q,(L/2,.08,.012),(L,.18,.024),(.3,.5,.2)); return D
 @mod
-def jardins_casa(L=12.,H=7.2,seed=1,par='concreto_ap'):   # caixa de concreto sobre vidro, brise de madeira. Vai recuada, atrás do muro
+def jardins_casa(L=11.7,H=7.,seed=1,par='concreto_ap'):   # caixa de concreto sobre vidro, brise de madeira. Vai recuada, atrás do muro
     D,g=novo(par); z=3.4; parede(g('parede'),L,H-z,[(.8,6.8,z+.55,H-.75)],z0=z); w=g('parede'); [w.add([(x,0,z),(x,6,z),(x,6,H),(x,0,H)],[(0,1,2,3) if x>0 else (3,2,1,0)],(.2,.35,.2)) for x in(0.,L)]; w.add([(0,0,z),(L,0,z),(L,6,z),(0,6,z)],[(3,2,1,0)],(.2,.2,.1)); D['capa']=pingadeira('capa',0,L,H,.08,.2); a,b,c,d=.8,6.8,z+.55,H-.75; esquadria(g('aluminio'),a,b,c,d,.13,4,.04); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.14,.3,seed); m=g('madeira'); n=22
     for i in range(n): x=7.3+(L-.6-7.3)*i/(n-1); caixa(m,(x,-.06,z+(H-z)/2),(.045,.10,H-z-.5),(.2+.5*((i*7)%5)/5,.3,.2))
     esquadria(g('aluminio'),1.2,L-1.2,.05,z-.05,1.5,6,.05); recheio(g('vidro_claro'),g('cortina'),g('preto'),1.2,L-1.2,.05,z-.05,1.5,.5,seed+2); q=g('concreto','cimento'); [caixa(q,(x,1.3,z/2),(.3,.3,z),(.2,.3,.2)) for x in(.9,L-.9)]; [planta(g('folha'),g('barro'),x,-.5,0,1.5,seed+k,False,16) for k,x in enumerate((.6,3.6,8.,10.9))]; return D
 # ---------- Ipiranga: sobrado geminado dos anos 40
 @mod
-def ipiranga_sobrado(L=5.,H=5.9,seed=1,abre=(1.9,2.1),platibanda=False,par='pintura'):   # telhado à vista ou platibanda em degrau
+def ipiranga_sobrado(L=5.4,H=5.9,seed=1,abre=(1.9,2.1),platibanda=False,par='pintura'):   # telhado à vista ou platibanda em degrau
     D,g=novo(par); v=[(.55,1.45,.45,2.65),(2.35,4.25,1.25,2.60),(.65,1.80,3.75,5.05),(3.20,4.35,3.75,5.05)]; parede(g('parede'),L,H,v,pe=True,topo=True); q=g('concreto','cimento'); m=g('madeira'); mo=g('moldura','pintura2')
     for a,b,c,d in v: y=-.03; [caixa(mo,(x,y,(c+d)/2),(.12,.06,d-c+.24),(.2,.3,.2)) for x in(a-.06,b+.06)]; caixa(mo,((a+b)/2,y-.01,d+.06),(b-a+.34,.09,.12),(.3,.45,.2))
     for i,(a,b,c,d) in enumerate(v[1:]): peitoril(q,a,b,c); esquadria(m,a,b,c,d,.11,2+(i==0),.045); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.115,.15*i,seed+i)
@@ -57,8 +57,8 @@ def topo_(D,g,L,H,m,mo,plat):
     fita(mo,[(L/2+.17*math.cos(t),-.01,H+.62+.17*math.sin(t)) for t in np.linspace(0,2*pi,20,endpoint=False)],.025,6,True); caixa(mo,(L/2,-.005,H+.62),(.10,.03,.10),(.4,.5,.3))
 def balaus(p,L,H): plano(p,(0,-.43,H-.10),(0,0,H-.10),(L,0,H-.10),(L,-.43,H-.10),(.3,.4,.2))
 @mod
-def ipiranga_mureta(L=5.,seed=1,par='pintura'):   # mureta baixa de 60, pilarete e grade: do tempo em que portão batia no joelho
-    D,g=novo(par); D.pop('parede',0); D['parede']=muro('parede',0,3.7,0,.62,mat=par); D['capa']=pingadeira('capa',0,3.7,.62); q=[muro('pilar_%d'%i,x,x+.3,0,1.55,0,.3,mat=par) for i,x in enumerate((3.7,4.7))]; [D.__setitem__(p.n,p) for p in q]; f=g('ferro'); [redondo(f,(.1+.115*k,0,.66),(.1+.115*k,0,1.38),.007,6,(.3,.2,.5),False) for k in range(32)]; [tubo(f,(0,0,z),(3.7,0,z),.03,.012) for z in(.80,1.28)]; [fita(f,[(.157+.23*k+.05*math.cos(t),0,1.04+.09*math.sin(t)) for t in np.linspace(0,2*pi,12,endpoint=False)],.005,5,True) for k in range(15)]; [redondo(f,(4.05+.10*k,0,.08),(4.05+.10*k,0,1.30+.12*math.sin(pi*k/6)),.007,6,(.4,.3,.5),False) for k in range(7)]; [tubo(f,(4.02,0,z),(4.68,0,z),.03,.012) for z in(.16,.72,1.22)]; return D
+def ipiranga_mureta(L=5.4,seed=1,par='pintura'):   # mureta baixa de 60, pilarete e grade: do tempo em que portão batia no joelho
+    D,g=novo(par); D.pop('parede',0); D['parede']=muro('parede',0,4.1,0,.62,mat=par); D['capa']=pingadeira('capa',0,4.1,.62); q=[muro('pilar_%d'%i,x,x+.3,0,1.55,0,.3,mat=par) for i,x in enumerate((4.1,5.1))]; [D.__setitem__(p.n,p) for p in q]; f=g('ferro'); [redondo(f,(.1+.115*k,0,.66),(.1+.115*k,0,1.38),.007,6,(.3,.2,.5),False) for k in range(35)]; [tubo(f,(0,0,z),(4.1,0,z),.03,.012) for z in(.80,1.28)]; [fita(f,[(.157+.23*k+.05*math.cos(t),0,1.04+.09*math.sin(t)) for t in np.linspace(0,2*pi,12,endpoint=False)],.005,5,True) for k in range(17)]; [redondo(f,(4.45+.10*k,0,.08),(4.45+.10*k,0,1.30+.12*math.sin(pi*k/6)),.007,6,(.4,.3,.5),False) for k in range(7)]; [tubo(f,(4.42,0,z),(5.08,0,z),.03,.012) for z in(.16,.72,1.22)]; return D
 def massa(p,a,b,c,d,seed):   # massa jogada em volta do vão, borda de colher
     r=random.Random(seed); n=9; e=lambda k:r.uniform(-.05,.05)
     def tira(x0,x1,z0,z1,deit):
@@ -68,18 +68,18 @@ def massa(p,a,b,c,d,seed):   # massa jogada em volta do vão, borda de colher
     tira(a,b,c,c+.24,True); tira(a,a+.13,c+.24,d,False); tira(b,b-.15,c+.24,d,False)
 # ---------- Heliópolis: a casa que sobe conforme dá
 @mod
-def heliopolis_terreo(L=4.,H=2.7,seed=1,par='pintura'):   # o térreo já rebocou e pintou; em cima ainda é bloco
+def heliopolis_terreo(L=4.5,H=2.8,seed=1,par='pintura'):   # o térreo já rebocou e pintou; em cima ainda é bloco
     D,g=novo(par); v=[(.40,1.20,.05,2.12),(1.95,3.25,1.05,2.05)]; parede(g('parede'),L,H,v,pe=True); f=g('ferro'); q=g('concreto','cimento'); a,b,c,d=v[0]; caixa(f,((a+b)/2,.08,(c+d)/2),(b-a,.03,d-c),(.2,.2,.2)); [caixa(f,(a+.07+.095*k,.058,.75),(.04,.018,1.1),(.3,.3,.4)) for k in range(8)]; caixa(g('preto'),((a+b)/2,.062,1.72),(.6,.012,.55)); [redondo(f,(a+.14+.074*k,.045,1.42),(a+.14+.074*k,.045,2.0),.005,5,(.3,.1,.3),False) for k in range(8)]; peitoril(q,*v[1][:3]); esquadria(f,*v[1],.09,4,.03); recheio(g('vidro_claro'),g('cortina'),g('preto'),*v[1],.09,.1,seed); [redondo(f,(1.95+.13*k,-.02,1.03),(1.95+.13*k,-.02,2.07),.0065,5,(.3,.2,.4),False) for k in range(11)]; [tubo(f,(1.91,-.02,z),(3.29,-.02,z),.024,.010) for z in(1.09,1.55,2.01)]
-    caixa(q,(.80,-.18,.02),(1.0,.36,.06),(.4,.6,.3)); caixa(q,(.80,-.25,2.28),(1.25,.5,.06),(.3,.6,.3)); [(D.__setitem__(p.n,p),setattr(p,'mat','galvanizado') if p.mat=='ferro' else 0) for p in relogio(3.62,1.45,0.)]; planta(g('folha'),g('barro'),1.5,-.22,0,.6,seed); planta(g('folha'),g('barro'),3.4,-.2,0,.4,seed+2); return D
+    caixa(q,(.80,-.18,.02),(1.0,.36,.06),(.4,.6,.3)); caixa(q,(.80,-.25,2.28),(1.25,.5,.06),(.3,.6,.3)); [(D.__setitem__(p.n,p),setattr(p,'mat','galvanizado') if p.mat=='ferro' else 0) for p in relogio(4.02,1.45,0.)]; planta(g('folha'),g('barro'),1.5,-.22,0,.6,seed); planta(g('folha'),g('barro'),3.4,-.2,0,.4,seed+2); return D
 @mod
-def heliopolis_andar(L=4.,H=2.7,seed=1,esc=0,par='baiano'):   # bloco à vista, pilar e viga de concreto, janela sem peitoril, conduíte, varal
+def heliopolis_andar(L=4.5,H=2.8,seed=1,esc=0,par='baiano'):   # bloco à vista, pilar e viga de concreto, janela sem peitoril, conduíte, varal
     D,g=novo(par); v=[(.75,1.75,1.0,2.0),(2.45,3.35,1.0,2.0)][:1+(seed%3>0)]; parede(g('parede'),L,H,v); q=g('concreto','cimento'); r=random.Random(seed); caixa(q,(L/2,.05,.0),(L,.16,.26),(.4,.7,.4)); [caixa(q,(x,.05,H/2),(.19,.13,H),(.3,.55,.3)) for x in(.095,L/2+.1,L-.095)]
     for i,(a,b,c,d) in enumerate(v): massa(g('massa_%d'%i,'cimento'),a-.13,b+.15,c-.24,d+.02,seed+i); caixa(q,((a+b)/2,.04,d+.07),(b-a+.36,.13,.14),(.3,.5,.3)); esquadria(g('aluminio'),a,b,c,d,.06,2,.03); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.065,.15,seed*3+i)
     k=g('conduite','agua2'); redondo(k,(L-.32,-.02,.1),(L-.32,-.02,H-.2),.014,6); f=g('ferro'); xs=(.45,1.95); z=.82; [redondo(f,(x,0,z),(x,-.55,z+.02),.008,5,(.6,.2,.6)) for x in xs]; [redondo(f,(xs[0],-.18-.17*j,z+.012),(xs[1],-.18-.17*j,z+.012),.002,3,(.1,0,0),False) for j in range(3)]; C=g('cortina')
     for j in range(3): x=xs[0]+.08+.45*j; h=r.uniform(.4,.7); n=6; vv=[(x+.36*i/n,-.18-.17*j+.02*math.sin(i*1.7+j)*u,z+.012-h*u) for i in range(n+1) for u in(0,.5,1.)]; C.add(vv,[(i*3+t+1,(i+1)*3+t+1,(i+1)*3+t,i*3+t) for i in range(n) for t in range(2)],(.1,0,0),sm=True)
     return D
 @mod
-def heliopolis_cobertura(L=4.,seed=1,par='baiano'):   # laje com puxadinho de fibrocimento, caixa-d'água, antena
+def heliopolis_cobertura(L=4.5,seed=1,par='baiano'):   # laje com puxadinho de fibrocimento, caixa-d'água, antena
     D,g=novo(par); parede(g('parede'),L,.95,topo=True); q=g('concreto','cimento'); parede(g('parede'),L,.95,y=.14); caixa(q,(L/2,.07,.97),(L,.17,.05),(.3,.8,.4)); caixa(q,(L/2,2.1,-.06),(L-.02,3.8,.12)); T=g('fibro'); n=80; x0,x1=-.15,2.35
     v=[(x0+(x1-x0)*i/n,y,2.35+.12*(y+.35)+.025*math.sin(2*pi*(x0+(x1-x0)*i/n)/.177)) for y in(-.35,1.6,3.5) for i in range(n+1)]; T.add(v,[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(2) for i in range(n)],lambda p:(.3,.6,.1),sm=True); T.add([(a,b,c-.008) for a,b,c in v],[(j*(n+1)+i,(j+1)*(n+1)+i,(j+1)*(n+1)+i+1,j*(n+1)+i+1) for j in range(2) for i in range(n)],(.3,.4,.1),sm=True); f=g('ferro'); [tubo(f,(x,y,z),(x,y,z+h),.05) for x in(.05,2.2) for y,z,h in((.07,.99,1.36),(3.3,0,2.72))]; [tubo(f,(-.05,y,z),(2.3,y,z),.05) for y,z in((.07,2.355),(3.3,2.74))]
     A=g('agua'); caixa(q,(3.2,1.6,.6),(1.1,1.1,1.2)); torno(A,[(.46,0),(.49,.10),(.545,.55),(.575,.57),(.575,.61),(.58,.61),(.56,.66),(.30,.73),(0,.75)],(3.2,1.6,1.20),28,(.1,.35,.1)); redondo(f,(2.6,.10,.95),(2.6,.10,2.9),.016,6); [redondo(f,(2.6-.32+.03*k,.10,2.55+.09*k),(2.6+.32-.03*k,.10,2.55+.09*k),.005,4,(.2,0,.1),False) for k in range(4)]; return D

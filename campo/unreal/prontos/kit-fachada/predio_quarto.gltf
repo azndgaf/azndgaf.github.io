@@ -503,10 +503,10 @@
 		{
 			"bufferView":20,
 			"componentType":5126,
-			"count":82,
+			"count":79,
 			"max":[
-				3,
-				3,
+				2.700000047683716,
+				2.799999952316284,
 				0
 			],
 			"min":[
@@ -519,26 +519,26 @@
 		{
 			"bufferView":21,
 			"componentType":5126,
-			"count":82,
+			"count":79,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":22,
 			"componentType":5126,
-			"count":82,
+			"count":79,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":23,
 			"componentType":5123,
-			"count":82,
+			"count":79,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":24,
 			"componentType":5123,
-			"count":288,
+			"count":264,
 			"type":"SCALAR"
 		},
 		{
@@ -669,8 +669,8 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				3,
-				3,
+				2.700000047683716,
+				2.799999952316284,
 				0
 			],
 			"min":[
@@ -816,146 +816,146 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":984,
+			"byteLength":948,
 			"byteOffset":26576,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":984,
-			"byteOffset":27560,
+			"byteLength":948,
+			"byteOffset":27524,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":656,
-			"byteOffset":28544,
+			"byteLength":632,
+			"byteOffset":28472,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":656,
-			"byteOffset":29200,
+			"byteLength":632,
+			"byteOffset":29104,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":576,
-			"byteOffset":29856,
+			"byteLength":528,
+			"byteOffset":29736,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":2448,
-			"byteOffset":30432,
+			"byteOffset":30264,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2448,
-			"byteOffset":32880,
+			"byteOffset":32712,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1632,
-			"byteOffset":35328,
+			"byteOffset":35160,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1632,
-			"byteOffset":36960,
+			"byteOffset":36792,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":612,
-			"byteOffset":38592,
+			"byteOffset":38424,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":144,
-			"byteOffset":39204,
+			"byteOffset":39036,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":144,
-			"byteOffset":39348,
+			"byteOffset":39180,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":96,
-			"byteOffset":39492,
+			"byteOffset":39324,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":96,
-			"byteOffset":39588,
+			"byteOffset":39420,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":36,
-			"byteOffset":39684,
+			"byteOffset":39516,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":39720,
+			"byteOffset":39552,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":48,
-			"byteOffset":39768,
+			"byteOffset":39600,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":39816,
+			"byteOffset":39648,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":39848,
+			"byteOffset":39680,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":12,
-			"byteOffset":39880,
+			"byteOffset":39712,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":39892,
+			"byteOffset":39724,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":40180,
+			"byteOffset":40012,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":40468,
+			"byteOffset":40300,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":40540,
+			"byteLength":40372,
 			"uri":"predio_quarto.bin"
 		}
 	]

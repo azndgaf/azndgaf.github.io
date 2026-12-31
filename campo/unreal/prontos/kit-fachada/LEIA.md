@@ -3,6 +3,9 @@
 
 ## Como montar
 - Origem de cada peça: canto esquerdo de baixo, na face da parede. Encosta uma na outra e empilha.
+- **Medida:** largura múltipla de 0,90 m, andar de 2,80 m. Fora da regra: `ipiranga_sobrado` (5,90 de altura, dois andares numa peça), `hall_antigo` (3,40), `jardins_muro` e `jardins_portao` (3,20), e o vão do kit de portões, que segue o portão.
+- **Ladeira:** `embasamento` tem 0,90 de largura e desce 3 m a partir da soleira; repita na cor da casa e deixe a calçada cobrir. `embasamento_degraus` leva a gente até a porta. Vi numa rampa de 14%, não na de 20%. Em ladeira, o vaso de planta das peças de Heliópolis pode ficar no ar: tire a malha `folha` e `barro`.
+- **Longe:** cada peça tem a irmã `_longe`, de 2 a 182 triângulos, mesma origem, mesmos materiais e sem colisão. Janela vira vão escuro.
 - É **fachada**: não tem lateral, fundo nem laje de miolo. Em esquina ou lateral à vista, gire outra peça a 90 graus.
 - Textura não vem no glTF. O material se chama `MI_kit_<matéria>`: `pintura`, `baiano`, `bloco` (textura `concreto`) e `pastilha` usam as `T_kit_muro_*` de `kit-portao/`; o ferro usa as `T_kit_ferro_*`. Contas no `LEIA.md` de lá. A cor é número.
 - `Col`: R pé e quina (na folha e na telha, sorteia o tom), G sujeira, B água que escorre.
@@ -13,26 +16,28 @@
 - Pesadas: `jardins_muro` (hera folha a folha) e `ipiranga_sobrado` (telha e palheta). Nanite, ou uso contado.
 - `ipiranga_sobrado` tem versão com platibanda em degrau, sem telhado à vista: na fonte, `platibanda=True`. Medida, semente e quantas janelas também mudam lá.
 
-| peça | triângulos |
-|---|---|
-| `predio_quarto` | 582 |
-| `predio_servico` | 904 |
-| `predio_sacada_parede` | 722 |
-| `predio_sacada_grade` | 1210 |
-| `predio_sacada_vidro` | 880 |
-| `predio_pilar` | 16 |
-| `predio_topo` | 146 |
-| `predio_pilotis` | 110 |
-| `casa_janelas` | 1170 |
-| `casa_balaustre` | 3462 |
-| `casa_laje` | 892 |
-| `jardins_muro` | 16256 |
-| `jardins_portao` | 1184 |
-| `jardins_casa` | 2360 |
-| `ipiranga_sobrado` | 9746 |
-| `ipiranga_mureta` | 3212 |
-| `heliopolis_terreo` | 1330 |
-| `heliopolis_andar` | 858 |
-| `heliopolis_cobertura` | 1408 |
+| peça | perto | longe |
+|---|---|---|
+| `predio_quarto` | 574 | 14 |
+| `predio_servico` | 884 | 26 |
+| `predio_sacada_parede` | 716 | 24 |
+| `predio_sacada_grade` | 1204 | 24 |
+| `predio_sacada_vidro` | 874 | 32 |
+| `predio_pilar` | 28 | 2 |
+| `predio_topo` | 128 | 2 |
+| `predio_pilotis` | 98 | 24 |
+| `casa_janelas` | 1140 | 26 |
+| `casa_balaustre` | 3246 | 46 |
+| `casa_laje` | 884 | 24 |
+| `embasamento` | 44 | 2 |
+| `embasamento_degraus` | 72 | 60 |
+| `jardins_muro` | 14390 | 4 |
+| `jardins_portao` | 1312 | 182 |
+| `jardins_casa` | 2298 | 14 |
+| `ipiranga_sobrado` | 10358 | 92 |
+| `ipiranga_mureta` | 3534 | 30 |
+| `heliopolis_terreo` | 1368 | 56 |
+| `heliopolis_andar` | 898 | 26 |
+| `heliopolis_cobertura` | 1416 | 24 |
 
 Fonte: `campo/obra/palmeiral/kit-fachada/`. Fotos: `foto-ruas-sol.jpg`, `foto-vila-e-noite.jpg`.

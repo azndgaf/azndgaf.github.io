@@ -3,16 +3,38 @@
 import sys,os; AF_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AF_+'/../kit-portao'); from miudos import *; import miudos as MI
 OF=os.path.abspath(AF_+'/../../../unreal/prontos/kit-fachada')+'/'
 MI.SUPM.update(pintura='reboco',pastilha='azulejo',bloco='reboco',aluminio='aco',vidro_claro='vidro_comum',vidro_fume='vidro_comum',cortina='tecido',preto='reboco',folha='folha',barro='louca',fibro='concreto',agua='plastico',persiana='plastico')
+REG=[]   # o que a versão de longe precisa saber: paredes com vão, caixas grandes, panos
+caixa0=caixa; muro0=muro
+def caixa(p,c,s,cor=(.15,0,.2),R=None):
+    d=sorted(s); R is None and d[1]>.30 and d[2]>.8 and REG.append(('cx',p.mat,tuple(c),tuple(s))); return caixa0(p,c,s,cor,R) if R is not None else caixa0(p,c,s,cor)
+def muro(nome,x0,x1,z0,z1,y=0.,e=.14,**k): REG.append(('cx',k.get('mat','muro'),((x0+x1)/2,y,(z0+z1)/2),(x1-x0,e,z1-z0))); return muro0(nome,x0,x1,z0,z1,y,e,**k)
+def pano(mat,*q): REG.append(('pano',mat,q))
+def longe():   # até 300 triângulos: parede com o vão recortado, vidro escuro no fundo do vão, volumes grandes
+    S={}; g=lambda m:S.setdefault(m,P(m,(0,0,0),m)); q4=lambda m,q:g(m).add(list(q),[(0,1,2,3)],(.2,.3,.1),[((a[0]+a[1])/M,a[2]/M) for a in q])
+    for r in REG:
+        if r[0]=='pa':
+            _,m,L,H,V_,y,x0,z0=r; V_=[w for w in V_]; xs=sorted({x0,x0+L}|{a for w in V_ for a in w[:2]}); zs=sorted({z0,z0+H}|{a for w in V_ for a in w[2:]})
+            for a,b in zip(xs,xs[1:]):
+                ini=None
+                for c,d in zip(zs,zs[1:]):   # junta em pé para gastar pouco
+                    fu=any(w[0]-1e-4<=a and b<=w[1]+1e-4 and w[2]-1e-4<=c and d<=w[3]+1e-4 for w in V_)
+                    if fu and ini is not None: q4(m,((a,y,ini),(b,y,ini),(b,y,c),(a,y,c))); ini=None
+                    elif not fu and ini is None: ini=c
+                if ini is not None: q4(m,((a,y,ini),(b,y,ini),(b,y,zs[-1]),(a,y,zs[-1])))
+            for a,b,c,d in V_: q4('preto',((a,y+.1,c),(b,y+.1,c),(b,y+.1,d),(a,y+.1,d))); [q4(m,t) for t in(((a,y,c),(a,y+.1,c),(a,y+.1,d),(a,y,d)),((b,y+.1,c),(b,y,c),(b,y,d),(b,y+.1,d)))]
+        elif r[0]=='cx': c,s=r[2],r[3]; x0,x1,y0,y1,z0,z1=c[0]-s[0]/2,c[0]+s[0]/2,c[1]-s[1]/2,c[1]+s[1]/2,c[2]-s[2]/2,c[2]+s[2]/2; [q4(r[1],t) for t in(((x0,y0,z0),(x1,y0,z0),(x1,y0,z1),(x0,y0,z1)),((x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)),((x0,y1,z0),(x0,y0,z0),(x0,y0,z1),(x0,y1,z1)),((x1,y0,z0),(x1,y1,z0),(x1,y1,z1),(x1,y0,z1)),((x0,y1,z0),(x1,y1,z0),(x1,y0,z0),(x0,y0,z0)))]
+        else: q4(r[1],r[2])
+    return S
 def grade_(a,b,q): n=max(1,round((b-a)/q)); return [a+(b-a)*i/n for i in range(n+1)]
 def parede(p,L,H,vaos=(),y=0.,x0=0.,z0=0.,esp=.16,q=.5,pe=False,topo=False):   # parede com vãos (x0,x1,z0,z1); requadro de 16 cm; água que escorre das pontas do peitoril
-    xs=sorted({round(v,4) for v in grade_(x0,x0+L,q)+[a for w in vaos for a in w[:2]]}); zs=sorted({round(v,4) for v in grade_(z0,z0+H,q)+[a for w in vaos for a in w[2:]]}); I=lambda i,k:i*len(zs)+k; v=[(x,y,z) for x in xs for z in zs]; off=round(R_(x0,z0,L)*4)*.3
+    REG.append(('pa',p.mat,L,H,list(vaos),y,x0,z0)); xs=sorted({round(v,4) for v in grade_(x0,x0+L,q)+[a for w in vaos for a in w[:2]]}); zs=sorted({round(v,4) for v in grade_(z0,z0+H,q)+[a for w in vaos for a in w[2:]]}); I=lambda i,k:i*len(zs)+k; v=[(x,y,z) for x in xs for z in zs]; off=round(R_(x0,z0,L)*4)*.3
     f=[(I(i,k),I(i+1,k),I(i+1,k+1),I(i,k+1)) for i in range(len(xs)-1) for k in range(len(zs)-1) if not any(a-1e-4<=xs[i] and xs[i+1]<=b+1e-4 and c-1e-4<=zs[k] and zs[k+1]<=d+1e-4 for a,b,c,d in vaos)]
     def cor(Q):
         x,_,z=Q; es=max([0]+[1.0 for a,b,c,d in vaos if (abs(x-a)<.02 or abs(x-b)<.02) and c-1.0<z<=c+.01 and z0+.02<z]); return(.15+.5*pe*max(0,1-(z-z0)/.5),min(1,.9*pe*max(0,1-(z-z0)/.6)+.45*topo*max(0,1-(z0+H-z)/.6)+.30*es),.25*es)
     p.add(v,f,cor,[((q_[0]+off)/M,q_[2]/M) for q_ in v])
     for a,b,c,d in vaos:
         for A,B,C,D in(((a,y,c),(a,y+esp,c),(a,y+esp,d),(a,y,d)),((b,y+esp,c),(b,y,c),(b,y,d),(b,y+esp,d)),((a,y+esp,d),(b,y+esp,d),(b,y,d),(a,y,d)),((a,y,c),(b,y,c),(b,y+esp,c),(a,y+esp,c))): p.add([A,B,C,D],[(0,1,2,3)],(.15,.12,.1))
-def plano(p,a,b,c,d,cor=(.1,0,0),sm=False): p.add([a,b,c,d],[(0,1,2,3)],cor,sm=sm)
+def plano(p,a,b,c,d,cor=(.1,0,0),sm=False): p.mat in('pintura','vidro_fume') and REG.append(('pano',p.mat,(a,b,c,d))); p.add([a,b,c,d],[(0,1,2,3)],cor,sm=sm)
 def peitoril(p,a,b,z,y=0.): caixa(p,((a+b)/2,y+.045,z-.012),(b-a+.08,.20,.028),(.3,.5,.2))
 def esquadria(px,a,b,c,d,y,folhas=2,l=.035):   # quadro e folhas de correr
     [tubo(px,(x,y,c),(x,y,d),l,.06,.05,.1) for x in(a+l/2,b-l/2)]; [tubo(px,(a+l,y,z),(b-l,y,z),.06,l,.05,.1) for z in(c+l/2,d-l/2)]; w=(b-a)/folhas
@@ -40,18 +62,18 @@ def mod(fn): KF[fn.__name__]=fn; return fn
 def novo(par='pintura'): D={}; g=lambda n,m=None:D.setdefault(n,P(n,(0,0,0),m or n)); g('parede',par); return D,g
 # ---------- prédio: módulo de 3 x 3
 @mod
-def predio_quarto(L=3.,H=3.,desce=.45,ac=True,seed=1,par='pastilha'): D,g=novo(par); a,b,c,d=.75,2.25,1.0,2.35; parede(g('parede'),L,H,[(a,b,c,d)]); peitoril(g('concreto','cimento'),a,b,c); esquadria(g('aluminio'),a,b,c,d,.09); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.09,(.0,.25,.5)[seed%3],seed); persiana(g('persiana'),a,b,c,d,.035,desce); ac and condensador(g('ar','plastico'),1.5,0.,.55); return D
+def predio_quarto(L=2.7,H=2.8,desce=.45,ac=True,seed=1,par='pastilha'): D,g=novo(par); a,b,c,d=.75,2.25,1.0,2.35; parede(g('parede'),L,H,[(a,b,c,d)]); peitoril(g('concreto','cimento'),a,b,c); esquadria(g('aluminio'),a,b,c,d,.09); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.09,(.0,.25,.5)[seed%3],seed); persiana(g('persiana'),a,b,c,d,.035,desce); ac and condensador(g('ar','plastico'),1.5,0.,.55); return D
 @mod
-def predio_servico(L=3.,H=3.,seed=1,par='pastilha'):   # cozinha, vitrô do banheiro e cobogó da área de serviço com roupa atrás
-    D,g=novo(par); v=[(.35,1.15,1.15,2.05),(1.80,2.70,1.05,2.25)]; parede(g('parede'),L,H,v); [peitoril(g('concreto','cimento'),q[0],q[1],q[2]) for q in v]; esquadria(g('aluminio'),*v[0],.09); recheio(g('vidro_claro'),g('cortina'),g('preto'),*v[0],.09,.1,seed); a,b,c,d=v[1]; co=g('cobogo','cimento'); nx,nz=5,6; dx,dz=(b-a)/nx,(d-c)/nz
+def predio_servico(L=2.7,H=2.8,seed=1,par='pastilha'):   # cozinha, vitrô do banheiro e cobogó da área de serviço com roupa atrás
+    D,g=novo(par); v=[(.35,1.15,1.15,2.05),(1.60,2.45,1.05,2.25)]; parede(g('parede'),L,H,v); [peitoril(g('concreto','cimento'),q[0],q[1],q[2]) for q in v]; esquadria(g('aluminio'),*v[0],.09); recheio(g('vidro_claro'),g('cortina'),g('preto'),*v[0],.09,.1,seed); a,b,c,d=v[1]; co=g('cobogo','cimento'); nx,nz=5,6; dx,dz=(b-a)/nx,(d-c)/nz
     for i in range(nx+1): caixa(co,(a+dx*i,.07,(c+d)/2),(.026,.09,d-c),(.2,.35,.2))
     for k in range(nz+1): caixa(co,((a+b)/2,.07,c+dz*k),(b-a,.086,.026),(.2,.55,.2))
     for i in range(nx):
         for k in range(nz): x,z=a+dx*(i+.5),c+dz*(k+.5); [caixa(co,(x,.07,z),(.018,.07,math.hypot(dx,dz)*.86),(.2,.35,.2),np.array([[math.cos(t),0,math.sin(t)],[0,1,0],[-math.sin(t),0,math.cos(t)]])) for t in((.72,) if (i+k)%2 else (-.72,))]
     plano(g('preto'),(a-.4,.75,c-.4),(b+.4,.75,c-.4),(b+.4,.75,d+.4),(a-.4,.75,d+.4)); r=random.Random(seed); [plano(g('cortina'),(a+.05+.3*k,.34,d-.15-r.uniform(.45,.75)),(a+.27+.3*k,.36,d-.15-.55),(a+.27+.3*k,.36,d-.15),(a+.05+.3*k,.34,d-.15)) for k in range(3)]; return D
 @mod
-def predio_sacada(L=3.,H=3.,tipo='grade',av=1.1,seed=1,par='pastilha'):   # tipo: parede | grade | vidro
-    D,g=novo(par); a,b,c,d=.45,2.55,.02,2.25; parede(g('parede'),L,H,[(a,b,c,d)]); esquadria(g('aluminio'),a,b,c,d,.09,2,.05); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.09,(.6,.2,.0,.35)[seed%4],seed); q=g('concreto','cimento'); laje_(q,0.02,L-.02,-av,0,0.); y=-av+.05; f=g('ferro'); h=1.08
+def predio_sacada(L=2.7,H=2.8,tipo='grade',av=1.1,seed=1,par='pastilha'):   # tipo: parede | grade | vidro
+    D,g=novo(par); a,b,c,d=.30,L-.30,.02,2.25; parede(g('parede'),L,H,[(a,b,c,d)]); esquadria(g('aluminio'),a,b,c,d,.09,2,.05); recheio(g('vidro_claro'),g('cortina'),g('preto'),a,b,c,d,.09,(.6,.2,.0,.35)[seed%4],seed); q=g('concreto','cimento'); laje_(q,0.02,L-.02,-av,0,0.); y=-av+.05; f=g('ferro'); h=1.08
     if tipo=='parede': w=g('guarda','pintura'); s=.10; v=[(.02,-av,-.12),(L-.02,-av,-.12),(L-.02,-av-s,h),(.02,-av-s,h),(L-.02,-av-s+.10,h),(.02,-av-s+.10,h),(L-.02,-av+.10,0),(.02,-av+.10,0)]; w.add(v,[(0,1,2,3),(3,2,4,5),(5,4,6,7)],lambda q_:(.2,.55 if q_[2]>1 or q_[2]<0 else .3,.3)); [w.add([(x,-av,-.12),(x,0,-.12),(x,0,h),(x,-av-s,h),(x+t,-av,0),(x+t,0,0),(x+t,0,h),(x+t,-av-s,h)],[(3,2,1,0),(4,5,6,7),(2,3,7,6)] if t>0 else [(0,1,2,3),(7,6,5,4),(6,7,3,2)],(.2,.35,.2)) for x,t in((.02,.09),(L-.02,-.09))]
     else:
         for x in(.05,L/2,L-.05): tubo(f,(x,y,0),(x,y,h),.04)
@@ -60,25 +82,31 @@ def predio_sacada(L=3.,H=3.,tipo='grade',av=1.1,seed=1,par='pastilha'):   # tipo
         else: V=g('vidro_fume'); [plano(V,(x0,y,.07),(x1,y,.07),(x1,y,h-.05),(x0,y,h-.05)) for x0,x1 in((.09,L/2-.04),(L/2+.04,L-.09))]; [plano(V,(x,y+.05,.07),(x,-.03,.07),(x,-.03,h-.05),(x,y+.05,h-.05)) for x in(.05,L-.05)]
     r=random.Random(seed); F=g('folha'); B=g('barro'); [planta(F,B,x,y+.24,.0,h_,seed+k) for k,(x,h_) in enumerate(((.38,1.0),(L-.40,.7),(.78,.5))[:1+seed%3])]; return D
 @mod
-def predio_pilar(L=.6,H=3.,saca=.14,par='pintura'): D,g=novo(par); w=g('parede'); parede(w,L,H,y=-saca); [w.add([(x,-saca,0),(x,0,0),(x,0,H),(x,-saca,H)],[(0,1,2,3) if x==0 else (3,2,1,0)] if 0 else [(3,2,1,0) if x==0 else (0,1,2,3)],(.2,.3,.2)) for x in(0.,L)]; return D
+def predio_pilar(L=.9,H=2.8,saca=.14,par='pintura'): D,g=novo(par); w=g('parede'); parede(w,L,H,y=-saca); [w.add([(x,-saca,0),(x,0,0),(x,0,H),(x,-saca,H)],[(0,1,2,3) if x==0 else (3,2,1,0)] if 0 else [(3,2,1,0) if x==0 else (0,1,2,3)],(.2,.3,.2)) for x in(0.,L)]; return D
 @mod
-def predio_topo(L=3.,H=1.1,par='pintura'): D,g=novo(par); parede(g('parede'),L,H,topo=True); D['rufo']=pingadeira('rufo',0,L,H,.07,.16); return D
+def predio_topo(L=2.7,H=1.1,par='pintura'): D,g=novo(par); parede(g('parede'),L,H,topo=True); D['rufo']=pingadeira('rufo',0,L,H,.07,.16); return D
 @mod
-def predio_pilotis(L=3.,H=3.,fundo=3.0,par='pintura'):   # térreo aberto: coluna, forro, parede lá atrás
+def predio_pilotis(L=2.7,H=2.8,fundo=3.0,par='pintura'):   # térreo aberto: coluna, forro, parede lá atrás
     D,g=novo(par); parede(g('parede'),L,H,y=fundo,pe=True); q=g('concreto','cimento'); caixa(q,(.20,.35,H/2-.15),(.36,.60,H-.3),(.25,.3,.2)); caixa(q,(L/2,.12,H-.17),(L,.24,.34),(.3,.5,.3)); plano(g('forro','pintura'),(0,0,H-.30),(L,0,H-.30),(L,fundo,H-.30),(0,fundo,H-.30)); A=g('luz','aceso'); caixa(A,(L/2+.2,fundo*.5,H-.33),(.5,.12,.04)); return D
 # ---------- casa: andar de cima de 5 m, senta em cima do portão
 @mod
-def casa_janelas(L=5.,H=2.8,seed=1,par='pintura'): D,g=novo(par); v=[(.7,1.9,.95,2.05),(3.0,4.3,.95,2.05)]; w=g('parede'); parede(w,L,H,v,topo=True); [(peitoril(g('concreto','cimento'),*q[:3]),esquadria(g('aluminio'),*q,.09,2+(i==1)),recheio(g('vidro_claro'),g('cortina'),g('preto'),*q,.09,.2*i,seed+i)) for i,q in enumerate(v)]; f=g('ferro'); [redondo(f,(v[0][0]+.12*k,-.035,v[0][2]-.02),(v[0][0]+.12*k,-.035,v[0][3]+.02),.0065,5,(.3,.2,.4),False) for k in range(1,10)]; [tubo(f,(v[0][0]-.04,-.035,z),(v[0][1]+.04,-.035,z),.024,.010) for z in(1.0,1.5,2.0)]; condensador(g('ar','plastico'),2.45,0,1.75); D['rufo']=pingadeira('rufo',0,L,H,.06,.16); return D
+def casa_janelas(L=4.5,H=2.8,seed=1,par='pintura'): D,g=novo(par); v=[(.7,1.9,.95,2.05),(3.0,4.3,.95,2.05)]; w=g('parede'); parede(w,L,H,v,topo=True); [(peitoril(g('concreto','cimento'),*q[:3]),esquadria(g('aluminio'),*q,.09,2+(i==1)),recheio(g('vidro_claro'),g('cortina'),g('preto'),*q,.09,.2*i,seed+i)) for i,q in enumerate(v)]; f=g('ferro'); [redondo(f,(v[0][0]+.12*k,-.035,v[0][2]-.02),(v[0][0]+.12*k,-.035,v[0][3]+.02),.0065,5,(.3,.2,.4),False) for k in range(1,10)]; [tubo(f,(v[0][0]-.04,-.035,z),(v[0][1]+.04,-.035,z),.024,.010) for z in(1.0,1.5,2.0)]; condensador(g('ar','plastico'),2.45,0,1.75); D['rufo']=pingadeira('rufo',0,L,H,.06,.16); return D
 @mod
-def casa_balaustre(L=5.,H=2.8,av=.75,seed=2,par='pintura'):   # sacada de balaústre de cimento, porta e janela
+def casa_balaustre(L=4.5,H=2.8,av=.75,seed=2,par='pintura'):   # sacada de balaústre de cimento, porta e janela
     D,g=novo(par); v=[(.6,1.5,.02,2.15),(2.4,3.9,.95,2.10)]; parede(g('parede'),L,H,v,topo=True); esquadria(g('aluminio'),*v[0],.09,2); recheio(g('vidro_claro'),g('cortina'),g('preto'),*v[0],.09,.0,seed); esquadria(g('aluminio'),*v[1],.09,3); peitoril(g('concreto','cimento'),*v[1][:3]); recheio(g('vidro_claro'),g('cortina'),g('preto'),*v[1],.09,.3,seed+3); q=g('concreto','cimento'); laje_(q,0,L,-av,0,0.,.14); laje_(q,0,L,-av-.05,0.,H+.12,.12); y=-av+.11; B=g('balaustre','pintura'); pf=[(.045,.10),(.045,.14),(.025,.18),(.062,.34),(.030,.56),(.022,.66),(.045,.72),(.045,.76)]; n=int((L-.7)/.19); [torno(B,pf,(.35+(L-.7)*(i+.5)/n,y,0),7) for i in range(n)]; caixa(B,(L/2,y,.05),(L-.02,.16,.10),(.4,.7,.3)); caixa(B,(L/2,y,.80),(L-.02,.18,.09),(.4,.6,.3)); [caixa(B,(x,y,.44),(.24,.20,.88),(.3,.4,.2)) for x in(.13,L/2,L-.13)]; planta(g('folha'),g('barro'),1.95,-.38,0,.9,seed); [planta(g('folha'),g('barro'),x,y,.845,.35,seed+k,True,9) for k,x in enumerate((.9,3.4))]; return D
 @mod
-def casa_laje(L=5.,H=1.5,seed=3,par='bloco'):   # a obra parou aqui: mureta de bloco, espera de ferro, caixa-d'água, varal
+def casa_laje(L=4.5,H=1.5,seed=3,par='bloco'):   # a obra parou aqui: mureta de bloco, espera de ferro, caixa-d'água, varal
     D,g=novo(par); parede(g('parede'),L,1.05,topo=True); q=g('concreto','cimento'); caixa(q,(L/2,2.2,-.06),(L,4.7,.12),(.3,.5,.2)); caixa(q,(L/2,.07,.0),(L,.20,.14),(.3,.7,.3)); w=g('parede'); parede(w,L,1.05,y=.14,topo=True); f=g('ferro')
     for x in(.12,L/2,L-.12): caixa(q,(x,.08,.75),(.20,.20,1.5),(.3,.6,.3)); [redondo(f,(x+a,.08+b,1.45),(x+a*(1.2+c),.08+b*1.3,2.05+.09*c),.005,5,(.95,.2,.5),False) for a,b,c in((-.06,-.06,0),(.06,-.06,1.),(-.06,.06,-.6),(.06,.06,.4))]
-    A=g('agua'); caixa(q,(3.9,2.4,.55),(1.2,1.2,1.1),(.3,.5,.3)); torno(A,[(.46,0),(.49,.10),(.545,.55),(.575,.57),(.575,.61),(.58,.61),(.56,.66),(.30,.73),(0,.75)],(3.9,2.4,1.10),28,(.1,.35,.1)); redondo(A,(3.35,2.4,1.55),(3.28,2.4,.05),.02,6,(.1,.2,0)); [redondo(f,(x,1.1,0),(x,1.1,1.95),.018,7,(.5,.2,.4)) for x in(.4,2.9)]; redondo(f,(.4,1.1,1.9),(2.9,1.1,1.9),.003,4,(.1,0,0),False); r=random.Random(seed); C=g('cortina')
+    A=g('agua'); caixa(q,(3.6,2.4,.55),(1.2,1.2,1.1),(.3,.5,.3)); torno(A,[(.46,0),(.49,.10),(.545,.55),(.575,.57),(.575,.61),(.58,.61),(.56,.66),(.30,.73),(0,.75)],(3.6,2.4,1.10),28,(.1,.35,.1)); redondo(A,(3.05,2.4,1.55),(2.98,2.4,.05),.02,6,(.1,.2,0)); [redondo(f,(x,1.1,0),(x,1.1,1.95),.018,7,(.5,.2,.4)) for x in(.4,2.7)]; redondo(f,(.4,1.1,1.9),(2.7,1.1,1.9),.003,4,(.1,0,0),False); r=random.Random(seed); C=g('cortina')
     for k in range(4): x=.6+.55*k; h=r.uniform(.5,.85); n=6; v=[(x+.42*i/n,1.1+.03*math.sin(i*1.7+k)*z_,1.9-h*z_) for i in range(n+1) for z_ in(0,.5,1.)]; C.add(v,[(i*3+j+1,(i+1)*3+j+1,(i+1)*3+j,i*3+j) for i in range(n) for j in range(2)],(.1,0,0),sm=True)
     return D
+@mod
+def embasamento(L=.9,H=3.,par='pintura'):   # desce da soleira para dentro da ladeira: enterre o que sobrar, nunca aparece vão
+    D,g=novo(par); parede(g('parede'),L,H,z0=-H,q=.45); w=g('parede'); [w.add([(x,0,-H),(x,3.,-H),(x,3.,0),(x,0,0)],[(0,1,2,3) if x else (3,2,1,0)],(.4,.6,.2),[(q/M,z/M) for q,z in((0,-H),(3,-H),(3,0),(0,0))]) for x in(0.,L)]; caixa(g('concreto','cimento'),(L/2,.07,-.06),(L,.18,.12),(.3,.7,.3)); return D
+@mod
+def embasamento_degraus(L=.9,n=6,par='pintura'):   # escada de cimento para a porta que ficou no alto; cada degrau 17,5 x 28
+    D,g=novo(par); D.pop('parede',0); q=g('parede',par); [caixa(q,(L/2,-.14-.28*k,(-.175*k-3.)/2-.0),(L,.28,3.-.175*k),(.4,.6,.3)) for k in range(n)]; return D
 def dupla(nome):   # material de duas faces, com vidro de verdade
     m=bpy.data.materials.new(nome); m.use_nodes=True; return m,m.node_tree.nodes['Principled BSDF']
 hx=lambda h:[(((int(h[i:i+2],16)/255)+.055)/1.055)**2.4 for i in(1,3,5)]+[1]
@@ -94,7 +122,7 @@ def exporta(KF,OF,arqj):
     os.makedirs(OF,exist_ok=True); FI={}
     for nome,fn in KF.items():
         for var in(('parede','grade','vidro') if nome=='predio_sacada' else (None,)):
-            bpy.ops.wm.read_factory_settings(use_empty=True); D=fn(tipo=var) if var else fn(); arq=nome+('_'+var if var else ''); t={}
+            bpy.ops.wm.read_factory_settings(use_empty=True); REG.clear(); D=fn(tipo=var) if var else fn(); PL=longe(); arq=nome+('_'+var if var else ''); t={}
             for k,p in D.items():
                 if not p.f: continue
                 p.n=k; o=MI.faz(p); o.name=arq+'_'+k; m=bpy.data.materials.new('MI_kit_'+p.mat); m.use_nodes=True; m.use_backface_culling=p.mat not in("hera","fibro","telha",'folha','cortina','vidro_claro','vidro_fume'); o.data.materials.append(m); t[k]=sum(len(f)-2 for f in p.f)
@@ -102,4 +130,7 @@ def exporta(KF,OF,arqj):
             if 'sacada' in arq or 'balaustre' in arq: L_=c[0]; w=1.1 if 'sacada' in arq else .75; bx_+=[((0,-w,-.13),(L_,0,0)),((0,-w,0),(L_,-w+.1,1.08 if w>1 else .88))]
             for i,(a,c) in enumerate(bx_): me=bpy.data.meshes.new('u'); me.from_pydata([tuple(float((a,c)[(j>>s)&1][s]) for s in range(3)) for j in range(8)],[],[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]); u=bpy.data.objects.new(f'UCX_{arq}_{i:02d}',me); bpy.context.scene.collection.objects.link(u); u['superficie']=MI.SUPM[(D.get('parede') or D['aluminio']).mat]
             bpy.ops.export_scene.gltf(filepath=OF+arq+'.gltf',export_format='GLTF_SEPARATE',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_extras=True,export_animations=False); FI[arq]=dict(triangulos=sum(t.values()),pecas=t); print(arq,sum(t.values()))
+            bpy.ops.wm.read_factory_settings(use_empty=True); tl=0
+            for k,p in PL.items(): p.n=arq+'_longe_'+k; o=MI.faz(p); m=bpy.data.materials.new('MI_kit_'+p.mat); m.use_nodes=True; m.use_backface_culling=True; o.data.materials.append(m); tl+=sum(len(f)-2 for f in p.f)
+            bpy.ops.export_scene.gltf(filepath=OF+arq+'_longe.gltf',export_format='GLTF_SEPARATE',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_extras=True,export_animations=False); FI[arq]['longe']=tl; print('   longe',tl)
     json.dump(FI,open(OF+arqj,'w'),indent=1,ensure_ascii=False)

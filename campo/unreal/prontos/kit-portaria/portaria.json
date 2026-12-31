@@ -1,8 +1,8 @@
 {
  "guarita": {
-  "triangulos": 1326,
+  "triangulos": 1332,
   "pecas": {
-   "parede": 114,
+   "parede": 120,
    "concreto": 24,
    "aluminio": 192,
    "vidro_fume": 6,
@@ -12,7 +12,8 @@
    "camera": 176,
    "floreira": 12,
    "folha": 648
-  }
+  },
+  "longe": 40
  },
  "gaiola": {
   "triangulos": 1076,
@@ -22,28 +23,31 @@
    "concreto": 24,
    "leitor": 24,
    "luz": 12
-  }
+  },
+  "longe": 10
  },
  "gradil_vidro": {
-  "triangulos": 1210,
+  "triangulos": 1108,
   "pecas": {
-   "parede": 256,
+   "parede": 232,
    "vidro_claro": 6,
    "aluminio": 168,
-   "folha": 780
-  }
+   "folha": 702
+  },
+  "longe": 10
  },
  "gradil_ferro": {
-  "triangulos": 568,
+  "triangulos": 516,
   "pecas": {
-   "parede": 172,
-   "ferro": 396
-  }
+   "parede": 156,
+   "ferro": 360
+  },
+  "longe": 10
  },
  "hall_antigo": {
-  "triangulos": 2704,
+  "triangulos": 2710,
   "pecas": {
-   "parede": 140,
+   "parede": 146,
    "latao": 2032,
    "vidro_claro": 12,
    "hall": 10,
@@ -51,7 +55,8 @@
    "concreto": 102,
    "folha": 132,
    "barro": 240
-  }
+  },
+  "longe": 44
  },
  "portao_garagem": {
   "triangulos": 752,
@@ -63,6 +68,7 @@
    "sinal_verde": 52,
    "camera": 88,
    "concreto": 12
-  }
+  },
+  "longe": 14
  }
 }

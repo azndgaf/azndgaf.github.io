@@ -4,8 +4,8 @@
   {
    "x": [
     0,
-    6,
-    12
+    5.4,
+    11.7
    ],
    "peca": [
     "jardins_muro",
@@ -37,7 +37,7 @@
  "ipiranga": [
   {
    "peca": "ipiranga_sobrado",
-   "lote": 5,
+   "lote": 5.4,
    "parede": [
     "#b3a47f",
     "#9ba49e",
@@ -70,18 +70,18 @@
     ],
     [
      "heliopolis_andar",
-     2.7
+     2.8
     ],
     [
      "heliopolis_andar",
-     5.4
+     5.6
     ],
     [
      "heliopolis_cobertura",
-     8.1
+     8.4
     ]
    ],
-   "lote": 4,
+   "lote": 4.5,
    "parede_terreo": [
     "#95634a",
     "#73878f",
@@ -103,7 +103,7 @@
  ],
  "vila": [
   {
-   "terreo": "kit-portao (qualquer dos seis) em lote de 5 m, verga até 3,00",
+   "terreo": "kit-portao (qualquer dos seis) em lote de 4,50 m, parede ate 3,00",
    "em_cima": [
     "casa_janelas",
     "casa_balaustre",
@@ -114,8 +114,8 @@
  ],
  "predio_novo": [
   {
-   "modulo": 3,
-   "andar": 3,
+   "modulo": 2.7,
+   "andar": 2.8,
    "terreo": "predio_pilotis",
    "andares": [
     "predio_quarto",
@@ -142,8 +142,8 @@
  ],
  "predio_antigo": [
   {
-   "modulo": 3,
-   "andar": 3,
+   "modulo": 2.7,
+   "andar": 2.8,
    "terreo": "hall_antigo no meio",
    "andares": [
     "predio_quarto",
@@ -156,6 +156,13 @@
     "#d9d2bf",
     "#3c5a50"
    ]
+  }
+ ],
+ "ladeira": [
+  {
+   "embaixo_de_tudo": "embasamento repetido a cada 0,90, na cor da casa",
+   "porta_alta": "embasamento_degraus",
+   "longe": "mais de 80 m: troque cada peca pela _longe"
   }
  ]
 }

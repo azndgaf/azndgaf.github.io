@@ -1,8 +1,8 @@
 {
  "predio_quarto": {
-  "triangulos": 582,
+  "triangulos": 574,
   "pecas": {
-   "parede": 96,
+   "parede": 88,
    "concreto": 12,
    "aluminio": 140,
    "vidro_claro": 2,
@@ -10,24 +10,26 @@
    "preto": 6,
    "persiana": 102,
    "ar": 164
-  }
+  },
+  "longe": 14
  },
  "predio_servico": {
-  "triangulos": 904,
+  "triangulos": 884,
   "pecas": {
-   "parede": 168,
+   "parede": 148,
    "concreto": 24,
    "aluminio": 140,
    "vidro_claro": 2,
    "cortina": 46,
    "preto": 8,
    "cobogo": 516
-  }
+  },
+  "longe": 26
  },
  "predio_sacada_parede": {
-  "triangulos": 722,
+  "triangulos": 716,
   "pecas": {
-   "parede": 76,
+   "parede": 70,
    "aluminio": 140,
    "vidro_claro": 2,
    "cortina": 84,
@@ -36,12 +38,13 @@
    "guarda": 18,
    "folha": 132,
    "barro": 240
-  }
+  },
+  "longe": 24
  },
  "predio_sacada_grade": {
-  "triangulos": 1210,
+  "triangulos": 1204,
   "pecas": {
-   "parede": 76,
+   "parede": 70,
    "aluminio": 140,
    "vidro_claro": 2,
    "cortina": 84,
@@ -50,12 +53,13 @@
    "ferro": 506,
    "folha": 132,
    "barro": 240
-  }
+  },
+  "longe": 24
  },
  "predio_sacada_vidro": {
-  "triangulos": 880,
+  "triangulos": 874,
   "pecas": {
-   "parede": 76,
+   "parede": 70,
    "aluminio": 140,
    "vidro_claro": 2,
    "cortina": 84,
@@ -65,34 +69,38 @@
    "vidro_fume": 8,
    "folha": 132,
    "barro": 240
-  }
+  },
+  "longe": 32
  },
  "predio_pilar": {
-  "triangulos": 16,
+  "triangulos": 28,
   "pecas": {
-   "parede": 16
-  }
+   "parede": 28
+  },
+  "longe": 2
  },
  "predio_topo": {
-  "triangulos": 146,
+  "triangulos": 128,
   "pecas": {
-   "parede": 24,
-   "rufo": 122
-  }
+   "parede": 20,
+   "rufo": 108
+  },
+  "longe": 2
  },
  "predio_pilotis": {
-  "triangulos": 110,
+  "triangulos": 98,
   "pecas": {
-   "parede": 72,
+   "parede": 60,
    "concreto": 24,
    "forro": 2,
    "luz": 12
-  }
+  },
+  "longe": 24
  },
  "casa_janelas": {
-  "triangulos": 1170,
+  "triangulos": 1140,
   "pecas": {
-   "parede": 188,
+   "parede": 172,
    "concreto": 24,
    "aluminio": 308,
    "vidro_claro": 4,
@@ -100,75 +108,96 @@
    "preto": 12,
    "ferro": 174,
    "ar": 164,
-   "rufo": 178
-  }
+   "rufo": 164
+  },
+  "longe": 26
  },
  "casa_balaustre": {
-  "triangulos": 3462,
+  "triangulos": 3246,
   "pecas": {
-   "parede": 224,
+   "parede": 204,
    "aluminio": 308,
    "vidro_claro": 4,
    "cortina": 104,
    "preto": 12,
    "concreto": 60,
-   "balaustre": 2216,
+   "balaustre": 2020,
    "folha": 174,
    "barro": 360
-  }
+  },
+  "longe": 46
  },
  "casa_laje": {
-  "triangulos": 892,
+  "triangulos": 884,
   "pecas": {
-   "parede": 80,
+   "parede": 72,
    "concreto": 72,
    "ferro": 176,
    "agua": 468,
    "cortina": 96
-  }
+  },
+  "longe": 24
+ },
+ "embasamento": {
+  "triangulos": 44,
+  "pecas": {
+   "parede": 32,
+   "concreto": 12
+  },
+  "longe": 2
+ },
+ "embasamento_degraus": {
+  "triangulos": 72,
+  "pecas": {
+   "parede": 72
+  },
+  "longe": 60
  },
  "jardins_muro": {
-  "triangulos": 16256,
+  "triangulos": 14390,
   "pecas": {
-   "parede": 144,
-   "capa": 220,
+   "parede": 132,
+   "capa": 206,
    "ferro": 84,
    "isolador": 240,
-   "hera": 15568
-  }
+   "hera": 13728
+  },
+  "longe": 4
  },
  "jardins_portao": {
-  "triangulos": 1184,
+  "triangulos": 1312,
   "pecas": {
-   "parede": 96,
-   "capa": 220,
-   "ferro": 312,
+   "parede": 110,
+   "capa": 234,
+   "ferro": 332,
    "cromado": 76,
    "luz": 36,
    "camera": 88,
    "campainha": 104,
-   "isolador": 240,
+   "isolador": 320,
    "concreto": 12
-  }
+  },
+  "longe": 182
  },
  "jardins_casa": {
-  "triangulos": 2360,
+  "triangulos": 2298,
   "pecas": {
-   "parede": 378,
-   "capa": 430,
+   "parede": 334,
+   "capa": 416,
    "aluminio": 448,
    "vidro_claro": 4,
-   "cortina": 416,
+   "cortina": 412,
    "preto": 12,
    "madeira": 264,
    "concreto": 24,
    "folha": 384
-  }
+  },
+  "longe": 14
  },
  "ipiranga_sobrado": {
-  "triangulos": 9746,
+  "triangulos": 10358,
   "pecas": {
-   "parede": 520,
+   "parede": 556,
    "concreto": 72,
    "madeira": 1720,
    "moldura": 168,
@@ -176,24 +205,26 @@
    "cortina": 188,
    "preto": 42,
    "ferro": 116,
-   "telha": 6912,
+   "telha": 7488,
    "forro": 2
-  }
+  },
+  "longe": 92
  },
  "ipiranga_mureta": {
-  "triangulos": 3212,
+  "triangulos": 3534,
   "pecas": {
-   "parede": 420,
-   "capa": 136,
+   "parede": 452,
+   "capa": 150,
    "pilar_0": 124,
    "pilar_1": 124,
-   "ferro": 2408
-  }
+   "ferro": 2684
+  },
+  "longe": 30
  },
  "heliopolis_terreo": {
-  "triangulos": 1330,
+  "triangulos": 1368,
   "pecas": {
-   "parede": 172,
+   "parede": 210,
    "ferro": 578,
    "concreto": 36,
    "preto": 18,
@@ -203,12 +234,13 @@
    "visor_relogio": 12,
    "folha": 132,
    "barro": 240
-  }
+  },
+  "longe": 56
  },
  "heliopolis_andar": {
-  "triangulos": 858,
+  "triangulos": 898,
   "pecas": {
-   "parede": 148,
+   "parede": 188,
    "concreto": 72,
    "massa_0": 54,
    "aluminio": 280,
@@ -218,16 +250,18 @@
    "massa_1": 54,
    "conduite": 20,
    "ferro": 50
-  }
+  },
+  "longe": 26
  },
  "heliopolis_cobertura": {
-  "triangulos": 1408,
+  "triangulos": 1416,
   "pecas": {
-   "parede": 64,
+   "parede": 72,
    "concreto": 36,
    "fibro": 640,
    "ferro": 220,
    "agua": 448
-  }
+  },
+  "longe": 24
  }
 }
