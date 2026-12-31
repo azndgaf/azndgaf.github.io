@@ -1,4 +1,6 @@
 # História, dia a dia
+## 31/12/2026
+- **"Só publica o soco quando tiver os machucados."** 00h02. O Victor viu a lista do PC antes de mim e mudou o que é "pronto": soco sem estrago não vale. Três voltas até o sangue parar de parecer geleia: `2026-12-30/sangue-1-tres-momentos.jpg`.
 ## 30/12/2026
 - **A mão.** Primeiro o polegar atravessava o ferrolho (`mao-1`). Oito tentativas depois, a pegada (`mao-7`) e a galeria (`mao-8`). O Victor, no meio: "estuda mais aí essa anatomia das mãos na arma". Foi essa cobrança que achou o erro: a gente dobrava o dedo na junta errada.
 - **"Os dedos tudo torto."** 21h21, o Victor testou e reprovou. A prova foi fechar a mão no ar, sem arma: o indicador já cruzava. Depois da anatomia, `mao-9`.

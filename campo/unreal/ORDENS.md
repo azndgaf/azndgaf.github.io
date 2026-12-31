@@ -3,7 +3,7 @@
 ## 31/12, 00h05: o soco só fica pronto COM os machucados (decisão do Victor)
 O Victor viu a sua lista e decidiu: **o atalho do soco só é entregue a ele com corte, sangue e nariz quebrado dentro.** Tranco, vermelho, inchaço e roxo sozinhos não contam como pronto.
 - **Continue subindo tudo para a `campo` a cada passo** (código, fotos, medida): o limite da semana está em uns 90% e pode acabar no meio. Segurar é só o atalho e o "está pronto".
-- **As folhas de ferida do ELE 2 estão a caminho,** pintadas na mesma régua das folhas de pele (`ROSTO.md`): corte, roxo, inchaço e caminho do sangue no tempo. Pasta `prontos/feridas-rosto/`. Termine o tranco e o inchaço; quando chegar no corte, puxe a `campo` antes de começar.
+- **As folhas de ferida do ELE 2 estão prontas:** `prontos/feridas-rosto/LEIA.md`, com a conta da cor e os milímetros do nariz e do olho. **O alvo é `tres-momentos.jpg`.** Se o seu sangue já estiver melhor que esse, fique com o seu e me mande a foto.
 - **O que o Victor quer ver:** corte que abre no lugar certo, nariz que entorta e sangra pelas duas narinas, boca que sangra, e **sangue bonito**: fino é vermelho, grosso é quase preto, molhado brilha, seco não. Nunca vermelho vivo e chapado. Regras em `FERIDAS.md` ("Onde a gente sangra") e `SANGUE.md`.
 - **Nada aparece de uma vez.** Primeiro soco: vermelho. Depois o nariz pinga. A cara conta a briga.
 
