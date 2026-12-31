@@ -1,5 +1,31 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 02h40: complemento do que o Victor te falou agora (perna quebrando e tiro que ninguém sente)
+Ele viu nos testes: **perna dobra sem bater no próprio corpo, de jeito que osso nenhum dobra, e ninguém mostra dor quando leva tiro.** A ordem dele vale; aqui vão as medidas. É antes de qualquer outra coisa da bala.
+
+**1. Junta com limite de gente (Physics Asset).** Joelho e cotovelo são dobradiça: só um eixo solto, os outros dois travados.
+| Junta | Dobra | Estica além do reto | Para o lado | Gira |
+|---|---|---|---|---|
+| Joelho | 135° | 0 a 3° | travado | travado (até 8° só dobrado) |
+| Quadril | 115° | 15° | abre 40°, fecha 20° | 35° |
+| Tornozelo | ponta para cima 15°, para baixo 45° | | 15° | travado |
+| Cotovelo | 145° | 0° | travado | no antebraço: 75° |
+| Ombro | 160° | 45° | 130° | 60° |
+| Coluna, por osso | 12° | 8° | 8° | 8° |
+| Pescoço, por osso | 20° | 20° | 15° | 25° |
+- **Confira o eixo e o sinal de cada um.** Joelho que dobra para a frente quase sempre é o zero do limite na pose errada: ele tem de sair com o joelho em 0° na perna reta e o limite todo de um lado só (gire a referência em metade da faixa).
+- Limite duro, não mola mole. Projeção ligada nas pernas. Suba as voltas do cálculo (posição 12, velocidade 4) só no boneco que está caindo, e meça.
+**2. O corpo bate no próprio corpo.** Desligue a colisão só entre vizinhos (coxa com canela, coxa com quadril). Coxa com coxa, canela com canela, pé com perna, mão e braço com tronco: ligada. Cápsulas um pouco menores que a carne, sem começar encostadas, senão tremem.
+**3. Ele cai com músculo, não como pano.** Ao cair, os motores não vão a zero: ficam em uns 30% e descem em 0,6 a 1,2 s. Mão procura o chão, queixo encolhe. Só quem apagou de verdade fica mole, e mesmo assim dentro dos limites.
+**4. O tiro se sente. Ninguém voa para trás: a bala quase não empurra.** Quem mexe é a pessoa.
+- **0 a 0,1 s:** o corpo todo encolhe e o ponto acertado foge do lado do tiro.
+- **0,1 a 0,4 s:** a mão mais perto vai para o lugar e aperta.
+- **Perna:** ela para de segurar o peso na hora; dobra **no sentido do joelho**, ele cai para o lado dela e protege com as mãos.
+- **Barriga:** dobra para a frente, braços fechados, joelho cede devagar. **Ombro:** gira para o lado do tiro, o braço pende e o outro segura. **Peito:** falta de ar, um ou dois passos, senta ou ajoelha.
+- Depois: respiração curta, tenta se afastar de você, olha para o lugar e para a arma.
+**5. Rosto de dor.** Quem estuda dor no rosto mede sempre os mesmos movimentos: **sobrancelha desce e junta, olho aperta até fechar, bochecha sobe, nariz franze e lábio de cima sobe.** Boca abre ou os dentes cerram. São curvas prontas do MetaHuman (testa, olho, nariz, boca). Três forças: susto (0,15 s), pico (0,5 a 1,5 s), dor que fica (metade do pico, sobe e desce com a respiração). Cada pessoa com a sua mistura: um cerra os dentes, outro abre a boca. Vale também para o soco.
+**6. A prova que me convence:** vinte quedas seguidas, tiro em lugar sorteado, com um número por queda: **a maior dobra de cada joelho, cotovelo e quadril.** Passou da tabela, reprova sozinho. Uma folha com o rosto dos dois de perto em susto, pico e dor que fica. Só depois suba para o Victor ver.
+
 ## 31/12, 02h30: a reação mudou a cena. Pode ir para a bala
 O abraço na barriga está de gente (`reacao.jpg`, terceira fileira). Engasgo de 48 para 14, cabelo do ELE 3 resolvido, punho alinhado. **Aprovado: a bala é a próxima.**
 **Sim para a sombra mais macia:** a mancha de borda dura no antebraço ainda parece sujeira (`soco-tres-forcas-v2.jpg`). Aumente só o tamanho da fonte de luz, sem mudar força, cor nem lugar. Se passar de 1 ms por quadro, volte e me diga.
