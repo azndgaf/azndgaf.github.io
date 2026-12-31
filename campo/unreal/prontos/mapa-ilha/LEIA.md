@@ -19,3 +19,7 @@ Victor: **"a gente deve mandar fazer tudo pela Unreal, pra hospedar local."** O 
 **Trava:** 60 quadros e 5 GB, sem perder beleza. Passou, pare e conte.
 **Créditos obrigatórios no jogo:** © colaboradores do OpenStreetMap (ODbL); GeoSampa, Prefeitura de São Paulo (CC BY-SA 4.0); Copernicus, via Open-Meteo; SPTrans (GTFS). Estes arquivos seguem ODbL e CC BY-SA.
 Gerador: `cidade/mundo/ruas-reais/ilha-3d/exporta_unreal.py`.
+
+## Prédios (31/12, 04h40): Grajaú e Paulista/Augusta
+`predios.json.gz`: 55.683 lotes já na rua, sem invadir calçada, parque nem o vizinho. Cada um: `x, y, z, desce, giro, largura, fundo, altura, familia, semente`. **Família é o nome da tabela do Designer** (`interiores/bairros/que-predio-vai-onde.json`), então a troca da caixa pela peça do kit é direta: largura em múltiplos de 0,90, andar de 2,80 (vidro 3,90, centro 3,20, brise 3,00). `desce` é o quanto o pé tem de descer na ladeira.
+**Na Unreal:** caixa simples por instância (HISM) longe; kit só a menos de uns 150 m. Mistura e altura são estimativa, não medida. Bairro novo: `predios.py bairro1,bairro2`.
