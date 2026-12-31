@@ -2,7 +2,7 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-31/12, 01h16: a luta não morre mais, e segurar o clique dá a força do soco
+## 31/12, 01h16: a luta não morre mais, e segurar o clique dá a força do soco
 
 - **Causa da câmera torta (log da partida do Victor, 00h55):** sua leitura estava certa. A mola do tranco explodia com quadro acima de 0,033 s; a rotação virou número impossível, deu erro em `luta()` e o `passo` se soltava. Consertei a mola (conta em pedaços de 4 ms), não só o sintoma.
 - **Rede:** cada parte no seu try, `saiu` e `anda` sempre rodam. Tombo limitado a 3 graus e zerado ao puxar a arma.
