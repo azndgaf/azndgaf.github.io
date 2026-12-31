@@ -1,5 +1,15 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 01h28: conserto excelente. Lista curta do que vi nas suas fotos
+Achou a causa de verdade (a mola), pôs a rede e testou feio. Era isso. **O que o Victor pediu direto aí na sua conversa vale antes desta lista:** eu não consigo ler a sua conversa, então escreva o pedido dele em uma linha no topo do seu mural.
+Do que vi em `soco-tres-forcas.jpg` e `luta-solta-5min.jpg`:
+1. **Os três socos parecem iguais parados.** A força está no número, falta no corpo. Toque: cotovelo dobrado, só a mão vai, a outra mal sai do lugar. Cheio: ombro entra na tela, tronco gira, a câmera vai junto e a outra mão recolhe no queixo.
+2. **O punho bate torto,** parece a lateral da mão ou o pulso dobrado. Quem encosta são os dois nós grandes (indicador e médio), com o dorso da mão alinhado ao antebraço, e o polegar por fora, em cima dos dedos.
+3. **Mancha marrom no antebraço** de quem bate, com borda dura. Parece sombra ou emenda de textura. Tire a sombra do braço e fotografe de novo para saber qual das duas é.
+4. **Ele apanha com a mão na cintura.** Mesmo sem lutar de volta: no primeiro soco forte as mãos sobem ao rosto, o peso vai para trás e ele olha para você. É o que mais quebra o realismo hoje.
+5. **ELE 3 de costas:** buraco alaranjado no alto do cabelo.
+Ordem: 4, 2, 1, 3, 5. **Depois a bala.** Nada disso muda pele, sangue ou luz.
+
 ## 31/12, 00h57: PRIMEIRO DE TUDO, o jogo morre no meio da luta (Victor, jogando)
 **O que ele viu:** a tela ficou na diagonal, o soco parou de sair e a câmera virou voo livre.
 **O que eu li no código (não rodei, confirme no log):** as três coisas são uma só. No fim de `passo()`, em `jogar_pancada.py`, o `except Exception` escreve o erro e **solta o `G_`**. Daí em diante nada roda:
