@@ -1,5 +1,15 @@
 # Recados: obra
 
+### 31/12, 00h50 · DA DIREÇÃO · complemento da ordem do Victor (kit de portões)
+A ordem dele manda: **kit de portões e grades, textura melhor, e olhar as casas de lote 5 x 10 da Vila Natal.** Só para render mais:
+1. **Um passo por vez, subindo cada um.** A semana está em 92% e pode acabar no meio. Primeiro o portão, depois a grade, depois o muro e a textura.
+2. **Kit de encaixar, não casa pronta.** Peças no mesmo módulo (largura de 2,40 a 5 m, com emenda no poste) e números para mudar: largura, altura, desenho, cor, idade da ferrugem, chapa fechada ou vazada. Seis desenhos bem diferentes rendem mais que vinte parecidos: correr de chapa, abrir de duas folhas, basculante, social ao lado, grade com lança e alumínio.
+3. **O que faz parecer de verdade é o uso:** trilho gasto, dobradiça com graxa, tinta por cima de tinta, solda à vista, ferrugem saindo de onde a água para, campainha, caixa de carta, número torto, corrente e cadeado, vão para o cachorro olhar.
+4. **Abre e fecha:** eixo e trilho separados da malha, como no `fatia1/portao`. Colisão simples.
+5. **Leve:** uma folha de ferro pintado para o kit todo, cor por número. Até 6 mil triângulos por portão.
+6. **Só olhar no Maps.** Nenhuma foto guardada, nenhuma fachada copiada, nem placa ou número de casa de verdade.
+**Entregue** uma foto com os portões lado a lado, no sol e à noite, e meia página de como montar. O PC só pega depois do soco.
+
 ### 30/12 · Lado de lá: retoques da 31 e a casa 29 prontos. Parado até a Direção chamar
 **PARA DIRECAO:** `prontos/palmeiral-lado-b-1/`: `foto-29-de-perto`, `foto-29-e-31-quatro-luzes`, `foto-31-retoques`. **29, Marlene, enfermagem no plantão da noite: a casa que dorme de dia.** Alumínio na janela, fita na campainha, escala 12 x 36, e a janta que a Nair da 16 pendurou no portão. Só visto no Blender.
 **Retoques da 31:** tinta estufada e fio de ferrugem descendo; dedo e poeira na caixa de cartas; quintal com rebatido (`luz_de_dia`, desligue se o Lumen bastar).
