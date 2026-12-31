@@ -29,6 +29,7 @@ ZONA = dict(nariz=((0, 12.3, 167.4), 2.7, 0.), supE=((2.7, 10.4, 173.9), 2.5, 0.
 # quanto cada parte aguenta, em joules somados (gelatina/src/rosto.js, acertado pela folha do Designer): até encher; e em que ponto dela abre
 CHEIO = dict(nariz=97., boca=95., supE=115., supD=115.); ABRE = dict(nariz=.30, boca=.50, supE=.60, supD=.60); PARTES = ('nariz', 'boca', 'supE', 'supD')
 class Carne:                                             # marca e balanço do rosto: o material só desenha, a conta é aqui
+    dor = False                                          # enquanto a cara de dor toca, a pálpebra inchada espera
     def __init__(s, rosto, q='ELE_2'):
         s.f = rosto; s.Z = zonas(q); s.mi = [rosto.create_dynamic_material_instance(i) for i in range(rosto.get_num_materials()) if rosto.get_material(i) and 'Face_Skin' in rosto.get_material(i).get_name()]; s.E = {}; s.v = [None]*6; s.H = FORMA.get(q); s.resiste = {}; s.talho = []; s.desvio = [0., 0.]; s.t = s.nasce = 0.; s.afunda = None; s.mole = A.Mola(8.5, .17, 3); s.dorme = True; s.abriu = {}; s.corre = dict.fromkeys(PARTES, 0.); s.roxo = dict.fromkeys(PARTES, 0.); s.corte = dict.fromkeys(PARTES, 0.); s.lado = [1., 1.]; s.torto = 0.; s.torto_alvo = 0.; s.olho = (0, 0); s.anima = None; s.velho = {}; s.estala = False
         T = U.Transform(); i = rosto.get_bone_index('head'); n = 'head'
@@ -101,7 +102,7 @@ class Carne:                                             # marca e balanço do r
         s.torto += (s.torto_alvo-s.torto)*(1-math.exp(-dt/.018)); V4 = lambda t: U.LinearColor(*t); h = s.f.get_socket_transform('head'); x = U.MathLibrary.transform_direction(h, U.MathLibrary.inverse_transform_direction(s.rep, U.Vector(1, 0, 0)))*s.torto
         vet['FerA'] = V4((max(0., min(1., (ult-60)/600.)), s.corte['boca'], s.corte['supE'], s.corte['supD'])); vet['FerB'] = V4(q(s.corre)); vet['FerR'] = V4(q(s.roxo)); vet['FerL'] = V4((s.lado[0], s.lado[1], s.desvio[0], s.desvio[1])); vet['NarizV'] = V4((x.x, x.y, x.z, 0))
         g = lambda l: min(1., s.roxo['sup'+l]+.45*min(1., s.E.get('maca'+l, 0.)/110.)); o = tuple(2 if g(l) > .72 else 1 if g(l) > .34 else 0 for l in 'ED'); o = (2, 2) if o in ((1, 2), (2, 1)) else o
-        if o != s.olho and s.anima:                      # a pálpebra incha em dois graus: troca a animação do rosto no mesmo instante
+        if o != s.olho and s.anima and not s.dor:                      # a pálpebra incha em dois graus: troca a animação do rosto no mesmo instante
             a = pega(s.anima+'_e%dd%d' % o)
             if a: s.olho = o; t = s.f.get_position(); s.f.play_animation(a, True); s.f.set_position(t, False); U.log('SOCO: olho inchado %s' % (o,))
     def passo(s, dt):
@@ -137,18 +138,21 @@ def le(T, V, t):
     if t >= T[-1]: return V[-1]
     i = max(0, next(k for k, x in enumerate(T) if x > t)-1); u = (t-T[i])/(T[i+1]-T[i]); a, b = V[i], V[i+1]; return tuple(A.mi(x, y, max(0, u)) for x, y in zip(a, b)) if isinstance(a, tuple) else A.mi(a, b, max(0, u))
 SOBE, SEGURA, TROCA, TOCA, VOLTAG, RESPIRA = .40, 2.4, .6, 3.6, 1.1, 1.2      # os tempos de reage.py
+ZERA = ('GolpeA','GolpeB','GolpeC','GolpeF','GolpeI','SocaP','SocaD','Mole','FerA','FerB','FerR','FerL','NarizV','GolpeG','GolpeH','GolpeK','GolpeF2','GolpeI2','TalhoA','TalhoB','TalhoDA','TalhoDB','TalhoC')      # os parâmetros da pancada na pele: zerados quando a pessoa volta nova
 GUARDADO = {}
 def pega(n):                                              # cada arquivo se carrega uma vez só: carregar no meio do golpe engasga
     if n not in GUARDADO: GUARDADO[n] = U.load_asset(n)
     return GUARDADO[n]
 class Alvo:                                              # quem apanha
+    ferido = None; fraco = ()                            # bala.py: o que o tiro fez, e o braço que não obedece mais
+    tiro = lambda s: bool(s.ferido and s.ferido.n and s.rg and len(s.rg['m'])+(s.rg['m'] == 'c') > 1 or s.ferido and s.ferido.cai is not None)
     def __init__(s, w, a, corpo, rosto, q='ELE_2'):
         s.w, s.a, s.b, s.f = w, a, corpo, rosto; s.q = q; s.rg = None; s.vai = None; s.t = 9.; s.peso = 0.; s.no_chao = None; s.levou = 0.; b = corpo
         b.set_collision_enabled(U.CollisionEnabled.QUERY_AND_PHYSICS); b.set_collision_object_type(U.CollisionChannel.ECC_PHYSICS_BODY); b.set_collision_response_to_all_channels(U.CollisionResponseType.ECR_IGNORE); b.set_collision_response_to_channel(U.CollisionChannel.ECC_WORLD_STATIC, U.CollisionResponseType.ECR_BLOCK)
         n = [str(b.get_bone_name(i)) for i in range(b.get_num_bones())]; s.ossos = [o for o in KG if o in n]
         for o in s.ossos: b.set_mass_override_in_kg(o, KG[o], True)
         s.pa = a.call_method('AddComponentByClass', args=(U.PhysicalAnimationComponent, False, U.Transform(), False)); s.pa.set_skeletal_mesh_component(b); s.musculo(1., 1.)
-        [pega('/Game/Gente/Anima/AS_%s_%s' % (q, n)) for n in ('reage_n', 'reage_e', 'reage_d', 'reage_b', 'solto')+tuple('rosto_e%dd%d' % o for o in ((1, 0), (2, 0), (0, 1), (0, 2), (1, 1), (2, 2)))]
+        [pega('/Game/Gente/Anima/AS_%s_%s' % (q, n)) for n in ('reage_n', 'reage_e', 'reage_d', 'reage_b', 'reage_c', 'reage_pl', 'reage_pr', 'reage_al', 'reage_ar', 'solto', 'dor', 'apagado')+tuple('rosto_e%dd%d' % o for o in ((1, 0), (2, 0), (0, 1), (0, 2), (1, 1), (2, 2)))]
         s.juntas(); rosto.set_tick_group(U.TickingGroup.TG_POST_PHYSICS); rosto.add_tick_prerequisite_component(b); s.carne = Carne(rosto, q); s.sg = Sangue(w, a, corpo); s.pinga = 0.; s.aquece = .5; s.nuca = 1.; b.set_enable_gravity(False); b.set_all_bodies_below_simulate_physics('spine_01', True, True); b.set_all_bodies_below_physics_blend_weight('spine_01', 0., False, True)      # o rosto copia o pescoço depois da física, no mesmo quadro
     def herda(s, v): s.carne.herda(v.carne); s.sg.herda(v.sg); s.levou = v.levou; s.vai = v.vai or ((0., v.rg['m']) if v.rg else None)
     def juntas(s):                                       # o esqueleto de física veio de outro corpo (braço de 23,8 cm): solta as juntas dele e faz uma nova em cada osso, no lugar certo
@@ -160,7 +164,7 @@ class Alvo:                                              # quem apanha
                 c.set_disable_collision(True); c.set_angular_swing1_limit(L, g[0]); c.set_angular_swing2_limit(L, g[1]); c.set_angular_twist_limit(L, g[2]); c.set_constrained_components(s.b, a, s.b, p); s.J[a] = c
     def solta_braco(s, solta):                           # as juntas foram medidas na pose parada: com a mão no rosto o cotovelo dobra muito mais que aquilo
         L = U.AngularConstraintMotion.ACM_FREE if solta else U.AngularConstraintMotion.ACM_LIMITED
-        for o in ('clavicle*', 'upperarm*', 'lowerarm*', 'hand*'):
+        for o in ('clavicle*', 'upperarm*', 'hand*'):              # o cotovelo nunca solta: bala.py já dá a ele a dobra de gente
             g = JUNTAS[o][1]
             for l in '_l', '_r': c = s.J[o.replace('*', l)]; c.set_angular_swing1_limit(L, g[0]); c.set_angular_swing2_limit(L, g[1]); c.set_angular_twist_limit(L, g[2])
     def toca(s, m, pos):                                 # a reação de reage.py: a pose muda na hora, o músculo é que leva o braço
@@ -182,7 +186,8 @@ class Alvo:                                              # quem apanha
             s.vai = (s.vai[0]-dt, s.vai[1])
             if s.vai[0] <= 0: m = s.vai[1]; s.vai = None; s.acorda(); s.reage(m)
         r = s.rg
-        if not r: return
+        if not r or (s.ferido and s.ferido.caido is not None): return
+        if s.tiro() and r['t']+dt > SOBE+SEGURA-.1: r['t'] -= RESPIRA; s.b.set_position(r['t'], False)      # quem levou tiro não larga a ferida
         ant = r['t']; r['t'] += dt; s.t = min(s.t, 1.); vira = SOBE+SEGURA-.05
         if ant < vira <= r['t'] and r['m'] != 'b':       # acabou de proteger: a mão vai para onde dói
             m = s.onde_doi()
@@ -192,10 +197,23 @@ class Alvo:                                              # quem apanha
         for o in s.ossos:
             p = [v for c, v in MUSCULO.items() if o.startswith(c)]
             if not p: continue
-            g = k*(nuca if o in ('head', 'neck_01', 'neck_02') else 1.8 if s.rg and o[:5] == 'spine' else 1); d = U.PhysicalAnimationData()
+            g = (.35 if o[:5] in ('upper', 'lower', 'hand_') and o[-2:] in s.fraco else 1.)*k*(nuca if o in ('head', 'neck_01', 'neck_02') else 1.8 if s.rg and o[:5] == 'spine' else 1); d = U.PhysicalAnimationData()
             for c, v in dict(is_local_simulation=local, orientation_strength=p[0][0]*g, angular_velocity_strength=p[0][1]*max(.35, math.sqrt(g))*(2.1 if s.rg and o[:5] in ('upper', 'lower', 'clavi', 'hand_') else 1.5 if s.rg and o[:5] == 'spine' else 1.) if g > 0 else 0., position_strength=0., velocity_strength=0., max_linear_force=0., max_angular_force=0.).items(): d.set_editor_property(c, v)
             s.pa.apply_physical_animation_settings(o, d)
+    doi_ = 0.
+    def doi(s, seg):                                     # cara de dor na hora do golpe, e ondas de dor enquanto durar
+        if s.ferido and s.ferido.morto: return
+        ja = s.carne.dor; s.doi_ = max(s.doi_, seg)
+        if not ja: s.f.play_animation(pega('/Game/Gente/Anima/AS_%s_dor' % s.q), False); s.carne.dor = True
+        s.f.set_position(.05 if ja else 0., False)
+    def cara(s, dt):
+        if not s.carne.dor or (s.ferido and s.ferido.morto): return
+        s.doi_ -= dt; t = s.f.get_position()
+        if t >= 7.5 and s.doi_ > 0: s.f.set_position(1.5+(t-7.5) % 2, False)
+        elif s.doi_ <= 0 and 1.5 < t < 7.5 and (t-1.5) % 2 < .12: s.f.set_position(7.5, False)      # as ondas são iguais: sai no mesmo ponto da onda
+        elif t >= 8.95 and s.doi_ <= 0: s.carne.dor = False; s.carne.olho = (0, 0); s.f.play_animation(pega(s.carne.anima), True); s.f.set_position(max(.0, (s.t*1.) % 1.), False); s.carne.dorme = False
     def acorda(s):
+        if s.ferido and s.ferido.caido is not None: return
         if s.aquece > 0: s.aquece = 0.
         elif s.peso <= 0: s.b.set_enable_gravity(False); s.b.set_all_bodies_below_simulate_physics('spine_01', True, True)
         s.peso = 1.; s.t = 0.; s.b.set_all_bodies_below_physics_blend_weight('spine_01', 1., False, True)
@@ -203,8 +221,8 @@ class Alvo:                                              # quem apanha
         r = s.b.line_trace_component(o, o+v*140., False, False, False)
         return (r[0], r[1], str(r[2])) if r else None
     def leva(s, P, D, osso, J, E, tipo):                    # J em kg·m/s, D unitário
-        s.acorda(); cab = osso in ('head', 'neck_01', 'neck_02'); braco = osso[:4] in ('hand', 'lowe', 'uppe', 'clav')
-        if E >= 12.: s.vai = (.13, 'b' if osso in ('spine_01', 'spine_02', 'spine_03', 'pelvis') else s.onde_doi() if s.rg and s.rg['m'] != 'b' else 'n')      # ninguém reage antes de um oitavo de segundo
+        s.doi(min(6., 1.4+E*.05)) if E >= 10. else None; s.acorda(); cab = osso in ('head', 'neck_01', 'neck_02'); braco = osso[:4] in ('hand', 'lowe', 'uppe', 'clav')
+        if E >= 12. and not s.tiro() and not (s.ferido and s.ferido.caido is not None): s.vai = (.13, 'b' if osso in ('spine_01', 'spine_02', 'spine_03', 'pelvis') else s.onde_doi() if s.rg and s.rg['m'] != 'b' else 'n')      # ninguém reage antes de um oitavo de segundo
         if braco:                                        # pegou na guarda: a mão bate no próprio rosto, e chega menos da metade
             s.nuca = .5; s.musculo(1., .5); s.levou += J; s.b.add_impulse_at_location(D*(J*100.*.10), P, osso); s.b.add_impulse(D*(J*100.*.30), 'spine_04', False); s.b.add_impulse(D*(J*100.*.28), 'head', False); s.onde = osso
             Q = s.carne.encosta(P, D, D, False) if osso[:4] in ('hand', 'lowe') else None
@@ -218,7 +236,7 @@ class Alvo:                                              # quem apanha
         s.onde = s.carne.leva(P, D, J, E, tipo) if cab else osso      # o tronco vai um pouco atrás da cabeça
         return cab
     def passo(s, dt):
-        s.carne.passo(dt); s.sg.passo(dt); s.reacao(dt); c = s.carne; mol = max(c.corre['nariz'], c.corre['boca'])
+        s.carne.passo(dt); s.sg.passo(dt); s.reacao(dt); s.cara(dt); c = s.carne; mol = max(c.corre['nariz'], c.corre['boca'])
         if mol > .8:                                     # o fio chegou no queixo: junta e pinga, no peito ou no chão
             s.pinga -= dt
             if s.pinga <= 0:
@@ -227,7 +245,7 @@ class Alvo:                                              # quem apanha
         if s.aquece > 0:                                 # a primeira vez o músculo demora a pegar: acorda sem ninguém ver
             s.aquece -= dt
             if s.aquece <= 0: s.b.set_all_bodies_below_simulate_physics('spine_01', False, True)
-        if s.peso <= 0: return
+        if s.peso <= 0 or (s.ferido and s.ferido.caido is not None): return
         s.t += dt
         if s.nuca < 1 and s.t > .10:
             n = min(1., .28+(s.t-.10)/.7)

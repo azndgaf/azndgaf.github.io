@@ -2,6 +2,15 @@
 import math, random
 import unreal as U
 D = '/Game/Gente/Ferida/'; MAXIMO = 64                    # as manchas mais velhas somem primeiro
+FORA = []                                                # paredes invisíveis do mapa: nem bala nem gota param nelas
+def bate(w, P, Q, fino=False):                           # o que está de verdade no caminho: devolve (ponto, normal)
+    for _ in range(8):
+        h = U.SystemLibrary.line_trace_single(w, P, Q, U.TraceTypeQuery.TRACE_TYPE_QUERY1, fino, FORA, U.DrawDebugTrace.NONE, True); h = h.to_tuple() if h else None
+        if not h or not h[0]: return None
+        a = next((x for x in h if isinstance(x, U.Actor)), None); c = next((x for x in h if isinstance(x, U.PrimitiveComponent)), None)
+        if a and (a.get_editor_property('hidden') or not c or not c.is_visible()) and a not in FORA: FORA.append(a); U.log('SANGUE: parede invisivel fora da conta: %s' % a.get_name()); continue
+        return h[5], h[7]
+    return None
 class Sangue:
     def __init__(s, w, ator, corpo):
         s.w, s.b = w, corpo; s.livres, s.voa, s.manchas, s.peito = [], [], [], []; s.onde = {}; s.mg, s.mm, s.mp = (U.load_asset(D+n) for n in ('M_sangue_gota', 'M_sangue_mancha', 'M_sangue_pano')); bola = U.load_asset('/Engine/BasicShapes/Sphere')
@@ -33,8 +42,8 @@ class Sangue:
     def passo(s, dt):
         fica = []
         for g in s.voa:
-            c, P, V, d, t = g; V = V+U.Vector(0, 0, -981*dt); Q = P+V*dt; h = U.SystemLibrary.line_trace_single(s.w, P, Q, U.TraceTypeQuery.ECC_VISIBILITY if hasattr(U.TraceTypeQuery, 'ECC_VISIBILITY') else U.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], U.DrawDebugTrace.NONE, True); h = h.to_tuple() if h else None
-            if h and h[0]: s.mancha(h[5], h[7], V, d); c.set_visibility(False, False); s.livres.append(c); continue
+            c, P, V, d, t = g; V = V+U.Vector(0, 0, -981*dt); Q = P+V*dt; h = bate(s.w, P, Q)
+            if h: s.mancha(h[0], h[1], V, d); c.set_visibility(False, False); s.livres.append(c); continue
             if t > 2.5: c.set_visibility(False, False); s.livres.append(c); continue
             c.set_world_location(Q, False, True); fica.append([c, Q, V, d, t+dt])
         s.voa = fica

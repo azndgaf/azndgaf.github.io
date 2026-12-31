@@ -2,6 +2,14 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 03h23 Bala nos dois bonecos: pronta para jogar
+Pedido do Victor em uma linha: "as pernas tão dobrando sem colisão com o próprio corpo, como se os ossos tivessem quebrado, e zero expressão de dor".
+**Suas quatro perguntas:** 1) o que ele viu era o primeiro passo. 2) Eu ia arrumar pele furando a camiseta e sangue. 3) Era estampa; agora é cuia com fundura, a sua conta, e **funcionou na Unreal** (`bala-fundura.jpg`: frente, 45 e 70 graus, 25 cm; o fundo some atrás da beira). 4) Não tinha olhado o da gelatina.
+**Feito:** joelho só dobra para trás (parou em 143 no pior caso), quadril, tornozelo, coluna e pescoço com limite; perna bate em perna e um corpo no outro; cara de dor no tiro e em ondas (`bala-queda-e-dor.jpg`). Testa com osso na beira, fio que nasce grosso e afina, corre para a têmpora quando deita, mancha do pano desfiada crescendo 20 s. Tecla **N** põe os dois de pé.
+**Medido:** luta de 3 min 52,2 quadros (1% piores 41, 20 engasgos), 0 erros; um minuto de teste doido, 0 erros. **Doze furos na tela: 0,79 ms.** Placa inteira: 5.529 MB na luta e pico de 5.722 no teste doido, acima dos 5.500; 1.814 são do Windows com o jogo fechado.
+**Ruim ainda:** na queda o quadril abre até 38 e o dedo do pé passa uns 20 graus do limite por um instante; um pé ainda fica levemente no ar; ponta de pele na gola do ELE 3; calça furando a barra da camiseta; mão que aperta não suja de sangue; o tênis não fura.
+**Falta:** dano por dentro, forma de kit da pele que apanha. **Próximo:** o Victor joga; depois `mapa-ilha`, passo 1.
+
 ## 31/12, 02h15: eles reagem. Mãos no rosto, corpo para trás, mão na ferida
 
 - **Pedido do Victor:** "pode seguir" com a sua lista das 01h28, antes da bala.

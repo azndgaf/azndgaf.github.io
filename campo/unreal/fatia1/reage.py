@@ -23,6 +23,10 @@ COBRE = ((6.6, 5.2, 1.0), (-.28, -.10, .95), (-.42, -.90, -.05), (1., 17., -26.)
 LADO = dict(n=((1.8, 3.6, -1.0), (-.62, -.12, .77), (-.12, -.99, .05), (6., 14., -27.)), f=((6.6, -1.6, 4.2), (-.42, -.20, .88), (-.62, -.78, 0), (7., 12., -25.)))      # nariz e boca; sobrancelha e maçã
 MEIA = ((5., 17., -25.), (-.35, .45, .82), (-.35, .80, -.45), (6., 5., -28.))          # a outra mão, meio erguida, palma para quem bate
 BARRIGA = ((-3., None, None), (-1., .10, .05), (0., -1., .1), (7., 3., -28.))
+# tiro. c: as duas mãos no peito; pl/pr: a mão do lado ferido na coxa, o peso na outra perna, o outro braço aberto para equilibrar; al/ar: braço ferido pendurado, a outra mão segura ele
+TIRO = dict(c=(-15., -16., (0, -4.5, -3.5)), pl=(-27., -20., (-6.5, -7., -6.5)), pr=(-27., -20., (6.5, -7., -6.5)), al=(-9., -12., (1.5, -4., -2.5)), ar=(-9., -12., (-1.5, -4., -2.5)))      # quanto dobra a coluna, o pescoço, e para onde vai o quadril
+ABERTO = ((30., 10., -30.), (.55, .45, -.70), (-.10, -.35, -.93), (12., -6., -22.))
+MORTO = ((13., 3., -56.), (.04, .22, -.97), (-.93, .30, .05), (8., -9., -28.))
 SOLTO = ((9.5, 5.5, -60.), (.02, .16, -.98), (-.93, .30, .05), (9., -9., -28.))      # braço caído ao lado: nós dos dedos em relação ao ombro
 DEDOS = {d+'_0%d' % i+l: (d+'_metacarpal'+l if i == 1 else d+'_0%d' % (i-1)+l) for l in ('_l', '_r') for d in ('index', 'middle', 'ring', 'pinky') for i in (1, 2, 3)}
 DEDOS.update({'thumb_0%d' % i+l: ('hand'+l if i == 1 else 'thumb_0%d' % (i-1)+l) for l in ('_l', '_r') for i in (1, 2, 3)})
@@ -30,7 +34,7 @@ CURVA = dict(index=(16, 40, 60), middle=(19, 45, 68), ring=(22, 50, 74), pinky=(
 def faz(q, body, nariz, modo):
     src = E.load_asset('/Game/Gente/Anima/AS_%s_corpo' % q); op = X.AnimPoseEvaluationOptions(); op.optional_skeletal_mesh = body.get_skeletal_mesh_asset(); op.should_retarget = True; p = AP.get_anim_pose_at_frame(src, 0, op); W = {b: AP.get_bone_pose(p, b, WLD) for b in list(PAI)+['root']+[d+l for l in ('_l', '_r') for d in ('middle_01', 'index_01', 'pinky_01', 'index_03')]+list(DEDOS)+list(DEDOS.values())}
     P0 = {b: ve(t.translation) for b, t in W.items()}; Q0 = {b: qt(t.rotation) for b, t in W.items()}; L0 = {b: (qv(qi(Q0[a]), dif(P0[b], P0[a])), qm(qi(Q0[a]), Q0[b])) for b, a in PAI.items()}; no_cab = qv(qi(Q0['head']), dif(nariz, P0['head']))
-    N = int(FIM*FPS); K = {b: ([], []) for b in PAI}; bar = modo == 'b'; DD = {}
+    N = int(FIM*FPS); K = {b: ([], []) for b in PAI}; bar = modo == 'b'; tiro = TIRO.get(modo); fer = 1 if modo[-1] == 'l' else -1; DD = {}
     for o, a in DEDOS.items():                           # dedos juntos e meio dobrados, para a palma
         l = o[-2:]; d, i = o[:-2].rsplit('_', 1); i = int(i); f0 = un(dif(P0['middle_01'+l], P0['hand'+l])); cu = dif(P0['index_03'+l], P0['index_01'+l]); p0 = un(dif(cu, esc(f0, dot(cu, f0)))); eixo = un(cr(f0, p0)); g1 = un(dif(P0[d+'_02'+l], P0[d+'_01'+l])); atual = math.degrees(math.atan2(dot(g1, p0), dot(g1, f0))); lado = math.asin(max(-1, min(1, dot(g1, eixo)))); junta_ = quadro(un(dif(g1, esc(eixo, dot(g1, eixo)*.75))), eixo); G = qm(junta_, qi(quadro(g1, un(dif(eixo, esc(g1, dot(eixo, g1)))))))
         if d == 'thumb':                                  # polegar encosta na mão, não fica esticado para fora
@@ -40,7 +44,7 @@ def faz(q, body, nariz, modo):
     for f in range(N+1):
         t = f/FPS; sai = SOBE+SEGURA+TROCA+TOCA; k = sv(t/SOBE) if t < SOBE else 1-sv((t-sai)/VOLTA); kc = sv(t/(SOBE*1.25)) if t < SOBE*1.25 else 1-sv((t-sai)/VOLTA); m = sv((t-SOBE-SEGURA)/TROCA); res = math.sin((t-SOBE)/1.2*2*math.pi)*(1 if t > SOBE else 0)*k      # respira duas vezes enquanto segura
         P, Q = dict(P0), dict(Q0); g = math.radians
-        P['pelvis'] = som(P0['pelvis'], esc((0, -5.5, -3.2) if not bar else (0, -8., -4.5), kc)); Q['pelvis'] = qm(qe((1, 0, 0), g(-3 if not bar else -8)*kc), Q0['pelvis']); lomb = (7.-3*m if not bar else -30.)*kc+res*.6; tuck = (-15.+6*m if not bar else -12.)*kc
+        P['pelvis'] = som(P0['pelvis'], esc(tiro[2] if tiro else (0, -5.5, -3.2) if not bar else (0, -8., -4.5), kc)); Q['pelvis'] = qm(qe((1, 0, 0), g(-3 if not bar else -8)*kc), Q0['pelvis']); lomb = (tiro[0] if tiro else 7.-3*m if not bar else -30.)*kc+res*(1.1 if tiro else .6); tuck = (tiro[1] if tiro else -15.+6*m if not bar else -12.)*kc
         for i, b in enumerate(('spine_01', 'spine_02', 'spine_03', 'spine_04', 'spine_05')): a = PAI[b]; P[b] = som(P[a], qv(Q[a], L0[b][0])); Q[b] = qm(qe((1, 0, 0), g(lomb*(i+1)/5)), Q0[b])
         for i, b in enumerate(('neck_01', 'neck_02', 'head')): a = PAI[b]; P[b] = som(P[a], qv(Q[a], L0[b][0])); Q[b] = qm(qe((1, 0, 0), g(lomb*(1-.5*(i+1)/3)+tuck*(i+1)/3)), Q0[b])
         nz = som(P['head'], qv(Q['head'], no_cab))
@@ -48,6 +52,11 @@ def faz(q, body, nariz, modo):
             e = lambda v: (v[0]*s, v[1], v[2]); c, u, lo, h = 'clavicle'+l, 'upperarm'+l, 'lowerarm'+l, 'hand'+l; P[c] = som(P['spine_05'], qv(Q['spine_05'], L0[c][0])); base = qm(Q['spine_05'], L0[c][1]); Q[c] = qm(qe((0, 1, 0), g(-9*s)*k), base); P[u] = som(P[c], qv(Q[c], L0[u][0]))
             def alvo(T): return som(nz, e(T[0])), un(e(T[1])), un(e(T[2])), som(P[u], e(T[3]))
             if bar: A = (e((-2., P['spine_02'][1]+16.5, P['spine_02'][2]+(8 if s > 0 else 3))), un(e(BARRIGA[1])), BARRIGA[2], som(P[u], e(BARRIGA[3])))
+            elif tiro:                                   # y e z saem do osso, então servem em qualquer corpo
+                solto_ = lambda T: (som(P[u], e(T[0])), un(e(T[1])), un(e(T[2])), som(P[u], e(T[3])))
+                if modo == 'c': A = (e((-1.5 if s < 0 else -3.5, P['spine_04'][1]+(17.5 if s < 0 else 20.), P['spine_04'][2]+(6. if s < 0 else 1.)))), un(e((-.86, .05, .42))), (0., -1., .05), som(P[u], e((9., 9., -26.)))
+                elif modo[0] == 'p': th = som(P['pelvis'], qv(Q['pelvis'], L0['thigh'+modo[-2:].replace('p', '_')][0])); A = (som(th, (1.5*s, 15.5, -13.)), un(e((-.30, .12, -.95))), (0., -.97, -.25), som(P[u], e((12., 4., -24.)))) if s == fer else solto_(ABERTO)
+                else: ob = som(P['spine_05'], qv(Q['spine_05'], L0['clavicle_l' if fer > 0 else 'clavicle_r'][0])); A = solto_(MORTO) if s == fer else (som(ob, (18.5*fer, 7.5, -17.)), un((.93*fer, -.30, -.10)), un((.25*fer, -.96, 0.)), som(P[u], e((3., 17., -24.))))
             else:
                 A = alvo(COBRE); toca = (modo == 'n' and s < 0) or (modo == 'e' and s > 0) or (modo == 'd' and s < 0); B = alvo(LADO['n' if modo == 'n' else 'f'] if toca else MEIA); A = tuple(mi(x, y, m) for x, y in zip(A, B))
             volta = t > sai; A = A if not volta else (som(P[u], e(SOLTO[0])), un(e(SOLTO[1])), un(e(SOLTO[2])), som(P[u], e(SOLTO[3]))); Lq = (Q[u], Q[lo], Q[h])

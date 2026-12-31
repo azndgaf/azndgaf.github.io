@@ -111,6 +111,8 @@ def poe_no_mapa(corpo='/Game/Protagonistas/Ele/Vestido/SKM_Ele_corpo2', pele='/G
     a = EA.spawn_actor_from_class(U.PointLight, U.Vector(0, 0, -900)); a.set_actor_label('V9 clarao'); a.tags = [ETQ, 'clarao']; c = a.point_light_component; c.set_mobility(U.ComponentMobility.MOVABLE)
     for k, v in dict(intensity_units=U.LightUnits.CANDELAS, intensity=0., attenuation_radius=500., source_radius=2., light_color=U.Color(r=255, g=172, b=100), cast_shadows=False).items(): c.set_editor_property(k, v)
 class Arma:
+    bala = None                                          # quem cuida da bala: chamado no instante do tiro, antes do coice
+    def cano(s): G, g = s.gun; L = U.MathLibrary; return L.transform_location(s.T, U.Vector(*so(G, qv(g, (11.2, 0, .34))))), L.transform_direction(s.T, U.Vector(*qv(g, (1, 0, 0))))      # boca do cano e para onde ele aponta, no mundo
     def __init__(s, w, pc):
         s.w, s.pc = w, pc; s.a = {}
         for a in U.GameplayStatics.get_all_actors_with_tag(w, ETQ):
@@ -143,7 +145,7 @@ class Arma:
         s.depois(.055 if s.dedo < .75 else .010, s.explode)
     def explode(s):
         if not s.camara: return
-        U.log('V9: tiro, sobram %d' % s.balas); r = lambda: random.random()*2-1; s.camara = False; s.tFer = s.t; s.fogo = 1.; s.calor = min(1, s.calor+.26); s.co.tiro(2); s.lado.chuta(.10+.34*r(), .25+.5*r()); s.cab.chuta(.16, .06*r(), .10*r()); s.carne = 1.; s.toca('tiro%d' % random.randint(1, 5)); s.depois(.014, s.joga)
+        U.log('V9: tiro, sobram %d' % s.balas); r = lambda: random.random()*2-1; s.camara = False; s.tFer = s.t; s.fogo = 1.; s.bala and s.bala(); s.calor = min(1, s.calor+.26); s.co.tiro(2); s.lado.chuta(.10+.34*r(), .25+.5*r()); s.cab.chuta(.16, .06*r(), .10*r()); s.carne = 1.; s.toca('tiro%d' % random.randint(1, 5)); s.depois(.014, s.joga)
     def joga(s):                                         # cápsula pela janela: direita, para cima e um pouco para trás
         n = 'estojo%d' % (s.nest % 4+1); s.nest += 1; G, g = s.gun; r = random.random; v = qv(g, (-40-60*r(), 190+70*r(), 150+60*r())); s.caidos[n] = [so(G, qv(g, (-1.2, .9, .9))), v, g, (r()*20-10, r()*30-15, 25+r()*20), s.po.get_world_transform(), .5]; s.a[n].set_actor_hidden_in_game(False)
     def recarrega(s):
@@ -224,9 +226,9 @@ class Arma:
         p, g = L(POS['quadril'][0], POS['mira'][0], m), L(POS['quadril'][1], POS['mira'][1], m); p, g = L(p, POS['recarga'][0], s.rec), L(g, POS['recarga'][1], s.rec); p = so(p, ve((1.2, -5.5, 2.), s.pux)); g = so(g, ve((-.10, .22, .16), s.pux)); p, g = L(p, POS['colado'][0], s.cola), L(g, POS['colado'][1], s.cola); q = suave(s.saque); p, g = L(POS['baixo'][0], p, q), L(POS['baixo'][1], g, q)
         v = s.w and U.GameplayStatics.get_player_pawn(s.w, 0).get_velocity().length() or 0.; s.pas += v*dt/74*math.pi; s.anda += (min(1, v/140)-s.anda)*(1-math.exp(-dt*7)); bob = s.anda*(1-.6*m); resp = math.sin(t*1.55); tr = (1+1.4*s.calor)*mi(1, .62, m); tx = .0011*tr*onda(t*7.3)+.0022*onda(t*.9)*mi(1, .5, m)+.0012*resp; ty = .0011*tr*onda(t*6.7+9)+.0024*onda(t*.75+5)*mi(1, .5, m)
         p = (p[0]+.16*onda(t*.8+2)*(1-m)+s.arr.x[0]*10+bob*math.cos(s.pas), p[1]-.25*resp*(1-.6*m)+s.arr.x[1]*8-.9*bob*abs(math.sin(s.pas))+co.y*100, p[2]-co.x*100)
-        Rd = giro(g); Rc = giro((g[0]+tx+co.giro+s.arr.x[1]*.5, g[1]+ty+s.lado.x[0]+s.arr.x[0]*.6, g[2]+s.lado.x[1]+s.arr.x[2]*.5+.012*bob*math.sin(s.pas)))
+        Rd = giro(g); s.T = None; Rc = giro((g[0]+tx+co.giro+s.arr.x[1]*.5, g[1]+ty+s.lado.x[0]+s.arr.x[0]*.6, g[2]+s.lado.x[1]+s.arr.x[2]*.5+.012*bob*math.sin(s.pas)))
         # corpo: tomba um terço do olhar, o resto é do braço
-        tomba = pitch*.35; Q = U.MathLibrary.compose_rotators(U.Rotator(0, 0, -90), U.Rotator(pitch=tomba, yaw=yaw, roll=0)); T = U.Transform(location=U.Vector(0, 0, 0), rotation=Q); o = U.MathLibrary.transform_direction(T, U.Vector(*OLHO)); T.translation = olho-o; s.a['braco'].set_actor_transform(T, False, True); s.a['roupa'].set_actor_transform(T, False, True)
+        tomba = pitch*.35; Q = U.MathLibrary.compose_rotators(U.Rotator(0, 0, -90), U.Rotator(pitch=tomba, yaw=yaw, roll=0)); T = U.Transform(location=U.Vector(0, 0, 0), rotation=Q); o = U.MathLibrary.transform_direction(T, U.Vector(*OLHO)); T.translation = olho-o; s.T = T; s.a['braco'].set_actor_transform(T, False, True); s.a['roupa'].set_actor_transform(T, False, True)
         a = math.radians(pitch-tomba); C = base((0, math.cos(a), math.sin(a)), (-1, 0, 0), (0, -math.sin(a), math.cos(a))); pv = so((p[2], p[0], p[1]), qv(Rd, me(PIV, ANC))); g = qm(C, Rc); G = so(OLHO, qv(C, me(pv, qv(Rc, PIV)))); s.gun = (G, g)
         # direita: dedo fora do gatilho quando está de boa
         quer = 1. if (m > .3 or t-s.ult < 1.6) and s.tRec is None else 0.; s.dedo += (quer-s.dedo)*(1-math.exp(-dt*14)); u = t-s.gat; ga = 0. if u > .2 else u/.02 if u < .02 else 1-suave((u-.09)/.11); P = s.d.P; F = {k: mistura(mistura(P['fora']['F'][k], P['dentro']['F'][k], suave(s.dedo)), P['aperta']['F'][k], ga) for k in P['dentro']['F']}; pd = P['dentro']
