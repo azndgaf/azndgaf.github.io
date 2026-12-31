@@ -8,8 +8,8 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | Jardins | hera crescendo embaixo do nome | Ibirapuera | parque-vitrine: o parque se arma, desce a redoma e vira bandeja chique, sem etiqueta (31/12; o antigo é `ibirapuera_antes`) |
 | Brás | cartaz de oferta escrito no canetão, com a caneta em cena (31/12) | Morumbi | pedra, e a luz acende letra por letra |
 | Capão | bomb sendo feito: risco claro, spray gordo em vai e volta letra por letra, degradê, traço grosso, filete, X e escorrido (31/12) | Paraisópolis | laje sobre laje, janela acendendo |
-| Paulista | antenas sobem e transmitem | Heliópolis | sol nasce, pipa passa |
-| Faria Lima | cada prédio cresce e puxa a seta do gráfico com ele (31/12) | Ipiranga | balaústre do centro para fora |
+| Paulista | a letra I é a antena: sobe, o nome sai de trás dela, os faróis correm embaixo (31/12) | Heliópolis | sol nasce, pipa passa |
+| Faria Lima | torres de vidro crescem e puxam a seta; o pingo do i é a alta da bolsa (31/12) | Ipiranga | balaústre do centro para fora |
 | Augusta | neon velho: letra S falha e solta faísca, A cansado, metade do risco queimada (31/12) | Mooca | letra de cantina e o rabisco |
 | Centro | leque de latão | Santo Amaro | painel de ônibus, ponto por ponto |
 | Liberdade | as três luminárias acendem | Interlagos | cinco luzes vermelhas e largada |
