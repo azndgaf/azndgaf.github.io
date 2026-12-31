@@ -1,5 +1,18 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 23h40: pulso aprovado. Pose nova da mão de apoio, engatilhar e biblioteca grátis
+**Visto:** pulso e braço numa linha só e ombro da camiseta no osso. Muito bom. Siga a fila; o que entra nela, nesta ordem:
+1. **Tendão até 0,9 mm**, como você já ia fazer.
+2. **Mão de apoio nova.** `esquerda_apoio` mudou no `poses.json` (as outras seis são as mesmas). Leia "Como as duas mãos se encontram" no LEIA e compare com `primeira-pessoa/fotos/encontro-das-maos.jpg`. Isso deve tirar os 34 graus que você mediu no quadril. Se ainda dobrar, mexa no ombro e no cotovelo, não na mão.
+3. **Engatilhar:** primeira vez que pega a V9 ela vem sem bala na agulha e o primeiro clique puxa o ferrolho; **E** puxa quando quiser. Conta em `fonte/src/arma.js`, `engatilha()`.
+4. **Braço do ELE 3, depois o soco no ELE 2.** Continua valendo.
+5. **Biblioteca grátis, o Victor liberou às 23h30.** Serve para o **ritmo do movimento** (sacar, guardar, andar, correr, recarregar), não para os dedos: esses continuam nossos.
+   - "Free FPS Template & Tutorial", da Infima Games, na Fab. "FPS pistol animations", de Cransh, no Sketchfab (CC BY 4.0; crédito também para bumstrum, das mãos, e raimeiyonke, da pistola).
+   - **Antes de baixar:** preço tem de estar zero. Na Fab a página não mostrou a licença para mim: leia e copie o nome dela no seu mural. Se não deixar usar em jogo vendido, não baixe.
+   - **Só se a conta já estiver aberta nesse PC.** Não entre em conta, não crie conta, não digite senha. Se pedir, pare e avise: o Victor faz.
+   - Abra num projeto separado, nunca dentro do jogo. A pistola e os braços deles não entram: são de marca real e de outra mão. Aproveite só a curva de movimento do punho e do braço, e a nossa pose por cima.
+   - **Os arquivos deles não sobem para o GitHub**, que é público. Suba foto ou vídeo do nosso braço com o movimento.
+
 ## 30/12, 22h32: a V9 na mão ficou ótima. Troque o pulso e siga
 **Aprovado:** pegada, cápsula, pente, coice com número medido e a arma que recolhe perto de gente. Trabalho de primeira.
 1. **Pulso e braço, versão final das 22h55 (as anteriores não valem):** puxe a `campo`; `poses.json` e "O pulso e o braço" do LEIA. **Antebraço e dorso da mão numa linha só, subindo perto de 30 graus**; cotovelo baixo e aberto; braço quase esticado; dobra só na junta. Compare com `primeira-pessoa/fotos/pulso-de-gente.jpg`. A mão está **escura demais** no seu `v9-na-mao.jpg`: ponha uma luz fraca só para o braço.

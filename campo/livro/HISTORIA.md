@@ -6,5 +6,6 @@
 - **"O pulso ainda tá bizarro."** 22h08. Medindo, o punho esquerdo quebrava 70 graus. Às 22h28 ele aponta a dobra: "essa dobra tá bizarra". Os tendões que tinham acabado de entrar eram fortes demais. `mao-11`. No meio disso, às 22h24, a V9 disparou pela primeira vez na mão dentro da Unreal: `mao-12`.
 - **"Tá parecendo borracha."** 22h34. Eu tinha espalhado a dobra pelo antebraço, e antebraço é osso. Ele mandou olhar como os jogos fazem: cotovelo baixo, braço subindo da borda da tela. `mao-13`.
 - **"Peguei minha mão pra você entender."** 22h47. Ele parou de explicar e fotografou a própria mão. Em cinco minutos ficou claro o que três pesquisas não mostraram: antebraço e mão são uma linha só. `mao-14`.
+- **"Precisa melhorar o jeito que as mãos se encontram."** 23h08. Ele gravou um vídeo segurando de verdade e mandou pesquisar pesado. O erro era pequeno e estragava tudo: sete milímetros de ar entre as duas palmas. No caminho, uma tentativa fechou o vão e quebrou o pulso. Também foi ele que notou que faltava engatilhar. `mao-15`.
 - **Os rostos.** De "cada rosto feio, já falei que quero realismo" para "ele já fez um trabalho ABSURDO nos bonecos", no mesmo dia. Foto: `../unreal/fotos/ele2-ele3-so-a-cara.jpg`.
 - **SetemBrechó e Outlet do Dudinha.** Nomes do Victor para as duas primeiras lojas.

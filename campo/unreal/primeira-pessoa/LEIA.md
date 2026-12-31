@@ -36,6 +36,18 @@ Limites do punho: 40 para o dorso, 38 para a palma, 28 para o dedinho, 14 para o
 **Pegada:** vão entre polegar e indicador colado no rabo do cabo, bem alto; três dedos na frente; a esquerda tapa o vão do lado, dedos por cima dos dedos, os dois polegares para a frente; indicador deitado no corpo da arma até a hora do tiro.
 **Pente:** palma para cima, base no meio da mão, indicador subindo pela frente. **Ferrolho:** mão por cima, polegar para o peito, mindinho para o cano, **cotovelo abre**.
 
+## Como as duas mãos se encontram (volta 7, 23h35)
+O Victor: "precisa melhorar o jeito que as mãos se encontram". Estudo com fotos de instrutor, dois guias de pegada e uma pessoa posando. O que todos repetem:
+1. **Sem vão.** O calcanhar da mão de apoio tapa o pedaço do cabo que a mão forte deixou livre, e as palmas se encostam. Medido na nossa: era 7 mm de ar, ficou em 2 ou 3.
+2. **Palma em pé.** O dorso da mão de apoio olha para o lado, quase nada para baixo. Se a palma vira para cima, vira pires de xícara, e o antebraço quebra o pulso para segurar.
+3. **Dedos por cima dos dedos.** Os quatro da esquerda cobrem os nós dos três da direita, juntos, com o indicador encostado por baixo do guarda-mato.
+4. **Dois polegares para a frente, do mesmo lado.** O de apoio vai mais baixo e mais adiante; o forte descansa atrás dele. Nunca cruzados, nunca atrás do ferrolho.
+5. **O antebraço chega uns 20 a 30 graus por baixo,** e a dobra é pequena: a mão continua a linha do braço.
+Foto: `fotos/encontro-das-maos.jpg`. Pose: `esquerda_apoio` no `poses.json`. **Ainda dá para ver** uma janelinha do cabo entre os dois polegares, de lado.
+**Pente:** a arma deita 14 graus para o lado e a mão gira em volta do pente, senão o antebraço torce 100 graus. Agora torce 63.
+**Dobra de pele do pulso:** relevo forte vira arranhão na luz. A folha de relevo é amaciada só onde passa de 0,18.
+**Engatilhar:** arma guardada vem sem bala na agulha. O primeiro clique puxa o ferrolho; **E** puxa quando quiser. Se já tinha bala, ela pula fora e some da conta.
+
 ## O cotovelo
 Sai do ombro e do punho. Ele gira em volta dessa linha até achar o lugar em que o antebraço não torce (limite de 50 graus sem esforço) e o punho não quebra (43 graus). Sem isso o braço vira pano torcido. A torção é repartida: 25% perto do cotovelo, 72% perto do punho.
 
