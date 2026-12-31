@@ -1,0 +1,19 @@
+# Letreiro de cada bairro (Direção, 31/12, 04h20)
+Aparece **no alto, no meio, pequeno**, quando o jogador entra no bairro. **Só o nome e o desenho, sem frase** (regra do Victor; a Liberdade leva o nome em japonês). Cada um com uma animação que é só dele. Abra `pagina/index.html`.
+Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura da tela, no máximo 430 px em 1080.
+
+| bairro | ideia | bairro | ideia |
+|---|---|---|---|
+| Grajaú | pixo riscado na hora, traço por traço (**aprovado**) | Pinheiros | araucária que abre |
+| Jardins | hera crescendo embaixo do nome | Ibirapuera | contorno da marquise e água |
+| Brás | cartaz de oferta escrito no pincel | Morumbi | pedra, e a luz acende letra por letra |
+| Capão | bomb gordo, contorno e depois a cor | Paraisópolis | laje sobre laje, janela acendendo |
+| Paulista | antenas sobem e transmitem | Heliópolis | sol nasce, pipa passa |
+| Faria Lima | o gráfico que sobe vira prédio | Ipiranga | balaústre do centro para fora |
+| Augusta | neon que pega no tranco | Mooca | letra de cantina e o rabisco |
+| Centro | leque de latão | Santo Amaro | painel de ônibus, ponto por ponto |
+| Liberdade | as três luminárias acendem | Interlagos | cinco luzes vermelhas e largada |
+| Perdizes | placa de rua cai de um parafuso | Santana | asas abrem |
+| Diadema | solda correndo | Baixada | sol se pondo no mar |
+
+**Letra:** pixo e bomb são nossos (`fonte/pixo.py`, `fonte/bomb.py`); as outras são fontes livres (OFL), com o nome delas em `letreiros.py`. **Falta:** passar para a Unreal, o som de cada um (lata chacoalhando, zumbido do neon, solda) e Tatuapé, se quiser separado.

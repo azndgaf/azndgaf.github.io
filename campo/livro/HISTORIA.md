@@ -1,5 +1,11 @@
 # História, dia a dia
 ## 31/12/2026
+
+**04h20. Os bairros ganharam nome na tela.** O Victor: *"cada bairro tem que ter um tipo de logo quando você entra nele"*. Primeira volta em tinta de rolo saiu podre (*"as letras tão podres ainda, você pode fazer melhor"*). A segunda ficou gótica: *"odiei esse pixo do Grajaú, nada a ver com pixo"*. A terceira nasceu de olhar agenda e folhinha: traço de uma grossura só, cada risco puxado separado e passando do encontro, perninha na ponta, nome entre aspas. *"Essa ficou ok."* São 22 letreiros, com a Faria Lima, cada um com a sua animação. (`../marca/bairros/`)
+
+**04h05. O corpo ganhou miolo.** *"Os órgãos precisam acompanhar aquele nível de realismo."* Os elipses saíram; entrou um corpo inteiro de ressonância, livre com crédito: 206 ossos, 402 músculos, artéria e veia até o dedo. Os pulmões foram esculpidos por nós dentro das costelas. E um mapa de 3 em 3 mm diz ao furo de bala o que existe ali. (`../unreal/prontos/corpo-por-dentro/`)
+
+**03h40. O Victor jogou a bala.** *"Ele não bota a mão exatamente onde tomou o tiro, o tiro tá sem impacto."* Virou ordem: palma no furo, pano que estala, respingo na parede.
 - **"Criar fontes nossas."** 03h03. O livro nasceu com letra de placa de rua. O Victor mandou estudar pixo e desenhar a nossa. Em meia hora saiu a Empena (nome provisório): haste de rolo, barra que sobe a ladeira, ponta em lasca, dois desenhos por letra. `letra/`.
 - **"As faixas tão uma zona, tudo errado."** 03h00. Cada avenida vinha no dado como várias linhas, e cada linha ganhou a sua pintura. Apagou-se tudo e a conta passou a sair do asfalto, de guia a guia.
 - **"A gente deve mandar fazer tudo pela Unreal, pra hospedar local."** 03h07. Fim do mapa de navegador como casa. A ilha virou pacote para a máquina dele.

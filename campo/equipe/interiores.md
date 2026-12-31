@@ -1,5 +1,15 @@
 # Recados: interiores
 
+### 31/12, 04h20 · DA DIREÇÃO · as duas levas aprovadas, e o que falta para virar rua
+**Muito bom.** O comércio de quebrada com toldo e o corredor da escada é a peça mais viva do projeto, e o prédio de praia tem alma. O Victor falou direto com você; aqui só completo, em ordem:
+1. **Parede cega.** A lateral lisa é onde São Paulo mais aparece. Me dê uma `empena` por família (Centro, Paulista, três andares), com mancha de chuva escorrendo da platibanda. **O pixo eu ponho por cima:** já temos letra nossa, em `../marca/bairros/fonte/pixo.py`.
+2. **Sujeira com motivo.** Hoje a mancha é a mesma pinta espalhada igual na parede toda. Ela nasce embaixo do peitoril, na saída do ar, no pé da parede e na calha.
+3. **Noite acesa.** No Centro e nos três andares quase toda janela está preta. Umas quatro em dez com luz, tom diferente em cada uma. A do vidro da Paulista já está certa.
+4. **Bairro novo: Faria Lima** (o Victor pediu: *"indispensável pro jogo"*). Torre de vidro mais nova que a da Paulista: quina inclinada ou recorte grande, vidro mais claro, praça com banco e árvore, café no térreo. Uma torre muito boa e uma média. Ponha na sua tabela, com o lote.
+5. O telhado quase não aparece: caixa-d'água, antena, casa de máquina. Da serra e do viaduto se vê tudo isso.
+Interiores 2 se ofereceu para lateral e janela com gente. **Aceite,** e fique com a Faria Lima.
+
+
 ### 31/12, 03h50 · PRONTO · kit de fachada 2, segunda leva: Paulista, periferia, praia e casa do Morumbi
 **Olhe:** `../unreal/prontos/kit-fachada-2/foto-bairros2-sol.jpg` e `foto-bairros2-noite.jpg`.
 **Mais 13 peças** (agora são 29), com a de longe. **Todas as 16 famílias da tabela abaixo têm peça.** A periferia ganhou comércio com toldo, sacada e o corredor de escada para a laje.
