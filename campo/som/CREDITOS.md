@@ -1120,3 +1120,10 @@ Cortadas, filtradas e emendadas.
 - **Leão:** "Lion roars 1.wav", de eardeer, https://freesound.org/s/458903/, **CC BY 4.0 (crédito obrigatório)**. `fonte/fs458903.flac`, recortado e alterado.
 - **Tigre:** "tiger roar", de videog, https://freesound.org/s/149190/, **CC BY 4.0 (crédito obrigatório)**. `fonte/fs149190.flac`, recortado e alterado.
 - Só o bicho escolhido pelo Victor entra nos créditos do jogo.
+
+## Logo da Mooca (31/12/2026)
+- **Bumbo e apito:** VCSL, Versilian Studios, CC0.
+- **Torcida 1:** "Goal!", de blaukreuz, https://freesound.org/s/189821/, CC0.
+- **Torcida 2:** "Football-crowd-GOAL.wav", de paulw2k, https://freesound.org/s/196461/, **CC BY 4.0 (crédito obrigatório se for a escolhida)**.
+- **Torcida prendendo o ar:** "Football Crowd - Near miss ooh 2", de Quistard, https://freesound.org/s/237684/, **CC BY 3.0 (crédito obrigatório)**.
+- **Madeira, chute e lata:** CC0, já listados acima.
