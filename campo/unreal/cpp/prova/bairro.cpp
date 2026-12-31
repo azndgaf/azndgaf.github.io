@@ -11,6 +11,9 @@ int main(int, char** a) {
 	{ VigiaBairro v; v.Mapa = M; ok(ir(v, -200, 200) == 12, "primeira vez: toca os dois"); ok(v.Versao == EVersao::Inteira, "primeira vez e inteira"); ok(ir(v, 200, -200) == 0, "voltar nao repete"); }
 	{ VigiaBairro v; v.Mapa = M; ir(v, -200, -100); int r = 0; for (int i = 0; i < 40; i++) r += ir(v, -20, 20) + ir(v, 20, -20); ok(r == 0, "raspar na divisa nao dispara"); }
 	{ VigiaBairro v; v.Mapa = M; v.Opcao = EMostra::Sempre; ok(ir(v, -200, 200) == 12, "sempre: primeira"); ok(ir(v, 200, -200) == 0, "sempre: espera 3 minutos"); for (int i = 0; i < 1000; i++) v.Passa(.2, -200, 500, false); ok(ir(v, -200, 200) == 2 && v.Versao == EVersao::Curta, "sempre: depois repete na versao curta"); }
-	{ VigiaBairro v; v.Mapa = M; v.Opcao = EMostra::Nunca; ok(ir(v, -200, 200) == 0 && v.Descoberto(1) && v.Descoberto(2), "nunca: nao toca, mas marca no mapa"); }
+	{ VigiaBairro v; v.Mapa = M; v.Opcao = v.OpcaoSom = EMostra::Nunca; ok(ir(v, -200, 200) == 0 && v.Descoberto(1) && v.Descoberto(2), "nunca: nao toca, mas marca no mapa"); }
+	{ VigiaBairro v; v.Mapa = M; v.Opcao = EMostra::Nunca; ok(ir(v, -200, 200) > 0 && !v.ComImagem && v.ComSom, "imagem nunca, som na primeira vez: so o som"); }
+	{ VigiaBairro v; v.Mapa = M; v.OpcaoSom = EMostra::Nunca; ok(ir(v, -200, 200) > 0 && v.ComImagem && !v.ComSom, "som nunca: so a imagem"); }
+	{ VigiaBairro v; v.Mapa = M; v.OpcaoSom = EMostra::Sempre; ir(v, -200, 200); ir(v, 200, -200); for (int i = 0; i < 1000; i++) v.Passa(.2, -200, 500, false); ok(ir(v, -200, 200) == 2 && !v.ComImagem && v.ComSom, "som sempre, imagem so na primeira: repete so o som"); }
 	{ VigiaBairro v; v.Mapa = M; ir(v, -200, -100); ok(ir(v, -100, 300, true) == 0, "em perseguicao nao toca"); int n = 0, k = 0; while (!n && k++ < 100) n = v.Passa(.2, 300, 500, false); ok(n == 2 && k * .2 >= 3.9, "toca uns 4 s depois que acalma"); }
 	std::printf("%d falhas\n", F); return F; }
