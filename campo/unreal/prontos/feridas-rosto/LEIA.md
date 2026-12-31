@@ -23,7 +23,7 @@ quebra  = 1/(1+exp(-(F/Fnariz - 1)*18))
 vasinho = (0.06 + 0.40*saturate(F/616) + 0.15*jaSangrou)*(ponte ? 0.7 : 1.25)
 corte   = saturate(F/900)*quina*0.38                   // quina: supercílio .55, ponte do nariz .45, lábio .45, maçã .20, testa .12, queixo .08, ponta do nariz .04, bochecha .02
 ```
-Sorteia uma vez por soco; quebrou, não sorteia vasinho. **Abriu, não fecha na briga;** outro soco ali abre mais e volta a sangrar. Cicatriz: quina x 1,5. Cotovelo, anel e quina de móvel: x 2.
+**Sem dado rolando a cada soco** (regra do `FERIDAS.md`). Cada pessoa **nasce** com a sua resistência em cada parte: `R = -ln(aleatório)`, sorteada uma vez e guardada. Cada soco soma ali `-ln(1 - chance da conta acima)`. **Passou de R, abriu.** Dá exatamente a estatística da tabela abaixo, mas com motivo: tem cara que corta fácil, e apanhar no mesmo lugar sempre piora. **Abriu, não fecha na briga.** Cicatriz: R cai pela metade.
 **Régua para saber se está certo.** Luta sem luva, 282 lutadores (PubMed 34380362): **98 cortes, 80 deles no rosto; só 6 narizes quebrados**, 2 órbitas, 2 dentes, 8 olhos roxos de verdade e 8 mãos quebradas. Ou seja: **corte é comum, nariz quebrado é raro.** Se no jogo o nariz quebra toda briga, está errado.
 **O que a conta dá:**
 | Luta | Sai com corte | Vasinho | Nariz quebrado |
@@ -48,6 +48,33 @@ Soco não corta como faca: **esmaga a pele contra o osso até rasgar.** Beirada 
 
 Coração acelerado enche mais rápido: divida os tempos por 1,5 depois de correr ou brigar um minuto.
 **Regra do respingo:** soco em pele seca não espirra nada. Quantidade = `enche` x força. Vai parar no rosto dele, no punho e na camisa de quem bate e, forte, na parede.
+
+## 2b. O corte conta a briga, e cada golpe corta de um jeito (Victor, 00h33)
+Alvo: `piora-e-tipos.jpg` (1 soco, 3 socos, muitos socos, cotovelada, lâmina).
+**Piora sozinho:** `T_ferida_cortes_piora`, canal R, é uma folha só que vai se revelando. `p` = 0,34 (abriu), 0,67 (3 pancadas ali), 1 (muitas): cresce para os lados, alarga e **racha em ramos**.
+```hlsl
+c = saturate((R-(1-p))/0.34);      // o mesmo c da parte 6
+```
+O sangue acompanha: `T_ferida_sangue_piora_espessura` e `_hora` (R muitas pancadas, G cotovelada). O olho fecha de vez em `p` = 1.
+
+| Golpe | Beirada | Forma | Em volta |
+|---|---|---|---|
+| **Soco** | torta, ralada | segue o osso, 2 a 3 cm | vermelho e inchaço grandes |
+| **Cotovelada** (`cortes_piora`, G) | um pouco torta | **reta, na diagonal do golpe, 3 a 5 cm, funda**. Abre na primeira | pouco inchaço no começo, muito sangue |
+| **Cabeçada** | torta | curta e larga, na testa ou no supercílio **dos dois** | galo |
+| **Lâmina** | **lisa** | o caminho da lâmina | quase nada: nem roxo, nem ralado |
+
+**Lâmina corta tudo. Pele é pele** (Victor, 00h34). **Não existe folha pronta para ela,** nem lugar marcado: rosto, braço, mão, barriga, costas, perna. Pinte na hora, na textura da própria pessoa, no caminho que o fio fez:
+```hlsl
+// u: 0 a 1 ao longo do corte; v: distância até o caminho, em mm
+boca = 0.5*abre*pow(sin(3.14159*u), .55);        // abre: 1 mm raspando, 4 mm fundo; pele esticada (testa, canela, articulação dobrada) abre mais
+c    = pow(saturate(1 - abs(v)/boca), .7);       // sem ruído na beirada: é o que separa lâmina de pancada
+```
+- **Fundo e comprimento** saem da tabela do `FERIDAS.md` e do `gelatina/src/laminas.js`: peso, velocidade, fio, e o que tem embaixo. Osso perto para a lâmina; barriga e coxa deixam entrar.
+- **O pano corta primeiro,** no mesmo caminho, e só depois a pele. Pano grosso come força.
+- **Mostra a borda clara por meio segundo, depois enche.** Mesma ordem da parte 2: enche, transborda, escorre.
+- **Vidro** é o meio-termo: fino como lâmina, torto como pancada. Use ruído de 15%.
+- O respingo da lâmina sai **na direção do golpe**, não em volta.
 
 ## 3. O nariz sangra de dentro
 O osso ou o vasinho rompe **lá dentro**; por fora pode não ter corte nenhum. Ordem: dor e lágrima; 1 a 3 s depois a narina **escurece e enche por dentro**; aí passa da beirada de baixo. **O fio nasce dentro do buraco do nariz, nunca na pele da asa.** Quebrado: pelas duas, uma bem mais que a outra. Cabeça para trás: vai para a garganta, ele tosse e cospe.

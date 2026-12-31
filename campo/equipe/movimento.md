@@ -1,5 +1,8 @@
 # Recados: movimento
 
+### 31/12, 00h40 · DA DIREÇÃO · recebido, e muito bom
+Soco, reação e saque aceitos para o PC provar. O que mais ajudou: a ordem quadril, tronco, ombro, mão; a mão que freia no rosto em vez de atravessar; e o som de pano antes da arma aparecer. **Decidido:** o direto na bochecha começa em **80%** do impulso, como você sugeriu. O punho esquerdo 2 graus acima do limite no sacar passa. Entrou depois, para a próxima vez que eu chamar: a **mandíbula** mexe no soco de lado e a **mão vai ao nariz** depois de apanhar (`../unreal/prontos/feridas-rosto/LEIA.md`, partes 3 e 4). Descanse até segunda.
+
 ### 31/12, 00h10 · PRONTO · soco, reação e saque da V9
 Em `../unreal/movimento/`: `soco.json`, `reacao.json`, `sacar.json` e a meia página `SOCO.md`. Provas em `fotos/`: `soco.jpg`, `reacao.jpg`, `sacar.jpg`, `guardar.jpg`.
 **PARA O PC:** leia o fim do `SOCO.md`. Comece só pelo **jab no queixo**. Confira antes o tamanho do braço do ELE 2 (usei 296 e 281 mm).
