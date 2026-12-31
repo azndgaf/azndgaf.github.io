@@ -35,7 +35,7 @@ def rombo(t,L,cx,cy,R):
     g=random.Random(5)
     for q in range(7): x=cx+g.uniform(-R*.8,R*.8); s=g.choice((-1,1)); y=cy+s*(R+6); l=g.uniform(8,17); t.poe(cor(8,10,9)*np.ones((3,1,1)),ras(LineString([(x,y),(x+g.uniform(-1,1),y+s*l*.5),(x+g.uniform(-.8,.8),y+s*l)]).buffer(.42))*.85)
     n=relevo(a,2.2,extra=ve*5); df,_=luz(n); c=lerp(cor(150,104,62),cor(222,180,124),ve)*(.35+.8*df)*(.40+.75*L); t.poe(np.clip(c,0,1),a); so=np.clip(suave(b,2.2*S)*1.0,0,1); t.poe(cor(30,18,12)*np.ones((3,1,1)),so*a*.55); t.poe(cor(9,8,9)*np.ones((3,1,1)),b)
-def placa_(t,L,i,ch,ang=0,piv=None,k=0,preso=(1,1)):
+def placa_(t,L,i,ch,ang=0,piv=None,k=0,preso=(1,1),so=None):
     cx=CX[i]; tr=lambda g:AF.rotate(g,ang,origin=piv or (cx,Y0+7)); pl=tr(box(cx-PLW/2,Y0,cx+PLW/2,Y0+PLH).buffer(-5).buffer(5)); fu=[tr(Point(cx+s*27,Y0+7).buffer(2.5)) for s in(-1,1)]; m=ras(pl.difference(unary_union(fu))); ml=ras(tr(AF.translate(letra(ch),cx,CY+4)))
     t.poe(cor(0,0,0)*np.ones((3,1,1)),suave(mov(m,3,5.5),2.6*S)*.62); t.poe(cor(58,40,30)*np.ones((3,1,1)),corpo(m,.5,1.5)); d=nd.distance_transform_edt(m>.5)/S; bd=np.clip(1-d/6,0,1); amassa=rui(220+i,(95,1),(48,.35)); n=relevo(m,1.5,extra=amassa*26+rui(225+i,(1.2,1))*.25); df,sp=luz(n,esp=30)
     fd=sum(np.exp(-((X/S-q.centroid.x)**2+(Y/S-q.centroid.y)**2)/70) for q in fu); ru=rui(230+i,(17,1),(5.5,.8),(1.7,.55)); lasca=forca(ru+bd**1.5*.25+fd*.20,.815,.832); sj=rui(240+i,(24,1),(9,.7),ax=.45,ay=3.2); c=lerp(cor(240,230,204),cor(214,196,158),forca(sj,.42,.72)*.8)*(.95+.08*rui(250+i,(2,1)))
@@ -45,6 +45,8 @@ def placa_(t,L,i,ch,ang=0,piv=None,k=0,preso=(1,1)):
     esc=np.zeros((H,W),'f4')   # ferrugem escorrida dos furos
     for q in fu: x,y=q.centroid.x,q.centroid.y; dy=(Y/S-y); esc+=np.exp(-((X/S-x-(rui(300+i,(9,1))-.5)*4)/1.9)**2)*np.clip(dy/2,0,1)*np.exp(-np.maximum(dy,0)/22)
     c=lerp(c,cor(140,78,40),np.clip(esc,0,1)*.62); t.poe(np.clip(c*(.46+.62*df)*(.27+1.12*L)*np.array([1.03,1.0,.93],'f4')[:,None,None]+sp*.20*(1-lasca)*np.clip(L-.3,0,1),0,1),m)
+    if so=='chapa': return
+    if so=='gancho': t.c[:]=0; t.a[:]=0
     for s,p,q in zip((-1,1),preso,fu):   # gancho em S
         x,y=cx+s*27,Y0-3.5; gx,gy=q.centroid.x,q.centroid.y; g=(LineString([(x,y-3),(x,y),(gx+1.2,gy-3),(gx,gy+.6)]) if p else LineString([(x,y-3),(x,y+1),(x+1.6,y+5),(x+.2,y+8.2),(x-2.4,y+7)])).buffer(1.05); mg=ras(g); t.poe(cor(0,0,0)*np.ones((3,1,1)),suave(mov(mg,1,1.6),1.2*S/2)*.6); nn=relevo(mg,1.0); d2,s2=luz(nn); t.poe(np.clip(cor(128,120,112)*(.35+.8*d2)*(.4+.7*L)+s2*.4,0,1),mg); pr=ras(Point(x,y-3).buffer(2.1)); nn=relevo(pr,2); d2,s2=luz(nn); t.poe(np.clip(cor(96,86,78)*(.35+.9*d2)*(.4+.7*L)+s2*.4,0,1),pr)
 def refletor(t,x,o):   # refletor de lata em pescoco de ganso, preso no topo do quadro

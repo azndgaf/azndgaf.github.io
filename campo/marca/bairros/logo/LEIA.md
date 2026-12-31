@@ -49,3 +49,7 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n√
 **Mooca, 18h33:** placar manual de campo antigo, plaquinha no gancho, o 0 x 0 no meio do nome e a bola presa na tabua arrombada (`mooca2.py`). Sem escudo nem nome de clube. Esperando o ok do parado.
 
 **Som da Mooca, 18h45:** ele pediu radio antigo e grito de gol, depois preferiu a ideia de so estadio ("gostei mais da sua"). **Sem radio e sem narrador.** Bumbo em 5 toques = 5 plaquinhas, apito, silencio, chute (3,02 s), madeira (3,24 s), torcida (3,30 s). `som_mooca.py`. Esperando ele escolher torcida 1 ou 2.
+
+**Mooca animada, 18h55** (`anima_mooca2.py`, `mooca-animada.mp4`): torcida 2 escolhida. Esperando o ok.
+
+**Liberdade reaberta, 18h51:** o dragao "ainda ta com cara de IA" (olhar de fora). Som, placa e movimento continuam aprovados; so o **desenho do dragao** vai ser refeito com pesquisa de irezumi.
