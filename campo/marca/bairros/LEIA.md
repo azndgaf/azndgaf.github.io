@@ -4,7 +4,7 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 
 | bairro | ideia | bairro | ideia |
 |---|---|---|---|
-| Grajaú | pixo riscado na hora, traço por traço (**aprovado**) | Pinheiros | araucária que abre |
+| Grajaú | pixo riscado na hora, traço por traço (**aprovado**) | Pinheiros | **teste 31/12:** uma linha só desenha casarão, árvore, prédio, mural e bar, e acende o varal (a araucária antiga está em `pinheiros_antes`, no `bairros2.py`; animação no histórico do git) |
 | Jardins | hera crescendo embaixo do nome | Ibirapuera | contorno da marquise e água |
 | Brás | cartaz de oferta escrito no pincel | Morumbi | pedra, e a luz acende letra por letra |
 | Capão | bomb gordo, contorno e depois a cor | Paraisópolis | laje sobre laje, janela acendendo |
