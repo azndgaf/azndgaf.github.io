@@ -58,15 +58,39 @@ Os órgãos e ossos já existem em `gelatina/src/orgaos.js` e `ossos.js`. Cada u
 - **Tratar é ir ao hospital, à farmácia ou descansar.** Nada de ensinar cura de verdade nem mostrar receita. Kit mágico não existe.
 - O protagonista tem tudo isso também: visão, som, respiração e mão tremendo contam no lugar de uma barra.
 
+## 3b. Um kit de encaixar em qualquer boneco (Victor, 00h39: "tem que ficar bom pra reproduzir em outros bonecos, ficar fácil")
+**A prova é esta: ligar no ELE 3 em menos de 5 minutos, sem mudar uma linha de código.** Se precisar de ajuste à mão no ELE 3, não está pronto no ELE 2.
+
+**São três peças, feitas uma vez:**
+1. **Um componente, `Apanha`.** Arrastou para o boneco, funciona. Ele guarda a lista de marcas, recebe o contato da física e cuida de osso, sangue, inchaço e dano por dentro. Nada disso fica dentro do código do ELE 2.
+2. **Uma função de material, `F_Apanha`.** Entra no fim da pele de rosto e de corpo, em **um nó só**. Mudou nela, mudou em todos.
+3. **Uma tabela única, `PARTES`.** Por **nome de osso do MetaHuman**, que é igual em todos: carne, quina, sangra, moleza, órgão embaixo. Vale para homem, mulher, magro e gordo.
+
+**O que é de cada pessoa são só números, numa ficha:**
+| Número | De onde sai |
+|---|---|
+| gordura e músculo | do corpo dela, já existe; mudam a carne em cima do osso |
+| `Melanina` | já existe; em pele escura o vermelho aparece menos e o roxo fica quase preto. **O inchaço e o brilho contam a história** |
+| resistência por parte | sorteada ao nascer (LEIA, parte 1) |
+| idade | pele fina roxeia mais e corta mais fácil |
+| cicatrizes antigas | lista de marcas que já vem pronta: conta o passado dela |
+| semente | gira e espelha os carimbos: ninguém tem o corte igual |
+
+**Lugares fixos:** narina, canto da boca, risco da boca, pálpebra e ponta do queixo. A malha da cabeça do MetaHuman tem os **mesmos vértices em todo mundo**: marque esses pontos uma vez pelo número do vértice, não por centímetro. É assim que o sangue acha a narina do ELE 3 sozinho. **Confira isso na prática no ELE 3 antes de confiar.**
+
+**Proibido:** posição em centímetro do rosto do ELE 2, folha com o nome dele, `if` com nome de personagem, cópia de material para cada um.
+**Um botão de teste para todos:** tecla que dá a mesma sequência de 10 socos em quem estiver na frente e tira 4 fotos. Mesma sequência, dois bonecos, lado a lado: é a foto que eu quero ver.
+**Página de uso** (`COMO-LIGAR.md`, meia página, no fim): os passos para pôr num boneco novo. Quem escreve é você, depois de ligar no ELE 3.
+
 ## 4. Limites
 Só adulto. Nível de violência do menu manda em corte e sangue; **roxo, mancar e cair ficam em todos os níveis**. Nada de tortura nem de corpo aberto como espetáculo.
 
 ## 5. Ordem para o PC (um passo por vez, cada um com foto do jogo)
 1. **Entregue o soco com machucado como está.** Não pare o que já está bonito para refazer.
-2. **A lista de marcas** na cabeça do ELE 2, só com vermelho e roxo. Prova: 20 socos em lugares diferentes, a marca nasce onde o punho pegou e não escorrega quando ele fala e vira.
+2. **A lista de marcas** na cabeça do ELE 2, **já dentro do componente `Apanha`** (parte 3b), só com vermelho e roxo. Prova: 20 socos em lugares diferentes, a marca nasce onde o punho pegou e não escorrega quando ele fala e vira.
 3. **Carne e quina na hora do golpe.** Prova: o mesmo soco na testa, no supercílio e na bochecha dá três coisas diferentes. Depois o carimbo do corte e o sangue.
 4. Peito, barriga e braço (sem camisa) com a mesma conta.
 5. Costela, fígado e cabeça mexendo no jeito dele: três, só esses, para provar.
-6. ELE 3 e o próprio jogador. Lâmina e bala entram por último, **na mesma lista**.
+6. **ELE 3, sem tocar no código** (parte 3b), depois uma ELA e o próprio jogador. Lâmina e bala entram por último, **na mesma lista**.
 
 **Meta:** 55 quadros com três feridos de perto, **menos de 1 ms** a mais, e **menos de 5 MB** no total da placa, que já está em 5,1 de 6 GB. Meça antes e depois de cada passo. Se a lista na pele do MetaHuman passar de 1 ms, corte para 5 marcas na cabeça antes de pensar em textura.
