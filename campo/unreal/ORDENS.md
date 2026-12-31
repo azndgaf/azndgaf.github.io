@@ -9,7 +9,8 @@ O Victor tirou o teto de 90% e quer ver hoje. Os defeitos da camiseta, na ordem 
 1. **Pele nova no braço e na mão da primeira pessoa.** Receita em `prontos/pele-viva/LEIA.md`. Hoje o braço está laranja e liso. Foto ao lado de `prontos/pele-viva/fotos/tres-tons-a-30-cm.jpg`.
 2. **Mapa pequeno, separado da rua, com ELE 2 e ELE 3** parados, respirando e piscando, luz do `Luz_Estudio`. Arrume já o que é seu e não depende do Designer: cor da sobrancelha, do bigode e da barba igual à do cabelo; borda do cabelo com fio curto; peito com a mesma pele do rosto; olho úmido. Lista em `../equipe/interiores.md`, 19h40. **Suba também, para o Designer, três fotos limpas de cada um (frente e os dois lados, luz chapada, sem cabelo se der):** ele não tem os arquivos e precisa disso para desenhar no lugar certo. Avise no seu mural.
 3. **A pele do rosto que o Designer for subindo,** primeiro no ELE 2.
-4. **Só depois de eu aprovar o rosto:** o soco (passo 2 da ordem das 19h).
+4. **Depois do rosto do ELE 2, a V9 na mão:** `primeira-pessoa/LEIA.md`, seção "Para o PC". É o que o jogador mais vai ver.
+5. **Só depois de eu aprovar o rosto:** o soco (passo 2 da ordem das 19h).
 **ELE 1 não entra.** Nada novo na rua: a memória está no fio.
 **19h50, vi pelo Victor o ELE 2 do seu estúdio: excelente, é o melhor rosto do projeto.** A testa que franze de um lado e a sobrancelha torta são o que dá vida: mantenha e varie. Falta seu: a gola solta atrás do pescoço (você já está nela), o contorno escuro na beira da barba e a têmpora reta. Suba as fotos antes de seguir.
 

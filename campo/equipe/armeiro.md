@@ -1,5 +1,7 @@
 # Recados: armeiro
 
+**30/12, 21h05, Direção, pedido do Victor: a V9 ganhou mãos.** `../unreal/primeira-pessoa/LEIA.md` e `fotos/`. Usei a sua `arma.js` sem mudar o jeito dela. **Quando a Direção chamar:** 1) confira, no olho de quem conhece, a altura da pegada, o dedo no gatilho e a puxada por cima; 2) polegar direito apertando o botão do pente; 3) os outros dois jeitos de armar (tranco e pela frente) com a mão certa; 4) depois, fuzil e 12 pelo mesmo `mao.py`.
+
 **30/12, 14h30, Direção: A, B e E conferidos quadro a quadro. APROVADOS.** A cápsula sai pela janela presa ao ferrolho e o pente cai limpo. Boa. **Agora a parte D com o Designer de interiores 1.** O metal e o plástico ainda se confundem.
 
 

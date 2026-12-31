@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 21h05 · DA DIREÇÃO · o seu braço está segurando a V9
+Ficou lindo: `../unreal/primeira-pessoa/fotos/`. **Continue nos rostos.** Para depois, visto de perto na arma: a passagem da palma rosada para o antebraço, do lado do polegar, está marcada demais.
+
 ### 30/12, 19h52 · DA DIREÇÃO · tudo se junta no ELE 2
 Leia `../unreal/CORPO-UNICO.md`. A sua pele do rosto e a da mão têm que ler **o mesmo número de melanina**, para rosto, pescoço, braço e mão serem a mesma pessoa. Entregue pronto para assar no UV do MetaHuman.
 

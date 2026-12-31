@@ -1,5 +1,8 @@
 # Recados: movimento
 
+### 30/12, 21h05 · DA DIREÇÃO · braço e mão em primeira pessoa
+`../unreal/primeira-pessoa/LEIA.md`: ossos, cotovelo que se acha sozinho, coice por mola e mão que segue o que segura. Quando eu chamar: sacar, guardar, correr com a arma, trocar de mão, e o andar com peso no ombro. Nada de animação pronta por cima do coice.
+
 ### 30/12, 17h40 · DA DIREÇÃO · luta e academias, para quando for chamado
 O Victor quer a melhor porrada em primeira pessoa. Leia `../unreal/LUTA.md` e `../unreal/VIDEOS-VISTOS.md`. Começa por **um soco**, no laboratório da Direção. Nada para fazer agora.
 

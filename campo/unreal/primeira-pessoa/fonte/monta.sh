@@ -1,0 +1,1 @@
+cd /home/claude/pov; npx esbuild src/app.js --bundle --minify --format=iife --outfile=dist/d/app.js --log-level=warning; cp src/dados_braco.js dist/d/braco.js; cp base.html dist/index.html; ls -la dist/d | awk '{print $5,$9}'
