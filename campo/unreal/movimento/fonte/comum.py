@@ -16,9 +16,9 @@ def quintica(p0, v0, a0, p1, T, t):      # sai de (p0,v0,a0), chega parado em p1
     c3 = (20*d - 12*v0*T - 3*a0*T*T) / (2*T**3); c4 = (-30*d + 16*v0*T + 3*a0*T*T) / (2*T**4); c5 = (12*d - 6*v0*T - a0*T*T) / (2*T**5)
     t = np.clip(np.asarray(t, float), 0, T); t = t[:, None] if p0.ndim else t
     return p0 + v0*t + a0/2*t**2 + c3*t**3 + c4*t**4 + c5*t**5
-def cotovelo(S, W, fora, lado):          # fora: graus, 0 cotovelo para baixo, 90 para o lado de fora. lado: +1 esquerda, -1 direita
+def cotovelo(S, W, fora, lado, polo=(0, 0, -1.)):          # fora: graus, 0 cotovelo para baixo, 90 para o lado de fora. lado: +1 esquerda, -1 direita
     v = W - S; d = np.linalg.norm(v); a = v / d; D = min(d, L1 + L2 - 1.5); x = (D*D + L1*L1 - L2*L2) / (2*D); h = np.sqrt(max(L1*L1 - x*x, 0))
-    b = nor(np.array([0, 0, -1.]) + a * a[2]); o = np.cross(a, b); o = o if o[1]*lado > 0 else -o
+    q = np.asarray(polo, float); b = nor(q - a*(a@q)); o = np.cross(a, b); o = o if o[1]*lado > 0 else -o
     return S + a*x + (b*np.cos(rad(fora)) + o*np.sin(rad(fora)))*h
 flexao = lambda S, C, W: gr(np.arccos(np.clip(nor(C - S) @ nor(W - C), -1, 1)))
 def eixos(f, rola, lado):                # rola: 0 polegar para cima, 90 palma para baixo. Devolve dedos, polegar, dorso
