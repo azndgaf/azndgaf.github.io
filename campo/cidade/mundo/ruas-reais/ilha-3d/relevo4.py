@@ -60,18 +60,31 @@ NR=26.; k=np.exp(-(drep/150)**2)*(~rep); z=np.where(terra,z*(1-k)+(NR+2.2)*k,z);
 kb=st(0,200,din); z=np.where(terra&~rep,1.4*(1-kb)+z*kb,z); z=np.where(terra,z,-np.minimum(26,edt(~terra)*g*.09)-.6)
 rio=red(T['rio'])>.5; vr=np.exp(-(np.maximum(drio-60,0)/210)**2)*(Y>ysul+1500)*terra*(1-k); z=np.where(terra&~rep,z*(1-vr)+5.2*vr,z); z=np.where(rio,-3.5,z); z=gf(z,.9)
 # estrada da serra: curvas, com o chao acompanhando
-MA=pickle.load(open('malha.pkl','rb')); 
+MA=pickle.load(open('malha_v5.pkl','rb')); 
 def dens(l,ps=6.): d=np.r_[0,np.cumsum(np.hypot(*np.diff(l,axis=0).T))]; t=np.linspace(0,d[-1],max(2,int(np.ceil(d[-1]/ps))+1)); return np.c_[np.interp(t,d,l[:,0]),np.interp(t,d,l[:,1])],t
 for es in(MA['ser'],MA['mir']):
     q,_=dens(np.array(es),5.); he=am(gf(z,12),q[:,0],q[:,1]); he[0],he[-1]=am(z,[q[0,0],q[-1,0]],[q[0,1],q[-1,1]])
     for _ in range(700): he[1:-1]=.5*he[1:-1]+.25*(he[2:]+he[:-2])
-    ms=np.zeros((H2,W2)); hh=ms.copy(); u,v=((q[:,0]-x0)/g).astype(int),((y1-q[:,1])/g).astype(int); hh[v,u]=he; ms[v,u]=1; de,(i0,i1)=edt(ms==0,return_indices=True); kk=st(64,14,de*g)*(~urb)*(~baix); z=z*(1-kk)+gf(hh[i0,i1],1.5)*kk
+    ms=np.zeros((H2,W2)); hh=ms.copy(); u,v=((q[:,0]-x0)/g).astype(int),((y1-q[:,1])/g).astype(int); hh[v,u]=he; ms[v,u]=1; de,(i0,i1)=edt(ms==0,return_indices=True); kk=st(64,14,de*g); z=z*(1-kk)+gf(hh[i0,i1],1.5)*kk
+# ---- ladeira que carro nenhum sobe: alisa so ali, algumas vezes
+MA=pickle.load(open('malha_v5.pkl','rb'))
+for volta in range(9):
+    ms=np.zeros((H2,W2)); nl=0
+    for c_,t_,l in MA['ar']:
+        if t_: continue
+        q,t=dens(np.array(l),8.)
+        if len(q)<3: continue
+        h_=am(z,q[:,0],q[:,1]); sl_=np.abs(h_[2:]-h_[:-2])/np.maximum(t[2:]-t[:-2],8); k_=np.flatnonzero(sl_>.25)+1
+        if len(k_): nl+=len(k_); u,v=((q[k_,0]-x0)/g).astype(int),((y1-q[k_,1])/g).astype(int); ms[v,u]=1
+    if nl==0: break
+    k_=st(9,3.5,edt(ms==0)); z=z*(1-k_)+gf(z,2.4)*k_
+print('ladeira impossivel: pontos que sobraram',nl)
 # ---- dois andares, a partir da rede: cada ponta de ponte sabe se encosta no chao ou em outra ponte
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
 AR=[(c,0 if t_==1 and LineString(l).length<26 else t_,l) for c,t_,l in MA['ar']]; LGP=dict(LOCAL=4.4,COLETORA=5.4,ARTERIAL=7.6,VTR=9.6,RODOVIA=9.6,MARGINAL=9.6,CONTORNO=8.,DIVISA=8.); LGP['VIA DE PEDESTRES']=2.4
-no={}; kn=lambda q:(round(q[0]),round(q[1])); ch=set(); Pn_=np.array([l[k] for _,_,l in AR for k in(0,-1)]); Kn=cKDTree(Pn_); rep_=np.array([min(v) for v in Kn.query_ball_point(Pn_,2.5)]); 
+no={}; kn=lambda q:(round(q[0]),round(q[1])); ch=set(); Pn_=np.array([l[k] for _,_,l in AR for k in(0,-1)]); Kn=cKDTree(Pn_); from scipy.sparse import coo_matrix as _c; from scipy.sparse.csgraph import connected_components as _cc; _q=Kn.query_pairs(2.5,output_type='ndarray'); _l=_cc(_c((np.ones(len(_q)),(_q[:,0],_q[:,1])),(len(Pn_),len(Pn_))),False)[1]; _f=np.full(_l.max()+1,10**9); np.minimum.at(_f,_l,np.arange(len(Pn_))); rep_=_f[_l]; 
 for n,(c,t_,l) in enumerate(AR):
     if t_==0: ch|={rep_[2*n],rep_[2*n+1]}
 gz=lambda q:am(z,q[:,0],q[:,1]); PT=[n for n,a in enumerate(AR) if a[1]==1]; hn={}
@@ -107,7 +120,11 @@ for c,_,l in RIOP:
 CV=np.zeros((H2,W2))
 for (qx,qy),a_,f in cava:
     f=min(f,6.6); u0,v0=int((qx-x0)/g),int((y1-qy)/g); r_=16; sl=(slice(max(0,v0-r_),v0+r_+1),slice(max(0,u0-r_),u0+r_+1)); dx,dy=X[sl]-qx,Y[sl]-qy; lo=np.abs(dx*math.cos(a_)+dy*math.sin(a_)); la=np.abs(-dx*math.sin(a_)+dy*math.cos(a_)); CV[sl]=np.maximum(CV[sl],f*st(26,11,lo)*st(44+9*f,14,la))
-z=z-gf(CV,.7)
+EC=np.array([DECK[m][1][k] for m,n in enumerate(PT) for k in(0,-1) if rep_[2*n+(0 if k==0 else 1)] in ch]); EH=np.array([DECK[m][2][k] for m,n in enumerate(PT) for k in(0,-1) if rep_[2*n+(0 if k==0 else 1)] in ch]); FZ=np.ones((H2,W2)); ZE=np.zeros((H2,W2)); WE=np.zeros((H2,W2))
+KCv=cKDTree(np.array([c_[0] for c_ in cava if c_[2]>.4]))
+for (qx,qy),hh_ in zip(EC,EH):       # na cabeceira o chao nao desce: encosta na ponte
+    u0,v0=int((qx-x0)/g),int((y1-qy)/g); sl=(slice(max(0,v0-4),v0+5),slice(max(0,u0-4),u0+5)); d_=np.hypot(X[sl]-qx,Y[sl]-qy); perto=KCv.query([qx,qy])[0]; FZ[sl]=np.minimum(FZ[sl],st(9,25,d_) if perto>25 else st(3,max(8,perto-3),d_)); w_=st(20,6,d_) if perto>25 else st(max(9,perto*.6),3,d_); ZE[sl]+=w_*hh_; WE[sl]+=w_
+z=z-gf(CV*FZ,.55); k_=np.clip(WE,0,1); z=z*(1-k_)+ZE/np.maximum(WE,1e-6)*k_
 # ---- tuneis: ficam embaixo do morro; onde nao cabe tunel, a rua fica no chao
 TUN=[];S2=list(GR); vira=[0,0,0]; TT=[[c,rep_[2*n],rep_[2*n+1],l] for n,(c,t_,l) in enumerate(AR) if t_==2]; mudou=True
 while mudou:      # emenda os pedacos do mesmo tunel

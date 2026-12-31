@@ -40,3 +40,14 @@ Pedido do Victor às 02h11: "tem rua entrando em rio, tem que conectar melhor as
 - **O carro fica dentro do túnel e do viaduto:** parede e mureta seguram.
 - **Ordem para gerar:** `mapa.py`, `terra.py`, `rede.py`, `rede2.py`, `rede3.py`, `relevo4.py`, `publica.sh`. Conferir em 2D com `olha.py`.
 - **Falta:** mão das ruas, trevos conferidos um a um, trem e metrô, praças e parques, os túneis curtos, prédio.
+
+## Versão 5 (31/12, 03h00): árvore, parque, metrô, mão e ponte medida
+- **Árvores:** 90,9 mil. 73,6 mil nas calçadas, com densidade por bairro (**estimada por nós**, trocar pelo inventário do GeoSampa) e uma espécie preferida por rua; 17,3 mil nos parques. A mata da serra nasce em volta de quem olha. Malhas de `unreal/prontos/arvores` e o jerivá da `mata-1`, em três pesos: inteira até 34 m, leve até 125 m, foto por ângulo daí em diante.
+- **Peso medido** no navegador do Victor: 152 quadros por segundo com nitidez cheia, voando sobre a serra. Dirigindo, falta medir com nitidez cheia.
+- **Parques:** 12, com o contorno oficial (Gestão Urbana SP, repositório `nucleo-digital/sp-mapas`). O lago do Ibirapuera segue o córrego de verdade, mas **a forma é aproximada**.
+- **Metrô e trem:** linhas 1, 2, 3, 4 e 5 e a 9 na beira do Pinheiros, 50 estações, pelo GTFS da SPTrans. Trecho elevado tem via, plataforma e trem andando; o subterrâneo só tem a entrada na calçada. A linha 9 está elevada no jogo (na vida real é no chão) para não bater nas pontes.
+- **Mão:** 402 km de mão única. Em 261 km é a de verdade (OpenStreetMap, recorte central). Pista dupla e marginal seguem a regra da direita. O resto está de mão dupla até termos o dado. Dá para chegar em todo lugar respeitando a mão.
+- **Régua dos trevos (`regua.py`):** 63 defeitos viraram 15: 4 cabeceiras com degrau, 5 passagens baixas, 3 viadutos encostados em outro, 3 ladeiras fortes. Endereços em `regua.json`.
+- **Túneis curtos:** testado virar passagem por baixo, ficou ponte solta no ar, recusado. Continuam rua comum até o chão ter malha mais fina que 8 m; na Unreal isso se resolve.
+- **Ordem:** `mapa, terra, rede, rede2, rede3, rede5, relevo4, rede4, regua, mao, parques, trilhos, verde, arvores_malha`, `publica.sh`.
+- **Falta:** o mapa aberto da cidade toda baixado da fonte (mão, praças, prédios), estações por baixo, os 15 defeitos.
