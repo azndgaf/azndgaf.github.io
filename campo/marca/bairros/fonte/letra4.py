@@ -45,11 +45,30 @@ def pinheiros_nome():   # os pingos do i sao as lampadas do varal
         if c=='i': ps=sorted(M.gs_(g),key=lambda q:q.bounds[1]); b=ps[0].bounds; g=unary_union(ps[1:]); X,Y=(b[0]+b[2])/2,(b[1]+b[3])/2; lz+=f'<g class="q"><circle cx="{X:.1f}" cy="{Y:.1f}" r="11" fill="url(#lampada)"/><circle cx="{X:.1f}" cy="{Y:.1f}" r="4.800" fill="#ffd98a"/><circle cx="{X-1.2:.1f}" cy="{Y-1.4:.1f}" r="1.700" fill="#fff8e0"/></g>'
         s+=f'<g class="q">{P(g,f_("#f8f2e4"))}</g>'
     return s+lz
-def santana_nome():   # aviacao dos anos 40: o A sem travessa e uma asa; filete aceso dentro da letra
-    H=50; W=43; e=13.2; A=Polygon([(0,0),(W/2-e*.36,-H),(W/2+e*.36,-H),(W,0),(W-e,0),(W/2,-H+e*1.35),(e,0)]); X=0; L=[]
-    for c in 'SANTANA':
-        if c=='A': L.append(AF.translate(A,X,0)); X+=W-1.5
-        else: g=palavra('Ombro',c,H/.8,0,0)[0]; g=AF.scale(g,1.25,1,origin=(0,0)); b=g.bounds; g=AF.scale(g,1,H/(b[3]-b[1]),origin=(0,0)); b=g.bounds; g=AF.translate(g,X-b[0]+(2 if c!='T' else -3),-b[3]); L.append(g); X+=b[2]-b[0]+(5 if c!='T' else -4)
-    x0,x1=L[0].bounds[0],L[-1].bounds[2]; L=[AF.skew(AF.translate(g,300-(x0+x1)/2,182),xs=-9,origin=(300,182)) for g in L]; s='<defs>'+lg('sx',(0,'#ffffff'),(.48,'#c3ccd6'),(.52,'#8d99a8'),(1,'#e6ebf0'))+'</defs>'
-    for g in L: m=g.buffer(-4.1); s+=f'<g class="q">{P(bloco3(g,2.6,3.2).buffer(2.2,join_style=2),f_("#0e1c36"))}{P(g,f_("url(#sx)"))}{P(g.buffer(-3.0),f_("#17366f"))}{P(m,f_("#f6f8fb"))}</g>'
+def santana_nome():   # aviacao dos anos 40: caixa larga, A sem travessa como cauda de aviao, um filete no meio do traco
+    H=46; e=12.5; W=46; A=Polygon([(0,0),(W/2-e*.5,-H),(W/2+e*.5,-H),(W,0),(W-e*1.06,0),(W/2,-H+e*1.5),(e*1.06,0)]); q=lambda *p:LineString(p).buffer(e/2,cap_style=2,join_style=2,mitre_limit=8)
+    N=Polygon([(0,0),(0,-H),(e*1.15,-H),(30,-e*1.55),(30,-H),(30+e,-H),(30+e,0),(30-e*.15,0),(e,-H+e*1.55),(e,0)]); T=unary_union([box(0,-H,38,-H+e),box(19-e/2,-H,19+e/2,0)]); r=e/2; S=LineString([(37,-H+r),(r+7,-H+r),(r,-H+r+7),(r,-H/2-6),(r+6,-H/2),(37-r-6+3,-H/2),(37-r+3,-H/2+6),(37-r+3,-r-7),(37-r-4,-r),(1,-r)]).buffer(r,cap_style=2,join_style=2)
+    fil=dict(A=[[(e*.55,-1),(W/2,-H+4.5),(W-e*.55,-1)]],N=[[(e/2,-3),(e/2,-H+7),(30+e/2,-7),(30+e/2,-H+3)]],T=[[(3,-H+r),(35,-H+r)],[(19,-H+r),(19,-3)]],S=[[(34,-H+r),(r+7,-H+r),(r,-H+r+7),(r,-H/2-6),(r+6,-H/2),(37-r-3,-H/2),(37-r+3,-H/2+6),(37-r+3,-r-7),(37-r-4,-r),(4,-r)]])
+    X=0; L=[]
+    for c,k in zip('SANTANA',(0,4,3,-5,4,4,0)): g=dict(A=A,N=N,T=T,S=S)[c]; f=unary_union([LineString(p) for p in fil[c]]); L.append((AF.translate(g,X,0),AF.translate(f,X,0))); X+=g.bounds[2]+k+1.5
+    x1=L[-1][0].bounds[2]; pos=lambda g:AF.skew(AF.translate(g,300-x1/2,180),xs=-8,origin=(300,180)); s='<defs>'+lg('sx',(0,'#ffffff'),(.47,'#ccd5de'),(.53,'#93a0af'),(1,'#eef2f6'))+'</defs>'
+    for g,f in L: g,f=pos(g),pos(f); s+=f'<g class="q">{P(bloco3(g,2.4,3).buffer(2.4,join_style=2),f_("#10203f"))}{P(g,f_("url(#sx)"))}{P(f.buffer(1.15,cap_style=2,join_style=2),f_("#1f4fa3"))}</g>'
     return s
+def diadema():   # chapa de aco cortada: canto chanfrado, ponte de estencil fina, rebite; a ferrugem do Designer por cima
+    B,H=152,72; e=20; c=7; cf=lambda x0,y0,x1,y1,k=c:Polygon([(x0+k,y0),(x1-k,y0),(x1,y0+k),(x1,y1-k),(x1-k,y1),(x0+k,y1),(x0,y1-k),(x0,y0+k)])
+    Dd=Polygon([(0,-H),(38,-H),(54,-H+16),(54,-16),(38,0),(0,0)]).difference(Polygon([(e,-H+e-3),(31,-H+e-3),(54-e,-H+e+3),(54-e,-e-3),(31,-e+3),(e,-e+3)])); I_=box(0,-H,e,0); Aa=Polygon([(0,0),(0,-H+18),(18,-H),(38,-H),(56,-H+18),(56,0),(56-e,0),(56-e,-17),(e,-17),(e,0)]).difference(Polygon([(e,-34),(e,-H+e+5),(e+4,-H+e),(56-e-4,-H+e),(56-e,-H+e+5),(56-e,-34)])); E_=box(0,-H,46,0).difference(unary_union([box(e,-H+17,50,-45),box(e,-28,50,-17)])).difference(Polygon([(46,-H),(46,-H+8),(38,-H)])).difference(Polygon([(46,0),(46,-8),(38,0)])); Mm=Polygon([(0,0),(0,-H),(20,-H),(37,-40),(54,-H),(74,-H),(74,0),(74-e+2,0),(74-e+2,-36),(43,-14),(31,-14),(e-2,-36),(e-2,0)])
+    ponte=dict(D=[box(24,-H-1,28,1)],A=[box(26,-H-1,30,-H+22)],E=[box(-1,-38.5,e+1,-34.5)],M=[],I=[]); X=0; L=[]; reb=''
+    for ch in 'DIADEMA': g=dict(D=Dd,I=I_,A=Aa,E=E_,M=Mm)[ch]; g=g.difference(unary_union(ponte[ch])) if ponte[ch] else g; L.append((ch,AF.translate(g,X,0))); X+=g.bounds[2]+7
+    X-=7; k=404/X; f=lambda g:AF.translate(AF.scale(g,k,k,origin=(0,0)),300-404/2,B); T=unary_union([f(g) for _,g in L])
+    pal=M.palavra; M.palavra=lambda n,t,*a,**kw:[T] if n=='Stencil' else pal(n,t,*a,**kw)
+    try: o=M.B['diadema']()
+    finally: M.palavra=pal
+    for ch,g in L:
+        x0=g.bounds[0]; pts=[(x0+e/2,-H+10),(x0+e/2,-10)] if ch in 'DIEM' else [(x0+e/2,-9),(x0+56-e/2,-9)]
+        for a,b in pts: Y=B+b*k; Xr=300-202+a*k; reb+=f'<circle cx="{Xr+.6:.1f}" cy="{Y+1:.1f}" r="3.400" fill="#000" opacity=".5"/><circle cx="{Xr:.1f}" cy="{Y:.1f}" r="3" fill="#8f9aa2"/><circle cx="{Xr-.9:.1f}" cy="{Y-1:.1f}" r="1.300" fill="#e9eef1"/>'
+    i=o.index('class="nm"'); j=o.index('>',i)+1; p=1; z=j
+    import re
+    for m in re.finditer(r'<g\b|</g>',o[j:]):
+        p+=1 if m.group()!='</g>' else -1
+        if p==0: z=j+m.start(); break
+    return o[:z]+reb+o[z:]

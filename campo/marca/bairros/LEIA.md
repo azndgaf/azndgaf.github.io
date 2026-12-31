@@ -25,3 +25,6 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 - *Proposta da Direção:* em `Sempre`, a primeira visita toca inteira e as outras tocam uma versão curta, de 1,5 s. Só conta como entrada depois de 40 m para dentro, e o mesmo bairro espera 3 minutos para repetir, para não piscar andando na divisa.
 - Não aparece durante perseguição, tiroteio ou cena: espera acalmar.
 - `Nunca` também marca o bairro como descoberto no mapa.
+
+## Letra e matéria (31/12, 13h)
+O Victor: *"as tipografias ainda tão pobres"*. Regra: **fonte pronta é só o osso.** Cada nome é deformado, cortado ou costurado com o desenho: a antena da Paulista é o I, o sol de Heliópolis é o Ó, o pneu de Interlagos é o O, as lâmpadas de Pinheiros são os pingos do i, o pingo de Lima é a alta da bolsa. Letras em `fonte/letra4.py`; matéria do Designer de Interiores em `materia/`.

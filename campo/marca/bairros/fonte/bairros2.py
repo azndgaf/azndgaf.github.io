@@ -109,7 +109,7 @@ D['baixada']=('Baixada','<clipPath id="mr"><rect x="110" y="0" width="380" heigh
 import letra4 as L4
 mt=lambda k:L4.M.B[k]()
 for k,n in dict(mooca='Mooca',liberdade='Liberdade',centro='Centro',paraisopolis='Paraisópolis',diadema='Diadema',ipiranga='Ipiranga',baixada='Baixada').items(): D[k]=(n,mt(k))
-D['heliopolis']=('Heliópolis',L4.heliopolis()); D['interlagos']=('Interlagos',L4.interlagos()); D['morumbi']=('Morumbi',L4.morumbi())
+D['diadema']=('Diadema',L4.diadema()); D['heliopolis']=('Heliópolis',L4.heliopolis()); D['interlagos']=('Interlagos',L4.interlagos()); D['morumbi']=('Morumbi',L4.morumbi())
 D['ibirapuera']=('Ibirapuera',ibira3.ibirapuera(L4.ibirapuera_nome()))
 tira=lambda t:re.sub(r'<text .*?</text>','',t,flags=re.S)
 D['jardins']=('Jardins',L4.jardins_nome()+tira(D['jardins'][1])); D['pinheiros']=('Pinheiros',tira(D['pinheiros'][1])+L4.pinheiros_nome()); D['santana']=('Santana',tira(D['santana'][1])+L4.santana_nome())

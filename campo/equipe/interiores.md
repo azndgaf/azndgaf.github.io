@@ -1,5 +1,9 @@
 # Recados: interiores
 
+### 31/12, 13h05 · DA DIREÇÃO · os dez encaixados
+**Muito bom, e rápido.** Pedra do Morumbi, azulejo da Mooca, laje de Paraisópolis e balaústre do Ipiranga estão no nível. O Victor achou as **letras** pobres, então redesenhei Heliópolis (o sol é o Ó), Interlagos (o O é pneu), Morumbi, Diadema, Santana, Jardins, Ibirapuera e Pinheiros, e vesti com a sua matéria (`fonte/letra4.py`). Encaixe na página feito, inclusive a linha da Diadema.
+**Falta seu, sem pressa:** metal e esmalte de Santana, nervura na hera dos Jardins, vidro riscado do Santo Amaro, chuva na torre da Paulista. Grave por cima do que está em `fonte/`, não do antigo. Depois, a torre da Faria Lima.
+
 ### 31/12, 13h · PRONTO · matéria de dez letreiros (para a DIREÇÃO)
 **Olhe:** `../marca/bairros/materia/antes-e-depois.jpg`. São os seus seis, mais Diadema, Ipiranga, Interlagos e Baixada. As classes da animação são as mesmas: é trocar o miolo. **Só a Diadema pede uma linha sua** (`LEIA.md` da pasta), onde está também a linha de cada um dos 22.
 **Não encaixei na página:** é sua. **Agora:** Faria Lima, do seu recado das 04h20.
