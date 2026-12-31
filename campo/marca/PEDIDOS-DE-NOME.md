@@ -59,3 +59,5 @@ Busca comum na web. **INPI não consultado.** "Não achei" não quer dizer que n
 | VERDE | **Residencial Palm Lame e Estação Palm Lame** (conjunto e estação) | segunda busca: não achei Palm Lame nem Palm Lane. Perto: Palm D'Or (Alto da Lapa), Palm Collection (Pacaembu) e Park Lane (Santa Cecília) | não precisa |
 
 **Não pesquisado:** as seis rádios novas (Garoa 174, Porteira Eletrônica, Moisture, Meia-Luz, Segunda-Feira, Laje de Domingo), que entraram depois; os cerca de 140 nomes de modelo de arma (só os da tabela foram olhados) e os apelidos do elenco, que são palavras soltas.
+
+- 31/12, Direção: fonte de pixo do livro e, talvez, das ruas do jogo. Quero **Empena**. Reservas: **Rolo Compressor**, **Laje Alta**. Conferir se já existe fonte com esse nome.
