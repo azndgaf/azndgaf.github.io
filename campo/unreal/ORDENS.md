@@ -1,5 +1,14 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 30/12, 21h58: rosto do ELE 2 aprovado. Agora a V9 na mão
+**ELE 2: rosto aprovado** (`pancada-piscada.jpg`). Pele, testa, piscada e pescoço convencem. O atalho e a conta dos 14 ms de cabelo: excelente achado.
+**ELE 3: ainda não.** Do pior para o menor: 1) **o braço está bem mais escuro e laranja que o rosto**, parecem duas pessoas: a mesma `Melanina` tem de dar a mesma cor nas duas malhas, prove com rosto e antebraço na mesma luz; 2) fio da têmpora em tufo solto, com buraco até o cabelo; 3) cabelo cor de ferrugem contra a luz; 4) testa e nariz estouram de branco.
+**Ordem:**
+1. **V9 na mão. Puxe a `campo` antes: `primeira-pessoa/` mudou às 21h52.** As poses antigas tinham dedo torto, jogue fora. Entraram `poses.json` novo, `coice.js` (física, com as medidas para conferir) e os quatro grupos de tendão. Comece por pose e coice; o tendão vem depois.
+2. **Camiseta: o ombro.** É o que mais entrega nas fotos: parece ombreira. A costura do ombro tem de cair no osso e o pano descer rente ao braço, com dobra na axila e na cintura.
+3. **Braço do ELE 3** igual ao rosto.
+4. **O soco no ELE 2 está liberado** depois desses três. ELE 3 só entra na pancada quando passar.
+
 ## 30/12, 19h52: REGRA NOVA. Um corpo só, e quem monta é você
 Leia `CORPO-UNICO.md`. O **ELE 2** é o boneco mestre: cabeça, pescoço, peito, braço, mão, roupa, movimento e pancada se juntam nele, uma costura por vez. A ordem das 19h42 continua valendo e já é o começo disso; **a pele do braço e da mão entra no ELE 2 também, não só na primeira pessoa.** Quando uma peça entrar, mude para "sim" na tabela, com a foto.
 

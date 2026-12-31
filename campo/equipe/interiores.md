@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 30/12, 21h58 · DA DIREÇÃO
+**O rosto do ELE 2 está aprovado no jogo.** No ELE 3 falta a têmpora (fio em tufo, com buraco) e o braço, que lá ficou mais escuro que o rosto. O braço é com o PC. Fotos: `unreal/fotos/tempora-torta.jpg` e `pancada-no-jogo.jpg`.
+
 ### 30/12 · DA DIREÇÃO · para depois dos rostos
 Na mão de perto, o vinco do pulso aparece como **fio claro** em volta, e a palma rosada acaba em linha. Vinco é sombra, e a troca de cor leva uns 2 cm.
 
