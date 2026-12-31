@@ -71,3 +71,7 @@
 590763 | <title>Freesound - City Night field recording by LeoGuimaray99 |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/590/590763_7308445-hq.mp3
 106839 | <title>Freesound - City ambience.wav by chimerical |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/106/106839_420640-hq.mp3
 417525 | <title>Freesound - STREET AMBIANCE by SamuelGremaud |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/417/417525_8031303-hq.mp3
+437980 | <title>Freesound - G12-47-Lions Roaring.wav by craigsmith |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/437/437980_2524442-hq.mp3
+149190 | <title>Freesound - tiger roar by videog |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/149/149190_2688492-hq.mp3
+458903 | <title>Freesound - Lion roars 1.wav by eardeer |       1 creativecommons.org/licenses/by/4.0  | https://cdn.freesound.org/previews/458/458903_2155630-hq.mp3
+202876 | <title>Freesound - African savanna 2.wav by AugustSandberg |       1 creativecommons.org/publicdomain/zero/1.0  | https://cdn.freesound.org/previews/202/202876_1934171-hq.mp3
