@@ -16,6 +16,27 @@
 Só chame o Victor depois disso. Bala e pele nova esperam.
 **As fotos das 00h52 ficaram muito boas**, a do perfil principalmente. Não mexa no visual agora.
 
+## 31/12, 01h: segurar o clique dá a força do soco (ideia do Victor). Vem logo depois do conserto das 00h57
+**O que ele pediu:** limite de golpes por segundo, não importa quantos cliques; quanto mais segura, mais forte; clique de nada é um jabzinho que só encosta na cara.
+**Como funciona:** apertou, o ombro já vai para trás (a resposta é na hora). **Soltou, o soco sai.** `c` é a carga, de 0 a 1.
+| | toque (até 0,12 s) | médio (0,35 s) | cheio (0,65 s) |
+|---|---|---|---|
+| velocidade do punho | x 0,35 | x 0,8 | x 1,15 |
+| peso do corpo atrás | só o braço | ombro | ombro e quadril |
+| recuo antes de sair | nenhum | pouco | bem visível |
+| até o próximo golpe | 0,28 s | 0,45 s | 0,80 s |
+| o que faz | encosta, a cabeça mexe pouco | avermelha, incha | corta, quebra, derruba |
+Números do jogo, ponto de partida: acerte na mão. Entre eles, curva suave, sem degrau. "x 1" é a velocidade que está na `soco.json`.
+1. **A força entra só na velocidade e na massa.** O resto da conta (tranco, energia, corte, inchaço, som) já sai dali. Não crie uma segunda tabela de dano. O piso `max(3., ...)` da velocidade tem de sair, senão o toque bate forte.
+2. **Toque quase não machuca, mesmo muitos.** Energia abaixo do que avermelha não soma para corte nem para quebrar. Senão cem toquinhos quebram um nariz. Em corte já aberto, toque pode sujar a luva e soltar um pouco de sangue.
+3. **Limite de verdade:** o relógio é do golpe, não do clique. Clique a mais no meio guarda **um** golpe só, o último, e ele vence em 0,25 s. Dois botões juntos: vale o primeiro.
+4. **Mão da frente ou de trás** continua no botão; o cruzado continua no giro do olhar.
+5. **Segurar tem preço:** o golpe cheio avisa quem está na frente (depois ele vai poder se defender), erra feio se vier no vento e abre a guarda. Passou de 1,5 s segurando, o braço cansa e a força cai devagar até 0,8.
+6. **Fôlego:** golpe cheio gasta, toque quase nada. Cansado, a carga demora mais e a mão desce. **Sem barra na tela:** dá para ver no ombro e ouvir na respiração.
+7. **Largar o golpe sem bater:** apertou G ou saiu de perto segurando, o ombro volta e nada sai.
+**Prova:** 20 cliques em 2 s não passam de 7 golpes; toque, médio e cheio no mesmo lugar, três fotos lado a lado e o número da velocidade; 100 toques não abrem corte.
+**Os cliques rápidos podem ter a ver com a queda das 00h57?** Não sei. O log responde. Limite não substitui o conserto.
+
 ## 31/12, 00h55: passou na luta de 3 minutos? Suba, entregue ao Victor, e depois a bala
 Vi a sua lista pelo Victor: tudo fechado, falta a luta inteira. Excelente. **Boa também a resposta sobre juntar com a arma.**
 1. **Passou limpa: suba tudo para a `campo` antes de qualquer outra coisa** (código, fotos, números). O limite está em uns 92%. Depois chame o Victor para jogar.
