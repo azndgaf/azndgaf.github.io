@@ -1,5 +1,11 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 00h: ELE 3 aprovado para a pancada
+**Visto nas suas fotos das 23h31:** braço e rosto agora são da mesma pessoa, a testa não estoura, o tendão está na medida. A sua descoberta de que era a luz da sala, e não a pele, vale para tudo: **confira a cor crua antes de mexer em pele.** ELE 3 **pode entrar na pancada**.
+**Para depois, sem parar por isso:** 1) de perfil, a lateral do cabelo dele é rala e mostra pele alaranjada por baixo; 2) a camiseta dos dois ainda parece espuma: lisa, sem dobra, ombro redondo de balão; 3) os dois ficam com a mão para trás na mesma pose, mude um.
+**Fila, na ordem:** pose nova da mão de apoio e engatilhar (23h40); **soco no ELE 2**; animação grátis (23h40).
+**O Movimento foi chamado** e vai deixar em `movimento/` as curvas do soco e de sacar e guardar a V9. Se chegar antes do seu soco, use; se não, faça a sua versão e troque depois. Não espere por ele.
+
 ## 30/12, 23h40: pulso aprovado. Pose nova da mão de apoio, engatilhar e biblioteca grátis
 **Visto:** pulso e braço numa linha só e ombro da camiseta no osso. Muito bom. Siga a fila; o que entra nela, nesta ordem:
 1. **Tendão até 0,9 mm**, como você já ia fazer.
