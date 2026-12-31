@@ -1,5 +1,12 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 00h05: o soco só fica pronto COM os machucados (decisão do Victor)
+O Victor viu a sua lista e decidiu: **o atalho do soco só é entregue a ele com corte, sangue e nariz quebrado dentro.** Tranco, vermelho, inchaço e roxo sozinhos não contam como pronto.
+- **Continue subindo tudo para a `campo` a cada passo** (código, fotos, medida): o limite da semana está em uns 90% e pode acabar no meio. Segurar é só o atalho e o "está pronto".
+- **As folhas de ferida do ELE 2 estão a caminho,** pintadas na mesma régua das folhas de pele (`ROSTO.md`): corte, roxo, inchaço e caminho do sangue no tempo. Pasta `prontos/feridas-rosto/`. Termine o tranco e o inchaço; quando chegar no corte, puxe a `campo` antes de começar.
+- **O que o Victor quer ver:** corte que abre no lugar certo, nariz que entorta e sangra pelas duas narinas, boca que sangra, e **sangue bonito**: fino é vermelho, grosso é quase preto, molhado brilha, seco não. Nunca vermelho vivo e chapado. Regras em `FERIDAS.md` ("Onde a gente sangra") e `SANGUE.md`.
+- **Nada aparece de uma vez.** Primeiro soco: vermelho. Depois o nariz pinga. A cara conta a briga.
+
 ## 31/12, 00h: ELE 3 aprovado para a pancada
 **Visto nas suas fotos das 23h31:** braço e rosto agora são da mesma pessoa, a testa não estoura, o tendão está na medida. A sua descoberta de que era a luz da sala, e não a pele, vale para tudo: **confira a cor crua antes de mexer em pele.** ELE 3 **pode entrar na pancada**.
 **Para depois, sem parar por isso:** 1) de perfil, a lateral do cabelo dele é rala e mostra pele alaranjada por baixo; 2) a camiseta dos dois ainda parece espuma: lisa, sem dobra, ombro redondo de balão; 3) os dois ficam com a mão para trás na mesma pose, mude um.
