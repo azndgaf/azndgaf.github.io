@@ -1,0 +1,16 @@
+# O mapa novo: ruas de verdade, em peças (Victor, 31/12, 01h09)
+"esse mapa tá muito tosco, precisamos fazer as ruas mais reais, numa escala, considerando os bairros que eu tinha escolhido, com a facilidade de ir adicionando outros."
+**O mapa de quadradinhos (`../mundo.py`) está aposentado** assim que o Victor aprovar este.
+
+## Como funciona
+- **Rua, curva e quarteirão em tamanho real, 1 para 1.** Nada é encolhido dentro do bairro.
+- **O que encolhe é a distância entre os bairros,** a partir da Paulista: até 2,1 km é real; depois, quase metade; depois de 6 km, um quarto. Paulista, Augusta e a borda dos vizinhos ficam contínuas.
+- **Costura:** onde dois bairros se encontram nasce uma avenida, e as ruas dos dois lados terminam nela. Entre Santana e o centro a costura é o rio de cima; entre Morumbi, Paraisópolis, Capão e o resto, o outro rio, com as marginais.
+- **Bairro novo é uma linha em `BAIRROS`, no `mapa.py`:** nome, longitude, latitude e quanto de terra ele puxa. Os vizinhos abrem espaço sozinhos.
+- **Tamanho:** 83 km² de cidade, mais serras, represa e Baixada. O mapa antigo tinha 60 ao todo.
+
+## Falta
+1. **Diadema e Baixada:** são outras cidades e não estão nestes dados. Diadema entra no vão entre Ibirapuera e a represa.
+2. **Fonte antes de publicar.** As ruas vieram de um arquivo de pesquisa da USP que não diz a licença nem a origem do traçado. Serviu para provar a ideia. **Os dados e as imagens não entram neste repositório** até serem trocados por OpenStreetMap (ODbL) ou GeoSampa (CC BY-SA), baixados direto. O script é o mesmo.
+3. Mão, faixas, viadutos em dois andares, ladeira de verdade, estrada da serra, trem e metrô.
+4. As praças verdes são quarteirões grandes sem rua por dentro: conferir uma a uma.
