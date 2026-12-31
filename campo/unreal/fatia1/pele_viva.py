@@ -1,10 +1,11 @@
 # Pele viva no material do MetaHuman: mesma conta e mesmo número de melanina no rosto, no pescoço, no braço e na mão. As rugas que mexem continuam sendo as dele.
+import re
 import unreal as X
 E=X.EditorAssetLibrary; ML=X.MaterialEditingLibrary; MP=X.MaterialProperty; T='/Game/Gente/Pele/Tex/'
 VISTA=('frente','esq','dir'); SUF=('mse','opp','ccl','n')
 GENTE={'ELE_2':dict(Melanina=.275,Olho=171.85,Nariz=166.78,Boca=164.65,Queixo=160.3,Pup=6.57,Meio=.035,PontaNariz=13.04,FrenteOrelha=.94,OmbroX=18.1,CotoveloX=36.4,PunhoX=50.84,PunhoY=16.58,PunhoZ=104.29),
        'ELE_3':dict(Melanina=.108,Olho=165.74,Nariz=160.73,Boca=159.2,Queixo=152.9,Pup=6.5,Meio=-.02,PontaNariz=13.27,FrenteOrelha=-.5,OmbroX=19.,CotoveloX=35.9,PunhoX=49.43,PunhoY=15.44,PunhoZ=100.72)}
-GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1,ForcaTendao=1.,Nuca=0.,Fecha=0.,MusculoD=0.,MusculoE=0.)
+GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1,ForcaTendao=1.,Nuca=0.,Fecha=0.,MusculoD=0.,MusculoE=0.,Roxo=0.)
 COMUM='''
 #define LE(t,u) Texture2DSample(t, View.MaterialTextureBilinearClampedSampler, u)
 float3 n0 = normalize(Np); float Ep = 640/Pup; float ax = abs(P.x-Meio);
@@ -55,12 +56,13 @@ if (tm > .01) {
   float2 g = float2((dot(q,fr)-1.5*z)/(.62*z), dot(q,cross(fr,D))/(.56*z)); float m = smoothstep(1.2,.8,pow(pow(abs(g.x),2.6)+pow(abs(g.y),2.6),.385))*smoothstep(.25,.5,dot(nq,D)); unha = max(unha,m); lua = max(lua,m*smoothstep(-.45,-.8,g.x)); }
 }
 junta *= 1-unha; mse.g *= 1+junta*1.1*ForcaMao; mse.r *= 1+junta*.12*ForcaMao;
+float VERM = 0; if (dot(GolpeF,1) > .001) { float3 z = float3(dot(P-GolpeA,P-GolpeA),dot(P-GolpeB,P-GolpeB),dot(P-GolpeC,P-GolpeC)); VERM = saturate(dot(GolpeF, exp(-z*(1+.35*r1+.25*r2)/7.0))); mse.g += VERM*.40*(1-.6*Roxo); }      // onde pegou: sangue sobe na pele, borda torta
 float M = Melanina*pow(max(mse.r,.01)/.78,.85), S = .0094*pow(max(mse.g*Cora,.02)/.135,1.45);
 float2 u = float2(sqrt(saturate(M/.60))*127+.5, sqrt(saturate(S/.12))*63+.5)/float2(128,64);
 float3 c = pow((Texture2DSampleLevel(Lut,View.MaterialTextureBilinearClampedSampler,u,0).rgb+.055)/1.055,2.4);
 c *= 1-mse.b*float3(.24,.115,.035); c *= 1-ccl.r*float3(.17,.24,.27); c *= 1-ccl.b*float3(.46,.44,.38);
 c = lerp(c, lerp(c,c*float3(1.12,1.2,1.3)+float3(.03,.015,.015),.8)+lua*.03, unha*ForcaMao);
-c *= 1-VEIA*float3(.16,.07,.05);
+c *= 1-VEIA*float3(.16,.07,.05); c *= lerp(1, float3(.60,.46,.62), saturate(VERM*1.2)*Roxo);
 // têmpora e testa: raiz do cabelo na pele, torta e com falha, passando um pouco dos fios para a divisa não ser um corte
 float avz = Avanca*Ep/2048*(1+.6*r1); float cab = LE(frente_opp,uf+float2(sign(P.x-Meio)*avz*saturate(ax/4),-avz*.35)).b*wf + (LE(esq_opp,ul+float2(avz,0)).b*we + LE(dir_opp,ul+float2(avz,0)).b*(1-we))*(1-wf);
 if (Fecha > 0) for (int s=-2;s<=2;s++) { float2 o = float2(avz*.6, s*.7*Ep/4096); cab = max(cab, Fecha*(LE(esq_opp,ul+o).b*we + LE(dir_opp,ul+o).b*(1-we))*(1-wf)); }      // fecha a falha entre o tufo da têmpora e o cabelo
@@ -87,6 +89,11 @@ float boch = dentro*smoothstep(2.2,3.4,ax)*smoothstep(Queixo,Queixo+2,P.z)*smoot
 float quebra = lerp(1, lerp(.25,1,saturate(.5+.8*ru.n(P*.95+float3(P.x>Meio?5:19,0,0)))), boch*QuebraRuga);
 return normalize(float3(NB.xy*quebra+float2(dot(d,tg),dot(d,bt))*ForcaRelevo*Forca, NB.z));
 '''
+GOLPE='''// a carne do rosto: afunda onde pegou, atrasa embaixo do nariz (bochecha, boca, queixo) e incha. Os vetores chegam prontos, em cm no mundo
+float ax = abs(Pv.x-Meio); float3 q = Pv-SocaP; float3 o = SocaD*exp(-dot(q,q)/9.5)*smoothstep(Queixo-.5,Queixo+2,Pv.z);
+float mole = smoothstep(Nariz+3.2,Boca+.4,Pv.z)*smoothstep(Queixo+.2,Queixo+3.2,Pv.z)*smoothstep(8.2,6.2,ax)*smoothstep(FrenteOrelha,FrenteOrelha+4.5,Pv.y)*lerp(.75,1,smoothstep(.8,3.2,ax)); o += Mole*mole;
+float3 z = float3(dot(Pv-GolpeA,Pv-GolpeA),dot(Pv-GolpeB,Pv-GolpeB),dot(Pv-GolpeC,Pv-GolpeC)); o += Nw*dot(GolpeI, exp(-z/5.5)); return o;'''
+ZERADOS=('GolpeA','GolpeB','GolpeC','GolpeF','GolpeI','SocaP','SocaD','Mole')      # quem manda é o jogo; parado, tudo zero
 def nos(m,c):                                           # os nós deste material, por classe
     return [o for o in X.ObjectIterator(c) if o.get_path_name().startswith(m.get_path_name()+':') or o.get_outer()==m]
 def poe_na_mae(caminho):
@@ -115,11 +122,14 @@ def poe_na_mae(caminho):
         if n not in F: s=novo(X.MaterialExpressionScalarParameter,x0-100,y); y+=90; s.set_editor_property('parameter_name','Pele '+n); s.set_editor_property('default_value',v); F[n]=(s,'')
     for n,v in PARTES.items():
         if n not in F: s=novo(X.MaterialExpressionVectorParameter,x0-100,y); y+=180; s.set_editor_property('parameter_name','Pele '+n); s.set_editor_property('default_value',X.LinearColor(*v,1)); F[n]=(s,'')
+    for n in ZERADOS:
+        if n not in F: s=novo(X.MaterialExpressionVectorParameter,x0-100,y); y+=180; s.set_editor_property('parameter_name','Pele '+n); s.set_editor_property('default_value',X.LinearColor(0,0,0,0)); F[n]=(s,'')
+    F['Pv']=(novo(X.MaterialExpressionPreSkinnedPosition,x0,1200),''); F['Nw']=(novo(X.MaterialExpressionVertexNormalWS,x0,1300),'')
     for n,c in (('P',X.MaterialExpressionPreSkinnedPosition),('Np',X.MaterialExpressionPreSkinnedNormal)): a=novo(c,x0,-900); v=novo(X.MaterialExpressionVertexInterpolator,x0+250,-900); ML.connect_material_expressions(a,'',v,''); F[n]=(v,'')
     F['UV']=(novo(X.MaterialExpressionTextureCoordinate,x0,-700),''); r=[]
     # dois nós: a cor original depende do relevo, então o relevo não pode depender da cor
-    for nome,cod,extra,saidas,liga in (('PeleViva cor',COMUM+COR,dict(BC=(br,'BaseColor'),RB=(br,'Roughness'),SB=(br,'Specular')),('Aspero','Espelho'),(('return','BaseColor'),('Aspero','Roughness'),('Espelho','Specular'))),('PeleViva relevo',COMUM+RELEVO,dict(NB=(br,'Normal')),(),(('','Normal'),))):
-        cu=novo(X.MaterialExpressionCustom,x0+600,0 if saidas else 600); cu.set_editor_property('description',nome); cu.set_editor_property('output_type',X.CustomMaterialOutputType.CMOT_FLOAT3); cu.set_editor_property('code',cod); I=[]; usa={n:v for n,v in {**F,**extra}.items() if n in cod}
+    for nome,cod,extra,saidas,liga in (('PeleViva cor',COMUM+COR,dict(BC=(br,'BaseColor'),RB=(br,'Roughness'),SB=(br,'Specular')),('Aspero','Espelho'),(('return','BaseColor'),('Aspero','Roughness'),('Espelho','Specular'))),('PeleViva relevo',COMUM+RELEVO,dict(NB=(br,'Normal')),(),(('','Normal'),)),('PeleViva golpe',GOLPE,{},(),(('','WorldPositionOffset'),))):
+        cu=novo(X.MaterialExpressionCustom,x0+600,0 if saidas else 600); cu.set_editor_property('description',nome); cu.set_editor_property('output_type',X.CustomMaterialOutputType.CMOT_FLOAT3); cu.set_editor_property('code',cod); I=[]; usa={n:v for n,v in {**F,**extra}.items() if re.search(r'\b%s\b'%n,cod)}
         for n in usa: i=X.CustomInput(); i.set_editor_property('input_name',n); I.append(i)
         cu.set_editor_property('inputs',I); O=[]
         for n in saidas: o=X.CustomOutput(); o.set_editor_property('output_name',n); o.set_editor_property('output_type',X.CustomMaterialOutputType.CMOT_FLOAT1); O.append(o)

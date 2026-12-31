@@ -2,7 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-###### 30/12, 23h31: braço do ELE 3 igual ao rosto, e tendão na mão
+####### 00h06 · V9: mão de apoio nova e ferrolho. Soco: tranco certo, ainda NÃO é "pronto"
+**V9, feito:** pose `esquerda_apoio` nova. O pulso esquerdo no quadril caiu de 34 para **15 graus**, sem mexer em ombro nem cotovelo. **Engatilhar:** ela vem sem bala na agulha, o primeiro clique puxa o ferrolho, **E** puxa quando quiser, e bala que já estava na agulha pula fora e sai da conta. Recarga e coice com os números novos. 58 qps, 4.998 MB. Foto `v9-mao-apoio-ferrolho.jpg`.
+**V9, falta:** no puxar, o pulso esquerdo dobra **54 graus** (o LEIA pede até 43); a bala que pula ainda usa a cápsula vazia. Não testei a tecla E com a mão, só o clique pela prova.
+**Soco, feito:** jab, direto e cruzado no ELE 2. A cabeça anda **9, 11 e 17 cm**, igual em quatro repetições de cada, e volta à pose em até 2 s. A pele fica vermelha onde pegou, a bochecha atrasa e balança, som de carne e osso. Soco na nuca balança e não marca o rosto. 3 minutos de briga, 109 golpes: 54,9 qps, 1% pior 45,1, 13 travadas, 5.186 MB, 81 °C. Foto `soco-tranco.jpg`.
+**Soco, falta:** inchaço e roxo estão no código, mas **não conferi em foto**. Corte, sangue e nariz quebrado não existem ainda. ELE 3 ainda não apanha. As curvas do Movimento chegaram e entram agora.
+**Veio errado:** cabeça voando 38 cm num jab. Era a pausa da foto mexendo na física; sem foto não acontece.
+**TRAVADO:** biblioteca grátis (Infima e Cransh). Só baixo com o sim do Victor aqui na nossa conversa.
+**Atalho do soco:** segurado até ter os machucados, como o Victor decidiu.
+**Próximo:** curvas do Movimento, foto do inchaço, ELE 3 na pancada, e puxo a `campo` antes do corte.
+
+## 30/12, 23h31: braço do ELE 3 igual ao rosto, e tendão na mão
 **O braço nunca foi de outra cor.** Fotografei a cor crua, sem luz: bochecha 167/129/114, antebraço 170/131/116. Quem deixava laranja era a **luz da sala**: janela forte de um lado, rebate fraco e amarelo do outro. Rebate agora neutro e mais forte, janela mais fraca.
 **Prova no jogo, mesma luz:** bochecha **150/112/95**, braço **150/110/93**. A testa e o nariz não estouram mais nas quatro fotos paradas; colado na janela o lado do rosto ainda fica bem claro.
 **Cabelo do ELE 3:** acabou a ferrugem, é preto até contra a luz. O tufo da têmpora ganhou raiz na pele em volta, e a nuca também. De perto ainda sobra uma falha pequena.

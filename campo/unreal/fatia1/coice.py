@@ -17,7 +17,7 @@ class Coice:
     def soco(s, p):
         a = s.a; d = 2/s.maos; g = a['J']*p
         if a['ombro']: s.v += g/9; s.om += g*a['h']/a['I']; s.trv += g/15; s.elv += g*.011
-        else: I = a['I']*(2.45 if s.maos == 1 else 4.); M = 2.5 if s.maos == 1 else 3.9; s.om += g*a['h']/I; s.v += g/M; s.vy += g*.022*d; s.elv += g*.16*d**.6; s.trv += g/34
+        else: I = a['I']*(2.45 if s.maos == 1 else 4.); M = 2.5 if s.maos == 1 else 3.9; s.om += g*a['h']/I; s.v += g/M; s.vy += g*.036*d; s.elv += g*.16*d**.6; s.trv += g/34
         s.fov += g*a['macio']*.95; s.fxv += g*a['macio']*.072; s.bate = abs(p)
     def passo(s, dt, aperto, maos=2):
         s.maos = maos; s.aperto += (aperto-s.aperto)*(1-math.exp(-dt*16)); s.t += dt; s.bate = 0.; fica = []
@@ -29,7 +29,7 @@ class Coice:
         g, m, o = s.aperto, s.musc, s.a['ombro']; k = .74 if maos == 1 else 1.
         s.om = mola(s.th, s.om, (1.7+1.1*g+.8*m if o else 2.9+2.7*g+1.*m)*k, .50+.16*g+.12*m, dt); s.th += s.om*dt
         s.elv = mola(s.el, s.elv, 1.9+.7*m, .74, dt); s.el += s.elv*dt
-        s.v = mola(s.x, s.v, 3.4 if o else 2.6+.9*g+.6*m, .66, dt); s.x += s.v*dt; s.vy = mola(s.y, s.vy, 2.3, .68, dt); s.y += s.vy*dt
+        s.v = mola(s.x, s.v, 3.4 if o else 2.6+.9*g+.6*m, .66, dt); s.x += s.v*dt; s.vy = mola(s.y, s.vy, 1.8, .70, dt); s.y += s.vy*dt
         s.fov = mola(s.fo, s.fov, 11+7*g, .42+.2*g, dt); s.fo += s.fov*dt; s.fxv = mola(s.fx, s.fxv, 12+6*g, .5, dt); s.fx += s.fxv*dt
         s.trv = mola(s.tr, s.trv, 1.5, .72, dt); s.tr += s.trv*dt; s.estica = max(0., min(1., abs(s.th)*6+abs(s.x)*9))
     @property

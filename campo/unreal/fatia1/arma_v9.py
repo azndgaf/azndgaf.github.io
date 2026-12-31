@@ -47,7 +47,7 @@ class Mao:                                               # um braço: repouso li
         s.po, s.l = po, l; R = U.RelativeTransformSpace.RTS_COMPONENT; s.R = {}
         for n in ['upperarm', 'lowerarm', 'hand', 'upperarm_twist_01', 'upperarm_twist_02', 'lowerarm_twist_01', 'lowerarm_twist_02']+[d+k for d in DEDO.values() for k in ('_01', '_02', '_03')]+[d+'_metacarpal' for d in ('index', 'middle', 'ring', 'pinky')]:
             t = po.get_socket_transform('%s_%s' % (n, l), R); q = t.rotation; s.R[n] = (t.translation.to_tuple(), (q.x, q.y, q.z, q.w))
-        S, C, W = (s.R[n][0] for n in ('upperarm', 'lowerarm', 'hand')); s.dU, s.dF = un(me(C, S)), un(me(W, C)); s.L1, s.L2 = tam(me(C, S)), tam(me(W, C)); n0 = un(cr(s.dU, s.dF)); s.FU, s.FF = qi(quadro(s.dU, n0)), qi(quadro(s.dF, n0)); s.dH = un(me(s.R['middle_01'][0], W)); s.f = None; s.tw = None; s.pose = None; s.solto = False; s.fe = s.ru = 0.
+        S, C, W = (s.R[n][0] for n in ('upperarm', 'lowerarm', 'hand')); s.dU, s.dF = un(me(C, S)), un(me(W, C)); s.L1, s.L2 = tam(me(C, S)), tam(me(W, C)); n0 = un(cr(s.dU, s.dF)); s.FU, s.FF = qi(quadro(s.dU, n0)), qi(quadro(s.dF, n0)); s.dH = un(me(s.R['middle_01'][0], W)); s.f = None; s.tw = None; s.pose = None; s.solto = False; s.gmax = 2.2; s.fe = s.ru = 0.
         tira = lambda v, *E: un(tuple(v[i]-sum(pt(v, e)*e[i] for e in E) for i in range(3))); s.rad = tira(me(s.R['index_01'][0], s.R['pinky_01'][0]), s.dF); palma = (0, 0, 0)      # para o polegar e para o dorso, no repouso
         for d in ('index', 'middle', 'ring', 'pinky'): palma = so(palma, me(s.R[d+'_03'][0], s.R[d+'_01'][0]))
         s.dor = un(cr(s.dF, s.rad)); s.dor = s.dor if pt(s.dor, palma) < 0 else ve(s.dor, -1)
@@ -75,7 +75,7 @@ class Mao:                                               # um braço: repouso li
         def nota(f):                                      # antebraço e dorso numa linha só; passou do conforto, custa caro
             r = olha(f); x_ = (r[4]-12)/(30 if r[4] > 12 else 45); y_ = (r[5]+2)/(14 if r[5] > -2 else 18); k = x_*x_+y_*y_
             return (.16 if s.solto else .30)*f*f+2.2*max(0, abs(r[3])-.85)**2+.8*k+1.5*max(0, math.sqrt(k)-1)**2+(0 if s.f is None else .12*(f-s.f)**2)
-        L = [-2.2+.2*i for i in range(23)] if s.f is None else [s.f+k for k in (-.3, -.1, 0, .1, .3)]; bf = min(L, key=nota); s.vez = (getattr(s, 'vez', 0)+1) % 6; lon = min([-2.2+.2*s.vez+1.2*i for i in range(4) if -2.2+.2*s.vez+1.2*i < 2.3], key=nota); s.vai = lon if nota(lon) < nota(bf)-.12 else None if getattr(s, 'vai', None) is None or nota(s.vai) > nota(bf)-.12 else s.vai; bf = bf if s.vai is None else s.vai; bf = max(-2.2, min(2.2, bf)); s.f = bf if s.f is None else s.f+(bf-s.f)*(1-math.exp(-dt*13)); C, n, Rf, t, s.fe, s.ru = olha(s.f); s.tw = t if s.tw is None or abs(t-s.tw) > 2.6 else s.tw+(t-s.tw)*(1-math.exp(-dt*40))
+        L = [-2.2+.2*i for i in range(23)] if s.f is None else [s.f+k for k in (-.3, -.1, 0, .1, .3)]; bf = min(L, key=nota); s.vez = (getattr(s, 'vez', 0)+1) % 6; lon = min([-2.2+.2*s.vez+1.2*i for i in range(4) if -2.2+.2*s.vez+1.2*i < 2.3], key=nota); s.vai = lon if nota(lon) < nota(bf)-.12 else None if getattr(s, 'vai', None) is None or nota(s.vai) > nota(bf)-.12 else s.vai; bf = bf if s.vai is None else s.vai; bf = max(-s.gmax, min(s.gmax, bf)); s.f = bf if s.f is None else s.f+(bf-s.f)*(1-math.exp(-dt*13)); C, n, Rf, t, s.fe, s.ru = olha(s.f); s.tw = t if s.tw is None or abs(t-s.tw) > 2.6 else s.tw+(t-s.tw)*(1-math.exp(-dt*40))
         Ru = qm(quadro(un(me(C, S)), n), s.FU); eixo = s.dF; po, l = s.po, s.l; po.set_bone_location_by_name('upperarm_'+l, U.Vector(*S), U.BoneSpaces.COMPONENT_SPACE); s.gira('upperarm', Ru); s.gira('lowerarm', qm(Rf, qe(eixo, s.tw*.20))); s.gira('lowerarm_twist_02', qm(Rf, qe(eixo, s.tw*.62))); s.gira('lowerarm_twist_01', qm(Rf, qe(eixo, s.tw))); s.gira('hand', gh); s.C = C
 def le_poses():
     d = json.load(open(POSES, encoding='utf8')); N, H, T = d['ossos'], d['repouso_mm'], d['ponta_mm']; r = {}
@@ -91,7 +91,7 @@ ETQ = 'V9_mao'; PECAS = ('corpo', 'ferrolho', 'cano', 'gatilho', 'pente', 'estoj
 OMBRO = ((-18., 5.5, 145.), (18., 5.5, 145.)); OLHO = (0., 9.5, 170.)                                   # onde fica o olho dele no corpo
 ANC, PIV = (-7.5, 0, 1.76), (-11.6, 0, -4.7)             # alça de mira e ponto do punho em volta do qual o coice gira
 LUZ = ((14., 12., 192.), float(os.environ.get('V9_LUZ', '.45')))      # em cima e à esquerda do olho; candelas
-POS = dict(colado=((3.5, -21., 19.), (-1.0, .30, .12)), baixo=((7.5, -34., 30.), (-.75, .16, .10)), quadril=((5.5, -11.8, 44.5), (.012, .035, .02)), mira=((0, 0, 52.5), (0, 0, 0)), recarga=((3., -7.5, 40.), (.26, .24, -.42)))      # direita, cima, frente; bico para cima, para a esquerda, tomba
+POS = dict(colado=((3.5, -21., 19.), (-1.0, .30, .12)), baixo=((7.5, -34., 30.), (-.75, .16, .10)), quadril=((5.5, -11.8, 44.5), (.012, .035, .02)), mira=((0, 0, 52.5), (0, 0, 0)), recarga=((3., -7.5, 42.), (.25, .40, -.10)))      # direita, cima, frente; bico para cima, para a esquerda, tomba
 onda = lambda t: math.sin(t)+.5*math.sin(t*2.17+1.3)+.3*math.sin(t*3.71+4.1)
 def giro(g): return qm(qe((0, 0, 1), -g[1]), qm(qe((0, 1, 0), -g[0]), qe((1, 0, 0), g[2])))
 def malha(n): n = 'estojo' if n.startswith('estojo') else n.replace('_solto', ''); return DA+'SM_V9_%s/StaticMeshes/SM_V9_%s' % (n, n)
@@ -122,7 +122,7 @@ class Arma:
         for n, j in J.items(): (s.d if n.startswith('direita') else s.e).resolve(n.split('_')[1], j)
         s.zera(); s.on = False; [s.toca(n, 0.) for n in ('tiro1', 'tiro2', 'tiro3', 'tiro4', 'tiro5', 'corre', 'seco', 'sai', 'entra', 'tranca', 'pente_cai1', 'capsula1', 'capsula2', 'capsula3', 'capsula4')]
     def zera(s):
-        s.t = 0.; s.fila = []; s.co, s.lado, s.cab, s.arr = Coice('v9'), Mola(4.6, .6, 2), Mola(4.4, .55, 3), Mola(3.1, .62, 3); s.balas, s.camara = PENTE, True; s.tFer = s.tRec = s.solto = None; s.gat = -9.; s.sFixo = s.s = 0.; s.saque = s.cola = 0.; s.mira = s.dedo = s.rec = s.pux = s.calor = s.carne = s.fogo = 0.; s.ult = -9.; s.em = dict(de=None, alvo='apoio', t=9., d=.3, arco=(0, 0, 0), agora=None); s.qp = None; s.pente_visivel = True; s.caidos = {}; s.nest = 0; s.fD = None; s.yaw = s.pit = None; s.recFim = 9.; s.anda = s.pas = 0.; s.puxou = None
+        s.t = 0.; s.fila = []; s.co, s.lado, s.cab, s.arr = Coice('v9'), Mola(4.6, .6, 2), Mola(4.4, .55, 3), Mola(3.1, .62, 3); s.balas, s.camara = PENTE, bool(os.environ.get('PANCADA_PROVA')) and os.environ.get('PANCADA_V9') != 'puxa'; s.tEng = None; s.tFer = s.tRec = s.solto = None; s.gat = -9.; s.sFixo = s.s = 0.; s.saque = s.cola = 0.; s.mira = s.dedo = s.rec = s.pux = s.calor = s.carne = s.fogo = 0.; s.ult = -9.; s.em = dict(de=None, alvo='apoio', t=9., d=.3, arco=(0, 0, 0), agora=None); s.qp = None; s.pente_visivel = True; s.caidos = {}; s.nest = 0; s.fD = None; s.yaw = s.pit = None; s.recFim = 9.; s.anda = s.pas = 0.; s.puxou = None
     def liga(s, k):
         U.log('V9: %s' % ('na mao' if k else 'guardada')); s.on = k; s.luz.set_intensity(LUZ[1] if k else 0.); s.toca('corre', .25, .8); [a.set_actor_hidden_in_game(not k) for n, a in s.a.items() if n not in ('estojo1', 'estojo2', 'estojo3', 'estojo4', 'pente_solto', 'fogo')]
     def toca(s, n, v=1., tom=None):
@@ -134,7 +134,9 @@ class Arma:
     def aperta(s):
         if s.tRec is not None or s.saque < .8 or s.cola > .4 or (s.tFer is not None and s.t-s.tFer < .13): return
         s.ult = s.t; s.gat = s.t
-        if not s.camara: s.toca('seco', .5); return
+        if not s.camara:                                 # guardada ela vem sem bala na agulha: o primeiro clique puxa o ferrolho
+            if not s.engatilha(): s.toca('seco', .5)
+            return
         s.depois(.055 if s.dedo < .75 else .010, s.explode)
     def explode(s):
         if not s.camara: return
@@ -151,9 +153,14 @@ class Arma:
         s.depois(1.10, entrou)
         if ab: s.depois(1.46, lambda: s.arma('vazia'))
         else: s.recFim = 1.74; s.depois(1.74, lambda: setattr(s, 'tRec', None))
+    def engatilha(s):                                    # E, ou o primeiro clique: se já tinha bala na agulha, ela pula fora e some da conta
+        if s.tRec is not None or s.tFer is not None or s.balas < 1 or s.sFixo > 2 or s.saque < .8: return False
+        U.log('V9: engatilha, sobram %d' % (s.balas-1)); s.tRec = s.t-1.30; s.tEng = s.t; s.recFim = 9.; s.depois(.27, lambda: s.arma('vazia'))
+        if s.camara: s.depois(.45, lambda: (setattr(s, 'camara', False), s.joga()))
+        return True
     def arma(s, q):
         s.puxou = [s.t, None]; s.toca('corre', .8); s.empurra(0, .14, 0)
-        def solta(): s.puxou[1] = s.t; s.toca('tranca'); s.empurra(-.57, -.22, 0); s.balas -= 1; s.camara = True; s.sFixo = 0.; s.recFim = s.t-s.tRec+.58; s.depois(.60, lambda: (setattr(s, 'tRec', None), setattr(s, 'puxou', None)))
+        def solta(): s.puxou[1] = s.t; s.toca('tranca'); s.empurra(-.57, -.22, 0); s.balas -= 1; s.camara = True; s.sFixo = 0.; s.recFim = s.t-s.tRec+.58; s.depois(.60, lambda: (setattr(s, 'tRec', None), setattr(s, 'puxou', None), setattr(s, 'tEng', None)))
         s.depois(.30, solta)
     # ---- mão esquerda: onde ela gruda em cada hora. Tudo no espaço da arma
     def vai(s, alvo, d, arco=(-2.5, 0, 2.5)):
@@ -174,7 +181,7 @@ class Arma:
                 if s.puxou[1] is None: s.vai('puxa', .26, (-2.6, -3.4, 2.2))
                 elif s.t-s.puxou[1] < .11: s.vai('larga', .10, (0, 0, 0))
                 else: s.vai('apoio', .34, (-1, -3.8, 1.6))
-            elif s.sFixo > 2: s.vai('puxa', .25, (-2.6, -4, 2))
+            elif s.sFixo > 2 or s.tEng is not None: s.vai('puxa', .25, (-2.6, -4, 2))
             else: s.vai('apoio', .30, (0, -2.2, -.8))
         else: s.vai('apoio', .32, (0, -3.4, -1.4))
         q = s.qp or ((0, 0, 0), (0, 0, 0, 1)); al = e['alvo']; m = lambda A, B, t: {k: mistura(A[k], B[k], t) for k in A}
@@ -203,7 +210,7 @@ class Arma:
                 else:
                     x = CURSO*(1-min(1, w)**2)
                     if w >= 1: s.tFer = None; s.sFixo = 0.; x = 0.; s.balas -= 1; s.camara = True
-        if s.puxou: a, b = s.puxou; x = mi(ABERTA, CURSO, suave((t-a)/.22)) if b is None else CURSO*(1-min(1, (t-b)/.06)**2)
+        if s.puxou: a, b = s.puxou; x = mi(s.sFixo, CURSO, suave((t-a)/.22)) if b is None else CURSO*(1-min(1, (t-b)/.06)**2)
         s.s = x
         # molas
         pitch, yaw = vista.pitch, vista.yaw; pitch = (pitch+180) % 360-180; dy = 0. if s.yaw is None else (yaw-s.yaw+180) % 360-180; dp = 0. if s.pit is None else pitch-s.pit; s.yaw, s.pit = yaw, pitch; k = 1/max(dt, .004)/60; lim = lambda v, a: max(-a, min(a, v)); A = [lim(math.radians(dy)*k*.55, .09), lim(-math.radians(dp)*k*.5, .07), lim(-math.radians(dy)*k*.5, .1)]
