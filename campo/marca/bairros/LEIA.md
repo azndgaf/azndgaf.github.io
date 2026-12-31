@@ -28,3 +28,5 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 
 ## Letra e matéria (31/12, 13h)
 O Victor: *"as tipografias ainda tão pobres"*. Regra: **fonte pronta é só o osso.** Cada nome é deformado, cortado ou costurado com o desenho: a antena da Paulista é o I, o sol de Heliópolis é o Ó, o pneu de Interlagos é o O, as lâmpadas de Pinheiros são os pingos do i, o pingo de Lima é a alta da bolsa. Letras em `fonte/letra4.py`; matéria do Designer de Interiores em `materia/`.
+
+**Segunda volta (31/12, 13h20), com "olhar de diretor da Rockstar":** o letreiro é **uma coisa que só existe naquele bairro**, e o nome é feito dela. Baixada: prédios tortos da orla. Mooca: parede de cantina, o O é a pizza. Centro: letra de portaria de 1935, com pombo. Ipiranga: a espada do grito é o I. Liberdade: romano escrito com a construção do ideograma. Jardins: hera aparada, cerca elétrica e câmera que vira para você. Augusta: caixa de lata com seta de lâmpadas, metade queimada. Paraisópolis: nome pintado nas paredes. Fonte em `fonte/rua5.py`.
