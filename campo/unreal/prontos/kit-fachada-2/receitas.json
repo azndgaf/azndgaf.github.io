@@ -1,0 +1,184 @@
+{
+ "LEIA": "Mesmo jeito do kit-fachada/receitas.json: empilhe por z, x corre para a direita. Cor é número.",
+ "centro": {
+  "modulo": 2.7,
+  "terreo": [
+   "centro_loja",
+   0
+  ],
+  "andar": [
+   "centro_andar",
+   3.4,
+   "mais 2.8 por andar, de 2 a 5"
+  ],
+  "topo": "centro_topo",
+  "esquina": [
+   "esquina_loja",
+   "esquina_andar",
+   "esquina_topo"
+  ],
+  "parede": [
+   "#c2b291",
+   "#a9b3ad",
+   "#b49a8c",
+   "#cfc8b8"
+  ],
+  "terreo_cor": [
+   "#8f8468",
+   "#5b5a55"
+  ],
+  "moldura": [
+   "#e0d8c4",
+   "#dcd8cc"
+  ],
+  "madeira": [
+   "#46543f",
+   "#5a402b",
+   "#34475a"
+  ],
+  "porta": [
+   "#7d8587",
+   "#5f7f93",
+   "#8a8d88",
+   "#3a3d40",
+   "#8a5a3a"
+  ],
+  "placa": [
+   "#7a2a22",
+   "#2f4339",
+   "#b59a4a",
+   "#23415f",
+   "#d9d4c6"
+  ],
+  "idade": [
+   0.02,
+   0.06
+  ],
+  "limo": 0.8,
+  "estado_da_porta": [
+   0.04,
+   0.13
+  ]
+ },
+ "centro_moderno": {
+  "modulo": 2.7,
+  "terreo": [
+   "centro_loja",
+   0
+  ],
+  "andar": [
+   "centro_brise",
+   3.4,
+   "mais 2.8 por andar, de 5 a 14"
+  ],
+  "topo": "predio_topo (kit-fachada)",
+  "esquina": [
+   "esquina_loja",
+   "esquina_brise"
+  ],
+  "pastilha": [
+   "#6f8f93",
+   "#d9d2bf",
+   "#8a7f6a",
+   "#3c5a50"
+  ],
+  "moldura": "#b9b3a5"
+ },
+ "tres_andares": {
+  "modulo": 2.7,
+  "soleira": 0.875,
+  "frente": [
+   "tres_janela",
+   "tres_entrada",
+   "tres_janela"
+  ],
+  "em_cima": [
+   "tres_janela sem grade (na fonte: grade=False)",
+   "tres_escada",
+   "tres_janela"
+  ],
+  "topo": "predio_topo",
+  "embaixo": "embasamento a cada 0,90; pule o vão da escada se quiser",
+  "parede": [
+   "#b7a983",
+   "#8fa0a6",
+   "#a98f80",
+   "#9aa58c"
+  ],
+  "moldura": "#e2dccd",
+  "idade": [
+   0.02,
+   0.08
+  ],
+  "recuo": 1.6
+ },
+ "bras": {
+  "modulo": 5.4,
+  "terreo": "bras_galpao (5,60 de altura)",
+  "topo": "bras_empena, uma para cada dois galpões, z 5.6",
+  "parede": [
+   "#a8553f",
+   "#b9b29c",
+   "#8f9a94",
+   "#7d7466"
+  ],
+  "moldura": [
+   "#cfc6b2",
+   "#8a8d88"
+  ],
+  "porta": [
+   "#7d8587",
+   "#33617f",
+   "#7e2320",
+   "#2f4339"
+  ],
+  "idade": [
+   0.05,
+   0.14
+  ],
+  "limo": 0.95
+ },
+ "morumbi": {
+  "rua": [
+   "morumbi_muro",
+   "morumbi_entrada",
+   "morumbi_muro"
+  ],
+  "recuo_da_torre": 9,
+  "torre": [
+   "predio_pilar x2",
+   "morumbi_torre",
+   "predio_pilar x2"
+  ],
+  "z0": 3.2,
+  "andares": [
+   7,
+   24
+  ],
+  "parede": [
+   "#d8d2c4",
+   "#d9d4c9",
+   "#b9aa92"
+  ],
+  "pilar": [
+   "#6b5a49",
+   "#e0dbcf"
+  ],
+  "pedra": [
+   [
+    "#6d5f4c",
+    "#b8a684"
+   ],
+   [
+    "#4d4d4c",
+    "#8f8f8a"
+   ]
+  ],
+  "madeira": [
+   "#7a4f30",
+   "#5a402b"
+  ],
+  "idade": 0,
+  "limo": 0.35
+ }
+}
