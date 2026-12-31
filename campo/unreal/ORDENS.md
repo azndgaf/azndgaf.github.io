@@ -12,7 +12,7 @@ Os quatro pontos abaixo são da rodada seguinte, juntos, sem furar a fila:
 ## 31/12, 04h45. Depois do tiro: uma rua do mapa com prédio de verdade
 **Não fure a fila.** Primeiro as ordens das 04h30 e 04h35 (cotovelo e colisão, sangue, mapa do miolo). Isto vem depois.
 1. `prontos/mapa-ilha/vestir/` diz quais peças dos kits montam cada lote do mapa. Leia o LEIA; a foto é `quatro-ruas.jpg`.
-2. Faça **uma rua só**, no Grajaú: os lotes a até 120 m do ponto (-1571, -7609), chão pelo relevo do mapa. Uma malha instanciada por peça, cor por instância.
+2. Faça **uma rua só**, no Grajaú, com a lista já pronta em `vestir/rua-grajau.json` (centímetros e eixo da Unreal; o LEIA vai dentro): os lotes a até 120 m do ponto (-1571, -7609), chão pelo relevo do mapa. Uma malha instanciada por peça, cor por instância.
 3. Até 60 m, a peça inteira; de 60 a 250 m, a `_longe`; daí em diante, a caixa do mapa. Os cortes são chute meu: ajuste pela medida.
 4. Me mande uma foto na altura do olho, uma do alto e os quadros por segundo. Pare aí.
 
