@@ -3,26 +3,28 @@ Victor, 31/12, 00h35: "fazer a pele do boneco toda *bruisable*, destrutível", "
 **É a regra-mãe.** `FERIDAS.md` diz o que cada golpe faz; `prontos/feridas-rosto/LEIA.md` diz como o corte se parece; **esta página junta tudo no corpo inteiro.** Números do jogo, não de medicina.
 **Quem faz:** o PC, em cima do ELE 2. **Ferida nunca mais é desenho em lugar marcado:** qualquer ponto da pele pode ficar vermelho, inchar, roxear, ralar, abrir e sangrar.
 
-## 1. Dois mapas
-**O que cada pessoa É** (assado uma vez por corpo, 512 x 512, no UV do MetaHuman, corpo e rosto):
-| Canal | O que diz | De onde vem |
-|---|---|---|
-| R **carne** | milímetros entre a pele e o osso (1 = 60) | distância da pele até `gelatina/src/ossos.js` esticado no corpo dele; gordura e músculo somam |
-| G **quina** | o osso ali é aresta ou é chapa | curvatura do osso |
-| B **sangra** | quanto vaso tem | `irriga()`, no `gelatina/src/rosto.js`, para o corpo todo |
-| A **moleza** | quanto balança | `moleza()`, no `gelatina/src/corpo.js` |
+## 1. Igual ao tiro, só que de porrada (Victor, 00h38: "tem que pensar como é como atirar nos bonecos")
+**Nada de pintar textura por pessoa.** No teste de tiro (`gelatina/src/corpo.js`) cada furo e cada talho é **uma linha de números no corpo**, e a pele se desenha a partir dela. Pancada é a mesma coisa: soco, cotovelo, chão, faca e bala usam **a mesma lista**.
 
-Referência de carne em cima do osso: canela 3, ponte do nariz 2, supercílio 4, testa 4, dorso da mão 3, joelho 4, clavícula 4, costela 10 a 25, maçã 8, queixo 7, bochecha 18, antebraço 12, coxa 60, barriga sem osso.
+**Uma marca = 12 números (48 bytes):**
+| | |
+|---|---|
+| onde | posição na **pose de repouso** (*Pre-Skinned Local Position*: não escorrega quando ele se mexe), raio |
+| como | direção do golpe, tipo (punho, cotovelo, cabeça, chão, lâmina, bala), força somada `p` |
+| quando | hora em que nasceu, `enche`, `correu`, para onde fica o chão |
 
-**O que ACONTECEU com ela** (pintado durante o jogo; 1024 rosto, 1024 corpo; só existe em quem apanhou e está a menos de 15 m):
-| Canal | Guarda | Some em |
-|---|---|---|
-| R **pancada** | vermelho que vira roxo com a idade | dias do jogo |
-| G **corte** | profundidade, como na parte 6 do LEIA | cicatriz fica |
-| B **sangue** | espessura molhada, escorre pela gravidade da pose | seca, lava, chuva leva |
-| A **ralado** | pele arrastada | dias |
+- **24 marcas por pessoa:** 8 na cabeça, 16 no corpo. A malha da cabeça só lê as da cabeça.
+- **Bateu a menos de 3 cm de uma marca do mesmo tipo? Não cria outra: soma nela.** É isso que faz o corte piorar sozinho. Lista cheia: junta as duas mais velhas que estiverem mais perto.
+- **Uma textura só para a cidade:** 64 pessoas x 72 pontos = 74 KB. No lugar de 8 MB por ferido.
+- **Um carimbo só para todos:** uma folha 1024 com 8 cortes, 8 escorridos, nó de dedo e ralado, tirada das folhas de `feridas-rosto/`, projetada no lugar da marca, girada e espelhada pela semente. Lâmina não usa carimbo: é a conta da parte 2b do LEIA.
+- **Roxo e vermelho não usam textura:** distância até a marca, com ruído, e a cor muda pela idade.
+- **Inchaço:** a mesma lista no vértice, só as 4 maiores marcas da cabeça.
+- **Sangue que desce:** no transbordo, a CPU anda 6 pontos pele abaixo, uma vez, e guarda. O desenho só cresce ao longo deles. Virou de cabeça para baixo ou deitou: calcula de novo.
 
-Oito megas por pessoa ferida. **No máximo 6 pessoas ao mesmo tempo;** as mais longes guardam só uma lista de golpes e repintam quando chegam perto.
+**Carne e quina também não precisam de mapa.** O golpe já diz **em que osso pegou e onde**. Na hora do contato, uma vez: `carne` = distância até a linha do osso menos a grossura dele, mais a gordura da pessoa; `quina` sai de uma tabela de umas 25 partes. **A conta pesada roda uma vez por soco, não a cada quadro.**
+Referência de carne em cima do osso, em mm: ponte do nariz 2, canela 3, dorso da mão 3, supercílio 4, testa 4, joelho 4, clavícula 4, queixo 7, maçã 8, antebraço 12, costela 10 a 25, bochecha 18, coxa 60, barriga sem osso.
+
+**O que desliga com a distância:** até 3 m tudo; até 15 m sem brilho nem ralado; até 40 m só a cor; depois, nada. A lista nunca se perde: chegou perto, volta igual.
 
 ## 2. Um golpe, uma conta
 Entrada, tudo da física: ponto, direção, força `F`, tamanho e dureza do que bateu. Lê **carne** e **quina** naquele ponto:
@@ -61,10 +63,10 @@ Só adulto. Nível de violência do menu manda em corte e sangue; **roxo, mancar
 
 ## 5. Ordem para o PC (um passo por vez, cada um com foto do jogo)
 1. **Entregue o soco com machucado como está.** Não pare o que já está bonito para refazer.
-2. Assar **carne e quina** no ELE 2. Foto dele pintado pelo mapa: vermelho onde o osso é raso, azul onde é fofo. Dá para ver na hora se está certo.
-3. Trocar o vermelho e o roxo do soco pelo pincel, só no rosto. As folhas do rosto viram **forma do corte**; onde ele nasce passa a ser o ponto do golpe.
+2. **A lista de marcas** na cabeça do ELE 2, só com vermelho e roxo. Prova: 20 socos em lugares diferentes, a marca nasce onde o punho pegou e não escorrega quando ele fala e vira.
+3. **Carne e quina na hora do golpe.** Prova: o mesmo soco na testa, no supercílio e na bochecha dá três coisas diferentes. Depois o carimbo do corte e o sangue.
 4. Peito, barriga e braço (sem camisa) com a mesma conta.
 5. Costela, fígado e cabeça mexendo no jeito dele: três, só esses, para provar.
-6. ELE 3 e o próprio jogador. Lâmina e bala entram por último, na mesma textura.
+6. ELE 3 e o próprio jogador. Lâmina e bala entram por último, **na mesma lista**.
 
-**Meta:** 55 quadros com dois feridos na tela, e no máximo 40 MB a mais na placa, que já está em 5,1 de 6 GB.
+**Meta:** 55 quadros com três feridos de perto, **menos de 1 ms** a mais, e **menos de 5 MB** no total da placa, que já está em 5,1 de 6 GB. Meça antes e depois de cada passo. Se a lista na pele do MetaHuman passar de 1 ms, corte para 5 marcas na cabeça antes de pensar em textura.
