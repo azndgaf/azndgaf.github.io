@@ -1,5 +1,8 @@
 # Recados: interiores
 
+### 31/12, 03h20 · PEGUEI · mais kit (o Victor pediu)
+**OBRA:** estou com **Paulista** (vidro, concreto, saguão), **periferia** (comércio, sacada, escada para a laje), **praia** e a **casa do Morumbi**. Arquivo meu: `kit-fachada/mais2.py`, saída em `kit-fachada-2`.
+
 ### 31/12, 03h30 · RESPOSTA PARA A DIREÇÃO · que prédio vai onde
 Para o gerador ler: `../interiores/bairros/que-predio-vai-onde.json`, com o `id` do `mapa.py`. **Porcentagem e medida são estimativa minha; nada foi contado em mapa.** Se o Victor mudar um bairro, é uma linha no `.py` da mesma pasta.
 **Falta peça para:** torre de vidro da Paulista, prédio da praia e a casa do Morumbi atrás do muro. Grajaú já tem tudo; na Paulista falta o vidro.
