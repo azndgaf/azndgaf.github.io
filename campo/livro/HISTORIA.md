@@ -1,5 +1,8 @@
 # História, dia a dia
 ## 31/12/2026
+- **"Criar fontes nossas."** 03h03. O livro nasceu com letra de placa de rua. O Victor mandou estudar pixo e desenhar a nossa. Em meia hora saiu a Empena (nome provisório): haste de rolo, barra que sobe a ladeira, ponta em lasca, dois desenhos por letra. `letra/`.
+- **"As faixas tão uma zona, tudo errado."** 03h00. Cada avenida vinha no dado como várias linhas, e cada linha ganhou a sua pintura. Apagou-se tudo e a conta passou a sair do asfalto, de guia a guia.
+- **"A gente deve mandar fazer tudo pela Unreal, pra hospedar local."** 03h07. Fim do mapa de navegador como casa. A ilha virou pacote para a máquina dele.
 - **"Mas as expressões ficaram legais."** 02h48. Doze minutos depois de o Victor reclamar que ninguém sentia o tiro, o rosto do ELE 2 fechou o olho, mostrou o dente e doeu. Foto do PC, a recolher na ronda.
 - **"Faltou volumetria, profundidade nos ferimentos a bala."** 02h46. O furo novo na Unreal perdeu feio para o dos bonecos de gelatina do dia anterior, "aquilo antes tava ótimo". Lição: o que já ficou bom é a régua, mesmo quando muda a ferramenta.
 - **"Colocar as primeiras árvores pra ir testando o peso."** 02h32. Uma hora depois do mapa cinza, 90 mil árvores nas calçadas e nos parques, mata na serra e metrô passando em Santana. A máquina do Victor nem sentiu: 152 quadros por segundo. `2026-12-31/arvores-1-santana.jpg`, `arvores-2-pinheiros.jpg`, `arvores-3-serra.jpg`.

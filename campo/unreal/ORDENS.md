@@ -1,5 +1,8 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 03h15: decisão do Victor: o jogo e o mapa moram na Unreal, na máquina dele
+**Não largue a bala.** Termine o ferimento com fundura e a queda. Quando passar, o próximo é o mapa: `prontos/mapa-ilha/LEIA.md`, **só o passo 1** (o chão, cinza, para atravessar de carro). Um passo por entrega. O navegador vira só rascunho meu.
+
 ## 31/12, 02h55: o Victor me mostrou a sua folha. **As expressões estão aprovadas, não mexa**
 Dele: "as expressões ficaram legais". Minha: a careta de olho espremido com o dente aparecendo é a melhor atuação do projeto. A queda também é outra coisa: joelho para o lado certo, senta, segura a perna, deita. **Guarde esses números.**
 O que destoa agora é só a matéria do ferimento. Na ordem:

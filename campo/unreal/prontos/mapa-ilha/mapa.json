@@ -1,0 +1,20 @@
+{
+ "pontos": [
+  1948,
+  2805
+ ],
+ "passo_cm": 800,
+ "canto_x_cm": -798259,
+ "canto_y_cm": -789206,
+ "z_min_cm": -2660,
+ "z_max_cm": 52441,
+ "arvores": 90919,
+ "especies": [
+  "adulta",
+  "larga",
+  "nova",
+  "ipe",
+  "jeriva"
+ ],
+ "ruas": 25493
+}
