@@ -37,7 +37,10 @@ def encaixe(A, B, W):                                    # melhor giro e lugar q
 class Mola:
     def __init__(s, f, z, n=1): s.w = f*6.2832; s.z = z; s.x = [0.]*n; s.v = [0.]*n
     def passo(s, dt, alvo=None):
-        for i in range(len(s.x)): a = alvo[i] if alvo else 0.; s.v[i] += (-s.w*s.w*(s.x[i]-a)-2*s.z*s.w*s.v[i])*dt; s.x[i] += s.v[i]*dt
+        n = max(1, math.ceil(dt/.004)); h = dt/n         # passo fino sempre: num engasgo o passo grande fazia a mola explodir e a câmera travava torta
+        for i in range(len(s.x)):
+            a = alvo[i] if alvo else 0.
+            for _ in range(n): s.v[i] += (-s.w*s.w*(s.x[i]-a)-2*s.z*s.w*s.v[i])*h; s.x[i] += s.v[i]*h
     def chuta(s, *k):
         for i, q in enumerate(k): s.v[i] += q
 def suave(x): x = max(0., min(1., x)); return x*x*(3-2*x)

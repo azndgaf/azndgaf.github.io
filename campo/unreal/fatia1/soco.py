@@ -41,6 +41,8 @@ class Carne:                                             # marca e balanço do r
     def mundo(s, p): return U.MathLibrary.transform_location(s.f.get_socket_transform('head'), U.MathLibrary.inverse_transform_location(s.rep, U.Vector(*p)))
     def leva(s, P, D, J, E):
         p = s.local(P); w = sorted(((math.exp(-(tam(me(p, c))/(3.2+r*.35))**2), n) for n, (c, r, _) in s.Z.items()), reverse=True); soma = max(1., sum(x for x, _ in w[:3])); s.dorme = False
+        if E < 4.:                                       # toque: a carne mexe, nada se soma para corte nem para quebrar
+            F = J/14.; s.afunda = (s.t, D*(1.5*F), s.Z[w[0][1]][0] if w[0][0] > .12 else p); s.mole.chuta(*(x*70*F for x in D.to_tuple())); return w[0][1] if w[0][0] > .12 else 'cranio'
         for x, n in w[:2]:
             if x < .12: continue
             s.E[n] = s.E.get(n, 0.)+E*x/soma; k = next((q for q in s.v if q and q['n'] == n), None)
@@ -138,7 +140,7 @@ class Alvo:                                              # quem apanha
         s.acorda(); cab = osso in ('head', 'neck_01', 'neck_02'); s.nuca = .28 if cab else 1.; s.musculo(1., s.nuca); s.levou += J
         if cab: s.b.set_physics_max_angular_velocity_in_degrees(1700., False, 'head'); s.b.add_impulse_at_location(D*(J*100.*.34), P, 'head'); s.b.add_impulse(D*(J*100.*.44), 'head', False); s.b.add_impulse(D*(J*100.*.22), 'spine_04', False)
         else: s.b.add_impulse_at_location(D*(J*100.*.9), P, osso)
-        if cab and any(s.carne.corre[n] > .15 for n in ('nariz', 'boca')): s.sg.respingo(s.carne.mundo((0, 12.5, s.carne.Z['boca'][0][2])), D, J)
+        if cab and E >= 4. and any(s.carne.corre[n] > .15 for n in ('nariz', 'boca')): s.sg.respingo(s.carne.mundo((0, 12.5, s.carne.Z['boca'][0][2])), D, J)
         s.onde = s.carne.leva(P, D, J, E) if cab else osso      # o tronco vai um pouco atrás da cabeça
         return cab
     def passo(s, dt):
@@ -162,29 +164,39 @@ class Alvo:                                              # quem apanha
 CURVA = curvas()
 class Soco:
     def __init__(s, w, pc, arma):
-        s.w, s.pc, s.ar = w, pc, arma; s.on = False; s.sobe = 0.; s.t = 0.; s.vez = 0; s.fila = None; s.para = 0.; s.esc = 1.; s.tranco = A.Mola(5.2, .5, 3); s.giro = A.Mola(6., .75, 1); s.posto = (0., 0., 0.); s.anda = s.pas = 0.; s.yaw = None; s.vy = 0.; s.ev = []
+        s.w, s.pc, s.ar = w, pc, arma; s.on = False; s.sobe = 0.; s.t = 0.; s.vez = 0; s.fila = None; s.para = 0.; s.esc = 1.; s.tranco = A.Mola(5.2, .5, 3); s.giro = A.Mola(6., .75, 1); s.posto = (0., 0., 0.); s.anda = s.pas = 0.; s.yaw = None; s.vy = 0.; s.ev = []; s.segura = {}; s.real = 0.; s.livre = 0.; s.folego = 1.; s.lanc = []
         s.m = {}
         for l, M in ((-1, arma.e), (1, arma.d)): punho_fechado(M); s.m[l] = dict(l=l, M=M, fase=0, t=0., p=BAIXO[l][0], q=s.vira(BAIXO[l][1], BAIXO[l][2]), avanco=0., cot=0.)
     vira = staticmethod(lambda f, n: quadro(un(f), un(n)))      # giro do punho no espaço da câmera
-    def da(s, lado, tipo, alvo):
+    # carga (Victor, 31/12): toque encosta, segurar 0,65 s dá o soco cheio, passou de 1,5 s o braço cansa. O relógio é do golpe, não do clique
+    def carga(s, lado): t = s.segura.get(lado); return 0. if t is None else max(0., min(1., ((s.real-t)/(1.6-.6*s.folego)-.12)/.53))
+    def solta(s, lado, tipo): c = s.carga(lado); t = s.real-s.segura.pop(lado, s.real); return s.da(lado, tipo, None, c, 1.-.30*suave((t-1.5)/1.5))
+    def larga(s):                                        # puxou a arma ou morreu o golpe: o ombro volta e nada sai
+        s.segura = {}; s.fila = None; s.posto = (0., 0., 0.); s.para = 0.; s.esc = 1.; s.yaw = None; s.vy = 0.
+        for m in (s.tranco, s.giro): m.x = [0.]*len(m.x); m.v = [0.]*len(m.v)
+        for l, m in s.m.items(): m.update(fase=0, t=0., p=BAIXO[l][0], q=s.vira(BAIXO[l][1], BAIXO[l][2]), avanco=0., cot=0.)
+        s.sobe = 0.; U.GameplayStatics.set_global_time_dilation(s.w, 1.)
+    def da(s, lado, tipo, alvo, c=.75, cansa=1.):
         m = s.m[lado]
-        if s.sobe < .6 or m['fase'] in (1, 2) or (m['fase'] == 3 and m['t'] < .13) or any(o['fase'] == 1 for o in s.m.values()): s.fila = (lado, tipo, s.t); return False
-        m.update(fase=1, t=0., tipo=tipo, alvo=alvo, vel=0., T=TEMPO[tipo]*random.uniform(.96, 1.05), p0=m['p'], q0=m['q']); s.fila = None; s.giro.chuta(lado*(-1.1 if tipo == 'jab' else -2.6)); s.som('vento', .25); return True
+        if s.sobe < .6 or m['fase'] in (1, 2) or s.real < s.livre or any(o['fase'] == 1 for o in s.m.values()): s.fila = (lado, tipo, s.real, c, cansa); return False
+        forca = (.35+.80*c**.69)*cansa; s.livre = s.real+.30+.50*c**1.34; s.folego = max(0., s.folego-.13*c*c); s.lanc.append(s.real)
+        m.update(fase=1, t=0., forca=forca, c=c, tipo=tipo, alvo=alvo, vel=0., T=TEMPO[tipo]*random.uniform(.96, 1.05)*(1.4-.4*min(1, forca)), p0=m['p'], q0=m['q']); s.fila = None; s.giro.chuta(lado*(-1.1 if tipo == 'jab' else -2.6)*forca); s.som('vento', .25*forca); return True
     def som(s, n, v, tom=1.):
         L = s.__dict__.setdefault('sons', {}); c = random.choice(SOM[n]) if n in SOM else None
         if c and c not in L: L[c] = U.load_asset(c)
         if c and L[c]: U.GameplayStatics.play_sound2d(s.w, L[c], v, tom*(.94+random.random()*.12))
     def passo(s, dtr, olho, vista, alvos, quer):         # dtr: tempo real; quer: guarda alta
-        s.para -= dtr; s.esc += ((.10 if s.para > 0 else 1.)-s.esc)*(1. if s.para > 0 else min(1, dtr*22)); dt = min(dtr, .05)*max(s.esc, .35); U.GameplayStatics.set_global_time_dilation(s.w, max(.05, s.esc)); s.t += dt; s.on = quer
+        s.real += dtr; s.folego = min(1., s.folego+dtr*.10); s.para -= dtr; s.esc += ((.10 if s.para > 0 else 1.)-s.esc)*(1. if s.para > 0 else min(1, dtr*22)); dt = min(dtr, .05)*max(s.esc, .35); U.GameplayStatics.set_global_time_dilation(s.w, max(.05, s.esc)); s.t += dt; s.on = quer
         s.sobe += ((1. if quer else 0.)-s.sobe)*(1-math.exp(-dt*11)); vis = s.sobe > .03; s.ar.luz.set_intensity(A.LUZ[1]*1.4*s.sobe)
         for n in ('braco', 'roupa'): s.ar.a[n].set_actor_hidden_in_game(not vis)
         for a in alvos: a.passo(dt)
         if not vis: return
-        if s.fila and s.t-s.fila[2] < .38 and s.sobe >= .6: s.da(s.fila[0], s.fila[1], None)
+        if s.fila and s.real-s.fila[2] < .25 and s.sobe >= .6: s.da(s.fila[0], s.fila[1], None, s.fila[3], s.fila[4])
         rot = U.Rotator(roll=0, pitch=vista.pitch, yaw=vista.yaw); F, Rr, C_ = (f(rot) for f in (U.MathLibrary.get_forward_vector, U.MathLibrary.get_right_vector, U.MathLibrary.get_up_vector)); mundo = lambda p: olho+F*p[0]+Rr*p[1]+C_*p[2]; cam = lambda P: ((P-olho).dot(F), (P-olho).dot(Rr), (P-olho).dot(C_))
         s.tranco.passo(dt); s.giro.passo(dt); v = U.GameplayStatics.get_player_pawn(s.w, 0).get_velocity().length(); s.pas += v*dt/74*math.pi; s.anda += (min(1, v/130)-s.anda)*(1-math.exp(-dt*7))
         for l, m in s.m.items():
-            g = GUARDA[l]; b = BAIXO[l]; k = suave(s.sobe); re = math.sin(s.t*1.9+l)*.35; G = so(tuple(A.mi(x, y, k) for x, y in zip(b[0], g[0])), (re*.6, math.cos(s.pas)*.8*s.anda, re+abs(math.sin(s.pas))*1.*s.anda)); Q = mistura(s.vira(b[1], b[2]), s.vira(g[1], g[2]), k); o = s.m[-l]
+            g = GUARDA[l]; b = BAIXO[l]; k = suave(s.sobe); ca = 1-s.folego; s.res = getattr(s, 'res', 0.)+dt*(1.9+2.6*ca)*.5; re = math.sin(s.res+l)*(.35+.9*ca)-3.5*ca; G = so(tuple(A.mi(x, y, k) for x, y in zip(b[0], g[0])), (re*.6, math.cos(s.pas)*.8*s.anda, re+abs(math.sin(s.pas))*1.*s.anda)); Q = mistura(s.vira(b[1], b[2]), s.vira(g[1], g[2]), k); o = s.m[-l]
+            cg = s.carga(l); cg = cg**1.4; G = so(G, (-9.*cg+.10*cg*math.sin(s.real*61), l*2.6*cg, -2.2*cg))      # segurando: o punho recua e o braço treme de leve
             if o['fase'] == 1: G = so(G, (-5.5, -l*1.5, 4.5))      # a outra mão protege o queixo
             alv, cot = 0., 0.
             if m['fase'] == 0: w = min(1, dt*14); m['p'] = so(ve(m['p'], 1-w), ve(G, w)); m['q'] = mistura(m['q'], Q, w)
@@ -204,16 +216,17 @@ class Soco:
                     if gan: pos = so(pos, ve((-2., l*20., 3.), math.sin(max(e, 0)*math.pi)))
                     q1 = s.vira(d, (.1, l*.75, .65) if gan else (0, l*.60, .80)); m['vel'] = max(m['vel']*.5, tam(me(pos, m['p']))/max(dt, .001)/100) if u < 1 else m['vel']; m['p'] = pos; m['q'] = mistura(m['q0'], q1, suave(min(1, u*1.15))); m['d'] = d; alv = suave(max(e, 0)); cot = alv if gan else .35*alv
                     if u >= 1:
-                        m.update(fase=2, t=0., pf=pos, pegou=bool(perto)); vel = max(3., min(9., m['vel'] or 5.)) if not cv else cv['v']*max(.75, min(1.08, tam(me(fim, m['p0']))/tam(me(le(cv['t'], cv['p'], cv['T']), cv['p'][0]))))*random.uniform(.96, 1.05)      # de perto o braço não chega na velocidade cheia
+                        m.update(fase=2, t=0., pf=pos, pegou=bool(perto)); vel = max(3., min(9., m['vel'] or 5.)) if not cv else cv['v']*max(.75, min(1.08, tam(me(fim, m['p0']))/tam(me(le(cv['t'], cv['p'], cv['T']), cv['p'][0]))))*random.uniform(.96, 1.05); vel *= m['forca']      # de perto o braço não chega na velocidade cheia
                         if perto:
-                            mf = MASSA[tp]; cab = h[2] in ('head', 'neck_01', 'neck_02'); mt = 6.4 if cab else 32.; J = mf*vel*mt/(mf+mt); D = F*d[0]+Rr*d[1]+C_*d[2]; quem.leva(h[0], D, h[2], J, .5*mf*mt/(mf+mt)*vel*vel, tp); s.para = .035+.03*min(1, J/12); s.tranco.chuta(-7*d[0], 6*d[1], -4.); s.som('carne', min(1, .45+J/25), 1.18-.012*J if cab else .72); J > 14 and cab and s.som('osso', .35); quem.carne.estala and s.som('osso', .9, 1.25); quem.carne.estala = False; s.ev.append(dict(onde=quem.onde, t=round(s.t, 3), tipo=tp, osso=h[2], vel=round(vel, 1), J=round(J, 1), ponto=[round(x, 1) for x in h[0].to_tuple()]))
+                            mf = MASSA[tp]*(.45+.55*m['c']**.54); cab = h[2] in ('head', 'neck_01', 'neck_02'); mt = 6.4 if cab else 32.; J = mf*vel*mt/(mf+mt); D = F*d[0]+Rr*d[1]+C_*d[2]; quem.leva(h[0], D, h[2], J, .5*mf*mt/(mf+mt)*vel*vel, tp); fo = m['forca']; s.para = (.035+.03*min(1, J/12))*min(1, max(0, fo-.25)*1.6); s.tranco.chuta(-7*d[0]*fo, 6*d[1]*fo, -4.*fo); s.som('carne', min(1, (.45+J/25)*min(1, .25+.75*fo)), 1.18-.012*J if cab else .72); J > 14 and cab and s.som('osso', .35); quem.carne.estala and s.som('osso', .9, 1.25); quem.carne.estala = False; s.ev.append(dict(forca=round(fo, 2), E=round(.5*mf*mt/(mf+mt)*vel*vel, 1), onde=quem.onde, t=round(s.t, 3), tipo=tp, osso=h[2], vel=round(vel, 1), J=round(J, 1), ponto=[round(x, 1) for x in h[0].to_tuple()]))
                             U.log('SOCO: %s em %s, %.1f m/s, %.1f kg.m/s' % (tp, h[2], vel, J))
                         else: s.giro.chuta(-l*1.2)
                 elif m['fase'] == 2:
                     a = .045 if m['pegou'] else .02; m['p'] = so(m['pf'], ve(m['d'], ((6. if m['tipo'] == 'cruzado' else 3.) if m['pegou'] else 4.5)*math.sin(min(1, m['t']/a)*1.57)) if not (m['pegou'] and m['tipo'] in CURVA) else ve(m['d'], min(4.4, le(CURVA[m['tipo']]['ms'], CURVA[m['tipo']]['anda'], m['t'])))); alv = 1.; cot = 1. if gan else .35
                     if m['t'] > a: m.update(fase=3, t=0., pf=m['p'], qf=m['q'])
                 else:
-                    u = min(1, m['t']/VOLTA[tp]); e = suave(u); m['p'] = so(so(ve(m['pf'], 1-e), ve(G, e)), (0, 0, -3.5*math.sin(u*math.pi))); m['q'] = mistura(m['qf'], Q, e); alv = 1-e; cot = (1. if gan else .35)*(1-e)
+                    u = min(1, m['t']/(VOLTA[tp]*(1.5 if m['c'] > .8 and not m['pegou'] else 1.)));      # cheio no vento abre a guarda
+                    e = suave(u); m['p'] = so(so(ve(m['pf'], 1-e), ve(G, e)), (0, 0, -3.5*math.sin(u*math.pi))); m['q'] = mistura(m['qf'], Q, e); alv = 1-e; cot = (1. if gan else .35)*(1-e)
                     if u >= 1: m['fase'] = 0
             m['avanco'], m['cot'] = alv, cot
         # corpo: tomba um terço do olhar; o ombro de quem bate vai junto e o outro recua
@@ -223,4 +236,4 @@ class Soco:
         for l, m in s.m.items():
             M = m['M']; W = so(OLHO, qv(C, so(m['p'], (tr[0]*.12, tr[1]*.12, tr[2]*.12)))); gh = qm(qm(C, m['q']), M.QH); S = OMBRO[0 if l > 0 else 1]; x = 10.*m['avanco']-4.5*s.m[-l]['avanco']; S = so(S, (S[0]*(-.18)*m['avanco'], x, 3.*m['avanco'])); c = m['cot']
             M.solto = m['fase'] != 0; M.gmax = .45; M.braco(S, W, gh, (-l*(.35+1.1*c), -.15, -1.+.95*c), dt); M.gmax = 2.2; M.dedos(M.punho, gh)
-    def camera(s): return (s.tranco.x[2]*.35, s.giro.x[0]*7.+s.tranco.x[1]*.25, s.tranco.x[1]*.5)      # graus: cima, lado, tomba
+    def camera(s): L = lambda v, a: max(-a, min(a, v)); return (L(s.tranco.x[2]*.35, 5.), L(s.giro.x[0]*7.+s.tranco.x[1]*.25, 7.), L(s.tranco.x[1]*.5, 3.))      # graus: cima, lado, tomba

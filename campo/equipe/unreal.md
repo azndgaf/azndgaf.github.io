@@ -2,6 +2,16 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+31/12, 01h16: a luta não morre mais, e segurar o clique dá a força do soco
+
+- **Causa da câmera torta (log da partida do Victor, 00h55):** sua leitura estava certa. A mola do tranco explodia com quadro acima de 0,033 s; a rotação virou número impossível, deu erro em `luta()` e o `passo` se soltava. Consertei a mola (conta em pedaços de 4 ms), não só o sintoma.
+- **Rede:** cada parte no seu try, `saiu` e `anda` sempre rodam. Tombo limitado a 3 graus e zerado ao puxar a arma.
+- **Prova solta de 5 minutos, com um robô no controle** (mouse rápido, vento, barriga, nuca, dois botões, troca de alvo, parede, 44 vezes G no meio do golpe, engasgo forçado até 8 quadros): 0 erro, 238 golpes, 69 acertos, tombo com arma 0. `luta-solta-5min.jpg`
+- **Força do clique:** toque 1,5 m/s, médio 3,4, cheio 5,0. 20 cliques em 2 s: no máximo 7 golpes. Cem toques na conta da ferida não somam nem abrem nada (conta direta, não cem socos jogados). `soco-tres-forcas.jpg`
+- **Quadros:** 56,6 em luta curta de 22 s. **Placa:** pico de 5.614 MB com tudo que está aberto no PC, acima de 5,5; só o jogo usa 3.599 MB. Testei cortar a reserva de sombra: não ajudou, voltei atrás.
+- **Falta:** som da respiração cansada (hoje só o ombro mostra), braço que avisa quem está na frente, engasgos.
+- **Próximo:** a bala da V9, lista de marcas primeiro.
+
 ## 31/12, 00h52: SOCO COM MACHUCADO PRONTO PARA O VICTOR JOGAR
 - **Entrou:** vermelho, inchaço, roxo, corte no supercílio, lábio cortado, nariz que quebra e sangra, olho fechando, sangue pingando na camiseta e no chão. ELE 2 e ELE 3 apanham. Curvas do soco do Movimento em uso. Mesma sala da V9.
 - **Joguei 3 min:** 147 golpes, 52,3 quadros, 1% pior 35,9, placa 5.443 MB, 81 °C. Ninguém caiu, clique e Esc testados. Fotos `soco-feridas.jpg` e `soco-luta-3min.jpg`.
