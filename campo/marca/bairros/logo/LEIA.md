@@ -16,3 +16,5 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n�
 **Para a Unreal:** o quadro da Mooca corta a bola na borda direita (1240 px); no jogo o vídeo precisa ocupar a largura da tela. Nada foi aberto na Unreal.
 
 **Exceção aprovada por ele:** a Liberdade leva mais de um detalhe. O poste foi desenhado por nós a partir de foto de referência, que não entra no repositório.
+
+**Liberdade, versão B (31/12, 16h45, ideia do Victor):** yakissoba grande atrás do nome, lanternas pequenas nas laterais. Parada em `liberdade-b.png` (`ver_b.py`). Espera o olho dele. Se passar, a espada corta o macarrão suspenso, e a caixinha sai.
