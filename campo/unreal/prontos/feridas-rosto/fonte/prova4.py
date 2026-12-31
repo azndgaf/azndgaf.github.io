@@ -11,7 +11,11 @@ def cena(verm=[],roxo=[],incha=[],torto=0,fecha=0,cort=None,fresco=None,velho=No
     A*=np.exp(-v[...,None]*np.array([.06,.72,.62])-b[...,None]*np.array([.62,1.12,.92]))
     e=L(fresco) if fresco is not None else 0*px; o=L(velho) if velho is not None else 0*px; e=e*np.clip(1+.10*poro,.5,1.5)
     if cort is not None:
-        c=L(cort); mc=np.clip(c*2.4,0,1); bo=cv2.GaussianBlur(c,(0,0),6); A*=np.exp(-(bo*(1-mc)*1.6)[...,None]*np.array([.1,.9,.8])); cy=np.gradient(cv2.GaussianBlur(c,(0,0),2.))[0]; A=A*(1-mc[...,None])+np.array([.075,.008,.007])*np.clip(1-cy*9,.3,1.9)[...,None]*mc[...,None]; e=np.maximum(e,c*.12)
+        c=cv2.GaussianBlur(L(cort),(0,0),1.); mc=np.clip(c*3.2,0,1); bo=cv2.GaussianBlur(mc,(0,0),9)
+        A*=np.exp(-(bo*(1-mc)*1.5)[...,None]*np.array([.12,.95,.85])); by,bx=np.gradient(cv2.GaussianBlur(mc,(0,0),4.)); A*=(1+np.clip(by*7,-.35,.45)*(1-mc))[...,None]      # beirada levantada
+        fib=cv2.GaussianBlur(np.random.default_rng(21).standard_normal((h,w)).astype('f4'),(0,0),sigmaX=1.5,sigmaY=5); fib/=fib.std(); cy=np.gradient(cv2.GaussianBlur(c,(0,0),2.5))[0]
+        fu=np.clip(c+fib*.05,0,1)[...,None]; carne=np.array([.30,.045,.035])*(1-fu)+np.array([.040,.004,.004])*fu; carne=carne*np.clip(1-cy*11,.35,1.7)[...,None]*np.clip(1+.22*fib,.5,1.6)[...,None]; A=A*(1-mc[...,None])+carne*mc[...,None]
+        br=np.clip(-cy*16+fib*.5-.75,0,1)*mc; A+=(br*.20)[...,None]; e=np.where(mc>.35,e*.22,e)
     A*=np.exp(-o[...,None]*np.array([3.6,13,19])*np.clip(1+.25*poro,.3,2)[...,None])                                    # velho e esfregado: puxa para o marrom
     bor=np.clip(e-cv2.GaussianBlur(e,(0,0),3.5),-.1,.1); ee=np.clip(e+bor*.5,0,1)
     A=A*np.exp(-ee[...,None]*np.array([5.0,24,27]))+np.array([.034,.0016,.0016])*(1-np.exp(-ee*14))[...,None]

@@ -1,5 +1,5 @@
-# Feridas do rosto, volta 4: primeiro o motivo, depois o sangue
-**Alvo:** `quatro-motivos.jpg`. Montagem sobre a foto limpa do ELE 2, não é jogo. O Victor sobre a volta 3: "tá legal mas tá video game".
+# Feridas do rosto, volta 5: rasga, enche, transborda
+**Alvos:** `corte-enche-escorre.jpg` (as cinco etapas), `sangue-de-dentro.jpg` (vasinho, quebrou por dentro, corte na ponte) e `fim-de-briga.jpg`. Montagem sobre a foto limpa do ELE 2, não é jogo.
 
 ## 1. Quem decide é o osso
 A cara é carne com osso embaixo. **Bate, a carne é espremida contra o osso, e abre onde ele é quina e a carne é fina.** Onde é fofo, incha e fica roxo.
@@ -36,30 +36,61 @@ Sorteia uma vez por soco; quebrou, não sorteia vasinho. **Abriu, não fecha na 
 **Botão `drama`** (1 a 3) multiplica corte e vasinho e soma no `quebra`: com 1 é a vida, e na vida a maioria das brigas de rua não sangra. **Comece com 2 e deixe o Victor escolher jogando.**
 A primeira versão desta conta quebrava o nariz em 71% das lutas. Não regule de cabeça: rode o sorteio.
 
-## 2. Como o sangue de verdade se comporta (visto em foto de lutador e de sangramento comum)
-1. Sai de **uma narina**, fio de uns 3 mm, colado na pele. Não é bolha nem geleia.
-2. Desce até o risco da boca, **enche o risco**, mancha o beiço e só então cai, por um ou dois lugares.
-3. **Escuro e fosco.** Só brilha em ponto pequeno, onde está molhado. Risco branco comprido em cima do fio é cara de jogo.
-4. **O que mais convence é a sujeira:** a pessoa passa as costas da mão, e fica um borrão marrom riscado para o lado.
-5. Nunca igual dos dois lados.
-6. **Corte na ponte cai para um lado só,** contorna a asa do nariz e desce pela dobra da bochecha até o canto da boca. Não abre em leque. Foto: `ponte-do-nariz.jpg`.
+## 2. As etapas do corte (o Victor: "primeiro acumula no corte e escorre eventualmente")
+Soco não corta como faca: **esmaga a pele contra o osso até rasgar.** Beirada irregular, ralada e inchada; no fundo, fiapo que não rompeu. O da sobrancelha segue a curva dela, 2 a 3 cm, 2 a 3 mm aberto.
+| Tempo | O que se vê | Variável |
+|---|---|---|
+| 0 s | rasgo aberto, carne por dentro, **quase sem sangue** | `abriu` |
+| 0,3 a 1 s | pontinhos brotam no fundo | `enche` 0 a 0,3 |
+| 1 a 4 s | enche do fundo para a boca; superfície lisa, escura e brilhante | `enche` até 1 |
+| depois | passa da beirada **no ponto mais baixo** e desce. Um fio, às vezes dois | `correu` sobe só com `enche` = 1 |
+| **outra pancada ali** | **só agora o sangue voa:** respingo para todo lado, `enche` cai para 0,5 e volta a encher | `voou` |
 
-## 3. As folhas (vista `frente` de `../pele-viva/ROSTO.md`, 2048 x 4096, sem sRGB)
+Coração acelerado enche mais rápido: divida os tempos por 1,5 depois de correr ou brigar um minuto.
+**Regra do respingo:** soco em pele seca não espirra nada. Quantidade = `enche` x força. Vai parar no rosto dele, no punho e na camisa de quem bate e, forte, na parede.
+
+## 3. O nariz sangra de dentro
+O osso ou o vasinho rompe **lá dentro**; por fora pode não ter corte nenhum. Ordem: dor e lágrima; 1 a 3 s depois a narina **escurece e enche por dentro**; aí passa da beirada de baixo. **O fio nasce dentro do buraco do nariz, nunca na pele da asa.** Quebrado: pelas duas, uma bem mais que a outra. Cabeça para trás: vai para a garganta, ele tosse e cospe.
+
+## 4. Boca, mandíbula e pancada no queixo (Victor, 00h31)
+- **A mandíbula mexe:** soco de lado empurra o queixo 8 a 12 mm para o lado e abre a boca uns 10 graus por 0,05 s; volta em 0,15 a 0,25 s passando um pouco do ponto. O crânio vai atrás, com atraso. Use os controles de mandíbula do MetaHuman **somados** ao tranco da cabeça.
+- De baixo para cima: os dentes **batem** (som seco), a boca fecha na língua ou no lábio e pode sangrar.
+- **Desencaixar ou quebrar é raro:** só soco muito forte de lado (perto de 890 newtons já há 10% de chance, AD1099144). Aí a boca fica aberta e torta, ele segura o queixo e fala embolado.
+- É no queixo que apaga: a cabeça gira rápido. Já está no `reacao.json`.
+
+## 5. Suor (Victor, 00h30)
+Número `suor` de 0 a 1 por pessoa: **calor** (acima de 27 graus, mais se estiver abafado), **esforço** (correr, brigar) e **medo** (rendido, fugindo da polícia: sobe até no frio). Seca em uns 5 minutos; vento seca antes; chuva cobre tudo.
+| `suor` | O que se vê |
+|---|---|
+| 0,2 | brilho na testa, no nariz e em cima do lábio |
+| 0,5 | gotinhas na testa e na têmpora; cabelo da nuca grudando; mancha na axila e nas costas da camisa |
+| 0,8 | gota que junta, escorre pela têmpora e pinga do queixo; camisa colada |
+
+Roughness da pele cai 0,15 x `suor`, em mancha, não por igual. **Suor com sangue:** acima de 0,4 o sangue afina, corre mais rápido e espalha num **véu rosado** (`T_ferida_respingo_suor`, canal G). É o que dá a cara de luta de verdade. Sem suor, não use o véu.
+
+## 6. As folhas (vista `frente` de `../pele-viva/ROSTO.md`, 2048 x 4096, sem sRGB)
 | Arquivo | R | G | B |
 |---|---|---|---|
-| `T_ferida_cortes` | corte do supercílio | corte do lábio | corte da ponte do nariz |
-| `T_ferida_sangue_nariz_vasinho` | espessura (1 = 0,4 mm) | hora em que chega | **borrão da mão** (x 0,12) |
-| `T_ferida_sangue_nariz_quebrado`, `_supercilio`, `_boca`, `_ponte_do_nariz` | igual | igual | igual |
-| `T_ferida_corte_roxo_inchaco` | cortes | roxo | inchaço (1 = 8 mm) |
+| `T_ferida_cortes` | corte do supercílio | do lábio | da ponte do nariz |
+| `T_ferida_sangue_supercilio`, `_ponte_do_nariz`, `_boca`, `_nariz_vasinho`, `_nariz_quebrado` | espessura (1 = 0,4 mm) | hora em que chega | borrão da mão (x 0,12) |
+| `T_ferida_respingo_suor` | respingo (1 = 0,4 mm) | véu de suor com sangue (x 0,05) | |
+| `T_ferida_roxo_inchaco` | | roxo | inchaço (1 = 8 mm) |
 
-**Mudou da volta 3:** a espessura agora é sobre 0,4 mm (era 0,8), o B virou borrão, e `sangue_nariz` virou duas: vasinho e quebrado. **Espelhe o vasinho** quando estourar o outro lado.
+O canal do corte é **profundidade** (0 beirada, 1 fundo):
 ```hlsl
-e = R*0.4*saturate((correu-G)/0.05);  b = B*0.12*limpou;       // limpou sobe quando ele passa a mão no rosto
-pele *= exp(-b*float3(3.6,13,19));                              // borrão velho, marrom
-cor   = pele*exp(-e*float3(5,24,27)) + float3(.034,.0016,.0016)*(1-exp(-e*14));
+// carne por dentro; fundo escuro, parede clara
+carne = float3(.36,.075,.058)*pow(1-c,1.3) + float3(.060,.006,.005)*pow(c,.8);
+cheio = smoothstep(1-enche, 1.1-enche, c);                       // enche do fundo
+corte = lerp(carne, lerp(float3(.17,.0075,.006), float3(.070,.003,.0028), c), cheio);   // roughness .08 no cheio, .45 na carne seca
+pele *= exp(-ralado*float3(.22,1.05,1.05));                      // ralado: corte borrado 1 mm, com ruído
+// sangue que escorre, borrão e véu
+e = R*0.4*saturate((correu-G)/0.05);   b = B*0.12*limpou;   s = veu*0.05*suor;
+pele *= exp(-b*float3(3.6,13,19)) * exp(-s*float3(1.4,14,13));
+cor   = pele*exp(-e*float3(4.6,24,27)) + float3(.040,.0018,.0018)*(1-exp(-e*14));
 ```
-Roughness 0,30 no fio, 0,12 só onde `e` > 0,25, 0,55 no borrão. Vermelho do soco: `pele *= exp(-v*float3(.06,.72,.62))`, em mancha com ruído, nunca bola lisa. Roxo: `float3(.62,1.12,.92)`.
-**Medidas da forma:** pálpebra de cima desce 6 mm e a de baixo sobe 3; nariz quebrado é um **S** (meio 4 mm para um lado, ponta 2,5, raiz volta 1,5); maçã 4 mm; lábio 3.
+Vermelho do soco: `exp(-v*float3(.06,.72,.62))`; roxo: `exp(-r*float3(.62,1.12,.92))`. Sempre com ruído, nunca bola lisa. Fio: roughness 0,30, e 0,12 só onde `e` > 0,25. **Dê volume ao corte cheio com normal:** a superfície é abaulada.
+**Forma:** pálpebra de cima desce 6 mm e a de baixo sobe 3; nariz quebrado é um **S** (meio 4 mm para um lado, ponta 2,5, raiz volta 1,5); maçã 4 mm; lábio 3; beirada do corte sobe 1.
+**Como sangue de verdade se comporta:** nunca igual dos dois lados; enche o risco da boca antes de cair; na ponte do nariz cai para um lado só e contorna a asa; não brilha em risco comprido.
 
 ## Limites
-Só a vista de frente, cabeça em pé, golpe no lado esquerdo **dele** (espelhe o `u` para o outro). Caiu no chão ou virou a cabeça: o caminho novo é do PC. Fonte: `fonte/escorre.py` (gotas que escorrem no relevo) e `fonte/folhas4.py`.
+Só a vista de frente, cabeça em pé, golpe no lado esquerdo **dele** (espelhe o `u` para o outro). Caiu no chão ou virou a cabeça: o caminho novo é do PC. Fonte: `fonte/escorre.py` (gotas que escorrem no relevo) e `fonte/folhas5.py`.

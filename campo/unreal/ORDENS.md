@@ -5,7 +5,7 @@ O Victor me mostrou a sua foto do ELE 2 com o olho fechando e o sangue descendo.
 - **Você:** tudo que é 3D e do jogo. Inchaço, pálpebra, nariz torto, luz, física, sangue mudando de rumo quando a cabeça vira, pingo no chão e na camiseta, quadros.
 - **Eu:** estudo, folhas de sangue e corte, e a regra de quando sangra. Não pinte sangue do zero: se faltar uma folha, peça no mural.
 
-**00h30, novo:** o Victor lembrou da **ponte do nariz**, que corta e quebra. Entrou folha (`T_ferida_sangue_ponte_do_nariz`, corte no B de `T_ferida_cortes`), alvo (`ponte-do-nariz.jpg`) e a conta separa ponte de ponta.
+**00h40, volta 5 (o Victor acompanhou de perto, vale mais que tudo que veio antes):** releia o LEIA inteiro, partes 2 a 5. Em resumo: o corte **rasga, enche e só depois transborda**; sangue **só voa se levar outra pancada em cima**; o do nariz **sai de dentro da narina**, com ou sem corte por fora; a **mandíbula mexe** no soco de lado; e entra **suor**, por calor, esforço e medo. As folhas mudaram de novo: `T_ferida_roxo_inchaco` e `T_ferida_respingo_suor` são novas, `T_ferida_corte_roxo_inchaco` morreu.
 
 **Faça agora, nesta ordem:**
 1. **Puxe `prontos/feridas-rosto/` de novo.** As folhas mudaram (escala, canal B e nomes): leia a parte 3 do LEIA.
