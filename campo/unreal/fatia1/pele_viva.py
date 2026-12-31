@@ -4,7 +4,7 @@ E=X.EditorAssetLibrary; ML=X.MaterialEditingLibrary; MP=X.MaterialProperty; T='/
 VISTA=('frente','esq','dir'); SUF=('mse','opp','ccl','n')
 GENTE={'ELE_2':dict(Melanina=.275,Olho=171.85,Nariz=166.78,Boca=164.65,Queixo=160.3,Pup=6.57,Meio=.035,PontaNariz=13.04,FrenteOrelha=.94,OmbroX=18.1,CotoveloX=36.4,PunhoX=50.84,PunhoY=16.58,PunhoZ=104.29),
        'ELE_3':dict(Melanina=.108,Olho=165.74,Nariz=160.73,Boca=159.2,Queixo=152.9,Pup=6.5,Meio=-.02,PontaNariz=13.27,FrenteOrelha=-.5,OmbroX=19.,CotoveloX=35.9,PunhoX=49.43,PunhoY=15.44,PunhoZ=100.72)}
-GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.)
+GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1)
 COMUM='''
 #define LE(t,u) Texture2DSample(t, View.MaterialTextureBilinearClampedSampler, u)
 float3 n0 = normalize(Np); float Ep = 640/Pup; float ax = abs(P.x-Meio);
@@ -48,6 +48,12 @@ float3 c = pow((Texture2DSampleLevel(Lut,View.MaterialTextureBilinearClampedSamp
 c *= 1-mse.b*float3(.24,.115,.035); c *= 1-ccl.r*float3(.17,.24,.27); c *= 1-ccl.b*float3(.46,.44,.38);
 c = lerp(c, lerp(c,c*float3(1.12,1.2,1.3)+float3(.03,.015,.015),.8)+lua*.03, unha*ForcaMao);
 c *= 1-VEIA*float3(.16,.07,.05);
+// têmpora e testa: raiz do cabelo na pele, torta e com falha, passando um pouco dos fios para a divisa não ser um corte
+float avz = Avanca*Ep/2048*(1+.6*r1); float cab = LE(frente_opp,uf+float2(sign(P.x-Meio)*avz*saturate(ax/4),-avz*.35)).b*wf + (LE(esq_opp,ul+float2(avz,0)).b*we + LE(dir_opp,ul+float2(avz,0)).b*(1-we))*(1-wf);
+cab *= smoothstep(Olho-1.6,Olho+.6,P.z)*dentro*Raspa;
+float3 pf = P + .05*float3(ru.n(P*2.3),ru.n(P*2.3+5),ru.n(P*2.3+9)); float gir = ru.n(P*1.7+3)*.9; float2 hv = float2(pf.y+pf.x*sign(P.x)*.7, pf.z); hv = float2(hv.x*cos(gir)-hv.y*sin(gir), hv.x*sin(gir)+hv.y*cos(gir));
+float perto = saturate(1.4-length(fwidth(P))*30); float fio = lerp(.35, smoothstep(.18,.5,ru.n(float3(hv.x*24,hv.y*6,3))), perto);
+c *= 1-saturate(cab*(.22+.62*fio))*float3(.80,.84,.86);
 Aspero = lerp(RB,.63-.25*opp.r,ForcaBrilho*Forca); Espelho = lerp(SB,.5-.32*ccl.r,ForcaBrilho*Forca);
 Aspero = lerp(Aspero,.30,unha*ForcaMao);
 float pescoco = smoothstep(Queixo+3,Queixo-3,P.z)*smoothstep(-1,-5,P.y-PontaNariz); // debaixo do queixo a cor passa a ser toda a nossa, senão o corpo de origem aparece

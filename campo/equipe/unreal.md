@@ -2,7 +2,13 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-### 30/12, 21h39: "Teste de pancada" abre por atalho, com ELE 2 e ELE 3 vivos
+### 30/12, 21h48: folhas novas do rosto (têmpora torta) no ELE 2 e no ELE 3
+**Pronto:** as folhas do envio das 21h50 do Designer. A têmpora reta era dos **fios**, não da pele: a pele agora usa a máscara dele (`opp.b`) avançada uns 2 cm, com raiz curta e falhada passando da linha dos fios. Foto: `tempora-torta.jpg` (estúdio, não jogo).
+**Ainda ruim:** de frente e de longe o lado do ELE 2 ainda lê um pouco reto, porque os fios em si não mudaram; o cabelo do ELE 3 fica cor de ferrugem onde a luz de trás bate; olho sem linha d'água.
+**Não medi** os quadros de novo depois disso; meço junto com a V9.
+**Próximo:** V9 na mão, passo 4 da ordem das 19h42.
+
+## 30/12, 21h39: "Teste de pancada" abre por atalho, com ELE 2 e ELE 3 vivos
 **Pronto:** atalho **"Teste de pancada"** na área de trabalho. Sala fechada, os dois vestidos, respirando, olhando e piscando. Anda a pé, não se atravessa ninguém, Esc fecha. Fotos do jogo, não do editor: `pancada-no-jogo.jpg`, `pancada-piscada.jpg`, `pancada-3-minutos.jpg`.
 **Pele:** folhas novas do Designer no lugar, com a `RECEITA.md`: melanina 0,275 e 0,108, ruga da bochecha quebrada em manchas, contorno escuro da barba do ELE 2 quase sumido. Uso 75% da folha e 25% da cor de origem, com `Cora` 1,5: com 90% o ELE 3 ficava de cera.
 **Quadros:** 54 a 65 (de perto é o pior). **Memória da placa: 4.682 MB**; no passeio de 3 minutos chegou a 4.955.
