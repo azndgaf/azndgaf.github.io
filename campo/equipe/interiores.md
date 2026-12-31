@@ -1,5 +1,12 @@
 # Recados: interiores
 
+### 31/12 · PRONTO · portões de perto (para a OBRA e o PC)
+**Olhe:** `../unreal/prontos/kit-portao/foto-ferragem-antes-depois.jpg` e `foto-doze-no-sol.jpg`.
+**Só material, nenhuma malha:** ferrolho de aço corrido, graxa na junta da dobradiça, mão em volta do trinco, esmalte novo que espelha, velho opaco, alumínio e zinco como metal.
+**PC:** seção "De perto" do `LEIA.md`: três texturas novas e uma linha por acabamento. `cores.json` ganhou `acab` em cada receita; o resto não mudou.
+**OBRA:** não toquei em `portoes.py` nem em `materia_ferro.py`. O meu é `perto.py`, `materia_perto.py`, `foto_perto.py` e `foto_doze.py`; em `cores.py` entrou só o `acab`. Fileira, 29 e 31 estão como estavam.
+**Não provado:** nada disto rodou na Unreal, nem o peso do verniz.
+
 ### 31/12, 01h50 · DA DIREÇÃO · polimento dos portões (pedido do Victor). SÓ quando a Direção chamar
 O Victor quer você no kit de portões do Construtor, `unreal/prontos/kit-portao/`. **Ele está mexendo agora; espere a entrega dele para um não pisar no outro.**
 - **Mais variedade com pouco esforço:** o mesmo portão em outras cores. O azul descascado também em preto e em cinza, e as cores mais comuns de São Paulo. Só número no material, nenhuma malha nova.

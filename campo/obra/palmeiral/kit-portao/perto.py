@@ -33,24 +33,25 @@ def material(nome,peca='',desenho='social',L=3.,H=2.2,acab=None,**k):
     if acab=='aluminio':      # perfil extrudado: cor limpa, fio da matriz ao comprido, sem mancha de zinco
         fio=X(ram(ris,.0,.5),1.); cor=mi(X(dedo,.10),tuple(min(.86,1.25*x) for x in li(k['cor'])),(.60,.60,.59)); rug=soma(ro0-.02,X(ris,.08),X(dedo,.06)); mt=ma('ADD',.88,0.)
     elif acab=='zinco':
-        vivo=ram(mt,.2,.6); cor=mi(X(vivo,.85),cor,mi(flor,(.27,.285,.295),(.52,.54,.55))); rug=mi(vivo,rug,soma(.52,X(flor,-.27),X(dedo,.10))); rug=sep(rug)[0]; mt=X(vivo,.92)
+        vivo=ram(mt,.2,.6); cor=mi(X(vivo,.85),cor,mi(flor,(.24,.255,.265),(.56,.58,.59))); rug=mi(vivo,rug,soma(.52,X(flor,-.27),X(dedo,.10))); rug=sep(rug)[0]; mt=X(vivo,.92)
     elif acab=='cromado': cor=mi(X(ris,.35),(.60,.59,.57),(.40,.39,.37)); rug=soma(ro0,X(ris,.22),X(dedo,.16)); mt=ma('ADD',1.,0.)
     else:
-        tinta=ma('SUBTRACT',1.,ram(rug,.70,.84)); alto=ram(ma('ADD',pz,float(pv[2])),.3,2.2); giz=X(des,soma(.35,X(alto,.45),X(dedo,.35)),tinta); hs=no('HueSaturation'); hs.inputs['Saturation'].default_value=.62; hs.inputs['Value'].default_value=1.38; Lk.new(cor,hs.inputs['Color']); cor=mi(giz,cor,hs.outputs[0]); rug=sep(mi(tinta,rug,soma(ro0,X(giz,.18),X(dedo,.05))))[0]
+        if ida<.02: cor=mi(.72,cor,li(k['cor']))      # pintado agora: cor lisa, sem nuvem
+        tinta=ma('SUBTRACT',1.,ram(rug,.70,.84)); alto=ram(ma('ADD',pz,float(pv[2])),.3,2.2); giz=X(des,soma(.35,X(alto,.45),X(dedo,.35)),tinta); hs=no('HueSaturation'); hs.inputs['Saturation'].default_value=.80; hs.inputs['Value'].default_value=1.16; Lk.new(cor,hs.inputs['Color']); cor=mi(giz,cor,hs.outputs[0]); rug=sep(mi(tinta,rug,soma(ro0,X(giz,.18),X(dedo,.05))))[0]
         b.inputs['Coat IOR'].default_value=1.5; b.inputs['Coat Roughness'].default_value=vr0; Lk.new(X(ve,tinta),b.inputs['Coat Weight'])
     # ---- a mão: escurece, engordura e lustra em volta do trinco e do puxador
     if acab!='plastico':
         ds=None
         for t in TRINCO[desenho](L,H): d=no('VectorMath',operation='DISTANCE'); Lk.new(tc.outputs['Object'],d.inputs[0]); d.inputs[1].default_value=[t[i]-pv[i] for i in range(3)]; ds=d.outputs[1] if ds is None else ma('MINIMUM',ds,d.outputs[1])
-        mao=X(.55 if acab in('aluminio','zinco','cromado') else 1.,ram(ma('SUBTRACT',ds,X(dedo,.07)),.115,.0),soma(.35,X(dedo,.65)),uso); cor=mi(X(mao,.62),cor,mi(1.,cor,(.34,.27,.20),'MULTIPLY')); rug=soma(rug,X(mao,-.34 if acab in('fosco','zinco') else .16))
+        mao=X(.30 if acab in('aluminio','zinco','cromado') else 1.,ram(ma('SUBTRACT',ds,X(dedo,.07)),.115,.0),soma(.35,X(dedo,.65)),uso); cor=mi(X(mao,.62),cor,mi(1.,cor,(.34,.27,.20),'MULTIPLY')); rug=soma(rug,X(mao,-.34 if acab in('fosco','zinco') else .16))
         coc=b.inputs['Coat Weight'].links; coc and Lk.new(X(coc[0].from_socket,ma('SUBTRACT',1.,X(mao,.8))),b.inputs['Coat Weight'])
     if ferro:
         # ---- ferrolho: a barra corre, a tinta não aguenta. Sobra tinta só no fundo do risco
-        resto=ram(soma(dedo,X(ris,-.25)),.66 if acab!='esmalte' else .58,.74 if acab!='esmalte' else .66); aco=X(barra,ma('SUBTRACT',1.,resto)); osso=ram(ma('SUBTRACT',X(ma('SUBTRACT',1.,dedo),.9),.86-ida*3.2),-.05,.12); ca=mi(ris,(.37,.36,.345),(.60,.59,.57)); ca=mi(X(osso,.8),ca,(.13,.052,.024)); cor=mi(aco,cor,ca); rug=sep(mi(aco,rug,soma(.27,X(ris,.20),X(osso,.42))))[0]; mt=soma(X(mt,ma('SUBTRACT',1.,aco)),X(aco,ma('SUBTRACT',1.,X(osso,.9))))
+        resto=ram(soma(dedo,X(ris,-.25)),.66 if acab!='esmalte' else .58,.74 if acab!='esmalte' else .66); aco=X(barra,ma('SUBTRACT',1.,resto)); osso=ram(ma('SUBTRACT',X(ma('SUBTRACT',1.,dedo),.9),.86-ida*3.2),-.05,.12); ca=mi(ris,(.37,.36,.345),(.60,.59,.57)); ca=mi(osso,ca,(.11,.042,.018)); cor=mi(aco,cor,ca); rug=sep(mi(aco,rug,soma(.27,X(ris,.20),X(osso,.42))))[0]; mt=soma(X(mt,ma('SUBTRACT',1.,aco)),X(aco,ma('SUBTRACT',1.,X(osso,.9))))
         # ---- dobradiça: graxa preta na junta, que escorre pela chapa
         if desenho in DOBRA:
             g_=None; a=ma('ABSOLUTE',px)
-            for h in DOBRA[desenho](H): dz=ma('SUBTRACT',pz,h-float(pv[2])); an=ram(ma('ABSOLUTE',dz),.016,.003); fim=X(ram(dz,-.045,-.060),ram(dz,-.26,-.06),ram(ma('ADD',a,X(dedo,-.012)),.030,.004)); q=ma('MAXIMUM',X(an,dob),X(fim,.75)); g_=q if g_ is None else ma('MAXIMUM',g_,q)
+            for h in DOBRA[desenho](H): dz=ma('SUBTRACT',pz,h-float(pv[2])); an=ram(ma('ABSOLUTE',dz),.036,.004); fim=X(ram(dz,-.045,-.060),ram(dz,-.26,-.06),ram(ma('ADD',a,X(dedo,-.012)),.060,.012)); q=ma('MAXIMUM',X(an,dob),X(fim,.75)); g_=q if g_ is None else ma('MAXIMUM',g_,q)
             gx=X(g_,soma(.45,X(dedo,.75)),min(1.,.75+ida*6)); gx=ma('MINIMUM',gx,1.); cor=mi(X(gx,.9),cor,(.018,.014,.010)); rug=sep(mi(gx,rug,(.38,.38,.38)))[0]; mt=X(mt,ma('SUBTRACT',1.,gx))
     if 'corrente' in peca:      # cadeado de latão; a corrente fica de aço
         lat=X(ma('LESS_THAN',ma('ABSOLUTE',px),.022),ma('LESS_THAN',ma('ABSOLUTE',ma('ADD',pz,.062)),.019),ma('LESS_THAN',py,-.042)); cor=mi(lat,cor,mi(X(dedo,.6),(.58,.40,.15),(.23,.14,.055))); rug=soma(rug,X(lat,.16))

@@ -31,6 +31,31 @@ limo   = vG * limo * (0,45 + 0,9 * mascara.G)                     -> 3d3b2a
          (no muro: vG * limo * 1,5 * mascara.B, que é mancha e não listra)
 ```
 Números de cada portão em `portoes.json`. `idade` 0 é novo; 0,035 é cuidado; 0,10 é usado; 0,20 é largado. O gabarito completo, nó por nó, é a função `material()` em `portoes.py`. O glTF sai só com a cor lisa.
+## De perto: o que se vê a 20 cm (Interiores)
+Vem **depois** das contas acima, sem mexer na malha. Fotos: `foto-ferragem-antes-depois.jpg` e `foto-doze-no-sol.jpg`. Gabarito, nó por nó: `perto.py`, ao lado de `portoes.py`.
+Três texturas de **30 cm** que emendam (UV do kit x 4), todas **lineares**: `T_kit_perto` (R risco, G dedo e graxa, B flor do zinco), `T_kit_esmalte_normal` (cerda, casca de laranja, gota) e `T_kit_flor_normal`. Normais em OpenGL: na Unreal, inverter o verde.
+
+`acab` já vem em cada receita do `cores.json`:
+
+| acab | rugosidade | verniz | rug. do verniz | normal da cerda | desbota | metal |
+|---|---|---|---|---|---|---|
+| esmalte (novo) | 0,30 | 1,0 | 0,055 | 1,0 | 0 | 0 |
+| acetinado (cuidado) | 0,40 | 0,45 | 0,24 | 0,8 | 0,05 | 0 |
+| fosco (usado, largado) | 0,74 | 0 | | 0,55 | 0,55 | 0 |
+| eletrostatica (alumínio pintado) | 0,42 | 0,30 | 0,30 | 0,45 | 0 | 0 |
+| aluminio (natural) | 0,38 + 0,08 R + 0,06 G | 0 | | | 0 | 0,88 |
+| zinco | 0,52 - 0,27 B + 0,10 G | 0 | | flor 0,9 | 0 | 0,92 |
+| cromado | 0,13 + 0,22 R + 0,16 G | 0 | | | 0 | 1 |
+
+Verniz é o Clear Coat. Se pesar, só os de `idade` 0 precisam dele.
+```
+novo (idade < 0,02): cor = mistura(cor, cor da lata, 0,72)          sem nuvem
+desbota  = desbota * (0,35 + 0,45 * altura de 0,3 a 2,2 m + 0,35 G) -> saturação x 0,80, valor x 1,16
+ferrolho = vértice (0,90 0,10 0,50) +-0,03 -> aço 5c5b5a riscado, rugosidade 0,27 + 0,20 R, metal 1; a tinta fica só onde G - 0,25 R > 0,70
+dobradiça = vértice (0,55 0,50 0,90) -> graxa 040302 a 3 cm da junta, mais escorrido de 20 cm na chapa
+mão      = até 11 cm do trinco e do puxador (pontos em TRINCO) -> cor x (0,34 0,27 0,20), até 62%; no fosco lustra (-0,34)
+poeira   = normal para cima > 0,45 -> 95876f, até (0,10 + 0,55 * limo)
+```
 ## Cores: `cores.json`
 **24 receitas prontas** (`foto-cores-24.jpg`): desenho, cor, cor de baixo, estado e muro. É só trocar número na instância; a malha é a mesma.
 - **Esmalte no ferro:** branco, gelo, areia, marfim, cinza, cinza médio, grafite, preto, marrom, tabaco, verde colonial, verde folha, azul del rey, azul claro, colorado, laranja. Os nomes são os das latas brasileiras; o tom foi acertado no olho.

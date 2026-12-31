@@ -65,7 +65,8 @@
    "idade": 0.2,
    "camada": 0.16,
    "limo": 0.95,
-   "lustro": 0.55
+   "lustro": 0.55,
+   "acab": "fosco"
   },
   {
    "desenho": "correr",
@@ -78,7 +79,8 @@
    "idade": 0.035,
    "camada": 0.01,
    "limo": 0.25,
-   "lustro": 0.32
+   "lustro": 0.32,
+   "acab": "acetinado"
   },
   {
    "desenho": "correr",
@@ -91,7 +93,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "correr",
@@ -104,7 +107,8 @@
    "idade": 0.0,
    "camada": 0.0,
    "limo": 0.08,
-   "lustro": 0.22
+   "lustro": 0.22,
+   "acab": "esmalte"
   },
   {
    "desenho": "correr",
@@ -117,7 +121,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "correr",
@@ -130,7 +135,8 @@
    "idade": 0.2,
    "camada": 0.16,
    "limo": 0.95,
-   "lustro": 0.55
+   "lustro": 0.55,
+   "acab": "fosco"
   },
   {
    "desenho": "basculante",
@@ -143,7 +149,8 @@
    "idade": 0.035,
    "camada": 0.01,
    "limo": 0.25,
-   "lustro": 0.32
+   "lustro": 0.32,
+   "acab": "acetinado"
   },
   {
    "desenho": "duas_folhas",
@@ -156,7 +163,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "social",
@@ -169,7 +177,8 @@
    "idade": 0.035,
    "camada": 0.01,
    "limo": 0.25,
-   "lustro": 0.32
+   "lustro": 0.32,
+   "acab": "acetinado"
   },
   {
    "desenho": "basculante",
@@ -182,7 +191,8 @@
    "idade": 0.0,
    "camada": 0.0,
    "limo": 0.08,
-   "lustro": 0.22
+   "lustro": 0.22,
+   "acab": "esmalte"
   },
   {
    "desenho": "grade_lanca",
@@ -195,7 +205,8 @@
    "idade": 0.2,
    "camada": 0.16,
    "limo": 0.95,
-   "lustro": 0.55
+   "lustro": 0.55,
+   "acab": "fosco"
   },
   {
    "desenho": "aluminio",
@@ -208,7 +219,8 @@
    "idade": 0.0,
    "camada": 0.0,
    "limo": 0.08,
-   "lustro": 0.22
+   "lustro": 0.22,
+   "acab": "eletrostatica"
   },
   {
    "desenho": "duas_folhas",
@@ -221,7 +233,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 1.0,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "zinco"
   },
   {
    "desenho": "basculante",
@@ -234,7 +247,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "social",
@@ -247,7 +261,8 @@
    "idade": 0.0,
    "camada": 0.0,
    "limo": 0.08,
-   "lustro": 0.22
+   "lustro": 0.22,
+   "acab": "esmalte"
   },
   {
    "desenho": "duas_folhas",
@@ -260,7 +275,8 @@
    "idade": 0.2,
    "camada": 0.16,
    "limo": 0.95,
-   "lustro": 0.55
+   "lustro": 0.55,
+   "acab": "fosco"
   },
   {
    "desenho": "grade_lanca",
@@ -273,7 +289,8 @@
    "idade": 0.035,
    "camada": 0.01,
    "limo": 0.25,
-   "lustro": 0.32
+   "lustro": 0.32,
+   "acab": "acetinado"
   },
   {
    "desenho": "aluminio",
@@ -286,7 +303,8 @@
    "idade": 0.035,
    "camada": 0.01,
    "limo": 0.25,
-   "lustro": 0.32
+   "lustro": 0.32,
+   "acab": "eletrostatica"
   },
   {
    "desenho": "social",
@@ -299,7 +317,8 @@
    "idade": 0.035,
    "camada": 0.01,
    "limo": 0.25,
-   "lustro": 0.32
+   "lustro": 0.32,
+   "acab": "zinco"
   },
   {
    "desenho": "basculante",
@@ -312,7 +331,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "duas_folhas",
@@ -325,7 +345,8 @@
    "idade": 0.2,
    "camada": 0.16,
    "limo": 0.95,
-   "lustro": 0.55
+   "lustro": 0.55,
+   "acab": "fosco"
   },
   {
    "desenho": "social",
@@ -338,7 +359,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "grade_lanca",
@@ -351,7 +373,8 @@
    "idade": 0.1,
    "camada": 0.05,
    "limo": 0.55,
-   "lustro": 0.42
+   "lustro": 0.42,
+   "acab": "fosco"
   },
   {
    "desenho": "aluminio",
@@ -364,7 +387,8 @@
    "idade": 0.0,
    "camada": 0.0,
    "limo": 0.08,
-   "lustro": 0.22
+   "lustro": 0.22,
+   "acab": "eletrostatica"
   }
  ]
 }
