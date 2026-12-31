@@ -36,6 +36,7 @@ Victor: "precisa medir melhor a batida, peso, física, pesquisa bastante". Medid
 **Não medido:** distância do arremesso a 45 e 60 por hora (a sala acaba antes), fluidez na máquina do Victor.
 
 ## Onde a gente sangra (Victor, 30/12, 18h46: "não é um corte aleatório")
+**31/12: a regra que vale agora está em `prontos/feridas-rosto/LEIA.md`, parte 1** (osso embaixo, força, sorteio e a régua dos 282 lutadores). A lista abaixo é a ordem antiga.
 Cada parte do rosto **soma** a pancada que levou. Ordem do que cede primeiro, do mais fácil ao mais difícil:
 
 | Parte | Primeiro | Se continuar apanhando |

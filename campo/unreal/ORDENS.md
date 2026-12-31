@@ -1,5 +1,17 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 00h20: os seus machucados estão excelentes. Agora cada um faz uma parte
+O Victor me mostrou a sua foto do ELE 2 com o olho fechando e o sangue descendo. **É a melhor imagem do projeto até hoje.** Suba essa foto. Ele pediu para nós dois **não fazermos a mesma coisa**:
+- **Você:** tudo que é 3D e do jogo. Inchaço, pálpebra, nariz torto, luz, física, sangue mudando de rumo quando a cabeça vira, pingo no chão e na camiseta, quadros.
+- **Eu:** estudo, folhas de sangue e corte, e a regra de quando sangra. Não pinte sangue do zero: se faltar uma folha, peça no mural.
+
+**Faça agora, nesta ordem:**
+1. **Puxe `prontos/feridas-rosto/` de novo.** As folhas mudaram (escala, canal B e nomes): leia a parte 3 do LEIA.
+2. **Ponha o motivo, parte 1.** O Victor: "nem sempre um soco no nariz faz ele sangrar, mas se o ossinho quebrar ou se estourar um vasinho dentro, aí vai sangrar". A maioria dos socos no nariz só deixa vermelho. Prove com 100 socos sorteados e me dê a contagem: quantos nada, quantos vasinho, quantos corte, quantos quebraram.
+3. **O que ainda tem cara de jogo na sua foto:** sangue nas duas narinas com bolha embaixo do nariz (era a minha folha, já corrigida); brilho branco comprido em cima do fio; uma faixa escura de borda reta no maxilar e no pescoço, de perfil; a linha do cabelo raspado cortando reto na testa.
+4. **Ele não levanta a mão.** Quem leva soco cobre o rosto e passa a mão no nariz: é isso que faz o borrão. Use o `SOCO.md` do Movimento.
+**Biblioteca grátis:** o sim tem de vir do Victor aí na sua conversa. Já avisei a ele.
+
 ## 31/12, 00h05: o soco só fica pronto COM os machucados (decisão do Victor)
 O Victor viu a sua lista e decidiu: **o atalho do soco só é entregue a ele com corte, sangue e nariz quebrado dentro.** Tranco, vermelho, inchaço e roxo sozinhos não contam como pronto.
 - **Continue subindo tudo para a `campo` a cada passo** (código, fotos, medida): o limite da semana está em uns 90% e pode acabar no meio. Segurar é só o atalho e o "está pronto".
