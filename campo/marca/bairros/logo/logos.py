@@ -122,7 +122,7 @@ def lanterna(on=1.0):   # gota de vidro leitoso, armacao vermelha dos lados, tam
     for a,b,l,c0 in((y0+1,y0+6.4,8.6,(34,30,32)),(y0+3+H0,y0+7.4+H0,8.4,(196,24,24))): g=ras(box(cx-l,a,cx+l,b).buffer(.9)); n=relevo(g,1.8); df,sp=luz(n); t.poe(cor(20,8,8)*np.ones((3,1,1)),dil(g,.6)); t.poe(np.clip(cor(*c0)*(.45+.8*df)+sp*.4,0,1),g)
     t.poe(cor(24,20,20)*np.ones((3,1,1)),ras(box(cx-1,y0-3,cx+1,y0+2))); return t
 
-def tigela(sem=6,N=400):   # yakissoba grande, para ficar atras do nome: tigela de laca, monte de macarrao, legumes, hashi. centro 310, base 236
+def tigela(sem=6,N=400,so=None):   # yakissoba grande, para ficar atras do nome: tigela de laca, monte de macarrao, legumes, hashi. centro 310, base 236
     t=Tela(); r=random.Random(sem); cx,by_=310,176; RX,RT,RB=138,80,19   # meia largura, altura do monte, beira da frente
     def rec_(g,mg=6): b=g.bounds; return (slice(max(0,int((b[1]-mg)*S)),min(H,int((b[3]+mg)*S))),slice(max(0,int((b[0]-mg)*S)),min(W,int((b[2]+mg)*S))))
     def local(g,sl):   # rasteriza so o pedaco
@@ -132,7 +132,10 @@ def tigela(sem=6,N=400):   # yakissoba grande, para ficar atras do nome: tigela 
     def poe(sl,c,a): ta=t.a[sl]; tc=t.c[(slice(None),)+sl]; na=a+ta*(1-a); t.c[(slice(None),)+sl]=np.where(na>1e-4,(c*a+tc*ta*(1-a))/np.maximum(na,1e-4),tc); t.a[sl]=na
     # fundo da tigela
     an=[(cx+(RX+9)*math.cos(a),by_+(RB+4)*math.sin(a)) for a in np.linspace(0,2*math.pi,90)]; laca(t,Polygon(an),3,(150,18,20),(70,6,10))
-    dom=((((X/S-cx)/RX)**2+((Y/S-by_)/RT)**2<1)&(Y/S<=by_)|(((X/S-cx)/RX)**2+((Y/S-by_)/RB)**2<1)&(Y/S>by_)).astype('f4'); dom=np.clip(suave(dom,2.5)*2-.5,0,1); sl=(slice(int((by_-RT-4)*S),int((by_+RB+4)*S)),slice(int((cx-RX-4)*S),int((cx+RX+4)*S))); dom[:int((by_-RT*.93)*S)]=0; poe(sl,cor(120,68,26)*np.ones((3,1,1)),dom[sl]*(Y[sl]/S>by_-RT*.72))
+    if so=='tras': return t
+    if so=='monte': t=Tela()
+    if so=='frente': t=Tela(); N=0
+    dom=((((X/S-cx)/RX)**2+((Y/S-by_)/RT)**2<1)&(Y/S<=by_)|(((X/S-cx)/RX)**2+((Y/S-by_)/RB)**2<1)&(Y/S>by_)).astype('f4'); dom=np.clip(suave(dom,2.5)*2-.5,0,1); sl=(slice(int((by_-RT-4)*S),int((by_+RB+4)*S)),slice(int((cx-RX-4)*S),int((cx+RX+4)*S))); dom[:int((by_-RT*.93)*S)]=0; poe(sl,cor(120,68,26)*np.ones((3,1,1)),dom[sl]*(Y[sl]/S>by_-RT*.72)*(so!='frente'))
     itens={int(N*q):tp for q,tp in((.70,'b'),(.73,'k'),(.76,'c'),(.79,'n'),(.82,'c'),(.85,'k'),(.87,'b'),(.89,'c'),(.91,'n'),(.93,'k'),(.95,'b'),(.965,'c'),(.98,'k'))}; pos=[(-104,-18),(-62,-20),(-24,-14),(26,-18),(66,-14),(106,-18),(92,-40),(-88,-42),(44,-38),(-8,-42),(-48,-58),(-26,-34),(70,-54)]; ni=0
     for k in range(N):
         q=k/N; a=r.uniform(0,2*math.pi); ra=math.sqrt(r.random()); x=cx+math.cos(a)*ra*RX*(1-.42*q); y=by_-(.06+.86*q)*RT*math.sqrt(max(0,1-((x-cx)/RX)**2))+r.uniform(-7,9)*(1-.5*q); w=r.uniform(24,54); fr=r.uniform(.7,1.6); fa=r.uniform(0,6.3); h_=r.uniform(5,13); an_=r.uniform(-.45,.45)+(x-cx)/RX*.35; P=[]
@@ -148,6 +151,7 @@ def tigela(sem=6,N=400):   # yakissoba grande, para ficar atras do nome: tigela 
             elif tp=='k': g=AF.rotate(Polygon([(X0-12,Y0-5),(X0+2,Y0-8),(X0+13,Y0-3),(X0+10,Y0+6),(X0-6,Y0+7)]).buffer(2.4).buffer(0),r.uniform(-30,30)); g=AF.scale(g,1.4,1.35); m=ras(g); n=relevo(m,3.6,extra=rui(150+ni,(5,1),(2,.4),ax=2.4,ay=.6)*2.4); df,sp=luz(n); c=lerp(cor(96,52,28),cor(168,104,60),rui(160+ni,(4,1),(1.5,.7),ay=.5))*(.42+.78*df)+sp*.35
             else: g=AF.rotate(Polygon([(X0-14,Y0-2),(X0-4,Y0-7),(X0+10,Y0-6),(X0+15,Y0+1),(X0+4,Y0+4),(X0-8,Y0+5)]).buffer(1.6),r.uniform(-25,25)); g=AF.scale(g,1.4,1.4); m=ras(g); n=relevo(m,1.6,extra=rui(170+ni,(9,1),(4,.4),ax=.6,ay=2)*3.2); df,sp=luz(n); c=lerp(cor(196,216,140),cor(242,240,208),rui(180+ni,(5,1)))*(.46+.72*df)+sp*.35
             sombra(t,m*dom,2,4,4,.45); t.poe(np.clip(c,0,1),m)
+    if so=='monte': return t
     # frente da tigela: laca preta com friso de ouro e uma flor
     fr_=[(cx+(RX+9)*math.cos(a),by_+(RB+4)*math.sin(a)) for a in np.linspace(math.pi,0,60)]; ba=[(cx+(RX+9)*(1-u)**.0*(math.cos(u*math.pi/2)**.55*.62+.38),by_+u*70) for u in np.linspace(.02,1,30)]; bb=[(2*cx-x,y) for x,y in ba[::-1]]; g=Polygon(fr_+ba+bb).buffer(0); m=ras(g); sombra(t,m,2,6,6,.5); cil=np.sqrt(np.clip(1-((X/S-cx)/(RX+9))**2,0,1)); n=np.stack([(X/S-cx)/(RX+9),np.full_like(X,.25)-(Y/S-by_-30)/150,cil+.1]); n/=np.linalg.norm(n,axis=0); df,sp=luz(n,esp=50); c=lerp(cor(9,8,10),cor(52,44,46),df); re=np.exp(-(((X/S-cx+78)/9)**2))*forca(Y/S,by_+22,by_+40)*(1-forca(Y/S,by_+62,by_+82))*.30; t.poe(np.clip(c+sp*.55+re,0,1),m)
     be=LineString(fr_).buffer(3.0); mb=ras(be); n=relevo(mb,3); df,sp=luz(n); t.poe(np.clip(lerp(cor(134,80,24),cor(252,214,124),df)+sp*.5,0,1),mb); return t
@@ -165,3 +169,11 @@ def puxado(sem=3):   # o macarrao suspenso e o hashi, em camada propria para pod
     pau(4.5,-1.6); return t
 def rui_l(sh,k):
     g=np.random.default_rng(k); a=g.random((max(3,sh[0]//22+2),max(3,sh[1]//22+2))).astype('f4'); return np.asarray(Image.fromarray(a).resize((sh[1],sh[0]),Image.BICUBIC))
+
+def legume(tp,k=0):   # um so, solto no ar. centro (310,130)
+    t=Tela(); r=random.Random(40+k); X0,Y0=310,130
+    if tp=='b': m=ras(Polygon([(X0-3.4,Y0),(X0+3.4,Y0),(X0+5,Y0+15),(X0-5,Y0+15)])); n=relevo(m,3.4); df,sp=luz(n); t.poe(cor(150,184,96)*(.4+.8*df),m); g=unary_union([Point(X0+r.gauss(0,7),Y0-3-abs(r.gauss(0,6))).buffer(r.uniform(3.6,6.4)) for _ in range(24)]); m=ras(g); n=relevo(m,4,extra=rui(86+k,(1.5,1),(.7,.7))*8); df,sp=luz(n,esp=12); c=lerp(cor(34,84,30),cor(96,158,58),rui(120+k,(2,1),(.8,.8)))*(.34+.92*df)+sp*.1
+    elif tp=='c': m=ras(AF.scale(Point(X0,Y0).buffer(11),1,.9)); n=relevo(m,2,extra=rui(140+k,(3,1))*1.2); df,sp=luz(n); c=lerp(cor(250,150,48),cor(226,92,16),forca(np.hypot(X/S-X0,Y/S-Y0),4.2,5.2))*(.45+.75*df)+sp*.45
+    elif tp=='k': m=ras(Polygon([(X0-15,Y0-6),(X0+2,Y0-10),(X0+16,Y0-4),(X0+12,Y0+8),(X0-8,Y0+9)]).buffer(2.4)); n=relevo(m,4,extra=rui(150+k,(5,1),(2,.4),ax=2.4,ay=.6)*2.4); df,sp=luz(n); c=lerp(cor(96,52,28),cor(168,104,60),rui(160+k,(4,1),(1.5,.7),ay=.5))*(.42+.78*df)+sp*.35
+    else: m=ras(Polygon([(X0-17,Y0-2),(X0-5,Y0-9),(X0+12,Y0-7),(X0+18,Y0+2),(X0+5,Y0+6),(X0-10,Y0+7)]).buffer(1.8)); n=relevo(m,1.8,extra=rui(170+k,(9,1),(4,.4),ax=.6,ay=2)*3.2); df,sp=luz(n); c=lerp(cor(196,216,140),cor(242,240,208),rui(180+k,(5,1)))*(.46+.72*df)+sp*.35
+    t.poe(cor(20,12,8)*np.ones((3,1,1)),dil(m,.7)*.8); t.poe(np.clip(c,0,1),m); return t
