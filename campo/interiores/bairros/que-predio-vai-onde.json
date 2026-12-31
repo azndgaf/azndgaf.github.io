@@ -336,6 +336,31 @@
     "muro_rico"
    ]
   },
+  "torre_nova": {
+   "nome": "Torre nova de vidro claro",
+   "pecas": "farialima_torre (uma por quarteirão), farialima_andar, farialima_praca: banco, arvore, cafe",
+   "rua": "avenida",
+   "lote_m": [
+    38,
+    70
+   ],
+   "andares": [
+    12,
+    28
+   ],
+   "recuo_m": [
+    10,
+    18
+   ],
+   "terreo": "praça aberta, café, saguão de 6,80",
+   "nunca_ao_lado": [
+    "laje",
+    "lote5",
+    "geminado",
+    "muro_rico",
+    "galpao"
+   ]
+  },
   "praia": {
    "nome": "Prédio de praia, alguns tortos",
    "pecas": "praia_*",
@@ -360,6 +385,20 @@
   }
  },
  "bairros": {
+  "Faria Lima": {
+   "id": "farialima",
+   "mistura": {
+    "torre_nova": 50,
+    "vidro": 25,
+    "guarita": 15
+   },
+   "resto": [
+    "sobrado_loja",
+    "antigo"
+   ],
+   "resto_pct": 10,
+   "cara": "só na avenida: vidro claro, praça com café e árvore; a uma quadra dali já é Pinheiros ou Jardins"
+  },
   "Paulista e Augusta": {
    "id": "paulista_augusta",
    "mistura": {

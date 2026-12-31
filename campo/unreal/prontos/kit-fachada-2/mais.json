@@ -377,5 +377,83 @@
    "folha": 810,
    "barro": 120
   }
+ },
+ "farialima_torre": {
+  "triangulos": 42018,
+  "longe": 72,
+  "pecas": {
+   "parede": 2058,
+   "vidro_fl": 2104,
+   "montante": 27824,
+   "laje": 468,
+   "forro": 2,
+   "nucleo": 36,
+   "luz": 984,
+   "persiana": 5292,
+   "madeira": 912,
+   "preto": 12,
+   "folha": 1404,
+   "canteiro": 12,
+   "travertino": 804,
+   "piso": 2,
+   "balcao": 12,
+   "ar": 60,
+   "farol": 28,
+   "sup": 4
+  }
+ },
+ "farialima_andar": {
+  "triangulos": 142,
+  "longe": 40,
+  "pecas": {
+   "parede": 16,
+   "vidro_fl": 4,
+   "lamina": 108,
+   "laje": 12,
+   "fundo": 2
+  }
+ },
+ "farialima_arvore": {
+  "triangulos": 6294,
+  "longe": 30,
+  "pecas": {
+   "parede": 414,
+   "copa": 5880
+  }
+ },
+ "farialima_banco": {
+  "triangulos": 1958,
+  "longe": 10,
+  "pecas": {
+   "parede": 240,
+   "madeira": 528,
+   "terra": 38,
+   "ferro": 96,
+   "folha": 1056
+  }
+ },
+ "farialima_cafe": {
+  "triangulos": 8672,
+  "longe": 120,
+  "pecas": {
+   "parede": 1008,
+   "vidro_limpo": 26,
+   "ferro": 2556,
+   "luz": 180,
+   "laje": 24,
+   "travertino": 12,
+   "tampo": 732,
+   "louca": 984,
+   "maquina": 24,
+   "vidro_fume": 48,
+   "doce": 1458,
+   "garrafa": 540,
+   "lata": 306,
+   "lousa": 12,
+   "pendente": 336,
+   "folha": 174,
+   "barro": 240,
+   "placa": 12
+  }
  }
 }

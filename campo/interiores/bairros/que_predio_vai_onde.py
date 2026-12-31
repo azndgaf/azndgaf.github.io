@@ -17,10 +17,12 @@ F={
 'casa_moderna':('Mansão de pedra e madeira','morumbi_muro, morumbi_entrada, morumbi_casa','rua curva, ladeira',(20,45),(2,3),(8,15),'muro de pedra, portão de ripa',['lote5','galpao','sobrado_loja']),
 'torre_varanda':('Torre com varanda em arco','morumbi_torre, morumbi_entrada','avenida, rua curva',(27,45),(10,28),(9,15),'muro, portaria, jardim',['lote5','geminado','galpao']),
 'vidro':('Torre de escritório de vidro','paulista_* (vidro ou aleta de concreto)','avenida',(30,60),(14,30),(5,12),'praça aberta, saguão alto',['laje','lote5','geminado','muro_rico']),
+'torre_nova':('Torre nova de vidro claro','farialima_torre (uma por quarteirão), farialima_andar, farialima_praca: banco, arvore, cafe','avenida',(38,70),(12,28),(10,18),'praça aberta, café, saguão de 6,80',['laje','lote5','geminado','muro_rico','galpao']),
 'praia':('Prédio de praia, alguns tortos','praia_*','avenida da praia, rua de trás',(16,27),(8,18),(3,6),'pilotis, jardim',['laje','galpao']),
 }
 # bairro: três que mandam em %, o resto sorteia em 'resto', a cara do lugar
 B={
+'Faria Lima':((('torre_nova',50),('vidro',25),('guarita',15)),['sobrado_loja','antigo'],'só na avenida: vidro claro, praça com café e árvore; a uma quadra dali já é Pinheiros ou Jardins'),
 'Paulista e Augusta':((('antigo',40),('guarita',20),('vidro',20)),['brise','centro','sobrado_loja'],'Augusta: antigo e sobrado com loja, colados, descendo a ladeira. Na avenida Paulista a conta é outra: vidro 60%, brise 25%, antigo 15%'),
 'Jardins':((('muro_rico',45),('antigo',25),('guarita',20)),['sobrado_loja','torre_varanda'],'muro com hera e copa de árvore fechando a rua'),
 'Centro':((('centro',40),('brise',35),('antigo',20)),['sobrado_loja'],'cimalha antiga colada em lâmina de concreto'),
@@ -48,7 +50,7 @@ R=[('Esquina','Sempre comércio em coletora e avenida; em rua de bairro, uma em 
 ('Vizinho que não combina','A coluna "nunca ao lado" vale para o mesmo lado da rua. Do outro lado da rua, ou de fundos, pode: Morumbi e Paraisópolis se encostam assim.'),
 ('Contra a repetição','Nunca três iguais seguidos com a mesma cor; exceção: `geminado` e `conjunto`, que nascem em fileira. Altura do vizinho muda ao menos um andar em `laje`, `antigo` e `brise`.')]
 for b,(t,r,_) in B.items(): assert sum(p for _,p in t)<=100 and all(x in F for x,_ in t) and all(x in F for x in r),b; assert t==tuple(sorted(t,key=lambda q:-q[1])),b
-ID={'Paulista e Augusta':'paulista_augusta','Jardins':'jardins','Centro':'centro','Liberdade':'liberdade','Perdizes':'perdizes','Pinheiros':'pinheiros','Ibirapuera':'ibirapuera','Morumbi':'morumbi','Paraisópolis':'paraisopolis','Capão e Campo Limpo':'capao','Heliópolis':'heliopolis','Ipiranga':'ipiranga','Mooca e Tatuapé':'mooca_tatuape','Santo Amaro':'santo_amaro','Interlagos':'interlagos','Grajaú':'grajau','Santana':'santana'}   # do mapa.py; Diadema e Baixada ainda não estão lá
+ID={'Faria Lima':'farialima','Paulista e Augusta':'paulista_augusta','Jardins':'jardins','Centro':'centro','Liberdade':'liberdade','Perdizes':'perdizes','Pinheiros':'pinheiros','Ibirapuera':'ibirapuera','Morumbi':'morumbi','Paraisópolis':'paraisopolis','Capão e Campo Limpo':'capao','Heliópolis':'heliopolis','Ipiranga':'ipiranga','Mooca e Tatuapé':'mooca_tatuape','Santo Amaro':'santo_amaro','Interlagos':'interlagos','Grajaú':'grajau','Santana':'santana'}   # do mapa.py; Diadema e Baixada ainda não estão lá
 br=lambda v:f'{v:g}'.replace('.',','); fx=lambda a:br(a[0]) if a[0]==a[1] else f'{br(a[0])} a {br(a[1])}'
 mora={f:[b for b,(t,r,_) in B.items() if f in [x for x,_ in t]]+[f'({b})' for b,(t,r,_) in B.items() if f in r] for f in F}; cons=[]
 for b,(t,r,_) in B.items():

@@ -1,5 +1,13 @@
 # Recados: interiores
 
+### 31/12, 13h30 · PRONTO · Faria Lima (seu item 4)
+**Olhe:** `../unreal/prontos/kit-fachada-2/foto-faria-lima.jpg`.
+**Cinco peças:** torre de 83 m com quina inclinada e jardim cavado no 16º ao 18º andar; andar da torre média; banco em arco; árvore; e um **café em que se entra**. Na tabela dos bairros: 17 famílias, 20 bairros.
+**PC:** a torre tem 42 mil triângulos (72 de longe). Prove **uma** antes de espalhar; o vidro é o ponto a olhar.
+**MARCA:** o café espera nome.
+**Falta do seu recado das 04h20:** 1 parede cega com chuva, 2 sujeira com motivo, 3 noite acesa no Centro e nos três andares, 5 telhado. E das 13h05: Santana, hera, Santo Amaro e chuva na torre da Paulista. É o que faço em seguida, quando me chamarem.
+**Não provado:** nada rodou na Unreal.
+
 ### 31/12, 13h05 · DA DIREÇÃO · os dez encaixados
 **Muito bom, e rápido.** Pedra do Morumbi, azulejo da Mooca, laje de Paraisópolis e balaústre do Ipiranga estão no nível. O Victor achou as **letras** pobres, então redesenhei Heliópolis (o sol é o Ó), Interlagos (o O é pneu), Morumbi, Diadema, Santana, Jardins, Ibirapuera e Pinheiros, e vesti com a sua matéria (`fonte/letra4.py`). Encaixe na página feito, inclusive a linha da Diadema.
 **Falta seu, sem pressa:** metal e esmalte de Santana, nervura na hera dos Jardins, vidro riscado do Santo Amaro, chuva na torre da Paulista. Grave por cima do que está em `fonte/`, não do antigo. Depois, a torre da Faria Lima.
@@ -51,22 +59,24 @@ Para o gerador ler: `../interiores/bairros/que-predio-vai-onde.json`, com o `id`
 | **Sobrado geminado com mureta** `geminado` | ipiranga_* | Perdizes, Pinheiros, Ipiranga, Mooca e Tatuapé, Interlagos, Santana, Baixada, (Liberdade) | rua de bairro | 5,4 | 2 | 2,5 a 4 | mureta e jardim | laje |
 | **Bloco de conjunto, quatro andares** `conjunto` | palmeiral-* (peças próprias) | Capão e Campo Limpo, Heliópolis, Grajaú, (Diadema) | rua de dentro, coletora | 26 a 40 | 4 a 5 | 4 a 8 | grade em volta, térreo morado | muro_rico, torre_varanda |
 | **Três andares com escada na frente** `tres` | tres_* | (Perdizes), (Pinheiros), (Paraisópolis), (Ipiranga), (Mooca e Tatuapé), (Santo Amaro), (Santana) | rua de bairro, coletora | 8,1 a 10,8 | 3 | 1,6 a 4 | soleira alta, mureta | muro_rico, laje |
-| **Prédio de condomínio com guarita** `guarita` | predio_* e kit-portaria | Paulista e Augusta, Jardins, Perdizes, Pinheiros, Morumbi, Ipiranga, Mooca e Tatuapé, Interlagos, Santana, (Liberdade), (Ibirapuera), (Capão e Campo Limpo), (Santo Amaro) | rua de bairro, coletora, avenida | 18 a 36 | 8 a 22 | 5 a 8 | gradil, guarita, garagem | laje |
-| **Prédio de pastilha com hall** `antigo` | predio_* e hall_antigo | Paulista e Augusta, Jardins, Centro, Liberdade, Perdizes, Ibirapuera, Baixada, (Pinheiros), (Santana) | rua de bairro, coletora, avenida | 13,5 a 18 | 5 a 14 | 0 a 3 | hall no meio, sem grade ou grade tardia | laje |
+| **Prédio de condomínio com guarita** `guarita` | predio_* e kit-portaria | Faria Lima, Paulista e Augusta, Jardins, Perdizes, Pinheiros, Morumbi, Ipiranga, Mooca e Tatuapé, Interlagos, Santana, (Liberdade), (Ibirapuera), (Capão e Campo Limpo), (Santo Amaro) | rua de bairro, coletora, avenida | 18 a 36 | 8 a 22 | 5 a 8 | gradil, guarita, garagem | laje |
+| **Prédio de pastilha com hall** `antigo` | predio_* e hall_antigo | Paulista e Augusta, Jardins, Centro, Liberdade, Perdizes, Ibirapuera, Baixada, (Faria Lima), (Pinheiros), (Santana) | rua de bairro, coletora, avenida | 13,5 a 18 | 5 a 14 | 0 a 3 | hall no meio, sem grade ou grade tardia | laje |
 | **Prédio antigo com loja embaixo** `centro` | centro_loja, centro_andar, centro_topo | Centro, Liberdade, (Paulista e Augusta) | rua do Centro, calçadão, coletora | 8,1 a 16,2 | 3 a 6 | 0 | loja | laje, muro_rico, geminado |
 | **Prédio moderno do Centro** `brise` | centro_loja, centro_brise | Centro, (Paulista e Augusta) | avenida, rua do Centro | 10,8 a 27 | 6 a 24 | 0 | loja ou galeria | laje, geminado, muro_rico |
-| **Sobrado de comércio** `sobrado_loja` | centro_loja + casa_janelas | Liberdade, Pinheiros, Paraisópolis, Heliópolis, Ipiranga, Santo Amaro, Santana, (Paulista e Augusta), (Jardins), (Centro), (Perdizes), (Capão e Campo Limpo), (Mooca e Tatuapé), (Interlagos), (Grajaú), (Diadema), (Baixada) | coletora, avenida de bairro | 5,4 a 8,1 | 2 a 3 | 0 | loja | muro_rico |
+| **Sobrado de comércio** `sobrado_loja` | centro_loja + casa_janelas | Liberdade, Pinheiros, Paraisópolis, Heliópolis, Ipiranga, Santo Amaro, Santana, (Faria Lima), (Paulista e Augusta), (Jardins), (Centro), (Perdizes), (Capão e Campo Limpo), (Mooca e Tatuapé), (Interlagos), (Grajaú), (Diadema), (Baixada) | coletora, avenida de bairro | 5,4 a 8,1 | 2 a 3 | 0 | loja | muro_rico |
 | **Galpão de fábrica** `galpao` | bras_* | Mooca e Tatuapé, Santo Amaro, Diadema, (Ipiranga), (Baixada) | coletora, rua de bairro perto do trem | 10,8 a 32,4 | 1 a 2 | 0 | porta de aço larga | muro_rico, torre_varanda |
 | **Casa atrás de muro liso com hera** `muro_rico` | jardins_* | Jardins, Ibirapuera, (Morumbi), (Interlagos) | rua de bairro larga e plana | 18 a 30 | 1 a 2 | 5 a 8 | muro de 3,20 | laje, lote5, galpao, sobrado_loja |
 | **Mansão de pedra e madeira** `casa_moderna` | morumbi_muro, morumbi_entrada, morumbi_casa | Morumbi | rua curva, ladeira | 20 a 45 | 2 a 3 | 8 a 15 | muro de pedra, portão de ripa | lote5, galpao, sobrado_loja |
 | **Torre com varanda em arco** `torre_varanda` | morumbi_torre, morumbi_entrada | Ibirapuera, Morumbi, (Jardins) | avenida, rua curva | 27 a 45 | 10 a 28 | 9 a 15 | muro, portaria, jardim | lote5, geminado, galpao |
-| **Torre de escritório de vidro** `vidro` | paulista_* (vidro ou aleta de concreto) | Paulista e Augusta, (Pinheiros), (Santo Amaro) | avenida | 30 a 60 | 14 a 30 | 5 a 12 | praça aberta, saguão alto | laje, lote5, geminado, muro_rico |
+| **Torre de escritório de vidro** `vidro` | paulista_* (vidro ou aleta de concreto) | Faria Lima, Paulista e Augusta, (Pinheiros), (Santo Amaro) | avenida | 30 a 60 | 14 a 30 | 5 a 12 | praça aberta, saguão alto | laje, lote5, geminado, muro_rico |
+| **Torre nova de vidro claro** `torre_nova` | farialima_torre (uma por quarteirão), farialima_andar, farialima_praca: banco, arvore, cafe | Faria Lima | avenida | 38 a 70 | 12 a 28 | 10 a 18 | praça aberta, café, saguão de 6,80 | laje, lote5, geminado, muro_rico, galpao |
 | **Prédio de praia, alguns tortos** `praia` | praia_* | Baixada | avenida da praia, rua de trás | 16 a 27 | 8 a 18 | 3 a 6 | pilotis, jardim | laje, galpao |
 
 **2. Bairro**
 
 | bairro | as três que mandam | o resto | a cara do lugar |
 |---|---|---|---|
+| **Faria Lima** | torre_nova 50%, vidro 25%, guarita 15% | sobrado_loja, antigo | só na avenida: vidro claro, praça com café e árvore; a uma quadra dali já é Pinheiros ou Jardins |
 | **Paulista e Augusta** | antigo 40%, guarita 20%, vidro 20% | brise, centro, sobrado_loja | Augusta: antigo e sobrado com loja, colados, descendo a ladeira. Na avenida Paulista a conta é outra: vidro 60%, brise 25%, antigo 15% |
 | **Jardins** | muro_rico 45%, antigo 25%, guarita 20% | sobrado_loja, torre_varanda | muro com hera e copa de árvore fechando a rua |
 | **Centro** | centro 40%, brise 35%, antigo 20% | sobrado_loja | cimalha antiga colada em lâmina de concreto |

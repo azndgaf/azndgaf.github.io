@@ -75,3 +75,14 @@ elif RUA=='praia':
             for o in set(bpy.data.objects)-ja: o.matrix_world=G@o.matrix_world
 elif RUA=='casa':
     cx((-30,-30,-.3),(50,40,-.02),gr); poe(pega('morumbi_casa'),0,0,0,'#d8d2c4',idade=0.,limo=.3,moldura='#e6e2d8',madeira='#7a4f30',ferro='#23211f',acesa=1); cx((.2,.6,0),(14.2,7.9,2.98),lj); cx((2.7,.9,3.3),(14.7,6.9,6.1),lj)
+elif RUA=='faria':
+    pd=mat_muro('pd','#c3bdb0','#a29a8a',.0,.3,0.); cx((-50,-14,-.2),(90,40,0),pd); cx((-70,-80,-.3),(110,-14,-.14),asf); kf=dict(cor='#8fb0b4',idade=0.,limo=.2,moldura='#e4e2dc',alum='#b9bdc0',madeira='#8a5f3c',ferro='#26282a'); D=pega('farialima_torre'); poe(D,0,4,0,**kf)
+    [poe(pega('farialima_arvore',h=h,seed=i),x,y,.40 if i<2 else 0,**kf) for i,(x,y,h) in enumerate(((20.5,-3.5,7.2),(29.5,-6.0,6.6),(-3,-8,7.8),(36,-9,7.)))]; [poe(pega('farialima_banco'),x,y,0,**kf) for x,y in((20.5,-3.5),(29.5,-6.0))]; poe(pega('farialima_cafe'),4.0,-6.6,0,**kf,placa='#2b2d2c')
+    for q in((5.4,-3.4,2.9),(8.8,-3.4,2.9),(11,-3.4,2.9),(7.2,-5.2,3.1)): l_=bpy.data.lights.new('caf','POINT'); l_.energy=38 if not noite else 26; l_.color=(1,.74,.48); l_.shadow_soft_size=.10; o_=bpy.data.objects.new('caf',l_); o_.location=q; s.collection.objects.link(o_)
+    if noite:
+        for q in((6,7.5,5.4),(16,7.5,5.4),(26,7.5,5.4)): l_=bpy.data.lights.new('sg','AREA'); l_.energy=420; l_.size=6; l_.color=(1,.86,.68); o_=bpy.data.objects.new('sg',l_); o_.location=q; s.collection.objects.link(o_)
+        l_=bpy.data.lights.new('jd','AREA'); l_.energy=300; l_.size=5; l_.color=(1,.80,.58); o_=bpy.data.objects.new('jd',l_); o_.visible_camera=False; o_.visible_glossy=False; o_.location=(11.5,5.6,PE+2.8*18-.4); s.collection.objects.link(o_)
+    x0=-26.; km={**kf,'pele':'#b9c6c4','peitoril':'#9aa8a8'}; n=12
+    for i in range(3): poe(pega('paulista_saguao',porta=i==1),x0+5.4*i,6,0,**{**km,'cor':'#dcdad4','granito':'#8a857c'})
+    for i in range(6): [poe(pega('farialima_andar',seed=i*5+f),x0+2.7*i,6,5.6+2.8*f,**km) for f in range(n)]; poe(predio_topo(2.7,1.1),x0+2.7*i,6,5.6+2.8*n,'#dcdad4',idade=0.,limo=.3)
+    cx((x0,9.2,5.6),(x0+16.2,20,5.6+2.8*n),lj); cx((x0,10.3,0),(x0+16.2,20,5.6),lj); [cx((x0+q,6.05,5.6),(x0+q+.15,20,5.6+2.8*n+1),lj) for q in(-.15,16.2)]

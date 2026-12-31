@@ -320,5 +320,61 @@
  "liberdade": {
   "base": "centro_loja com casa_janelas em cima",
   "acessorio": "placa_em_pe a partir de 3,40, saindo a 90 graus da parede"
+ },
+ "faria_lima": {
+  "torre": "farialima_torre inteira: 32,40 x 21,60, 83 m, recuo de 10 a 18; no máximo uma por quarteirão; para variar, gire a planta (a quina muda de lado) e troque pele",
+  "media": {
+   "modulo": 2.7,
+   "terreo": [
+    "paulista_saguao",
+    0
+   ],
+   "andar": [
+    "farialima_andar",
+    5.6,
+    "mais 2.8 por andar, de 10 a 20"
+   ],
+   "topo": "predio_topo"
+  },
+  "praca": [
+   "farialima_banco com farialima_arvore no centro, a 0,40 do chão",
+   "farialima_cafe de frente para a rua, 6 m à frente da torre",
+   "farialima_arvore solta a cada 8 m"
+  ],
+  "pele": [
+   "#86a4aa",
+   "#b9c6c4",
+   "#8d9aa8"
+  ],
+  "peitoril": [
+   "#8fb0b4",
+   "#9aa8a8"
+  ],
+  "madeira": "#8a5f3c",
+  "luz_do_cafe": {
+   "tom_K": 3000,
+   "pontos": [
+    [
+     1.4,
+     3.2,
+     2.9
+    ],
+    [
+     4.8,
+     3.2,
+     2.9
+    ],
+    [
+     7.0,
+     3.2,
+     2.9
+    ],
+    [
+     3.2,
+     1.4,
+     3.1
+    ]
+   ]
+  }
  }
 }
