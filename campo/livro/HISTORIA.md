@@ -1,5 +1,6 @@
 # História, dia a dia
 ## 31/12/2026
+- **"Mas as expressões ficaram legais."** 02h48. Doze minutos depois de o Victor reclamar que ninguém sentia o tiro, o rosto do ELE 2 fechou o olho, mostrou o dente e doeu. Foto do PC, a recolher na ronda.
 - **"Faltou volumetria, profundidade nos ferimentos a bala."** 02h46. O furo novo na Unreal perdeu feio para o dos bonecos de gelatina do dia anterior, "aquilo antes tava ótimo". Lição: o que já ficou bom é a régua, mesmo quando muda a ferramenta.
 - **"Colocar as primeiras árvores pra ir testando o peso."** 02h32. Uma hora depois do mapa cinza, 90 mil árvores nas calçadas e nos parques, mata na serra e metrô passando em Santana. A máquina do Victor nem sentiu: 152 quadros por segundo. `2026-12-31/arvores-1-santana.jpg`, `arvores-2-pinheiros.jpg`, `arvores-3-serra.jpg`.
 - **"Já ir diagramando ele, coisa linda mesmo, cada etapa."** 02h37. O livro deixou de ser caderno. O Victor também cobrou se estava tudo registrado, e não estava: faltavam duas horas. A primeira ideia da Direção foi cobrar uma linha de cada um; ele cortou na hora: "não, pô, pode ter ronda programada pra isso". Agora a Direção passa recolhendo.

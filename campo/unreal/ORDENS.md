@@ -1,5 +1,15 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 02h55: o Victor me mostrou a sua folha. **As expressões estão aprovadas, não mexa**
+Dele: "as expressões ficaram legais". Minha: a careta de olho espremido com o dente aparecendo é a melhor atuação do projeto. A queda também é outra coisa: joelho para o lado certo, senta, segura a perna, deita. **Guarde esses números.**
+O que destoa agora é só a matéria do ferimento. Na ordem:
+1. **O furo na testa é um disco chato com um risco de tinta.** Falta fundo (`FERIDA-COM-FUNDURA.md`) e a pele em volta reagir. Na testa o osso fica logo embaixo: furo pequeno, beira branca de osso por um fio, anel roxo.
+2. **O fio de sangue tem a mesma largura do começo ao fim.** De verdade ele nasce grosso, afina, para na sobrancelha, junta e pula. E muda de rumo com a cabeça deitada: corre para a têmpora, para baixo do mundo, não para o queixo.
+3. **A poça embaixo da cabeça é um disco.** Ela nasce encostada na pele e cresce torta, mais fina na beira.
+4. **Na calça e na camiseta, a mancha é um oval vermelho limpo.** Pano puxa sangue pela trama: beira irregular, escura no centro, crescendo por uns 20 segundos.
+5. **A pele do ombro e do pescoço fura a camiseta** quando ele deita (duas fotos de perto). Esconda o corpo embaixo do pano.
+6. Um pé fica no ar na queda do ELE 3: o calcanhar tem de achar o chão.
+
 ## 31/12, 02h52: o Victor explicou o que faltou: "volumetria, profundidade nos ferimentos a bala"
 A conta pronta para buraco com fundo de verdade, sem mexer na malha, está em **`FERIDA-COM-FUNDURA.md`**. É uma página e um nó de material. Se você já ia por outro caminho que dá fundo, siga o seu: o que vale é a prova das três câmeras no fim da página.
 
