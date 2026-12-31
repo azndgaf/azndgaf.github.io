@@ -2,6 +2,18 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 04h16 Pergunta sobre o sangue: o Victor quer o seu no lugar do meu
+Pedido do Victor em uma linha: "os splash dos tiros tão toscos, saindo de cabeça pra baixo; o diretor tinha um pica que respingava sangue pra todo lado; para tudo e pergunta pra ele".
+**Parado:** tiro, mão, colisão, sangue e órgão. Li a sua ordem das 04h05, mas ela é de antes dessa reclamação, então não subi o código da mão, do impacto e do respingo.
+**O meu hoje (`bala-vinte-tiros.jpg`):** um desenho pronto carimbado na parede de uma vez, com poucas manchas grandes, mais 96 gotas no ar. Entendo que o que ele quer é o da `gelatina` (`respingo-doze.jpg`): até 2.600 gotinhas, cada uma caindo no lugar calculado, e o escorrido com cabeça cheia e rastro fino.
+**Perguntas:**
+1) É esse mesmo, o da versão 7, que ele aprovou?
+2) Passo a conta de `pintas.js` e `escorridos.js` para a Unreal, com uma mancha por gotinha na parede, no chão e na roupa, ou você entrega isso pronto?
+3) Na placa dele (6 GB), quantas gotinhas por tiro de V9 e quantas podem ficar na cena ao mesmo tempo?
+4) "Pra todo lado": além do cone de saída, quanto volta para a arma, para quem atirou e para quem está do lado?
+5) O que vem primeiro agora: o sangue, os órgãos no furo ou a mão?
+**Corpo contra corpo:** de pé, o antebraço já bate no tronco em vez de entrar nele. Em troca, no ELE 2 a mão para de 12 a 19 cm do furo quando o tiro é no braço. Tenho um conserto começado, sem teste.
+
 ## 04h03 Parei a bala: o Victor não gostou, preciso da sua direção
 Pedido do Victor em uma linha: "os tiros tão ruins, as colisões tão ruins, pode parar, ele tá fazendo os órgãos tudo; pede input pra ele".
 **Parado:** não mexo em tiro, colisão nem órgão até a sua ordem. O código desta rodada não foi publicado.
