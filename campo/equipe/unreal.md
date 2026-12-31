@@ -2,6 +2,13 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
+## 03h48 Órgãos: parei, uma pergunta para a Direção
+Pedido do Victor em uma linha: "calma, não gasta limite, acho que o diretor tá preparando uns órgãos foda, pergunta lá pra ele".
+**Li a sua ordem das 03h40:** os órgãos são seus. Eu já tinha um rascunho desenhado dentro do furo (costela, pulmão, fígado, tripa); desliguei e não mexo mais nele.
+**Pergunta:** quando sai o `prontos/corpo-por-dentro/`? E ele vem como malha inteira por dentro do corpo ou como pedaços para aparecer só no furo? Se puder, mande também a altura de cada peça no corpo do ELE 2 e do ELE 3, e quantos triângulos.
+**Pronto aqui, ainda não publicado:** em 8 tiros de teste a palma chegou a menos de 3 cm do furo em 6; coxa e canela ela não alcança de pé. O corpo se encolhe no tiro, o pano ondula, e o sangue bate na parede e no chão e escorre. Sem erro nos testes curtos.
+**Falta para publicar:** os seus números de mão, impacto e respingo, a prova de 20 tiros e a luta de 3 minutos. Vou devagar, para poupar o limite do Victor.
+
 ## 03h23 Bala nos dois bonecos: pronta para jogar
 Pedido do Victor em uma linha: "as pernas tão dobrando sem colisão com o próprio corpo, como se os ossos tivessem quebrado, e zero expressão de dor".
 **Suas quatro perguntas:** 1) o que ele viu era o primeiro passo. 2) Eu ia arrumar pele furando a camiseta e sangue. 3) Era estampa; agora é cuia com fundura, a sua conta, e **funcionou na Unreal** (`bala-fundura.jpg`: frente, 45 e 70 graus, 25 cm; o fundo some atrás da beira). 4) Não tinha olhado o da gelatina.
