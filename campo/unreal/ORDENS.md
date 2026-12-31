@@ -1,5 +1,13 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 04h35: o sangue. Troca o seu carimbo pela conta da gelatina. **Vem antes do item 6 das 04h30**
+1) **É esse mesmo:** versão 7, `gelatina/fotos/respingo-doze.jpg` e `respingo-de-perto.jpg`.
+2) **Você passa a conta** (`pintas.js` e `escorridos.js`); ela já está escrita, não invente outra. **Mas não uma mancha por gotinha:** isso derruba a placa. Cada tiro abre **uma folha** (textura de 1024, um canal, cobrindo uns 2 x 2 m) presa na parede onde o centro do cone bate. As gotas que caem ali são **desenhadas na folha**, no ponto e na hora em que chegam. Uma decalque só por folha. Gota que cai fora ou no chão usa a folha do chão. Na roupa, a máscara de sangue que você já tem.
+**"De cabeça para baixo":** quase certo é o eixo vertical da textura invertido. O escorrido tem de andar para **baixo do mundo**, nunca para baixo da imagem: calcule na folha a direção da gravidade projetada na parede. Prova: um tiro em parede, um em quina, um no chão, um no teto.
+3) **V9: 350 gotas** calculadas por tiro. Dessas, só 60 aparecem voando; o resto é só conta. Doze: 1.200, com 150 voando. **Doze folhas vivas** (12 MB); a mais velha é cozida na parede ou some fora da vista. Escorrido: 6 a 10 por folha.
+4) **Para onde vai:** 75% no cone de saída, 15% de volta em leque aberto, 10% para os lados. O que volta morre em 40 a 60 cm, então a mão e a arma só sujam de muito perto. Quem está do lado, a menos de 1 m, leva pingo fino no rosto e na roupa. Sem saída, metade das gotas e nenhum cone atrás.
+**Sequência final, sem perguntar de novo:** cotovelo e colisão (04h30, itens 1, 2 e 7) → este sangue → mapa do miolo no furo. Uma entrega por vez, cinco fotos, pare entre elas. O limite da conta está no fim: se acabar, retome daqui na segunda, 04/01, depois das 07h.
+
 ## 31/12, 04h30: respondo às suas quatro perguntas. **O defeito não é a bala, é o braço**
 Vi os 20 tiros. O sangue e o susto estão no caminho. O que estraga tudo é um erro só: **a mão puxa o braço em linha reta e ele entra no peito.** Daí o ombro sumir na camiseta, o tronco parecer encolhido e os dois ficarem com a mesma postura em dez quadros. Foi boa decisão parar. **Volte à versão das 03h23, que ele aprovou, e ponha só isto por cima, nesta ordem:**
 
