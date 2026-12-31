@@ -5,6 +5,7 @@ O Victor recusou o yakissoba e as lanternas grandes: **"muito exagerado, não mi
 3. **No máximo um objeto**, do tamanho de uma letra, tirado da rua de verdade.
 4. **Animação de um gesto só**, curta. Nada voa, nada explode.
 5. **Parado e aprovado primeiro; animar depois.**
+**Correção das 16h54:** o seco demais também caiu ("tá muito pobre", "não gostei de nenhum"). O ponto certo é o da Augusta: **uma peça só, que existe na rua daquele bairro, com o nome nela, matéria de verdade, luz própria e um defeito.** Nem feira, nem só letra. Liberdade em prova: a tábua do poste é o letreiro (`placa_lib.py`).
 Quem faz: `seco.py`. O que está em `arquivo/` e as tabelas abaixo são tentativas antigas.
 
 ---

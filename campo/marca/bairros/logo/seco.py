@@ -11,7 +11,7 @@ def plano(t,g,face,tex=None,cont=(20,12,16),ce=1.5,dy=3.2,dx=1.4,fio=None,fe=1.1
     m=ras(g); dl=lambda r:np.clip((suave(dil(m,r),1.6)-.5)*2.6+.5,0,1); fora=dl(ce+(fe if fio else 0)); t.poe(cor(0,0,0)*np.ones((3,1,1)),suave(mov(fora,1.2,3.4),2.2*S)*.34); t.poe(cor(*cont)*np.ones((3,1,1)),suave(corpo(fora,dx,dy),1.1))
     if fio: t.poe(cor(*fio)*np.ones((3,1,1)),dl(fe))
     gr=rui(7,(2.2,1),(6,.7),(1,.5)); c=face if hasattr(face,'shape') and face.ndim==3 else cor(*face)*np.ones((3,1,1)); c=c*(.955+.09*gr); lu=np.clip(m-nd.shift(m,(.9*S,.5*S),order=1),0,1); so_=np.clip(m-nd.shift(m,(-.9*S,-.5*S),order=1),0,1); c=c+lu*.10-so_*.09; t.poe(np.clip(c,0,1),m); return m
-PAR={'LI':2,'DA':-7,'AD':-4,'RD':0,'ER':0}
+PAR={'LI':-7,'DA':-7,'AD':-4,'RD':0,'ER':0}
 def vidro():   # A: a propria letra é a lanterna: vidro leitoso aceso, aro vermelho
     t=Tela(); L=nome('Reg','LIBERDADE',470,170,1.16,5,par=PAR); g=unary_union(L); m0=ras(g); t.poe(cor(255,150,70)*np.ones((3,1,1)),np.clip(suave(m0,9*S/2)*.40,0,1)); d=np.clip(nd.distance_transform_edt(m0>.5)/(6.5*S),0,1); f=lerp(cor(250,196,132),cor(255,247,226),d**.7); plano(t,g,f,fio=(206,30,30),fe=2.0,ce=1.1,cont=(38,8,12)); return t
 KP={'LI':-1,'IB':4,'BE':3,'ER':3,'RD':1,'DA':-4,'AD':-2,'DE':4}
