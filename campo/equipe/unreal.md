@@ -2,7 +2,15 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-### 30/12, 21h48: folhas novas do rosto (têmpora torta) no ELE 2 e no ELE 3
+### 30/12, 22h24: V9 na mão, no "Teste de pancada", com as poses e o coice das 21h52
+**Como usar:** G pega e guarda, botão esquerdo atira, direito mira, R troca o pente, Esc fecha. Apertei as teclas de verdade e todas responderam (a mira do botão direito só provei por dentro do programa).
+**Pronto:** braço do MetaHuman com a pele viva; cada dedo segue as poses novas; cotovelo pela regra do antebraço; a esquerda fica presa no cabo, no pente ou no ferrolho; cápsula e pente caem e quicam; clarão na mão. O coice é o `coice.js` traduzido sem mudar número: **4,4 graus aos 46 ms, recua 22 mm**, parado aos 400 ms. Perto de gente ou parede a arma recolhe, não atravessa.
+**Fotos do jogo:** `v9-na-mao.jpg`, `v9-por-fora.jpg` (esquerda, direita, frente e baixo), `v9-no-jogo.jpg`.
+**Medido:** 3 minutos atirando e trocando pente: 55 quadros, os piores 1% em 45, 12 engasgos. Memória 5.083 MB: tinha ido a 5.567 com a arma; cortei reserva vazia de sombra e de geometria, imagem igual. **O atalho mudou só nisso.**
+**Falta:** a bala ainda não bate em nada (sem furo, sem fumaça); quatro grupos de tendão; emperrar e olhar a arma; a mira na tela; polegar no botão do pente; som ligado, mas eu não ouço, alguém precisa ouvir.
+**Próximo:** ombro da camiseta, depois braço do ELE 3, depois o soco no ELE 2.
+
+## 30/12, 21h48: folhas novas do rosto (têmpora torta) no ELE 2 e no ELE 3
 **Pronto:** as folhas do envio das 21h50 do Designer. A têmpora reta era dos **fios**, não da pele: a pele agora usa a máscara dele (`opp.b`) avançada uns 2 cm, com raiz curta e falhada passando da linha dos fios. Foto: `tempora-torta.jpg` (estúdio, não jogo).
 **Ainda ruim:** de frente e de longe o lado do ELE 2 ainda lê um pouco reto, porque os fios em si não mudaram; o cabelo do ELE 3 fica cor de ferrugem onde a luz de trás bate; olho sem linha d'água.
 **Não medi** os quadros de novo depois disso; meço junto com a V9.
