@@ -18,7 +18,7 @@ def veste(q, a, r, t):                                   # movimento no corpo e 
     r.set_actor_transform(b.get_world_transform(), False, True); c = r.skeletal_mesh_component; c.set_leader_pose_component(None); c.set_leader_pose_component(b); S['gente'][q] = (a, b, f); S.setdefault('pano', {})[q] = (r, t-S.get('hora', 0.))
 def liga(w):
     ex = lambda c: X.SystemLibrary.execute_console_command(w, c)
-    for c in ('r.HairStrands.Visibility.MSAA.SamplePerPixel 8', 'r.HairStrands.Raytracing 0', 'r.Shadow.Virtual.SMRT.RayCountLocal 5', 'r.Lumen.TranslucencyVolume.GridPixelSize 64', 'r.LumenScene.DirectLighting.UpdateFactor 64', 'r.LumenScene.Radiosity.UpdateFactor 128', 'r.Lumen.Reflections.DownsampleFactor 2', 'r.TSR.History.ScreenPercentage 100', 'r.MotionBlurQuality 0', 'fov 50', 'DisableAllScreenMessages'): ex(c)
+    for c in ('r.HairStrands.Visibility.MSAA.SamplePerPixel 8', 'r.HairStrands.Raytracing 0', 'r.Shadow.Virtual.SMRT.RayCountLocal 5', 'r.Lumen.TranslucencyVolume.GridPixelSize 64', 'r.LumenScene.DirectLighting.UpdateFactor 64', 'r.LumenScene.Radiosity.UpdateFactor 128', 'r.Lumen.Reflections.DownsampleFactor 2', 'r.TSR.History.ScreenPercentage 100', 'r.MotionBlurQuality 0', 'fov 50', 'DisableAllScreenMessages')+tuple(x for x in os.environ.get('PANCADA_CVAR', '').split(';') if x): ex(c)
     por = {str(t): a for a in X.GameplayStatics.get_all_actors_of_class(w, X.Actor) for t in a.tags if str(t) in QUEM}
     panos = [a for a in X.GameplayStatics.get_all_actors_with_tag(w, 'roupa')]
     for q in QUEM:

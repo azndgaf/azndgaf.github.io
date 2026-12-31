@@ -4,7 +4,7 @@ E=X.EditorAssetLibrary; ML=X.MaterialEditingLibrary; MP=X.MaterialProperty; T='/
 VISTA=('frente','esq','dir'); SUF=('mse','opp','ccl','n')
 GENTE={'ELE_2':dict(Melanina=.275,Olho=171.85,Nariz=166.78,Boca=164.65,Queixo=160.3,Pup=6.57,Meio=.035,PontaNariz=13.04,FrenteOrelha=.94,OmbroX=18.1,CotoveloX=36.4,PunhoX=50.84,PunhoY=16.58,PunhoZ=104.29),
        'ELE_3':dict(Melanina=.108,Olho=165.74,Nariz=160.73,Boca=159.2,Queixo=152.9,Pup=6.5,Meio=-.02,PontaNariz=13.27,FrenteOrelha=-.5,OmbroX=19.,CotoveloX=35.9,PunhoX=49.43,PunhoY=15.44,PunhoZ=100.72)}
-GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1)
+GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.,Raspa=1.,Avanca=2.1,ForcaTendao=1.,Nuca=0.,Fecha=0.,MusculoD=0.,MusculoE=0.)
 COMUM='''
 #define LE(t,u) Texture2DSample(t, View.MaterialTextureBilinearClampedSampler, u)
 float3 n0 = normalize(Np); float Ep = 640/Pup; float ax = abs(P.x-Meio);
@@ -33,6 +33,19 @@ struct VE { float um(float t,float s,float l,float c){ float e=(s-c)/l; return e
   return f*(um(t,s,.24,.9+.05*t)+.7*um(t,s,.19,-1.1-.11*t)*smoothstep(-4,-9,t)+.6*um(t,s,.17,1.0+.24*(t+9))*smoothstep(-10,-7,t)); } } ve;
 float3 ea = normalize(float3(14.4,17.6,-17.2)), e1 = float3(.92,.2,.33); e1 = normalize(e1-ea*dot(e1,ea)); float3 e2 = cross(ea,e1);
 float dorso = ta*smoothstep(0,.45,dot(nq,e1)), VEIA = ve.h(Q,ea,e1,e2)*dorso*ForcaVeia;
+// tendões: relevo em cm, nunca mais de 0,9 mm. T: indicador, outros dedos, punho (lado da palma); mu: músculo. A cinta do punho segura: somem antes da dobra
+struct TE { float corda(float r,float l,float w){ float e=(r-l)/w; return exp(-e*e); }
+ float h(float3 q,float3 nn,float3 a,float3 e1,float3 e2,float3 T,float mu){ float t=dot(q,a), r=-dot(q,e2), o=0; const float3 no_[4]={float3(4.09,7.66,-2.67),float3(5.32,5.35,-4.05),float3(5.29,3.17,-5.32),float3(4.83,1.07,-6.37)}, pol=float3(-2.02,7.5,-.99);
+  float cinta = t>0 ? smoothstep(1.4,4.2,t) : .45*smoothstep(-5,-2.6,t)*smoothstep(-1.4,-2.8,t);
+  float cimad = smoothstep(0,.45,dot(nn,e1)), baixo = smoothstep(.05,.5,-dot(nn,e1));
+  const float al[4]={.55,.25,-.05,-.45}, at[4]={.090,.090,.082,.070};
+  for(int k=0;k<4;k++){ float3 K=no_[k]; float tk=dot(K,a), rk=-dot(K,e2), lin = t>0 ? lerp(al[k],rk,saturate(t/tk)) : al[k]; o=max(o,at[k]*(k==0?T.x:T.y)*corda(r,lin,.27)*smoothstep(tk+.1,tk-1.1,t)*cinta*cimad); }
+  { float3 A=pol, B=a*-.4-e2*2.1+e1*.7, d=normalize(A-B), ld=normalize(-e2*.75+e1*.65), sd=normalize(cross(d,ld)); float u=dot(q-B,d), L=length(A-B); o=max(o,.080*T.y*corda(dot(q-B,sd),0,.29)*smoothstep(1.0,2.6,u)*smoothstep(L-.2,L-1.4,u)*smoothstep(.25,.7,dot(nn,ld))); }
+  const float rp[3]={.15,1.15,-1.95}, ap[3]={.090,.082,.070}, wp[3]={.19,.23,.24};
+  for(int m=0;m<3;m++) o=max(o,ap[m]*T.z*corda(r,rp[m]*(1-.02*(-t-3)),wp[m])*smoothstep(-.8,-2.6,t)*smoothstep(-9.5,-5.5,t)*baixo);
+  float3 F=(no_[0]*.55+pol*.45)*.62+float3(0,.4,0), qf=q-F; o+=.20*mu*exp(-dot(qf,qf)/(1.35*1.35))*cimad;      // carne entre o polegar e o indicador
+  float x1=(t+17)/5.2; o+=.24*mu*exp(-x1*x1-(r-.4)*(r-.4)/5)*cimad; return o; } } te;
+float ladoE = step(Meio,P.x); float3 TT = lerp(TendaoD,TendaoE,ladoE); float MU = lerp(MusculoD,MusculoE,ladoE);
 mse = lerp(float3(base,0),mse,dentro); opp = lerp(float3(oleo*(1+.3*r2),.2,0),opp,dentro); ccl *= dentro; d *= dentro;
 '''
 COR='''float junta = 0, unha = 0, lua = 0;
@@ -50,10 +63,12 @@ c = lerp(c, lerp(c,c*float3(1.12,1.2,1.3)+float3(.03,.015,.015),.8)+lua*.03, unh
 c *= 1-VEIA*float3(.16,.07,.05);
 // têmpora e testa: raiz do cabelo na pele, torta e com falha, passando um pouco dos fios para a divisa não ser um corte
 float avz = Avanca*Ep/2048*(1+.6*r1); float cab = LE(frente_opp,uf+float2(sign(P.x-Meio)*avz*saturate(ax/4),-avz*.35)).b*wf + (LE(esq_opp,ul+float2(avz,0)).b*we + LE(dir_opp,ul+float2(avz,0)).b*(1-we))*(1-wf);
+if (Fecha > 0) for (int s=-2;s<=2;s++) { float2 o = float2(avz*.6, s*.7*Ep/4096); cab = max(cab, Fecha*(LE(esq_opp,ul+o).b*we + LE(dir_opp,ul+o).b*(1-we))*(1-wf)); }      // fecha a falha entre o tufo da têmpora e o cabelo
 cab *= smoothstep(Olho-1.6,Olho+.6,P.z)*dentro*Raspa;
+cab = max(cab, Nuca*smoothstep(FrenteOrelha-2.2,FrenteOrelha-4.2,P.y+.8*r1)*smoothstep(Boca-3.2,Boca+1.2,P.z+1.1*r1)); cab = max(cab, Nuca*smoothstep(FrenteOrelha+3.2,FrenteOrelha+.6,P.y+.9*r1)*smoothstep(Olho+.2,Olho+2.4,P.z+.6*r1));      // raiz atrás da orelha e na nuca
 float3 pf = P + .05*float3(ru.n(P*2.3),ru.n(P*2.3+5),ru.n(P*2.3+9)); float gir = ru.n(P*1.7+3)*.9; float2 hv = float2(pf.y+pf.x*sign(P.x)*.7, pf.z); hv = float2(hv.x*cos(gir)-hv.y*sin(gir), hv.x*sin(gir)+hv.y*cos(gir));
 float perto = saturate(1.4-length(fwidth(P))*30); float fio = lerp(.35, smoothstep(.18,.5,ru.n(float3(hv.x*24,hv.y*6,3))), perto);
-c *= 1-saturate(cab*(.22+.62*fio))*float3(.80,.84,.86);
+c *= 1-saturate(cab*lerp(.22+.62*fio,.62+.30*fio,Nuca))*float3(.80,.84,.86);
 Aspero = lerp(RB,.63-.25*opp.r,ForcaBrilho*Forca); Espelho = lerp(SB,.5-.32*ccl.r,ForcaBrilho*Forca);
 Aspero = lerp(Aspero,.30,unha*ForcaMao);
 float pescoco = smoothstep(Queixo+3,Queixo-3,P.z)*smoothstep(-1,-5,P.y-PontaNariz); // debaixo do queixo a cor passa a ser toda a nossa, senão o corpo de origem aparece
@@ -64,6 +79,7 @@ float3 wt = pow(abs(n0),4); wt /= wt.x+wt.y+wt.z; float fm = ForcaMicro*(1-dentr
 float2 mx = Texture2DSample(Micro,View.MaterialTextureBilinearWrapedSampler,P.yz*.5).rg*2-1, my = Texture2DSample(Micro,View.MaterialTextureBilinearWrapedSampler,P.xz*.5).rg*2-1, mz = Texture2DSample(Micro,View.MaterialTextureBilinearWrapedSampler,P.xy*.5).rg*2-1;
 d += fm*(wt.x*float3(0,mx.x,mx.y)+wt.y*float3(my.x,0,my.y)+wt.z*float3(mz.x,mz.y,0));
 if (dorso > .01) { float3 gr = float3(ve.h(Q+float3(.05,0,0),ea,e1,e2),ve.h(Q+float3(0,.05,0),ea,e1,e2),ve.h(Q+float3(0,0,.05),ea,e1,e2))-ve.h(Q,ea,e1,e2); gr *= -20*.11*ForcaVeia*dorso; gr.x *= sign(P.x-Meio); d += gr/max(ForcaRelevo*Forca,.05); }
+if (ta > .01 && dot(TT,1)+MU > .01) { float t0 = te.h(Q,nq,ea,e1,e2,TT,MU); float3 gt = float3(te.h(Q+float3(.04,0,0),nq,ea,e1,e2,TT,MU),te.h(Q+float3(0,.04,0),nq,ea,e1,e2,TT,MU),te.h(Q+float3(0,0,.04),nq,ea,e1,e2,TT,MU))-t0; gt *= -25*ForcaTendao; gt.x *= sign(P.x-Meio); d += gt/max(ForcaRelevo*Forca,.05); }
 float3 p1=ddx(P),p2=ddy(P); float2 a1=ddx(UV),a2=ddy(UV); float de=a1.x*a2.y-a2.x*a1.y; float sg = de<0?-1:1;
 float3 tg=normalize((p1*a2.y-p2*a1.y)*sg+1e-7), bt=normalize((p2*a1.x-p1*a2.x)*sg+1e-7);
 // a ruga da bochecha dele é paralela demais: quebra a força dela em manchas, diferente em cada lado
@@ -116,7 +132,7 @@ def veste(mi,q,cinema=None):                             # liga a pele na pessoa
     for n,v in {**GERAL,**GENTE[q]}.items(): ML.set_material_instance_scalar_parameter_value(mi,'Pele '+n,v)
     for n,v in PARTES.items(): ML.set_material_instance_vector_parameter_value(mi,'Pele '+n,X.LinearColor(*v,1))
     ML.update_material_instance(mi); return [bool(r),E.save_loaded_asset(mi)]
-PARTES=dict(Tronco=(.74,.15,.45),Braco=(.689,.133,.2),Antebraco=(.78,.165,.2),Mao=(.826,.20,.15))   # de regioes.json: mapa de melanina, mapa de sangue, óleo
+PARTES=dict(Tronco=(.74,.15,.45),Braco=(.689,.133,.2),Antebraco=(.78,.165,.2),Mao=(.826,.20,.15),TendaoD=(0.,0.,0.),TendaoE=(0.,0.,0.))   # de regioes.json: mapa de melanina, mapa de sangue, óleo
 
 GENTE['ELE_1']=dict(Melanina=.164,Olho=171.,Nariz=166.,Boca=164.,Queixo=159.,Pup=6.5,Meio=0.,PontaNariz=13.,FrenteOrelha=2.,OmbroX=18.,CotoveloX=36.,PunhoX=51.93,PunhoY=16.6,PunhoZ=101.53)
 def veste_braco(mi,q,**mais):                            # só o corpo de quem está de camiseta: sem as folhas do rosto, para não pesar na placa

@@ -2,7 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-##### 30/12, 23h11: pulso e braço da V9, versão das 22h55
+###### 30/12, 23h31: braço do ELE 3 igual ao rosto, e tendão na mão
+**O braço nunca foi de outra cor.** Fotografei a cor crua, sem luz: bochecha 167/129/114, antebraço 170/131/116. Quem deixava laranja era a **luz da sala**: janela forte de um lado, rebate fraco e amarelo do outro. Rebate agora neutro e mais forte, janela mais fraca.
+**Prova no jogo, mesma luz:** bochecha **150/112/95**, braço **150/110/93**. A testa e o nariz não estouram mais nas quatro fotos paradas; colado na janela o lado do rosto ainda fica bem claro.
+**Cabelo do ELE 3:** acabou a ferrugem, é preto até contra a luz. O tufo da têmpora ganhou raiz na pele em volta, e a nuca também. De perto ainda sobra uma falha pequena.
+**Tendão:** quatro grupos por mão (indicador, outros dedos, punho, músculo), com os seus números de força. No máximo 0,9 mm, some antes da dobra. Aparece bem puxando o ferrolho; parado é discreto. É relevo de luz, não muda o contorno da mão.
+**Fotos:** `ele3-braco-igual-rosto.jpg` (jogo), `ele3-cabelo.jpg` (estúdio), `tendao-na-mao.jpg` (jogo).
+**Medido:** 3 minutos: 54 quadros, piores 1% em 44, 13 engasgos, 4.941 MB.
+**Peço a sua olhada no ELE 3** para ele poder entrar na pancada. Ainda não provei de noite nem contra o sol.
+**Próximo:** soco em primeira pessoa no ELE 2.
+
+## 30/12, 23h11: pulso e braço da V9, versão das 22h55
 **Pronto:** antebraço e dorso da mão numa linha só; ombro 25 cm abaixo e 18 para o lado do olho; arma a 55 cm mirando e 47 no quadril; cotovelo baixo e aberto. Na tela os dois braços fecham em "A". O antebraço só gira, não dobra. Entrou a pose nova da mão esquerda.
 **Luz no braço:** fraca, sem sombra, e só o braço e a manga recebem. A arma continua preta.
 **Fotos do jogo:** `pulso-novo.jpg` (quadril, mira, pente, ferrolho), `pulso-3-minutos.jpg`.

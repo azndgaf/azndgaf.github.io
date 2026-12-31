@@ -114,6 +114,7 @@ class Arma:
             n = [str(t) for t in a.tags if str(t) != ETQ][0]; s.a[n] = a; a.set_actor_hidden_in_game(True)
         SN = U.AttachmentRule.SNAP_TO_TARGET; b = s.a['braco'].skeletal_mesh_component; po = s.a['braco'].call_method('AddComponentByClass', args=(U.PoseableMeshComponent, False, U.Transform(), False)); po.attach_to_component(b, 'None', SN, SN, SN, False); po.set_skinned_asset_and_update(b.get_skeletal_mesh_asset(), True)
         for i in range(b.get_num_materials()): po.set_material(i, b.get_material(i))
+        s.pele = [po.create_dynamic_material_instance(i) for i in range(po.get_num_materials()) if 'Body' in po.get_material(i).get_name()]; s.tend = [[0.]*4, [0.]*4]
         b.set_visibility(False, False); s.po = po; s.a['roupa'].skeletal_mesh_component.set_leader_pose_component(po); s.a['roupa'].skeletal_mesh_component.set_bounds_scale(4.); po.set_bounds_scale(4.)
         L = s.a['braco'].call_method('AddComponentByClass', args=(U.PointLightComponent, False, U.Transform(location=U.Vector(*LUZ[0])), False)); L.set_mobility(U.ComponentMobility.MOVABLE); L.set_intensity_units(U.LightUnits.CANDELAS); L.set_cast_shadows(False); L.set_attenuation_radius(160.); L.set_source_radius(14.); L.set_light_color(U.LinearColor(1., .95, .88)); L.set_intensity(0.); s.luz = L      # luz fraca que só o braço e a manga recebem
         L.set_lighting_channels(False, True, False); [c.set_lighting_channels(True, True, False) for c in (po, s.a['roupa'].skeletal_mesh_component)]
@@ -222,6 +223,13 @@ class Arma:
         for M, W, gh, F, S, pol in ((s.d, pd['w'], pd['g'], F, OMBRO[0], (-1., -.1, -1)),)+((lambda r: (s.e, r[0], r[1], r[2], OMBRO[1], (1., -.1, -1)))(s.esquerda(dt)),):
             k = 1. if M is s.d else .7*suave(s.em['t']/s.em['d']) if s.em['alvo'] == 'apoio' else 0.; r = mistura((0, 0, 0, 1), naMao[0], k); W = so(so(TEIA, (naMao[1]*k, 0, 0)), qv(r, me(W, TEIA))); gh = qm(g, qm(r, gh)); S = so(S, (0, -co.tr*100*(1 if M is s.d else .8), 0))      # primeiro a arma anda na mão, depois a mão anda
             M.solto = M is s.e and (s.em['alvo'] != 'apoio' or s.em['t'] < s.em['d']); M.braco(S, so(G, qv(g, W)), gh, pol, dt); M.dedos(F, gh)
+        # o que salta na pele: tendão do indicador, dos outros dedos, do punho, e músculo. Sobe em 18 ms, desce em 90
+        gg = suave((co.aperto-.22)/.62); mu, es = co.musc, co.estica; al = s.em['alvo']; tre = 1+.05*math.sin(t*57)*gg
+        VD = (mi(.80, .42, s.dedo)*(1-.55*ga)+.35*mu, .16+.46*gg+.50*mu, .10+.42*gg+.45*es+.35*mu, .10+.48*gg+.55*mu); VE = dict(puxa=(.75, .85, 1, 1), pente=(.35, .35, .45, .5), larga=(.8, .7, .3, .4)).get(al, (.25, .22, .15, .1))
+        if al == 'apoio': VE = (.22+.42*gg+.40*mu, .20+.44*gg+.45*mu, .12+.48*gg+.5*es/max(mu, .3)*mu, .10+.52*gg+.55*mu)
+        for k, V, nome in ((s.tend[0], VD, 'D'), (s.tend[1], VE, 'E')):
+            for i in range(4): k[i] += (min(1, V[i])-k[i])*(1-math.exp(-dt*(55 if V[i] > k[i] else 11)))
+            for m_ in s.pele: m_.set_vector_parameter_value('Pele Tendao'+nome, U.LinearColor(min(1, k[0]*tre), min(1, k[1]*tre), min(1, k[2]*tre), 1)); m_.set_scalar_parameter_value('Pele Musculo'+nome, k[3])
         # peças
         c = min(1, x/.5); ap = .20*ga; peca = {'corpo': ((0, 0, 0), (0, 0, 0, 1)), 'ferrolho': ((-x, 0, 0), (0, 0, 0, 1)), 'cano': ((-.16*c, 0, -.09*c), qe((0, 1, 0), -.012*c)), 'gatilho': ((.4, 0, -2.), qe((0, 1, 0), ap))}
         if s.qp: peca['pente'] = s.qp
