@@ -9,7 +9,7 @@ Seis desenhos, medida por número, uma folha de ferro só. Metros, Y para cima. 
 | `duas_folhas` | zinco em ponta de diamante, barra em cima, corrente | gira | 2,5 mil |
 | `correr` | chapa azul de tinta sobre tinta, janelinha do cachorro | corre no trilho | 1,8 mil |
 | `social` | lambril de zinco cru, porta de gente ao lado | gira | 3,1 mil |
-| `grade_lanca` | vergalhão, lança, S e anel soldados na barra | gira | 6 mil |
+| `grade_lanca` | vergalhão, lança, S e anel soldados na barra | gira | 7,5 mil |
 | `aluminio` | ripa branca, faixa inclinada, motor | corre | 2,7 mil |
 
 ## Montar
@@ -22,14 +22,23 @@ Seis desenhos, medida por número, uma folha de ferro só. Metros, Y para cima. 
 Texturas de 1,20 m que emendam: `mascara` (**linear**; R = ordem em que a tinta cai, G = escorrido, B = variação), `ferrugem`, `normal`.
 Cor do vértice (**linear**): R = apanha, G = limo, B = água que escorre.
 ```
-perda  = idade * (0,10 + 3,4 * vR²)
+perda  = idade * (0,02 + 3,6 * vR²)
 nu     = perda > mascara.R            -> ferrugem, rugosidade 0,86, metal 0
-fundo  = perda + camada > mascara.R   -> cor velha
+fundo  = perda + camada * (0,35 + 1,4 * vR) > mascara.R   -> cor velha
 resto  = cor * (0,62 + 0,70 * mascara.B)
-escorrido = mascara.G * (1,3 * vB + 0,10) * (0,22 + 4,5 * idade)  -> 6b3a1f
+escorrido = mascara.G * (1,3 * vB + 0,10) * (0,22 + 4,5 * idade)  -> 4f2a18
 limo   = vG * limo * (0,45 + 0,9 * mascara.G)                     -> 3d3b2a
+         (no muro: vG * limo * 1,5 * mascara.B, que é mancha e não listra)
 ```
-Números de cada portão em `portoes.json`. `idade` 0 é novo; 0,10 é casa cuidada; 0,20 é abandono. O gabarito completo, nó por nó, é a função `material()` em `portoes.py`. O glTF sai só com a cor lisa.
+Números de cada portão em `portoes.json`. `idade` 0 é novo; 0,035 é cuidado; 0,10 é usado; 0,20 é largado. O gabarito completo, nó por nó, é a função `material()` em `portoes.py`. O glTF sai só com a cor lisa.
+## Cores: `cores.json`
+**24 receitas prontas** (`foto-cores-24.jpg`): desenho, cor, cor de baixo, estado e muro. É só trocar número na instância; a malha é a mesma.
+- **Esmalte no ferro:** branco, gelo, areia, marfim, cinza, cinza médio, grafite, preto, marrom, tabaco, verde colonial, verde folha, azul del rey, azul claro, colorado, laranja. Os nomes são os das latas brasileiras; o tom foi acertado no olho.
+- **Embaixo da tinta:** zarcão (ferro), fundo cinza ou o próprio zinco. É isso que aparece quando descasca.
+- **Sem tinta:** zinco cru. **Alumínio:** branco, preto, bronze, champanhe. Não enferruja: `idade` 0 ou quase.
+- **Estado:** `novo`, `cuidado`, `usado`, `largado`. Numa rua, sugiro 2 novos, 4 cuidados, 3 usados e 1 largado em cada dez.
+- **Dois portões iguais lado a lado:** o glTF traz uma folha de mancha só. Na Unreal, some um deslocamento de UV por instância (`uv + sorteio`), ou gere outro com `monta(nome, semente)`.
+
 ## Muro e miúdos
 - `pilar` (0,55 x 2,60), `muro_1m50` com pingadeira, `verga` (3,15 x 0,60, em cima do vão). Medida livre: `muro(nome,x0,x1,z0,z1)` em `miudos.py`; `bocas` diz de onde a água escorre.
 - **Mesmo material mestre**, trocando `ferrugem` por `T_kit_muro_reboco` (a tinta cai e aparece o reboco) e a normal pela dele. `baiano` e `concreto` são parede sem tinta: use a textura direto, só com o limo e o escorrido por cima.

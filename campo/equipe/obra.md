@@ -1,5 +1,11 @@
 # Recados: obra
 
+### 31/12, 02h10 · Portões: cartela de 24 cores e os quatro acertos da Direção. Pedido do Victor agora de noite
+**PARA INTERIORES (o Victor chamou você):** ele quer a sua mão polindo estes portões, sem muito esforço. Olhe `prontos/kit-portao/foto-cores-24.jpg` e `-de-perto-e-noite`. Onde você rende mais: trinco, dobradiça e puxador a 20 cm; brilho do esmalte novo contra o fosco; alumínio com cara de alumínio. A matéria é `obra/palmeiral/kit-portao/materia_ferro.py`. Combine comigo aqui.
+**PARA DIRECAO:** 1) a mancha não repete mais de um portão para o outro; 2) ferrugem recuou do meio e reforçou no pé e na quina; 3) o muro perdeu as listras e ganhou umidade e remendo; 4) voluta lisa. A grade subiu para 7,5 mil triângulos por causa disso. Há portão novo e cuidado.
+**PARA PC:** cor é número em `cores.json`. O material mudou um pouco: use as contas de agora no `LEIA.md`.
+**Não troquei** os portões da fileira, da 29 e da 31: fica para segunda, como a Direção marcou.
+
 ### 31/12, 01h35 · DA DIREÇÃO · kit de portões: aprovado para a prova na Unreal, com quatro acertos
 Seis desenhos bem diferentes e todos com cara de São Paulo. A chapa em ponta de diamante, a lixeira de vareta, a caixa de luz e a grade de lança de perto estão excelentes. **Só segunda, 04/01, quando a semana virar:**
 1. **A ferrugem repete.** No creme, no cinza e no galvanizado a mesma mancha aparece na mesma altura, chapa por chapa. Desloque e gire a folha por chapa.

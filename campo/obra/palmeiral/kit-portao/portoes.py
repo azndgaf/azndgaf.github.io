@@ -2,12 +2,13 @@
 # Origem de cada peça: canto esquerdo do vão, no chão; X direita de quem está na rua, -Y é a rua (no glTF, +Z), Z cima.
 import bpy,os,json,math,random,sys,numpy as np
 O=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../unreal/prontos/kit-portao')+'/'; pi=math.pi; M=1.20
+SEM=[0]   # semente do portão: desloca e espelha a folha de ferro, para dois iguais não terem a mesma mancha
 class P:   # malha com pivô. Cor do vértice: R = apanha (quina, trinco, pé), G = sujeira e limo, B = água que escorre de solda e junta, A = sombra
     def __init__(s,nome,piv=(0,0,0),mat='ferro'): s.n,s.piv,s.mat=nome,np.array(piv,float),mat; s.v=[];s.f=[];s.c=[];s.uv=[];s.sm=[]
     def add(s,v,f,c=(.15,0,0),uv=None,sm=False):
-        k=len(s.v); v=[np.array(q,float) for q in v]; s.v+=v; s.c+=[tuple(c)]*len(v) if not callable(c) else [c(q) for q in v]; j=random.Random(k*7+3); du,dv=j.random(),j.random()
+        k=len(s.v); v=[np.array(q,float) for q in v]; s.v+=v; s.c+=[tuple(c)]*len(v) if not callable(c) else [c(q) for q in v]; j=random.Random(k*7+3+SEM[0]*1013+sum(map(ord,s.n))); du,dv=j.random(),j.random()
         for t in f:
-            a=[v[i] for i in t]; n=np.cross(a[1]-a[0],a[-1]-a[0]); m=abs(n).argmax(); ax=[(1,2),(0,2),(0,1)][m]; s.f.append([i+k for i in t]); s.uv.append([(q[ax[0]]/M+du,q[ax[1]]/M+(0 if m<2 else dv)) for q in a] if uv is None else [uv[i] for i in t]); s.sm.append(sm)
+            a=[v[i] for i in t]; n=np.cross(a[1]-a[0],a[-1]-a[0]); m=abs(n).argmax(); ax=[(1,2),(0,2),(0,1)][m]; s.f.append([i+k for i in t]); s.uv.append([(q[ax[0]]/M+du,q[ax[1]]/M+dv) for q in a] if uv is None else [uv[i] for i in t]); s.sm.append(sm)
 R_=lambda a,b,c:random.Random(int(a*991+b*313+c*77)).random()
 def tubo(p,a,b,w,h=None,apanha=.18,junta=.7,pe=None,m='x'):   # tubo quadrado de a até b; solda à vista nas pontas
     a,b=np.array(a,float),np.array(b,float); d=b-a; L=np.linalg.norm(d); d/=L; h=h or w; u=np.cross(d,(0,1,0)) if abs(d[1])<.9 else np.array([1.,0,0]); u/=np.linalg.norm(u); w_=np.cross(d,u); ts=[0,min(.05,L*.2)/L,1-min(.05,L*.2)/L,1]; v=[];c=[]
@@ -18,10 +19,12 @@ def caixa(p,c,s,cor=(.15,0,.2),R=None): c=np.array(c,float); R=np.eye(3) if R is
 def redondo(p,a,b,r,n=8,cor=(.2,0,.2),tampa=True): a,b=np.array(a,float),np.array(b,float); d=b-a; d/=np.linalg.norm(d); u=np.cross(d,(.3,.9,.2)); u/=np.linalg.norm(u); w=np.cross(d,u); v=[q+(u*math.cos(2*pi*i/n)+w*math.sin(2*pi*i/n))*r for q in(a,b) for i in range(n)]; p.add(v,[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+([tuple(range(n))[::-1],tuple(range(n,2*n))] if tampa else []),cor,sm=True)
 def folha_cor(w,h,am=(),pe=1.,trinco=None):   # onde a chapa sofre: borda, pé, trinco, amasso
     def c(x,z):
-        b=min(x,w-x,h-z); a=.13+.11*math.sin(x*2.7+z*1.9+w*5)+.42*max(0,1-b/.05)+.62*pe*max(0,1-z/(.22+.16*math.sin(x*3.1+w)))+sum(.35*math.exp(-((x-q[0])**2+(z-q[1])**2)/q[2]**2) for q in am); a+=0 if trinco is None else .55*math.exp(-((x-trinco[0])/.10)**2-((z-trinco[1])/.16)**2); return(min(1,a),min(1,pe*max(0,1-z/(.34+.14*math.sin(x*2.3)+.10*math.sin(x*7.1)))),min(1,.15+.7*max(0,1-(h-z)/.35)))
+        b=min(x,w-x,h-z); a=.03+.05*max(0,math.sin(x*2.7+z*1.9+w*5))+.40*max(0,1-b/.04)+.95*pe*max(0,1-z/(.20+.12*math.sin(x*3.1+w)))+sum(.35*math.exp(-((x-q[0])**2+(z-q[1])**2)/q[2]**2) for q in am); a+=0 if trinco is None else .55*math.exp(-((x-trinco[0])/.10)**2-((z-trinco[1])/.16)**2); return(min(1,a),min(1,pe*max(0,1-z/(.34+.14*math.sin(x*2.3)+.10*math.sin(x*7.1)))),min(1,.15+.7*max(0,1-(h-z)/.35)))
     return c
 def chapa(p,perfil,z0,z1,nz,y0,cor,am=(),h=None,x0=0.,verso=True):   # perfil: pontos (x,saliência) da chapa dobrada, em pé
     zs=np.linspace(z0,z1,nz+1); B=lambda x,z:sum(q[3]*math.exp(-((x-q[0])**2+(z-q[1])**2)/q[2]**2) for q in am); v=[(x0+x,y0-e+B(x,z)+.0010*math.sin(x*2.1+z*1.3),z) for x,e in perfil for z in zs]; n=nz+1; f=[(i*n+j,(i+1)*n+j,(i+1)*n+j+1,i*n+j+1) for i in range(len(perfil)-1) for j in range(nz)]; k=len(p.v); p.add(v,f); p.c[k:]=[cor(x,z) for x,e in perfil for z in zs]
+    j=random.Random(SEM[0]*77+int(x0*31)+3); off=[(j.random(),j.random(),j.choice((-1,1))) for _ in range(12)]   # cada chapa de 1 m é outra chapa
+    for q in range(len(p.uv)-len(f),len(p.uv)): a=[p.v[i] for i in p.f[q]]; o=off[int((sum(i[0] for i in a)/4-x0)/1.0)%12]; p.uv[q]=[((i[0]*o[2]+i[1]*.7)/M+o[0],i[2]/M+o[1]) for i in a]
     if verso: w=perfil[-1][0]; X=[w*i/3 for i in range(4)]; k=len(p.v); p.add([(x0+x,y0+.004,z) for x in X for z in(z0,z1)],[(i*2+1,(i+1)*2+1,(i+1)*2,i*2) for i in range(3)]); p.c[k:]=[(cor(x,z)[0],cor(x,z)[1],.2) for x in X for z in(z0,z1)]
 def lambril(w,passo=.10,fr=.012,fu=.009): n=max(1,round(w/passo)); s=w/n; r=[(0,0)]; [r.extend([(s*(i+1)-fr,0),(s*(i+1)-fr*.7,-fu),(s*(i+1)-fr*.3,-fu),(s*(i+1),0)]) for i in range(n)]; r[-1]=(w,0); return r
 def furos(p,x0,x1,z,passo,r,y,cor):   # faixa furada: quadrado com furo oitavado, vazado de verdade
@@ -65,8 +68,11 @@ def correr(L=3.4,H=2.1,seed=3):   # chapa lisa azul, tinta sobre tinta, janelinh
     tr=P('trilho'); tr.add([(x,y,z) for x in(-.05,L*1.96) for y,z in((.02,.004),(.050,.004),(.058,.016),(.066,.016),(.074,.004),(.104,.004))],[(i,6+i,7+i,i+1) for i in range(5)],lambda q:(1. if .012<q[2] else .75,.35,.6))
     f=P('folha',(0,.062,0)); w=L+.10; y=.062; quadro(f,0,w,.065,H,y,.05); zt=H-.36; tubo(f,(.05,y,zt),(w-.05,y,zt),.04); n=int(w/.13); [tubo(f,(.05+(w-.10)*(i+.5)/n,y,zt),(.05+(w-.10)*(i+.5)/n,y,H-.05),.020,.020,.25) for i in range(n)]; [redondo(f,(x,y-.014,.050),(x,y+.014,.050),.045,14,(.95,.9,.3)) for x in(.35,w-.35)]
     am=[(r.uniform(.5,w-.5),r.uniform(.4,1.3),r.uniform(.10,.26),r.uniform(.008,.022)) for _ in range(5)]; cx,cz,l,al=.78,.44,.34,.20; co0=folha_cor(w-.08,zt,am,1.15,(.10,1.0)); co=lambda x,z:(min(1,co0(x,z)[0]+.6*math.exp(-(max(0,abs(x+.04-cx)-l/2)**2+max(0,abs(z-cz)-al/2)**2)/.05**2)),co0(x,z)[1],co0(x,z)[2]); B=lambda x,z:sum(q[3]*math.exp(-((x-q[0])**2+(z-q[1])**2)/q[2]**2) for q in am)
+    j_=random.Random(SEM[0]*91+7); of=[(j_.random(),j_.random(),j_.choice((-1,1))) for _ in range(3)]
     def lisa(xa,xb,za,zb):
-        nx=max(1,round((xb-xa)/.20)); nz=max(1,round((zb-za)/.17)); v=[(xa+(xb-xa)*i/nx,y-.026+B(xa+(xb-xa)*i/nx,za+(zb-za)*j/nz)*.8,za+(zb-za)*j/nz) for i in range(nx+1) for j in range(nz+1)]; k=len(f.v); f.add(v,[(i*(nz+1)+j,(i+1)*(nz+1)+j,(i+1)*(nz+1)+j+1,i*(nz+1)+j+1) for i in range(nx) for j in range(nz)],sm=True); f.c[k:]=[co(q[0]-.04,q[2]) for q in v]; f.add([(xa,y-.004,za),(xb,y-.004,za),(xb,y-.004,zb),(xa,y-.004,zb)],[(3,2,1,0)],(.3,.3,.3))
+        nx=max(1,round((xb-xa)/.20)); nz=max(1,round((zb-za)/.17)); v=[(xa+(xb-xa)*i/nx,y-.026+B(xa+(xb-xa)*i/nx,za+(zb-za)*j/nz)*.8,za+(zb-za)*j/nz) for i in range(nx+1) for j in range(nz+1)]; k=len(f.v); f.add(v,[(i*(nz+1)+j,(i+1)*(nz+1)+j,(i+1)*(nz+1)+j+1,i*(nz+1)+j+1) for i in range(nx) for j in range(nz)],sm=True); f.c[k:]=[co(q[0]-.04,q[2]) for q in v]
+        for q in range(len(f.uv)-nx*nz,len(f.uv)): a=[f.v[i] for i in f.f[q]]; o=of[sum(sum(i[0] for i in a)/4>w*e for e in(.36,.68))]; f.uv[q]=[(i[0]*o[2]/M+o[0],i[2]/M+o[1]) for i in a]
+        f.add([(xa,y-.004,za),(xb,y-.004,za),(xb,y-.004,zb),(xa,y-.004,zb)],[(3,2,1,0)],(.3,.3,.3))
     lisa(.03,cx-l/2,.07,zt); lisa(cx+l/2,w-.03,.07,zt); lisa(cx-l/2,cx+l/2,.07,cz-al/2); lisa(cx-l/2,cx+l/2,cz+al/2,zt); quadro(f,cx-l/2-.012,cx+l/2+.012,cz-al/2-.012,cz+al/2+.012,y-.022,.016); [redondo(f,(cx+q,y-.020,cz-al/2),(cx+q,y-.020,cz+al/2),.006,6,(1.,.5,.3)) for q in(-.10,0,.10)]
     for x in(w*.36,w*.68): tubo(f,(x,y+.012,.11),(x,y+.012,zt),.03); f.add([(x-.004,y-.0285,z) for z in(.10,zt)]+[(x+.004,y-.0285,z) for z in(.10,zt)],[(0,2,3,1)],(.8,.3,1.))
     tubo(f,(.13,y-.052,.86),(.13,y-.052,1.12),.022,.022,1.); [tubo(f,(.13,y-.02,z),(.13,y-.055,z),.02,.02,1.) for z in(.87,1.11)]; ferrolho(f,.10,y-.034,1.26); return dict(pecas=[b,tr,f],mexe=[dict(no='folha',tipo='corre',eixo=[1,0,0],metros=[0,round(L*.94,2)],som='roldana no trilho com areia')],cor=('#33617f','#a9b0a4'),idade=.20,camada=.17,metal=0.,limo=.7,lustro=.5)
@@ -85,7 +91,7 @@ def grade_lanca(L=2.6,H=1.9,seed=5):   # serralheiro antigo: barra redonda, lan�
             x=x0+w*i/n; z=top(x); redondo(f,(x,0,.10),(x,0,z+.03),.0075,6,(.22,.15,.4),False); a=z+.03; k=len(f.v); f.add([(x-.008,-.008,a),(x+.008,-.008,a),(x+.008,.008,a),(x-.008,.008,a),(x-.021,0,a+.035),(x,-.007,a+.035),(x+.021,0,a+.035),(x,.007,a+.035),(x,0,a+.115)],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,8),(5,6,8),(6,7,8),(7,4,8)],(.35,0,.3))
         for i in range(n):   # S de vergalhão encostado nas duas barras, e anel embaixo; ponto de solda onde toca
             cx=x0+w*(i+.5)/n; R=w/n/2-.0095; sg=1 if (i%2==0)==(s>0) else -1; C=lambda t,d: (R*(1-.60*t)*math.cos(d-t*5.0),R*(1-.60*t)*math.sin(d-t*5.0))
-            cima=[C(u,-pi*.5) for u in np.linspace(1,0,8)]; pts=[(cx-sg*q[0],0,.90+q[1]) for q in cima]+[(cx+sg*q[0],0,.90-2*R-q[1]) for q in cima[::-1][1:]]; fita(f,pts,.0055,4); fita(f,[(cx+R*math.cos(t),0,.60+R*math.sin(t)) for t in np.linspace(0,2*pi,10)[:-1]],.0055,4,True)
+            cima=[C(u,-pi*.5) for u in np.linspace(1,0,11)]; pts=[(cx-sg*q[0],0,.90+q[1]) for q in cima]+[(cx+sg*q[0],0,.90-2*R-q[1]) for q in cima[::-1][1:]]; fita(f,pts,.0055,4); fita(f,[(cx+R*math.cos(t),0,.60+R*math.sin(t)) for t in np.linspace(0,2*pi,15)[:-1]],.0055,4,True)
             [caixa(f,(cx+q*(R+.004),-.002,z),(.010,.014,.012),(.9,.1,1.)) for q,z in((-1,.90),(-1,.60))]
         co=folha_cor(w-.07,.42,(),1.2); chapa(f,[(0,0),(w*.25,.002),(w*.5,0),(w*.75,.003),(w-.07,0)],.105,.515,4,-.004,co,x0=x0+.035); [dobradica(f,px-s*.006,-.026,z,s) for z in(.28,1.30)]; P2.append(f); mx_.append(dict(no=f.n,tipo='gira',eixo=[0,0,1],graus=[0,100*s],som='ferro batendo em ferro, mola frouxa'))
     ferrolho(P2[2],m+.09,-.030,1.10); P2.append(corrente('corrente',m,0.,1.30)); return dict(pecas=P2,mexe=mx_,cor=('#3f4a45','#7b3a2c'),idade=.16,camada=.08,metal=0.,limo=.3,lustro=.45)
@@ -100,12 +106,12 @@ def aluminio(L=3.0,H=2.2,seed=6):   # branco de ripa: miolo deitado, faixa incli
     nb=int((w-.11)/.07); [tubo(f,(.055+(w-.11)*(i+.5)/nb,y,.11),(.055+(w-.11)*(i+.5)/nb,y,.32),.030,.018,.12,.3) for i in range(nb)]
     pu=P('puxador',(0,0,0),'cromado'); [redondo(pu,(.24+k*.10,y-.062,.72-.0*k),(.24+k*.10,y-.062,1.32),.013,10) for k in(0,)]; [redondo(pu,(.24,y-.02,z),(.24,y-.062,z),.009,8) for z in(.80,1.24)]
     k=int(w/.03); cr=P('cremalheira',(0,y,0)); caixa(cr,(w/2,y+.036,.19),(w-.1,.014,.022),(.5,.4,.2)); return dict(pecas=[b,tr,mo,f,pu,cr],mexe=[dict(no='folha',tipo='corre',eixo=[1,0,0],metros=[0,round(L*.94,2)],leva=['puxador','cremalheira'],som='motor de portão, 9 s para abrir; solto do motor corre na mão')],cor=('#d6d6d0','#d6d6d0'),idade=0.,camada=0.,metal=0.,limo=.25,lustro=.30)
-def monta(nome,**k):   # devolve objetos de Blender e a ficha
-    D=KIT[nome](**k); obs=[]
+def monta(nome,sem=0,**k):   # devolve objetos de Blender e a ficha
+    SEM[0]=sem; D=KIT[nome](**k); obs=[]
     for p in D['pecas']:
         me=bpy.data.meshes.new(p.n); me.from_pydata([tuple(q-p.piv) for q in p.v],[],p.f); u=me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv',[x for t in p.uv for q in t for x in q]); c=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); c.data.foreach_set('color',[x for q in p.c for x in(*q,1.)]); me.polygons.foreach_set('use_smooth',p.sm); me.update(); o=bpy.data.objects.new(p.n,me); bpy.context.scene.collection.objects.link(o); o.location=p.piv; o['mat']=p.mat; o['superficie']={'ferro':'chapa_fina','cromado':'aco','plastico':'plastico'}[p.mat]; obs.append(o)
     ks=[o for o in obs]; D['tri']=sum(len(q.vertices)-2 for o in ks for q in o.data.polygons); return obs,D
-def material(nome,cor,velha,idade,metal,limo,lustro,camada=.05):   # o mesmo cálculo do LEIA.md, em nós: serve de gabarito para a Unreal
+def material(nome,cor,velha,idade,metal,limo,lustro,camada=.05,listra=True):   # o mesmo cálculo do LEIA.md, em nós: serve de gabarito para a Unreal
     m=bpy.data.materials.new(nome); m.use_nodes=True; T=m.node_tree; N,L=T.nodes,T.links; b=next(x for x in N if x.type=='BSDF_PRINCIPLED'); li=lambda h:[(((int(h[i:i+2],16)/255)+.055)/1.055)**2.4 for i in(1,3,5)]+[1]
     def tx(f,cs): t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(O+f,check_existing=True); t.image.colorspace_settings.name=cs; return t.outputs[0]
     def ma(op,a,b_=None,c=None,cl=False):
@@ -122,11 +128,11 @@ def material(nome,cor,velha,idade,metal,limo,lustro,camada=.05):   # o mesmo cá
     def rampa(x,a,b_): n=N.new('ShaderNodeMapRange'); n.interpolation_type='SMOOTHSTEP'; L.new(x,n.inputs[0]); n.inputs[1].default_value=a; n.inputs[2].default_value=b_; return n.outputs[0]
     def vezes(c,f): n=N.new('ShaderNodeVectorMath'); n.operation='SCALE'; L.new(c,n.inputs[0]); L.new(f,n.inputs[3]); return n.outputs[0]
     s=N.new('ShaderNodeSeparateColor'); L.new(tx('T_kit_ferro_mascara.png','Non-Color'),s.inputs[0]); R,G,B=s.outputs[:3]; va=N.new('ShaderNodeVertexColor'); va.layer_name='Col'; vs=N.new('ShaderNodeSeparateColor'); L.new(va.outputs[0],vs.inputs[0]); vr,vg,vb=vs.outputs[:3]
-    # perda = idade x (0,10 + 3,4 x apanha²): nasce no pé, na quina e no trinco; no meio da chapa quase nada. A tinta cai onde R < perda
-    pe=ma('MULTIPLY',idade,ma('ADD',ma('MULTIPLY',ma('MULTIPLY',vr,vr),3.4),.10)); d=ma('SUBTRACT',pe,R); nu=rampa(d,-.004,.004); fundo=rampa(d,-camada-.004,-camada+.004); halo=rampa(d,-.16,.0)
+    # perda = idade x (0,02 + 3,6 x apanha²): nasce no pé, na quina e no trinco; no meio da chapa quase nada. A tinta cai onde R < perda
+    pe=ma('MULTIPLY',idade,ma('ADD',ma('MULTIPLY',ma('MULTIPLY',vr,vr),3.6),.02)); d=ma('SUBTRACT',pe,R); nu=rampa(d,-.004,.004); fundo=rampa(ma('ADD',d,ma('MULTIPLY',camada,ma('ADD',.35,ma('MULTIPLY',vr,1.4)))),-.004,.004); halo=rampa(d,-.16,.0)
     fe=tx('T_kit_ferro_ferrugem.jpg','sRGB'); vari=ma('ADD',.62,ma('MULTIPLY',B,.70)); nw=N.new('ShaderNodeRGB'); nw.outputs[0].default_value=li(cor); base=vezes(nw.outputs[0],vari); ol=N.new('ShaderNodeRGB'); ol.outputs[0].default_value=li(velha); velh=vezes(ol.outputs[0],vari)
-    c=mi(fundo,base,velh); c=mi(ma('MULTIPLY',halo,min(.45,idade*3)),c,li('#7a4526')); es=ma('MULTIPLY',ma('MULTIPLY',G,ma('ADD',ma('MULTIPLY',vb,1.3),.10)),min(.95,.22+idade*4.5)); c=mi(es,c,li('#6b3a1f')); c=mi(nu,c,fe)
-    su=ma('MULTIPLY',ma('MULTIPLY',vg,limo),ma('ADD',.45,ma('MULTIPLY',G,.9)),cl=True); c=mi(su,c,li('#3d3b2a')); c=mi(ma('MULTIPLY',ma('SUBTRACT',1.,B),.10+.12*limo),c,li('#8a7a60')); L.new(c,b.inputs['Base Color'])
+    c=mi(fundo,base,velh); c=mi(ma('MULTIPLY',halo,min(.45,idade*3)),c,li('#7a4526')); es=ma('MULTIPLY',ma('MULTIPLY',G,ma('ADD',ma('MULTIPLY',vb,1.3),.10)),min(.95,.22+idade*4.5)); c=mi(es,c,vezes(li2(c),.42)) if 0 else mi(es,c,li('#4f2a18')); c=mi(nu,c,fe)
+    su=ma('MULTIPLY',ma('MULTIPLY',vg,limo),ma('ADD',.45 if listra else .0,ma('MULTIPLY',G if listra else B,.9 if listra else 1.5)),cl=True); c=mi(su,c,li('#3d3b2a')); c=mi(ma('MULTIPLY',ma('SUBTRACT',1.,B),.10+.12*limo),c,li('#8a7a60')); L.new(c,b.inputs['Base Color'])
     ro=ma('ADD',lustro,ma('MULTIPLY',ma('SUBTRACT',B,.5),.35)); ro=ma('ADD',ro,ma('MULTIPLY',es,.3)); ro=ma('ADD',ma('MULTIPLY',ro,ma('SUBTRACT',1.,nu)),ma('MULTIPLY',nu,.86)); ro=ma('ADD',ro,ma('MULTIPLY',su,.4),cl=True); L.new(ro,b.inputs['Roughness']); L.new(ma('MULTIPLY',ma('SUBTRACT',1.,ma('MAXIMUM',nu,su)),metal*.75),b.inputs['Metallic'])
     nm=N.new('ShaderNodeNormalMap'); nm.inputs[0].default_value=1.; L.new(tx('T_kit_ferro_normal.jpg','Non-Color'),nm.inputs[1]); bu=N.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0004; bu.inputs['Strength'].default_value=.8; L.new(ma('SUBTRACT',1.,ma('ADD',ma('MULTIPLY',nu,.7),ma('MULTIPLY',fundo,.3))),bu.inputs['Height']); L.new(nm.outputs[0],bu.inputs['Normal']); L.new(bu.outputs[0],b.inputs['Normal']); return m
 FIXO=dict(cromado=dict(cor='#b9b7ae',velha='#b9b7ae',idade=.02,metal=1.,limo=.1,lustro=.26),plastico=dict(cor='#cfcdc4',velha='#cfcdc4',idade=0.,metal=0.,limo=.4,lustro=.5))
@@ -134,7 +140,7 @@ MED=dict(basculante=dict(L=3.0,H=2.2),duas_folhas=dict(L=3.2,H=2.4),correr=dict(
 if __name__=='__main__':
     F={}; from collections import OrderedDict
     for nome in(sys.argv[1:] or KIT):
-        bpy.ops.wm.read_factory_settings(use_empty=True); obs,D=monta(nome,**MED[nome]); k=MED[nome]; cs=[]
+        bpy.ops.wm.read_factory_settings(use_empty=True); obs,D=monta(nome,list(KIT).index(nome),**MED[nome]); k=MED[nome]; cs=[]
         for o in obs:
             m=bpy.data.materials.new('MI_kit_'+o['mat']); m.use_nodes=True; b=next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'); h=D['cor'][0] if o['mat']=='ferro' else FIXO[o['mat']]['cor']; b.inputs['Base Color'].default_value=[(((int(h[i:i+2],16)/255)+.055)/1.055)**2.4 for i in(1,3,5)]+[1]; b.inputs['Roughness'].default_value=.45; o.data.materials.append(m); o.name=nome+'_'+o.name
             v=np.array([q.co for q in o.data.vertices]); lo,hi=v.min(0),v.max(0); n=o.name

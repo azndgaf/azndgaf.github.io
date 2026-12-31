@@ -390,7 +390,7 @@
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":3068,
+			"count":3532,
 			"max":[
 				0.018332883715629578,
 				1.9019615650177002,
@@ -406,32 +406,32 @@
 		{
 			"bufferView":11,
 			"componentType":5126,
-			"count":3068,
+			"count":3532,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":3068,
+			"count":3532,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":13,
 			"componentType":5123,
-			"count":3068,
+			"count":3532,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":14,
 			"componentType":5123,
-			"count":7902,
+			"count":10278,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":15,
 			"componentType":5126,
-			"count":3010,
+			"count":3528,
 			"max":[
 				1.286476731300354,
 				1.9019615650177002,
@@ -447,26 +447,26 @@
 		{
 			"bufferView":16,
 			"componentType":5126,
-			"count":3010,
+			"count":3528,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":17,
 			"componentType":5126,
-			"count":3010,
+			"count":3528,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":18,
 			"componentType":5123,
-			"count":3010,
+			"count":3528,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":19,
 			"componentType":5123,
-			"count":7746,
+			"count":10122,
 			"type":"SCALAR"
 		},
 		{
@@ -649,134 +649,134 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":36816,
+			"byteLength":42384,
 			"byteOffset":55940,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":36816,
-			"byteOffset":92756,
+			"byteLength":42384,
+			"byteOffset":98324,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":24544,
-			"byteOffset":129572,
+			"byteLength":28256,
+			"byteOffset":140708,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":24544,
-			"byteOffset":154116,
+			"byteLength":28256,
+			"byteOffset":168964,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":15804,
-			"byteOffset":178660,
+			"byteLength":20556,
+			"byteOffset":197220,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":36120,
-			"byteOffset":194464,
+			"byteLength":42336,
+			"byteOffset":217776,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":36120,
-			"byteOffset":230584,
+			"byteLength":42336,
+			"byteOffset":260112,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":24080,
-			"byteOffset":266704,
+			"byteLength":28224,
+			"byteOffset":302448,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":24080,
-			"byteOffset":290784,
+			"byteLength":28224,
+			"byteOffset":330672,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":15492,
-			"byteOffset":314864,
+			"byteLength":20244,
+			"byteOffset":358896,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":330356,
+			"byteOffset":379140,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":330644,
+			"byteOffset":379428,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":330932,
+			"byteOffset":379716,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":331004,
+			"byteOffset":379788,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":331292,
+			"byteOffset":380076,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":331580,
+			"byteOffset":380364,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":331868,
+			"byteOffset":380652,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":332156,
+			"byteOffset":380940,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":332444,
+			"byteOffset":381228,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":332732,
+			"byteOffset":381516,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":333020,
+			"byteOffset":381804,
 			"target":34962
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":333308,
+			"byteLength":382092,
 			"uri":"grade_lanca.bin"
 		}
 	]
