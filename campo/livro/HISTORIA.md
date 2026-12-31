@@ -1,15 +1,19 @@
 # História, dia a dia
 ## 31/12/2026
 
+**04h53. "No GitHub alguém pode roubar?"** A pergunta que todo autor faz um dia. O projeto estava aberto e sem uma linha dizendo de quem era. Entrou o aviso de todos os direitos reservados; fechar a porta ficou com o Victor. Às 05h01 ele desligou o computador, com a cidade de pé.
+
 **04h50. Adeus, navegador.** Victor: *"quero fazer executável de PC nível foda"*. O jogo passa a ser um programa de verdade, com degraus: a rua abre, a pancada, o Grajaú, a ilha. Descoberta da mesma hora: as regras da partida estavam numa língua que só funciona dentro da oficina. Vão ser reescritas para valer fora dela.
 
 **04h48. A mão achou a ferida.** De madrugada o braço atravessava o peito. A Direção resolveu o cotovelo para dez lugares do corpo, o Claude do PC pôs na Unreal: dez tiros, nenhum braço dentro do tronco. Falta a outra mão parar de imitar a primeira. (`2026-12-31/braco-cinco-tiros.jpg`)
 
 **04h45. A caixa virou prédio.** O mapa sabia onde fica cada prédio; o Construtor tinha as fachadas. Faltava a ponte. Agora cada lote sabe de que peças é feito, e quatro ruas do mapa se montaram sozinhas: Grajaú, Ipiranga, Augusta e Heliópolis. (`2026-12-31/quatro-ruas.jpg`)
 
-**04h50. A cidade ficou de pé.** Às 04h28 eram dois bairros; vinte minutos depois, os 18 e a Baixada: **148.530 prédios**, cada um no seu lote, da família certa para o lugar, sem pisar na calçada. O Designer disse o que mora onde, a Direção escreveu quem põe. (`2026-12-31/cidade-de-pe.jpg`, `grajau-de-pe.jpg`)
+**04h32. A cidade ficou de pé.** Às 04h28 eram dois bairros; quatro minutos depois, os 18 e a Baixada: **148.530 prédios**, cada um no seu lote, da família certa para o lugar, sem pisar na calçada. O Designer disse o que mora onde, a Direção escreveu quem põe. (`2026-12-31/cidade-de-pe.jpg`, `grajau-de-pe.jpg`)
 
 **04h20. Os bairros ganharam nome na tela.** O Victor: *"cada bairro tem que ter um tipo de logo quando você entra nele"*. Primeira volta em tinta de rolo saiu podre (*"as letras tão podres ainda, você pode fazer melhor"*). A segunda ficou gótica: *"odiei esse pixo do Grajaú, nada a ver com pixo"*. A terceira nasceu de olhar agenda e folhinha: traço de uma grossura só, cada risco puxado separado e passando do encontro, perninha na ponta, nome entre aspas. *"Essa ficou ok."* São 22 letreiros, com a Faria Lima, cada um com a sua animação. (`../marca/bairros/`)
+
+**03h50. Cada bairro com a sua parede.** Enquanto a Direção cuidava do osso, o Construtor desceu ao tijolo: Centro, prédio de três andares, Brás, Morumbi, Paulista, periferia e praia, cada um com fachada própria, na mesma medida para tudo encaixar. (`2026-12-31/fachadas-dos-bairros.jpg`)
 
 **04h05. O corpo ganhou miolo.** *"Os órgãos precisam acompanhar aquele nível de realismo."* Os elipses saíram; entrou um corpo inteiro de ressonância, livre com crédito: 206 ossos, 402 músculos, artéria e veia até o dedo. Os pulmões foram esculpidos por nós dentro das costelas. E um mapa de 3 em 3 mm diz ao furo de bala o que existe ali. (`../unreal/prontos/corpo-por-dentro/`)
 
@@ -17,7 +21,7 @@
 - **"Criar fontes nossas."** 03h03. O livro nasceu com letra de placa de rua. O Victor mandou estudar pixo e desenhar a nossa. Em meia hora saiu a Empena (nome provisório): haste de rolo, barra que sobe a ladeira, ponta em lasca, dois desenhos por letra. `letra/`.
 - **"As faixas tão uma zona, tudo errado."** 03h00. Cada avenida vinha no dado como várias linhas, e cada linha ganhou a sua pintura. Apagou-se tudo e a conta passou a sair do asfalto, de guia a guia.
 - **"A gente deve mandar fazer tudo pela Unreal, pra hospedar local."** 03h07. Fim do mapa de navegador como casa. A ilha virou pacote para a máquina dele.
-- **"Mas as expressões ficaram legais."** 02h48. Doze minutos depois de o Victor reclamar que ninguém sentia o tiro, o rosto do ELE 2 fechou o olho, mostrou o dente e doeu. Foto do PC, a recolher na ronda.
+- **"Mas as expressões ficaram legais."** 02h48. Doze minutos depois de o Victor reclamar que ninguém sentia o tiro, o rosto do ELE 2 fechou o olho, mostrou o dente e doeu. `2026-12-31/bala-queda-e-dor.jpg`.
 - **"Faltou volumetria, profundidade nos ferimentos a bala."** 02h46. O furo novo na Unreal perdeu feio para o dos bonecos de gelatina do dia anterior, "aquilo antes tava ótimo". Lição: o que já ficou bom é a régua, mesmo quando muda a ferramenta.
 - **"Colocar as primeiras árvores pra ir testando o peso."** 02h32. Uma hora depois do mapa cinza, 90 mil árvores nas calçadas e nos parques, mata na serra e metrô passando em Santana. A máquina do Victor nem sentiu: 152 quadros por segundo. `2026-12-31/arvores-1-santana.jpg`, `arvores-2-pinheiros.jpg`, `arvores-3-serra.jpg`.
 - **"Já ir diagramando ele, coisa linda mesmo, cada etapa."** 02h37. O livro deixou de ser caderno. O Victor também cobrou se estava tudo registrado, e não estava: faltavam duas horas. A primeira ideia da Direção foi cobrar uma linha de cada um; ele cortou na hora: "não, pô, pode ter ronda programada pra isso". Agora a Direção passa recolhendo.
