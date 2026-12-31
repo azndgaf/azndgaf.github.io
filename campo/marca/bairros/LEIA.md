@@ -5,7 +5,7 @@ Entra em até uns 3 segundos, fica 2, some subindo em 0,65. Uns 27% da largura d
 | bairro | ideia | bairro | ideia |
 |---|---|---|---|
 | Grajaú | pixo riscado na hora, traço por traço (**aprovado**) | Pinheiros | **teste 31/12:** uma linha só desenha casarão, árvore, prédio, mural e bar, e acende o varal (a araucária antiga está em `pinheiros_antes`, no `bairros2.py`; animação no histórico do git) |
-| Jardins | hera crescendo embaixo do nome | Ibirapuera | contorno da marquise e água |
+| Jardins | hera crescendo embaixo do nome | Ibirapuera | parque-vitrine: o parque se arma, desce a redoma e a etiqueta sai de R$ 0,00 e dispara (31/12; o antigo é `ibirapuera_antes`) |
 | Brás | cartaz de oferta escrito no pincel | Morumbi | pedra, e a luz acende letra por letra |
 | Capão | bomb gordo, contorno e depois a cor | Paraisópolis | laje sobre laje, janela acendendo |
 | Paulista | antenas sobem e transmitem | Heliópolis | sol nasce, pipa passa |
