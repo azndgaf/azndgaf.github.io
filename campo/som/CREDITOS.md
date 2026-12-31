@@ -1114,3 +1114,9 @@ Cortadas, filtradas e emendadas.
 - `marca/bairros/logo/amostras/` (xilofone, koto, gongo, dois leoes; letreiro da Liberdade, 31/12/2026).
 - `marca/bairros/logo/arquivo/rugido-1.flac`, `rugido-2.flac`, `rugido-3.flac` (letreiro da Liberdade, 31/12/2026, 24 creditos).
 - `arma/pistola-pente-cai-1.flac`, `arma/pistola-pente-cai-2.flac`, `arma/pistola-raspa-1.flac`. Custam uns 2 créditos cada: usar quando não houver gravação livre boa.
+
+## Logo da Liberdade (31/12/2026)
+- **Gongo:** Versilian Community Sample Library (VCSL), Versilian Studios, CC0. `campo/marca/bairros/logo/amostras/gong_*.flac` e `hit_full2_loudest_ST.flac`.
+- **Leão:** "Lion roars 1.wav", de eardeer, https://freesound.org/s/458903/, **CC BY 4.0 (crédito obrigatório)**. `fonte/fs458903.flac`, recortado e alterado.
+- **Tigre:** "tiger roar", de videog, https://freesound.org/s/149190/, **CC BY 4.0 (crédito obrigatório)**. `fonte/fs149190.flac`, recortado e alterado.
+- Só o bicho escolhido pelo Victor entra nos créditos do jogo.

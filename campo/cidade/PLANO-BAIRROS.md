@@ -1,5 +1,12 @@
 # Ordem dos próximos trechos
 
+## Pedido do Victor, 31/12 18h02: mapear as ruas todas
+"Talvez precise mapear depois as ruas tudo, entender onde é o que e ir botando no mapa."
+- O que falta: `interiores/bairros/que-predio-vai-onde.md` é **estimativa por bairro**, nada foi contado em rua. Falta a lista **rua por rua**: o que tem em cada quadra (comércio, casa, prédio, praça, ponto de ônibus) e em que altura.
+- Como: um bairro por vez, começando pelos que ele aprovar o logo (Augusta, Liberdade). Dado livre primeiro (GeoSampa, OSM, com crédito). Rua e lugar público com nome real, loja com marca nossa. Street View só para olhar.
+- Sai em planilha que a Unreal lê: rua, trecho, lado, tipo, família de fachada, marca nossa.
+- **Depois dos logos**, a não ser que ele mude a ordem.
+
 Régua: a Augusta tem 690 m, 83 lotes de frente e 20,5 MB nos quatro níveis, ou seja, **12 lotes e 3 MB a cada 100 m** (o jogador baixa só as células por perto). Comprimentos da Augusta são medidos; os demais são estimados e serão trocados pela medida do GeoSampa quando o trecho começar.
 
 | Ordem | Trecho | Comprimento | Lotes | Peso | Por quê |

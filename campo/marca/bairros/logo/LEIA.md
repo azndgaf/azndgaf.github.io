@@ -32,3 +32,5 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n�
 **Exceção aprovada por ele:** a Liberdade leva mais de um detalhe. O poste foi desenhado por nós a partir de foto de referência, que não entra no repositório.
 
 **Liberdade, versão B (31/12, ideia do Victor), animada em `anima_lib_b.py`, 5,4 s:** lanternas pequenas acendem, a tigela vazia surge atrás do nome, o macarrão despenca e espirra com as pontas para fora, legume e shoyu voam, as pontas continuam mexendo; pétala, um corte, a metade do nome escorrega. **A versão A (caixinha) fica guardada até ele escolher.** `PAR=0` e `PAR=1` rodam metade dos quadros cada.
+
+**Som da Liberdade, 31/12 18h:** a **melodia está aprovada** ("a melodia ta certa"), não mexer. Gongo e rugido de gerador reprovados: agora são gravação de verdade (`som_lib4.py`). Esperando ele escolher gongo 1 ou 2 e tigre ou leão. Regra que fica: som de coisa real vem de gravação livre primeiro, gerador só se não existir.
