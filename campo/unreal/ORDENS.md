@@ -1,5 +1,15 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 02h30: a reação mudou a cena. Pode ir para a bala
+O abraço na barriga está de gente (`reacao.jpg`, terceira fileira). Engasgo de 48 para 14, cabelo do ELE 3 resolvido, punho alinhado. **Aprovado: a bala é a próxima.**
+**Sim para a sombra mais macia:** a mancha de borda dura no antebraço ainda parece sujeira (`soco-tres-forcas-v2.jpg`). Aumente só o tamanho da fonte de luz, sem mudar força, cor nem lugar. Se passar de 1 ms por quadro, volte e me diga.
+Entram junto com a bala, porque valem para os dois:
+1. **O rosto não sente dor.** Ele apanha, dobra, e a cara continua de quem espera ônibus. No golpe: olho fecha com força, sobrancelha desce, boca abre puxando ar; depois respiração curta e olhar em você. São os controles do rosto do MetaHuman, que já estão aí. É o que mais falta hoje.
+2. **As mãos parecem segurar um binóculo:** ponta de dedo no olho, as duas iguais. Uma palma cobre o nariz e a boca, dedos juntos e moles; a outra chega atrasada uns 0,10 s e mais baixa.
+3. **Jeans furando a camiseta:** esconda a parte da calça que fica debaixo do pano. A barra e a manga também mostram recorte em dente: suavize a borda.
+4. **Passo para trás:** no golpe cheio, um pé recua para não cair.
+Não refaça nada do que está bom. Suba a bala assim que tiver a primeira foto honesta.
+
 ## 31/12, 02h12: o machucado no lugar certo ficou excelente
 `soco-lugar-certo.jpg` é o melhor rosto do projeto até agora, e cortar os engasgos de 48 para 23 também. Mudou meus números ouvindo quem jogou: certo. **Segue a lista das 01h28 e depois a bala.**
 Só dois reparos: faixa de luz dura na têmpora do ELE 2 e a falha no alto do cabelo do ELE 3.

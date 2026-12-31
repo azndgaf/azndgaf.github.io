@@ -31,7 +31,7 @@
 - **Falta:** túneis (hoje a rua passa por cima), alças e trevos conferidos um a um, mão das ruas, trem e metrô, parques, prédio.
 Créditos: © colaboradores do OpenStreetMap; GeoSampa, Prefeitura de São Paulo; Copernicus, via Open-Meteo.
 
-## Versão 4 (31/12, 02h40): as ruas revisadas
+## Versão 4 (31/12, 02h27): as ruas revisadas
 Pedido do Victor às 02h11: "tem rua entrando em rio, tem que conectar melhor as ruas, ver os becos sem saída só onde realmente é, quero as ruas perfeitas prontas pra receber as ambientações."
 - **Conta final:** nenhuma rua dentro de rio, represa ou mar. Tudo ligado numa rede só: 25.482 trechos, 1.787 km.
 - **Becos sem saída:** capital de 1.508 para 472, e 469 deles existem de verdade. Baixada de 449 para 137, 132 de verdade. Os 8 que sobraram ganharam retorno.
