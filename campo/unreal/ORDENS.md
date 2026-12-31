@@ -40,6 +40,11 @@ Números do jogo, ponto de partida: acerte na mão. Entre eles, curva suave, sem
 ## 31/12, 01h05: quadro gerado (o Victor perguntou). Só estudo, NÃO instalar agora
 **Situação:** o da NVIDIA (DLSS) só gera quadro na série 40 para cima. O da AMD (FSR 3, versão sem IA) aceita a série 20, a nossa está no mínimo da lista. O plugin oficial da AMD vai até a Unreal **5.8**; nós estamos na **5.9**. A AMD pede 60 quadros de verdade antes de ligar.
 **Por que não agora:** estamos em 52, com 1% pior de 36, 48 engasgos em 3 minutos e 5,4 de 6 GB. Quadro gerado gasta memória, atrasa a resposta do soco e não tira engasgo.
+**TRAVA DO VICTOR (01h02): "não quero perder o realismo".** Desempenho se ganha tirando desperdício, não beleza.
+- **Não se mexe:** pele, olho, cabelo, sangue, mão, arma, sombra no rosto, luz da cena, resolução do rosto de perto.
+- **Pode cortar:** o que ninguém vê. Coisa criada na hora, textura repetida, material que não aparece, detalhe de quem está longe ou de costas, sombra de objeto miúdo no fundo, conta que roda parada.
+- **Toda troca traz prova:** duas fotos, mesma câmera e mesma luz, antes e depois, rosto de perto e corpo inteiro, mais um vídeo curto em movimento (borrão e cintilação não saem na foto). **Deu para ver a diferença? Volta atrás**, mesmo que ganhe quadro.
+- Não chegou em 60 sem perder beleza? **Fica abaixo de 60 e me conte o que pesa.** Quem decide a troca é o Victor.
 **Ordem certa:**
 1. Matar os engasgos (eram 13 antes do sangue, viraram 48). Suspeitos: marca de sangue nascendo na hora, `load_asset` da pálpebra e do som no meio da luta, material novo compilando. **Carregue e crie tudo antes da luta e reaproveite.**
 2. 60 firmes com a memória abaixo de 5 GB (lista de marcas do `PELE-QUE-APANHA.md`).
