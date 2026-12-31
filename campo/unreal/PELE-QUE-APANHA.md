@@ -82,6 +82,19 @@ Os órgãos e ossos já existem em `gelatina/src/orgaos.js` e `ossos.js`. Cada u
 **Um botão de teste para todos:** tecla que dá a mesma sequência de 10 socos em quem estiver na frente e tira 4 fotos. Mesma sequência, dois bonecos, lado a lado: é a foto que eu quero ver.
 **Página de uso** (`COMO-LIGAR.md`, meia página, no fim): os passos para pôr num boneco novo. Quem escreve é você, depois de ligar no ELE 3.
 
+## 3c. A régua do bonito (Victor, 00h39: "e ficar bonito, perfeito")
+**Fácil de repetir não pode deixar feio.** A comparação é a foto que o Victor aprovou, do ELE 2 com o olho fechando: **o sistema novo só troca o antigo quando ficar igual ou melhor lado a lado.** Até lá, o antigo fica.
+Cada boneco passa por seis fotos: de frente, de lado e a 40 cm; luz da sala, sol e noite. Reprova se tiver **qualquer** um destes:
+1. **Adesivo:** ferida com borda recortada, sem mexer na forma da pele.
+2. **Bola lisa:** roxo redondo e igual. Tem de ser manchado e puxar para onde a carne é fofa.
+3. **Carimbo repetido:** o mesmo corte reconhecível em dois bonecos ou duas vezes no mesmo rosto.
+4. **Escorrega:** a marca anda quando ele fala, pisca ou vira.
+5. **Emenda:** muda na divisa do rosto com o pescoço, ou some debaixo da barba e da sobrancelha.
+6. **Tinta:** sangue chapado, todo vermelho vivo ou todo brilhando.
+7. **Sem motivo:** ferida onde ninguém bateu.
+8. **Pele escura mal resolvida:** vermelho de pele clara no ELE 2.
+Primeiro a sua olhada, corrige, olha de novo; só então manda. **Eu olho cada foto antes do Victor.**
+
 ## 4. Limites
 Só adulto. Nível de violência do menu manda em corte e sangue; **roxo, mancar e cair ficam em todos os níveis**. Nada de tortura nem de corpo aberto como espetáculo.
 
