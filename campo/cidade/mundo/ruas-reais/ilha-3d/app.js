@@ -8,7 +8,13 @@ async function abre(){
 let Z;const alt=(x,z)=>{const W=M.W2,H=M.H2,u=cl((x-M.x0)/M.g-.5,0,W-1.001),v=cl((M.y1+z)/M.g-.5,0,H-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*W+i;return(Z[k]*(1-a)+Z[k+1]*a)*(1-b)+(Z[k+W]*(1-a)+Z[k+W+1]*a)*b};
 // viadutos: chapas em cima do chao
 const DK=window.DECKS,HS=new Map();DK.forEach(([w,p],d)=>{for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];for(const[x,y]of[[a[0],a[1]],[b[0],b[1]]])for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const k=(Math.floor(x/16)+u)+','+(Math.floor(-y/16)+v);let l=HS.get(k);if(!l)HS.set(k,l=[]);if(l[l.length-1]!==d*4096+i)l.push(d*4096+i)}}});
-const piso=(x,z,lim)=>{let m=alt(x,z);const l=HS.get(Math.floor(x/16)+','+Math.floor(z/16));if(l)for(const k of l){const[w,p]=DK[k>>12],a=p[k&4095],b=p[(k&4095)+1],dx=b[0]-a[0],dz=-b[1]+a[1],L=dx*dx+dz*dz;if(L<.01)continue;const t=((x-a[0])*dx+(z+a[1])*dz)/L;if(t<-.12||t>1.12)continue;const la=Math.abs((x-a[0])*dz-(z+a[1])*dx)/Math.sqrt(L);if(la>w+.5)continue;const h=a[2]+(b[2]-a[2])*cl(t,0,1);if(h<=lim&&h>m)m=h}return m};
+const TU=window.TUN||[],HT=new Map();TU.forEach(([w,p],d)=>{for(let i=0;i<p.length-1;i++)for(const a of[p[i],p[i+1]])for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const k=(Math.floor(a[0]/16)+u)+','+(Math.floor(-a[1]/16)+v);let l=HT.get(k);if(!l)HT.set(k,l=[]);if(l[l.length-1]!==d*4096+i)l.push(d*4096+i)}});
+const chapa=(M,S,x,z,fn)=>{const l=M.get(Math.floor(x/16)+','+Math.floor(z/16));if(l)for(const k of l){const[w,p]=S[k>>12],a=p[k&4095],b=p[(k&4095)+1],dx=b[0]-a[0],dz=-b[1]+a[1],L=dx*dx+dz*dz;if(L<.01)continue;const t=((x-a[0])*dx+(z+a[1])*dz)/L;if(t<-.12||t>1.12)continue;const la=Math.abs((x-a[0])*dz-(z+a[1])*dx)/Math.sqrt(L);if(la>w+.6)continue;const c=cl(t,0,1);fn(a[2]+(b[2]-a[2])*c,a[3]===undefined?0:a[3]+(b[3]-a[3])*c)}};
+// o piso mais alto que nao passa do limite: chao, viaduto ou tunel
+const piso=(x,z,lim)=>{const g=alt(x,z);let m=g<=lim?g:-1e9;chapa(HS,DK,x,z,h=>{if(h<=lim&&h>m)m=h});let tn=null;chapa(HT,TU,x,z,(h,c)=>{if(c>.12&&Math.abs(h-lim+1.5)<2.3&&(tn===null||h>tn))tn=h});if(tn!==null)return tn;return m<-1e8?g:m};
+// parede do tunel e mureta do viaduto: devolve quanto o carro passou do limite
+const muro=(x,z,y,g)=>{let b=null;for(const[M_,S,tu]of[[HS,DK,0],[HT,TU,1]]){const l=M_.get(Math.floor(x/16)+','+Math.floor(z/16));if(l)for(const k of l){const[w,p]=S[k>>12],a=p[k&4095],c=p[(k&4095)+1],dx=c[0]-a[0],dz=-c[1]+a[1],L=Math.hypot(dx,dz);if(L<.1)continue;const t=((x-a[0])*dx+(z+a[1])*dz)/L/L;if(t<-.05||t>1.05)continue;const q=cl(t,0,1),h=a[2]+(c[2]-a[2])*q;if(Math.abs(h-y)>1.6)continue;if(tu?a[3]<2.2:h-g<1.3)continue;const la=((x-a[0])*-dz+(z+a[1])*dx)/L;if(Math.abs(la)<w-1.05)return null;if(Math.abs(la)<w+2.5&&(!b||Math.abs(la)-w<b.f))b={f:Math.abs(la)-w,e:Math.abs(la)-w+1.05,s:Math.sign(la),nx:-dz/L,nz:dx/L,ux:dx/L,uz:dz/L}}}return b};
+const noTunel=(x,z,y)=>{let r=null;chapa(HT,TU,x,z,(h,c)=>{if(c>4.6&&Math.abs(y-h)<3)r=h});return r};
 abre().then(D=>{Z=D.z;monta(D)}).catch(e=>{$('#carrega').textContent='Não consegui abrir a ilha neste navegador. '+e.message});
 function monta(D){
 const R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!FOTO});R.setPixelRatio(FOTO?1:Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;document.body.prepend(R.domElement);
@@ -18,6 +24,8 @@ const fl=R.getContext().getExtension('OES_texture_float_linear');const h16=new U
 const tz=fl?tx(Z,M.W2,M.H2,T.RedFormat,T.FloatType):tx(h16,M.W2,M.H2,T.RedFormat,T.HalfFloatType),tr=tx(new Uint8Array(D.rua),M.W,M.H,T.RedFormat,T.UnsignedByteType),ta=tx(new Uint8Array(D.av),M.W,M.H,T.RedFormat,T.UnsignedByteType),tm=tx(new Uint8Array(D.mata),M.mw,M.mh,T.RedFormat,T.UnsignedByteType),te=tx(new Uint8Array(D.areia),M.mw,M.mh,T.RedFormat,T.UnsignedByteType);
 for(const t of[tr,ta]){t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=8}
 const U={tz:{value:tz},tr:{value:tr},ta:{value:ta},tm:{value:tm},te:{value:te},ex:{value:new T.Vector4(M.x0,-M.y1,M.W2*M.g,M.H2*M.g)},er:{value:new T.Vector2(M.W*M.p,M.H*M.p)},sol:{value:new T.Vector3(-.74,.40,.42).normalize()},cs:{value:new T.Color(1,.86,.68)},ceu:{value:new T.Color(.55,.68,.84)},nev:{value:new T.Color(.74,.79,.84)},cam:{value:new T.Vector3()},cor:{value:0},hora:{value:0}};
+const TG=new Float32Array(M.W2*M.H2*2);for(let i=0;i<TG.length;i+=2){TG[i]=-500;TG[i+1]=60}for(const[w,p]of TU)for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];for(let s=0;s<1;s+=.4){const x=mix(a[0],b[0],s),z=-mix(a[1],b[1],s),h=mix(a[2],b[2],s),c=mix(a[3],b[3],s);if(c<2.6)continue;const u=(x-M.x0)/M.g-.5,v=(M.y1+z)/M.g-.5;for(let dv=-4;dv<=4;dv++)for(let du=-4;du<=4;du++){const I=Math.round(u)+du,J=Math.round(v)+dv,k=(J*M.W2+I)*2,d=Math.hypot(I-u,J-v)*M.g-w;if(k>=0&&k<TG.length&&d<TG[k+1]){TG[k]=h;TG[k+1]=d}}}}
+const H2_=new Uint16Array(TG.length);for(let i=0;i<TG.length;i++)H2_[i]=T.DataUtils.toHalfFloat(TG[i]);U.tt={value:tx(H2_,M.W2,M.H2,T.RGFormat,T.HalfFloatType)};
 const COM=`uniform vec3 sol,cs,ceu,nev,cam;
 vec3 bruma(vec3 c,vec3 p){float d=length(p-cam);vec3 v=(p-cam)/d;float h=exp(-max(0.,(p.y+cam.y)*.5)/900.);h=max(h,.2);float f=1.-exp(-pow(d*.000050*h,1.25));f=max(f,smoothstep(24000.,43000.,d));vec3 n=mix(nev,cs*1.05,pow(max(0.,dot(v,sol)),6.)*.55);return mix(c,n,f*.94);}`;
 // terreno: aneis de grade em volta da camera, altura lida na placa
@@ -25,7 +33,7 @@ const N=128,NIV=8,gs=[];const geo=new T.BufferGeometry(),pos=[],idx=[];for(let j
 const VS=`uniform sampler2D tz;uniform vec4 ex;uniform vec2 cen;uniform float s;varying vec3 P;
 float al(vec2 p){vec2 u=(p-ex.xy)/ex.zw;return u.x<0.||u.y<0.||u.x>1.||u.y>1.?-26.:texture2D(tz,u).r;}
 void main(){vec2 w=cen+position.xz*s;vec2 d=abs(position.xz)/${N/2}.;float m=smoothstep(.72,.95,max(d.x,d.y));vec2 od=mod(w,2.*s);vec2 wm=w-od*m;P=vec3(wm.x,al(wm),wm.y);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`;
-const FS=`uniform sampler2D tz,tr,ta,tm,te;uniform vec4 ex,bur;uniform vec2 er;uniform float cor;varying vec3 P;${COM}
+const FS=`uniform sampler2D tz,tr,ta,tm,te,tt;uniform vec4 ex,bur;uniform vec2 er;uniform float cor;varying vec3 P;${COM}
 float al(vec2 p){return texture2D(tz,(p-ex.xy)/ex.zw).r;}
 float ha(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+vec2(1,1)),f.x),f.y);}
@@ -33,6 +41,7 @@ vec3 rampa(float h){vec3 a=vec3(.20,.42,.50),b=vec3(.42,.60,.42),c=vec3(.86,.78,
 void main(){
  if(max(abs(P.x-bur.x),abs(P.z-bur.y))<bur.z)discard;
  vec2 p=P.xz,u=(p-ex.xy)/ex.zw,ur=(p-ex.xy)/er;float D=length(P-cam);
+ vec2 tn=texture2D(tt,u).rg;if(tn.y<.1&&P.y>tn.x+.35&&P.y<tn.x+5.15)discard;
  float e=max(8.,D*.0035);vec3 n=normalize(vec3(al(p-vec2(e,0))-al(p+vec2(e,0)),2.*e,al(p-vec2(0,e))-al(p+vec2(0,e))));
  float fw=max(length(vec2(dFdx(p.x),dFdy(p.x))),length(vec2(dFdx(p.y),dFdy(p.y))));
  float r=(texture2D(tr,ur).r*255.-128.)/8.,a=texture2D(ta,ur).r*255./8.,mt=texture2D(tm,u).r,ar=texture2D(te,u).r;
@@ -76,6 +85,25 @@ float li=max(0.,dot(N,sol));vec3 L=cs*li*3.35+ceu*(.62+.38*N.y)*.74+vec3(.5,.47,
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`}));m.frustumCulled=false;cena.add(m)}
+// tuneis: tubo por dentro do morro, com boca de concreto
+{const B=[],V=[],Nn=[],A=[],I=[];const vt=(x,y,z,nx,ny,nz,t,u,s)=>{V.push(x,y,z);Nn.push(nx,ny,nz);A.push(t,u,s);return V.length/3-1};
+for(const[w,p]of TU){let pv=null,pf=null,ds=0;const n=p.length,fr=i=>{const a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)];let tx=b[0]-a[0],tz=-b[1]+a[1];const L=Math.hypot(tx,tz)||1;return[tx/L,tz/L]};
+for(let i=0;i<n;i++){const[tx,tz]=fr(i),sx=-tz,sz=tx,[x,y,h,c]=p[i],z=-y;if(i)ds+=Math.hypot(x-p[i-1][0],y-p[i-1][1]);const C=(o,yy,nx,ny,nz,t)=>{B.push(c);return vt(x+sx*o,yy,z+sz*o,nx,ny,nz,t,o,ds)},W=w+.25;
+ const fl=c>.12?[C(-W-.4,h+.03,0,1,0,0),C(W+.4,h+.03,0,1,0,0)]:null;if(fl&&pf)I.push(pf[0],pf[1],fl[0],pf[1],fl[1],fl[0]);pf=fl;
+ const co=c>5.45,cu=co?[C(-W,h+.03,0,1,0,0),C(W,h+.03,0,1,0,0),C(W,h-.4,-sx,0,-sz,1),C(W,h+5.3,-sx,0,-sz,1),C(W,h+5.3,0,-1,0,2),C(-W,h+5.3,0,-1,0,2),C(-W,h+5.3,sx,0,sz,1),C(-W,h-.4,sx,0,sz,1)]:null;
+ if(cu&&pv)for(let k=0;k<8;k+=2)I.push(pv[k],pv[k+1],cu[k],pv[k+1],cu[k+1],cu[k]);
+ const pc=i?p[i-1][3]>5.45:false;
+ if(co!==pc&&i&&(co||pc)){const q=co?i:i-1,[ax,az]=fr(q),e=co?-1:1,bx=p[q][0]+ax*e*.3,bz=-p[q][1]+az*e*.3,hh=p[q][2],ox=-az,oz=ax,F=(o,yy)=>{B.push(9);return vt(bx+ox*o,yy,bz+oz*o,ax*e,0,az*e,3,o,0)},R=(a,b,c0,d)=>{const k=[F(a,c0),F(b,c0),F(a,d),F(b,d)];I.push(k[0],k[1],k[2],k[1],k[3],k[2])};let ge=9;for(const[w2,p2]of TU)if(p2!==p)for(const o of p2)ge=Math.min(ge,Math.max(.5,Math.hypot(o[0]-p[q][0],o[1]-p[q][1])-w2-W-.3));const as=Math.min(5,ge);R(-W-as,-W,hh-1,hh+7.4);R(W,W+as,hh-1,hh+7.4);R(-W,W,hh+5.2,hh+7.4)}
+ pv=cu}}
+if(V.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('tu',new T.Float32BufferAttribute(A,3));g.setAttribute('cb',new T.Float32BufferAttribute(B,1));g.setIndex(I);
+const m=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:U,vertexShader:'attribute vec3 tu;attribute float cb;varying float cob;varying vec3 a;varying vec3 P,n;void main(){P=position;n=normal;a=tu;cob=cb;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}',fragmentShader:`varying float cob;varying vec3 a;varying vec3 P,n;${COM}
+float ha(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+vec2(1,1)),f.x),f.y);}
+void main(){if(a.x>2.5){vec3 c=pow(vec3(.58,.57,.55)*(.84+.24*no(vec2(a.y,P.y)*.5)),vec3(1.75));gl_FragColor=vec4(bruma(c*(cs*max(0.,dot(normalize(n),sol))*3.1+ceu*.75),P),1.);}else{
+if(a.x<.5&&cob<5.4){vec3 c=pow(vec3(.185,.188,.195)*(.9+.14*no(P.xz*.16)+.1*no(P.xz*.9)),vec3(1.75));gl_FragColor=vec4(bruma(c*(cs*max(0.,sol.y)*3.35+ceu*.74)*.92,P),1.);}else{float lu=abs(fract(a.z/9.)-.5)*9.,bx=abs(abs(a.y)-2.2);float lamp=a.x>1.5?smoothstep(.35,.2,bx)*smoothstep(2.0,2.3,lu):0.;vec3 c=a.x<.5?vec3(.18,.18,.185)*(.9+.2*no(P.xz*.5)):a.x<1.5?mix(vec3(.60,.585,.55),vec3(.36,.36,.36),step(P.y*0.+a.y*0.,-1.))*(.8+.3*no(vec2(a.z*.25,P.y*.6))):vec3(.30,.295,.28);
+float poc=.55+.45*cos(a.z/9.*6.2832+3.1416);c=pow(c,vec3(1.6))*vec3(1.,.80,.52)*(.42+.55*poc)*1.7+vec3(3.2,2.5,1.5)*lamp;gl_FragColor=vec4(c,1.);}}
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}));m.frustumCulled=false;cena.add(m)}}
 // agua do mar e da represa
 const agF=`uniform float t,rasa,piso;uniform sampler2D tz;uniform vec4 ex;varying vec3 P;${COM}
 float ha(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+vec2(1,1)),f.x),f.y);}
@@ -130,9 +158,10 @@ function passo(dt){
   const sf=(x,z)=>piso(x,z,carP.y+1.5);const t=K.ShiftLeft?2.4:1,h=sf(carP.x,carP.z),fx=Math.cos(dir),fz=Math.sin(dir),ram=(sf(carP.x+fx*2,carP.z+fz*2)-sf(carP.x-fx*2,carP.z-fz*2))/4;
   let a=fr>0?6.2*t*(1-Math.max(0,vel)/(47*t)):fr<0?(vel>.5?-11:-3.5*(1+Math.min(0,vel)/9)):-Math.sign(vel)*Math.min(Math.abs(vel)*3,.9);a-=ram*7.5*(Math.abs(vel)>.3||fr?1:0);if(K.Space)a=-Math.sign(vel)*Math.min(Math.abs(vel)/dt,13);if(h<.2)a-=vel*2.5;vel+=a*dt;if(!fr&&Math.abs(vel)<.15)vel=0;
   est+=(la-est)*Math.min(1,dt*5);const mx=.6/(1+Math.pow(Math.abs(vel)/11,1.7));dir+=vel/2.6*Math.tan(est*mx)*dt;carP.x=cl(carP.x+Math.cos(dir)*vel*dt,-9000,9000);carP.z=cl(carP.z+Math.sin(dir)*vel*dt,-9000,16000);
+  {const m=muro(carP.x,carP.z,carP.y,alt(carP.x,carP.z));if(m){carP.x-=m.nx*m.s*m.e;carP.z-=m.nz*m.s*m.e;const f=Math.cos(dir)*m.ux+Math.sin(dir)*m.uz>=0?1:-1,al=Math.atan2(m.uz*f,m.ux*f);let q=al-dir;q=Math.atan2(Math.sin(q),Math.cos(q));dir+=q*Math.min(1,dt*7);vel*=1-Math.min(.5,Math.abs(q)*dt*2.2)}}
   const e=1.4,ax=sf(carP.x+Math.cos(dir)*e,carP.z+Math.sin(dir)*e),bx=sf(carP.x-Math.cos(dir)*e,carP.z-Math.sin(dir)*e),cx=sf(carP.x-Math.sin(dir)*.8,carP.z+Math.cos(dir)*.8),dx=sf(carP.x+Math.sin(dir)*.8,carP.z-Math.cos(dir)*.8);carP.y=Math.max((ax+bx)/2,-.3);car.position.copy(carP);car.rotation.set(0,0,0);car.rotation.order='YZX';car.rotation.y=-dir;car.rotation.z=Math.atan2(ax-bx,2*e)+cl(fr*.012,-.02,.02);car.rotation.x=-Math.atan2(cx-dx,1.6)*1+est*Math.min(1,Math.abs(vel)/15)*.03;
   rol+=vel*dt/.33;car.children.forEach(w=>{if(w.userData.r)w.rotation.z=-rol});if(!ar&&Math.abs(vel)>3){cy*=Math.exp(-dt*1.6);cp*=Math.exp(-dt*1.2)}
-  const ya=dir+cy,ds=6.1+Math.abs(vel)*.03,al2=.27+cp;v3.set(carP.x-Math.cos(ya)*Math.cos(al2)*ds,carP.y+1.1+Math.sin(al2)*ds,carP.z-Math.sin(ya)*Math.cos(al2)*ds);v3.y=Math.max(v3.y,alt(v3.x,v3.z)+.7,.7);if(cam.userData.d!==1)cam.position.copy(v3);cam.position.lerp(v3,1-Math.exp(-dt*12));cam.lookAt(carP.x+Math.cos(ya)*2.5,carP.y+1.25,carP.z+Math.sin(ya)*2.5)}
+  const ya=dir+cy,ds=6.1+Math.abs(vel)*.03,al2=.27+cp;v3.set(carP.x-Math.cos(ya)*Math.cos(al2)*ds,carP.y+1.1+Math.sin(al2)*ds,carP.z-Math.sin(ya)*Math.cos(al2)*ds);{const tn=noTunel(carP.x,carP.z,carP.y+.5),fc=piso(v3.x,v3.z,carP.y+3.4);v3.y=Math.max(v3.y,fc+.7,.7);if(tn!==null)v3.y=Math.min(v3.y,tn+4.1)}if(cam.userData.d!==1)cam.position.copy(v3);cam.position.lerp(v3,1-Math.exp(-dt*12));cam.lookAt(carP.x+Math.cos(ya)*2.5,carP.y+1.25,carP.z+Math.sin(ya)*2.5)}
  else{tour+=dt/window.TOUR_T;if(tour>=1)tour=0;const e=tour;cur[0].getPointAt(e,cam.position);cur[1].getPointAt(e,v3);const m=Math.max(0,alt(cam.position.x,cam.position.z));cam.position.y=Math.max(cam.position.y,m+12);cam.lookAt(v3);P.copy(cam.position);cam.getWorldDirection(F);yaw=Math.atan2(F.z,F.x);pit=Math.asin(F.y)}
  cam.userData.d=modo==='dirigir'?1:0;car.visible=modo==='dirigir'||cam.position.distanceTo(carP)<900;if(modo!=='dirigir'){car.position.copy(carP)}
  const hc=cam.position.y-Math.max(0,alt(cam.position.x,cam.position.z));cam.near=cl(hc*.08,.35,25);const fv=modo==='dirigir'?mix(58,72,Math.min(1,Math.abs(vel)/50)):55;cam.fov+=(fv-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix();
@@ -149,5 +178,5 @@ let MI=null;{const w=M.mw>>1,h=M.mh>>1,c2=document.createElement('canvas');c2.wi
 $('#mini').onclick=e=>{const b=e.currentTarget.getBoundingClientRect(),x=M.x0+(e.clientX-b.left)/b.width*M.W*M.p,z=-M.y1+(e.clientY-b.top)/b.height*M.H*M.p;if(modo==='dirigir')poe(x,z,dir);else{if(modo==='passeio')troca('voar');vai={t:0,a:P.clone(),b:new T.Vector3(x-Math.cos(yaw)*600,Math.max(0,alt(x,z))+380,z-Math.sin(yaw)*600),ya:yaw,yb:yaw,pa:pit,pb:-.5}}};
 const tam=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',tam);tam();
 let ult=performance.now(),pr=R.getPixelRatio();function laco(t){const dt=Math.min(.05,(t-ult)/1000);ult=t;passo(dt);painel(dt);R.render(cena,cam);nq++;if(t-q0>1500){const f=nq/(t-q0)*1000;nq=0;q0=t;if(f<33&&pr>.62){pr*=.85;R.setPixelRatio(pr);tam()}else if(f>57&&pr<Math.min(devicePixelRatio,1.5)&&ld<2){ld++;pr=Math.min(pr*1.1,1.5);R.setPixelRatio(pr);tam()}}requestAnimationFrame(laco)}
-troca('voar');$('#carrega').remove();document.body.classList.add('ok');window.G={R,cam,passo,painel,desenha(){R.render(cena,cam)},ir,troca,poe,alt,K,set(x,y,z,a,b){P.set(x,y,z);yaw=a;pit=b;vai=null},cor(v){alvoCor=v;U.cor.value=v},tour(v){tour=v},car:()=>({x:carP.x,z:carP.z,dir,vel})};window.pronto=1;
+troca('voar');$('#carrega').remove();document.body.classList.add('ok');window.G={piso,muro,R,cam,carP,passo,painel,desenha(){R.render(cena,cam)},ir,troca,poe,alt,K,set(x,y,z,a,b){P.set(x,y,z);yaw=a;pit=b;vai=null},cor(v){alvoCor=v;U.cor.value=v},tour(v){tour=v},car:()=>({x:carP.x,z:carP.z,dir,vel})};window.pronto=1;
 if(!FOTO){troca('passeio');requestAnimationFrame(t=>{ult=t;laco(t)})}}

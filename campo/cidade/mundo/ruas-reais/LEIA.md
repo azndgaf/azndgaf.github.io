@@ -16,7 +16,7 @@
 4. As praças verdes são quarteirões grandes sem rua por dentro: conferir uma a uma.
 
 ## A ilha em 3D, cinza e vazia (31/12, 01h50)
-`ilha-3d/`: `relevo.py` (alturas), `lugares.py`, `app.js` (página). Sem prédio, para sentir tamanho e ladeira.
+`ilha-3d/`: `relevo4.py` (alturas), `lugares.py`, `app.js` (página). Sem prédio, para sentir tamanho e ladeira.
 - **Altura:** uns 70 pontos de altitude conhecida da cidade, de memória, mais a **inclinação de cada rua** que veio nos dados. As esquinas são resolvidas juntas; diferença de uns 1,2 ponto na inclinação. Trocar pelo terreno oficial do GeoSampa.
 - **Nível do mar a 711 m:** a Paulista fica a uns 100 m do mar do jogo, os rios quase no zero, a represa a 26.
 - **Tirar ruas repetidas foi testado e não compensa** (`poda.py`): corta 345 de 1.350 km, deixa rua sem saída e apaga as curvas do Sumaré. **O Victor gostou do tamanho.** Melhor ter três níveis de capricho por rua do que menos rua.
@@ -30,3 +30,13 @@
 - **Origem das ruas da capital:** conferi com o OpenStreetMap oficial do centro. Um terço dos pontos é idêntico na casa dos centímetros, então vieram dele. **ODbL, com crédito.** Baixar de novo direto da fonte antes de vender: `overpass.private.coffee` aceita uso comercial.
 - **Falta:** túneis (hoje a rua passa por cima), alças e trevos conferidos um a um, mão das ruas, trem e metrô, parques, prédio.
 Créditos: © colaboradores do OpenStreetMap; GeoSampa, Prefeitura de São Paulo; Copernicus, via Open-Meteo.
+
+## Versão 4 (31/12, 02h40): as ruas revisadas
+Pedido do Victor às 02h11: "tem rua entrando em rio, tem que conectar melhor as ruas, ver os becos sem saída só onde realmente é, quero as ruas perfeitas prontas pra receber as ambientações."
+- **Conta final:** nenhuma rua dentro de rio, represa ou mar. Tudo ligado numa rede só: 25.482 trechos, 1.787 km.
+- **Becos sem saída:** capital de 1.508 para 472, e 469 deles existem de verdade. Baixada de 449 para 137, 132 de verdade. Os 8 que sobraram ganharam retorno.
+- **Avenidas:** 749 trechos que faltavam foram completados, 359 pedaços soltos viraram rua comum. Marginal contínua dos dois lados dos rios, avenida de contorno na borda da ilha.
+- **Dois andares:** 14 pontes de rio, 234 viadutos, 107 passagens por baixo, 5 túneis (2,6 km). 26 túneis curtos viraram rua por enquanto: o relevo tem 8 m de malha e o tubo furava o chão.
+- **O carro fica dentro do túnel e do viaduto:** parede e mureta seguram.
+- **Ordem para gerar:** `mapa.py`, `terra.py`, `rede.py`, `rede2.py`, `rede3.py`, `relevo4.py`, `publica.sh`. Conferir em 2D com `olha.py`.
+- **Falta:** mão das ruas, trevos conferidos um a um, trem e metrô, praças e parques, os túneis curtos, prédio.

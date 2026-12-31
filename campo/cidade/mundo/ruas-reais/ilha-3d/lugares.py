@@ -1,6 +1,6 @@
 import json,pickle,numpy as np,math
 from pyproj import Transformer
-O='/home/claude/ilha/v3/'; b=json.load(open(O+'base.json')); T=np.load(O+'terra.npz'); tr=Transformer.from_crs(4326,31983,always_xy=True); c=np.array(b['c']); S=pickle.load(open(O+'jogo.pkl','rb')); ex=json.load(open(O+'extra.json')); J,Re=b['jogo'],b['real']
+O='/home/claude/ilha/v3/'; b=json.load(open(O+'base.json')); T=np.load(O+'terra.npz'); tr=Transformer.from_crs(4326,31983,always_xy=True); c=np.array(b['c']); MA=pickle.load(open('malha.pkl','rb')); S=[(0,c,l,0) for c,t,l in MA['ar'] if t==0 and c!='SERRA']; ex=json.load(open(O+'extra.json')); J,Re=b['jogo'],b['real']
 seg=np.array([(*l[i],*l[i+1]) for _,_,l,_ in S for i in range(len(l)-1)])
 def pos(k,lon,lat): return np.array(tr.transform(lon,lat))-c-np.array(Re[k])+np.array(J[k])
 def gruda(q,alvo):
@@ -10,14 +10,17 @@ R=[]
 for n,k,a,d in P: q,an,D,al=gruda(pos(k,*a),pos(k,*d)); R.append([n,round(q[0],1),round(q[1],1),round(an,3)]); print(n,np.round(q),round(math.degrees(an)),round(D),round(al,2))
 g=J['grajau']; ys=ex['ysul']; cx=ex['cxs']
 R.append(['Diadema',*[None]*3]); q,an,D,al=gruda(np.array(J['diadema'])+[0,200],np.array(J['diadema'])+[600,-300]); R[-1]=['Diadema',round(q[0],1),round(q[1],1),round(an,3)]
-SA=pickle.load(open('santos.pkl','rb')); seg=np.array([(*l[i],*l[i+1]) for c,l,_ in SA for i in range(len(l)-1) if c!='LOCAL'])
 q,an,D,al=gruda(np.array([cx-900,ys-4000]),np.array([cx+500,ys-4150])); R.append(['Orla da Baixada',round(q[0],1),round(q[1],1),round(an,3)]); q,an,D,al=gruda(np.array([cx+200,ys-1700]),np.array([cx+200,ys-3000])); R.append(['Baixada, por dentro',round(q[0],1),round(q[1],1),round(an,3)])
 DK=json.load(open('decks.json')); mi=np.array(tr.transform(-46.6535,-23.5385))-c-np.array(Re['centro'])+np.array(J['centro']); cand=[]
 for w,p in DK:
     p=np.array(p); L=np.hypot(*np.diff(p[:,:2],axis=0).T).sum(); cand.append((L,w,p))
 cand.sort(key=lambda a:-a[0]); print([(round(a[0]),a[1],np.round(a[2][len(a[2])//2][:2])) for a in cand[:8]])
-for nome,(L,w,p) in zip(('Em cima do maior viaduto','Segundo maior viaduto'),cand[:2]): n=max(4,len(p)//8); a,b_=p[n],p[n+3]; R.insert(4 if 'maior v' in nome else 5,[nome,round(a[0],1),round(a[1],1),round(math.atan2(-(b_[1]-a[1]),b_[0]-a[0]),3),round(a[2]+.1,2)])
-R.append(['Estrada da serra',g[0]+650,ys+190,math.pi/2])
+al_=min((a for a in cand if a[0]>40 and a[1]>6),key=lambda a:np.hypot(*(a[2][len(a[2])//2][:2]-np.array([559,1951])))); p=al_[2]; n=len(p)//3; a,b_=p[n],p[n+2]; R.insert(4,['Em cima do Minhocão',round(a[0],1),round(a[1],1),round(math.atan2(-(b_[1]-a[1]),b_[0]-a[0]),3),round(a[2]+.1,2)]); print(R[4])
+s_=MA['ser']; R.append(['Estrada da serra',round(s_[3][0],1),round(s_[3][1],1),round(math.atan2(-(s_[9][1]-s_[3][1]),s_[9][0]-s_[3][0]),3)]); s_=MA['mir']; R.append(['Subida da Cantareira',round(s_[3][0],1),round(s_[3][1],1),round(math.atan2(-(s_[9][1]-s_[3][1]),s_[9][0]-s_[3][0]),3)])
+TU=json.load(open('tuneis.json')); TU.sort(key=lambda a:-len(a[1])); print('tuneis',[(len(a[1])*6,a[1][0][:2]) for a in TU])
+n_=0
+for (w,p),nome in zip(TU,('Túnel do Ibirapuera','Túnel da 9 de Julho')):
+    p=np.array(p); a,b_=p[0],p[3]; R.insert(5+n_,[nome,round(a[0],1),round(a[1],1),round(math.atan2(-(b_[1]-a[1]),b_[0]-a[0]),3),round(a[2]+.1,2)]); n_+=1
 k=J; f=lambda i,dx,dy,h:[k[i][0]+dx,k[i][1]+dy,h]
 cam=[[cx-2600,ys-7600,760],[cx-900,ys-4600,230],[cx+300,ys-1900,600],f('grajau',300,-900,330),f('grajau',0,600,230),f('interlagos',300,300,280),f('santo_amaro',-200,300,260),f('diadema',-600,-300,320),f('ibirapuera',500,-700,300),f('paulista_augusta',-500,-700,260),f('paulista_augusta',400,300,300),f('centro',-300,200,300),f('santana',-300,-300,480),f('santana',-2600,300,1100),f('perdizes',-4300,1200,2300),f('morumbi',-4200,-2500,3400),[cx-5200,ys+800,4300]]
 ol=[f('grajau',0,0,100),f('grajau',0,1200,60),f('interlagos',0,800,60),f('interlagos',200,1500,60),f('santo_amaro',0,900,40),f('ibirapuera',900,-300,60),f('ibirapuera',300,900,60),f('ibirapuera',100,1000,80),f('paulista_augusta',0,200,110),f('paulista_augusta',800,300,110),f('centro',0,300,30),f('santana',0,300,40),f('santana',-300,2500,300),f('centro',-500,-500,60),f('paulista_augusta',0,-800,60),f('ibirapuera',0,-1500,40),f('grajau',300,1500,40)]

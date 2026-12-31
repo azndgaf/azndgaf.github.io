@@ -4,7 +4,7 @@ from scipy.interpolate import RBFInterpolator
 from scipy.ndimage import gaussian_filter as gf,distance_transform_edt as edt,map_coordinates,zoom
 from scipy.sparse import coo_matrix,vstack,diags
 from scipy.sparse.linalg import lsmr
-O='/home/claude/ilha/v3/'; b=json.load(open(O+'base.json')); T=np.load(O+'terra.npz'); W,H,p,x0,y1=b['W'],b['H'],b['p'],b['x0'],b['y1']; ids=b['ids']; J,Re=b['jogo'],b['real']; ex=json.load(open(O+'extra.json')); ysul,cxs=ex['ysul'],ex['cxs']; NIVEL=711.
+O='/home/claude/ilha/v3/'; b=json.load(open(O+'base.json')); Tz_=np.load(O+'terra.npz'); T={k:Tz_[k] for k in Tz_.files}; _p=edt(~T['urb'])*json.load(open(O+'base.json'))['p']; T['drio']=np.where(_p<420,T['drio'],9e3).astype(np.float32); T['rio']=T['rio']&(_p<420); W,H,p,x0,y1=b['W'],b['H'],b['p'],b['x0'],b['y1']; ids=b['ids']; J,Re=b['jogo'],b['real']; ex=json.load(open(O+'extra.json')); ysul,cxs=ex['ysul'],ex['cxs']; NIVEL=711.
 tr=Transformer.from_crs(4326,31983,always_xy=True)
 # altitude medida no chao: GeoSampa ponto_cotado, grade de 110 m por bairro; Diadema: Copernicus 90 m (Open-Meteo)
 ALT=np.load('../alt.npy'); GRA=json.load(open('../grade.json')); FA={}; k0=0
@@ -60,83 +60,91 @@ NR=26.; k=np.exp(-(drep/150)**2)*(~rep); z=np.where(terra,z*(1-k)+(NR+2.2)*k,z);
 kb=st(0,200,din); z=np.where(terra&~rep,1.4*(1-kb)+z*kb,z); z=np.where(terra,z,-np.minimum(26,edt(~terra)*g*.09)-.6)
 rio=red(T['rio'])>.5; vr=np.exp(-(np.maximum(drio-60,0)/210)**2)*(Y>ysul+1500)*terra*(1-k); z=np.where(terra&~rep,z*(1-vr)+5.2*vr,z); z=np.where(rio,-3.5,z); z=gf(z,.9)
 # estrada da serra: curvas, com o chao acompanhando
-t=np.linspace(0,1,2600); ya=ysul+250-t*1720; xa=b['jogo']['grajau'][0]+650+st(0,.08,t)*st(1,.86,t)*760*np.sin(t*2*math.pi*4.2); est=np.c_[xa,ya]
-he=am(gf(z,14),xa,ya); 
-for _ in range(400): he[1:-1]=.5*he[1:-1]+.25*(he[2:]+he[:-2])
-ms=np.zeros((H2,W2)); hh=ms.copy(); u,v=((xa-x0)/g).astype(int),((y1-ya)/g).astype(int); hh[v,u]=he; ms[v,u]=1; de,(i0,i1)=edt(ms==0,return_indices=True); kk=st(70,14,de*g)*(~urb); z=z*(1-kk)+gf(hh[i0,i1],1.5)*kk
-# ---- pontes e viadutos de verdade (mapa aberto), em dois andares
-S2=[(cl,l) for _,cl,l,_ in S]; lab4=np.load('base.npz')['lab']; urb4=T['urb']; iu=lambda x:np.clip(((np.asarray(x)-x0)/p).astype(int),0,W-1); iv=lambda y:np.clip(((y1-np.asarray(y))/p).astype(int),0,H-1)
-LGP=[4.6,5.8,8.2,10.5]; PB=[]
-for i,k in enumerate(ids):
-    off=np.array(J[k])-np.array(Re[k])-np.array(b['c']); src=O2['pontes'] if k!='diadema' else [w for w in O2['diadema'] if w[1]]
-    for c,br,tu,ow,ly,l in src:
-        if not br: continue
-        l=l+off; e=np.concatenate([np.linspace(u_,v_,6) for u_,v_ in zip(l[:-1],l[1:])]); 
-        if (lab4[iv(e[:,1]),iu(e[:,0])]==i).all() and urb4[iv(e[:,1]),iu(e[:,0])].all() and T['drio'][iv(e[:,1]),iu(e[:,0])].min()>95: PB.append([c,ly,l,ow])
-# emenda trechos seguidos
-Kp=lambda q:(round(q[0]/1.5),round(q[1]/1.5)); mudou=True
-while mudou:
-    mudou=False; D={}
-    for n_,w in enumerate(PB): D.setdefault(Kp(w[2][0]),[]).append((n_,0)); D.setdefault(Kp(w[2][-1]),[]).append((n_,1))
-    for kk_,v in D.items():
-        if len(v)==2 and v[0][0]!=v[1][0]:
-            a,c=PB[v[0][0]],PB[v[1][0]]; la=a[2] if v[0][1]==1 else a[2][::-1]; lc=c[2] if v[1][1]==0 else c[2][::-1]; PB[v[0][0]]=[max(a[0],c[0]),max(a[1],c[1]),np.r_[la,lc[1:]],a[3]]; PB.pop(v[1][0]); mudou=True; break
-Dg={}
-for w in PB:
-    for q in(w[2][0],w[2][-1]): Dg[Kp(q)]=Dg.get(Kp(q),0)+1
-def dens(l,ps=6.): d=np.r_[0,np.cumsum(np.hypot(*np.diff(l,axis=0).T))]; t=np.linspace(0,d[-1],max(2,int(d[-1]/ps)+1)); return np.c_[np.interp(t,d,l[:,0]),np.interp(t,d,l[:,1])],t
+MA=pickle.load(open('malha.pkl','rb')); 
+def dens(l,ps=6.): d=np.r_[0,np.cumsum(np.hypot(*np.diff(l,axis=0).T))]; t=np.linspace(0,d[-1],max(2,int(np.ceil(d[-1]/ps))+1)); return np.c_[np.interp(t,d,l[:,0]),np.interp(t,d,l[:,1])],t
+for es in(MA['ser'],MA['mir']):
+    q,_=dens(np.array(es),5.); he=am(gf(z,12),q[:,0],q[:,1]); he[0],he[-1]=am(z,[q[0,0],q[-1,0]],[q[0,1],q[-1,1]])
+    for _ in range(700): he[1:-1]=.5*he[1:-1]+.25*(he[2:]+he[:-2])
+    ms=np.zeros((H2,W2)); hh=ms.copy(); u,v=((q[:,0]-x0)/g).astype(int),((y1-q[:,1])/g).astype(int); hh[v,u]=he; ms[v,u]=1; de,(i0,i1)=edt(ms==0,return_indices=True); kk=st(64,14,de*g)*(~urb)*(~baix); z=z*(1-kk)+gf(hh[i0,i1],1.5)*kk
+# ---- dois andares, a partir da rede: cada ponta de ponte sabe se encosta no chao ou em outra ponte
 from scipy.spatial import cKDTree
-RP=[];RI=[]
-for n_,(cl,l) in enumerate(S2): q,_=dens(l,5.); RP.append(q); RI+= [n_]*len(q)
-RP=np.concatenate(RP); RI=np.array(RI); KT=cKDTree(RP); DECK=[]; cava=[]
-for c,ly,l,ow in PB:
-    q,t=dens(l); L=t[-1]; gz=am(gf(z,1.2),q[:,0],q[:,1]); alto=[Dg[Kp(l[0])]>1,Dg[Kp(l[-1])]>1]; ba=gz[0]+(gz[-1]-gz[0])*t/max(L,1); an=np.arctan2(np.gradient(q[:,1]),np.gradient(q[:,0])); nec=np.full(len(q),-9.)
-    for m_ in range(2,len(q)-2):
-        for j_ in KT.query_ball_point(q[m_],5.5):
-            l2=S2[RI[j_]][1]; k_=np.hypot(*(l2-RP[j_]).T).argmin(); a2=l2[min(k_+1,len(l2)-1)]-l2[max(0,min(k_,len(l2)-2)) if k_<len(l2)-1 else k_-1]; dd=abs(np.sin(np.arctan2(a2[1],a2[0])-an[m_]))
-            if dd>.45: nec[m_]=max(nec[m_],am(z,[RP[j_][0]],[RP[j_][1]])[0]+5.7); break
-    if L>230 or any(alto):
-        su=np.ones(len(q)); R_=95.
-        if not alto[0]: su=np.minimum(su,st(0,R_,t))
-        if not alto[1]: su=np.minimum(su,st(0,R_,L-t))
-        hd=np.maximum(ba,gf(gz,2) if len(gz)>4 else gz)+6.3*su
-    else: hd=ba+.5*np.sin(np.pi*t/max(L,1))
-    for m_ in np.where(nec>hd+.2)[0]: cava.append((q[m_],an[m_],nec[m_]-hd[m_]))
-    if len(hd)>5: e0,e1=hd[0],hd[-1]; hd=gf(hd,1.2,mode='nearest'); hd[0],hd[-1]=e0,e1
-    DECK.append((LGP[c]+(.6 if not ow else 0),q,hd))
-# rebaixa a rua que passa por baixo
+from shapely.geometry import LineString
+from shapely.strtree import STRtree
+AR=[(c,0 if t_==1 and LineString(l).length<26 else t_,l) for c,t_,l in MA['ar']]; LGP=dict(LOCAL=4.4,COLETORA=5.4,ARTERIAL=7.6,VTR=9.6,RODOVIA=9.6,MARGINAL=9.6,CONTORNO=8.,DIVISA=8.); LGP['VIA DE PEDESTRES']=2.4
+no={}; kn=lambda q:(round(q[0]),round(q[1])); ch=set(); Pn_=np.array([l[k] for _,_,l in AR for k in(0,-1)]); Kn=cKDTree(Pn_); rep_=np.array([min(v) for v in Kn.query_ball_point(Pn_,2.5)]); 
+for n,(c,t_,l) in enumerate(AR):
+    if t_==0: ch|={rep_[2*n],rep_[2*n+1]}
+gz=lambda q:am(z,q[:,0],q[:,1]); PT=[n for n,a in enumerate(AR) if a[1]==1]; hn={}
+for n in PT:
+    for e in(0,1):
+        v=rep_[2*n+e]; hn[v]=gz(Pn_[v][None])[0]+(0 if v in ch else 6.2)
+Lp={n:LineString(AR[n][2]).length for n in PT}
+for _ in range(60):      # rampa de no maximo 9%
+    for n in PT:
+        a,c=rep_[2*n],rep_[2*n+1]; d=hn[a]-hn[c]; m=.09*Lp[n]+.3
+        if abs(d)>m:
+            alto_=a if d>0 else c
+            if alto_ not in ch: hn[alto_]-=min(.5,abs(d)-m)
+GR=[(c,l) for c,t_,l in AR if t_==0]; TG=STRtree([LineString(l) for c,l in GR]); DECK=[];cava=[]
+def carv(q,a_,f): cava.append((q,a_,f))
+for n in PT:
+    c,_,l=AR[n]; q,t=dens(l); L=max(t[-1],1); h0_,h1_=hn[rep_[2*n]],hn[rep_[2*n+1]]; g_=gz(q); g0_=gf(g_,1.5) if len(g_)>4 else g_; s0=np.ones(len(q)) if rep_[2*n] not in ch else st(0,min(95,L*.5),t); s1=np.ones(len(q)) if rep_[2*n+1] not in ch else st(0,min(95,L*.5),L-t); ba=h0_+(h1_-h0_)*t/L
+    hd=np.maximum(ba,g0_+6.2*np.minimum(s0,s1)) if L>210 else ba+min(.6,L*.006)*np.sin(np.pi*t/L)
+    if len(hd)>5: hd=gf(hd,1.3,mode='nearest'); hd[0],hd[-1]=h0_,h1_
+    an=np.arctan2(np.gradient(q[:,1]),np.gradient(q[:,0])); LS_=LineString(l); 
+    for k_ in TG.query(LS_):
+        x=TG.geometries[k_].intersection(LS_)
+        for pt in getattr(x,'geoms',[x]):
+            if pt.is_empty or pt.geom_type!='Point': continue
+            s_=LS_.project(pt)
+            if s_<9 or s_>L-9: continue
+            hh_=np.interp(s_,t,hd); f=am(z,[pt.x],[pt.y])[0]+5.6-hh_
+            if f>.2: carv((pt.x,pt.y),an[min(len(an)-1,int(np.searchsorted(t,s_)))],f)
+    DECK.append([LGP[c],q,hd])
+RIOP=[a for a in AR if a[1]==3]
+for c,_,l in RIOP:
+    q,t=dens(l,5.); g_=gz(q); DECK.append([8.6,q,g_[0]+(g_[-1]-g_[0])*t/t[-1]+4.2*np.sin(np.pi*t/t[-1])])
 CV=np.zeros((H2,W2))
 for (qx,qy),a_,f in cava:
-    f=min(f,7.); u0,v0=int((qx-x0)/g),int((y1-qy)/g); r_=16; sl=(slice(max(0,v0-r_),v0+r_+1),slice(max(0,u0-r_),u0+r_+1)); dx,dy=X[sl]-qx,Y[sl]-qy; lo=np.abs(dx*math.cos(a_)+dy*math.sin(a_)); la=np.abs(-dx*math.sin(a_)+dy*math.cos(a_)); CV[sl]=np.maximum(CV[sl],f*st(24,10,lo)*st(40+9*f,14,la))
-CV=gf(CV,.7); z=z-CV
-# a rua da ponte nao aparece pintada no chao
-DT=cKDTree(np.concatenate([q for _,q,_ in DECK])); S3=[]
-for cl,l in S2:
-    q,_=dens(l,7.); fo=DT.query(q)[0]>4.2; e=np.flatnonzero(np.diff(np.r_[0,fo,0]))
-    if fo.all(): S3.append((cl,l)); continue
-    for a,c in zip(e[::2],e[1::2]):
-        if c-a>=2: S3.append((cl,q[a:c]))
-S2=S3+[('SERRA',est[::12])]
-SA=[(c,l) for c,l,br in pickle.load(open('santos.pkl','rb')) if T['baix'][iv(l[:,1]),iu(l[:,0])].all()]; S2+=SA
-# pontes sobre os rios, de uma marginal a outra
-vy,vx=np.where((T['drio']<.5)&T['rio']&((y1-(np.arange(H)+.5)*p)[:,None]>ysul+1700)); bx,by=x0+(vx+.5)*p,y1-(vy+.5)*p; PON=[]
-for i in R.permutation(len(bx)):
-    if any((bx[i]-q[0])**2+(by[i]-q[1])**2<700**2 for q in PON): continue
-    w=np.hypot(bx-bx[i],by-by[i])<130; m_=np.c_[bx[w],by[w]]; m_=m_-m_.mean(0); e_,v_=np.linalg.eigh(m_.T@m_); nx,ny=v_[:,0]; a_,c_=(bx[i]+nx*92,by[i]+ny*92),(bx[i]-nx*92,by[i]-ny*92)
-    if min(am(urb.astype(float),[a_[0]],[a_[1]])[0],am(urb.astype(float),[c_[0]],[c_[1]])[0])>.9: PON.append((bx[i],by[i],nx,ny)); q,t=dens(np.array([(bx[i]+nx*68,by[i]+ny*68),(bx[i]-nx*68,by[i]-ny*68)])); gz=am(z,q[:,0],q[:,1]); DECK.append((9.5,q,gz[0]+(gz[-1]-gz[0])*t/t[-1]+3.4*np.sin(np.pi*t/t[-1])))
-print('viadutos',len(DECK)-len(PON),'km',round(sum(np.hypot(*np.diff(q,axis=0).T).sum() for _,q,_ in DECK)/1000,1),'sobre rio',len(PON),'rebaixos',len(cava),'mais fundo',CV.max().round(1),'santos',len(SA))
-json.dump([[round(w,1),[[round(a,1),round(c,1),round(e,2)] for (a,c),e in zip(q,h_)]] for w,q,h_ in DECK],open('decks.json','w'),separators=(',',':'))
+    f=min(f,6.6); u0,v0=int((qx-x0)/g),int((y1-qy)/g); r_=16; sl=(slice(max(0,v0-r_),v0+r_+1),slice(max(0,u0-r_),u0+r_+1)); dx,dy=X[sl]-qx,Y[sl]-qy; lo=np.abs(dx*math.cos(a_)+dy*math.sin(a_)); la=np.abs(-dx*math.sin(a_)+dy*math.cos(a_)); CV[sl]=np.maximum(CV[sl],f*st(26,11,lo)*st(44+9*f,14,la))
+z=z-gf(CV,.7)
+# ---- tuneis: ficam embaixo do morro; onde nao cabe tunel, a rua fica no chao
+TUN=[];S2=list(GR); vira=[0,0,0]; TT=[[c,rep_[2*n],rep_[2*n+1],l] for n,(c,t_,l) in enumerate(AR) if t_==2]; mudou=True
+while mudou:      # emenda os pedacos do mesmo tunel
+    mudou=False; D_={}
+    for n,w in enumerate(TT): D_.setdefault(w[1],[]).append((n,0)); D_.setdefault(w[2],[]).append((n,1))
+    for v_,q in D_.items():
+        if len(q)==2 and q[0][0]!=q[1][0]:
+            a,c=TT[q[0][0]],TT[q[1][0]]; la=a[3] if q[0][1]==1 else a[3][::-1]; lc=c[3] if q[1][1]==0 else c[3][::-1]; TT[q[0][0]]=[max(a[0],c[0],key=lambda k:LGP[k]),a[1] if q[0][1]==1 else a[2],c[2] if q[1][1]==0 else c[1],np.r_[la,lc[1:]]]; TT.pop(q[1][0]); mudou=True; break
+print('tuneis inteiros',len(TT),sorted(round(LineString(w[3]).length) for w in TT))
+for c,na,nz,l in TT:
+    q,t=dens(l); L=max(t[-1],1); g_=gz(q); a_,c_=g_[0],g_[-1]; ba=a_+(c_-a_)*t/L; dip=np.minimum(np.minimum(t,L-t)*.10,7.4); h_=ba-np.where(g_-ba<7.,np.minimum(dip,np.maximum(0,7.-(g_-ba))),0); h_=gf(h_,2,mode='nearest') if len(h_)>8 else h_; h_[0],h_[-1]=a_,c_; cob=g_-h_
+    if L<240 or (cob>5.4).mean()<.3: S2.append((c,l)); vira[0]+=1; continue
+    ab=[k for k in range(2,len(q)-2) if .4<cob[k]<5.2 and 14<t[k]<L-14]; bate=0
+    for k in ab:
+        s_=LineString([q[k-1],q[k+1]])
+        for m_ in TG.query(s_): bate+=TG.geometries[m_].intersects(s_)
+    if bate>1: S2.append((c,l)); vira[1]+=1; continue
+    TUN.append([LGP[c],q,h_,cob])
+KTu=[]
+for w,q,h_,cob in TUN:       # boca aberta: o chao desce ate a pista
+    for (qx,qy),hh_,cb in zip(q,h_,cob):
+        if 0.15<cb<5.4:
+            u0,v0=int((qx-x0)/g),int((y1-qy)/g); r_=3; sl=(slice(max(0,v0-r_),v0+r_+1),slice(max(0,u0-r_),u0+r_+1)); d_=np.hypot(X[sl]-qx,Y[sl]-qy); k_=st(w+11,w+3,d_); z[sl]=np.minimum(z[sl],z[sl]*(1-k_)+(hh_-.02)*k_)
+print('viadutos',len(PT),'sobre rio',len(RIOP),'rebaixos',len(cava),'mais fundo',CV.max().round(1),'| tuneis',len(TUN),'km',round(sum(np.hypot(*np.diff(t_[1],axis=0).T).sum() for t_ in TUN)/1000,1),'viraram rua',vira)
+for w_ in DECK:            # pistas gemeas nao se atravessam
+    pass
+json.dump([[round(w,1),[[round(a,1),round(c,1),round(e,2)] for (a,c),e in zip(q,h_)]] for w,q,h_ in DECK],open('decks.json','w'),separators=(',',':')); json.dump([[round(w,1),[[round(a,1),round(c,1),round(e,2),round(k_,1)] for (a,c),e,k_ in zip(q,h_,cob)]] for w,q,h_,cob in TUN],open('tuneis.json','w'),separators=(',',':'))
 print('relevo',z.min(),z.max(),{k:round(float(am(z,[J[k][0]],[J[k][1]])[0]),0) for k in ids}); print('Paulista pontas',[round(float(am(z,*[[c_] for c_ in np.array(tr.transform(*q))-b['c']])[0]),1) for q in((-46.6625,-23.5555),(-46.656,-23.5614),(-46.6443,-23.5708),(-46.6515,-23.549))])
 # distancia exata ate a rua, 4 m por ponto
-LG=dict(LOCAL=4.4,COLETORA=5.8,ARTERIAL=8.6,VTR=11.5,RODOVIA=11.5,SERRA=5.); LG['VIA DE PEDESTRES']=2.6; d1=np.full((H,W),40.,np.float32); d2=np.full((H,W),40.,np.float32); Xc=x0+(np.arange(W)+.5)*p; Yc=y1-(np.arange(H)+.5)*p
+LG=dict(LOCAL=4.2,COLETORA=5.4,DIVISA=8.,CONTORNO=8.,ARTERIAL=8.2,MARGINAL=10.5,VTR=10.5,RODOVIA=10.5,SERRA=5.); LG['VIA DE PEDESTRES']=2.6; d1=np.full((H,W),40.,np.float32); d2=np.full((H,W),40.,np.float32); Xc=x0+(np.arange(W)+.5)*p; Yc=y1-(np.arange(H)+.5)*p
 for cl,l in S2:
     lg=LG[cl]
     for (ax,ay),(bx,by) in zip(l[:-1],l[1:]):
         m=lg+18; u0,u1=max(0,int((min(ax,bx)-m-x0)/p)),min(W,int((max(ax,bx)+m-x0)/p)+1); v0,v1=max(0,int((y1-max(ay,by)-m)/p)),min(H,int((y1-min(ay,by)+m)/p)+1)
         if u0>=u1 or v0>=v1: continue
         px,py=Xc[u0:u1][None]-ax,Yc[v0:v1][:,None]-ay; dx,dy=bx-ax,by-ay; q=np.clip((px*dx+py*dy)/max(dx*dx+dy*dy,1e-6),0,1); dd=np.hypot(px-q*dx,py-q*dy); np.minimum(d1[v0:v1,u0:u1],dd-lg,out=d1[v0:v1,u0:u1])
-        if lg>8: np.minimum(d2[v0:v1,u0:u1],dd,out=d2[v0:v1,u0:u1])
-dc=np.where(T['drio']<200,1e3,gf(T['dcost'],1.2)); cs=T['urb']; d1=np.where(cs,np.minimum(d1,dc-8.6),d1); d2=np.where(cs,np.minimum(d2,dc),d2); dr=np.abs(gf(T['drio'],1.5)-70); d1=np.where(cs|(T['drio']<90)&(d1<30),np.minimum(d1,dr-9),d1); d2=np.where(cs,np.minimum(d2,dr),d2)
+        if lg>=8: np.minimum(d2[v0:v1,u0:u1],dd,out=d2[v0:v1,u0:u1])
 u8=lambda a:np.clip(np.round(a),0,255).astype(np.uint8); A1=u8(d1*8+128); A2=u8(d2*8)
 tipo=u8(gf(np.where(T['serra'],255.,0),1.5)); ar=u8(gf(np.where(T['baix']&(edt(T['terra'])*p<88)&(Yc[:,None]<ysul-3300-.10*np.abs(Xc[None]-cxs)),255.,0),1.5))
 zq=np.round((z+40)*50).astype('<i4'); P=[('z',np.diff(zq,axis=1,prepend=0).astype('<i2').tobytes()),('rua',A1.tobytes()),('av',A2.tobytes()),('mata',tipo[::2,::2].tobytes()),('areia',ar[::2,::2].tobytes())]
@@ -144,4 +152,4 @@ z.astype(np.float32).tofile('z.f32'); gz=gzip.compress(b''.join(q for _,q in P),
 meta=dict(W=W,H=H,p=p,x0=x0,y1=y1,W2=W2,H2=H2,g=g,mw=tipo[::2,::2].shape[1],mh=tipo[::2,::2].shape[0],nr=NR,ysul=ysul,cxs=cxs,partes=[(k,len(q)) for k,q in P],bairros={k:[round(q) for q in J[k]] for k in ids})
 open('dist/d/dados.js','w').write('window.META='+json.dumps(meta)+';window.DADOS="'+base64.b64encode(gz).decode()+'";')
 
-js='window.DECKS='+open('decks.json').read()+';'; open('dist/d/viadutos.js','w').write(js); print('viadutos kb',len(js)//1024)
+print('ok')
