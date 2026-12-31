@@ -7,7 +7,7 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n�
 | Bairro | Letra | Detalhe | Movimento |
 |---|---|---|---|
 | Mooca | feltro grená costurado à mão | capotão no O | **pronto:** letras caem, bola chutada crava |
-| Liberdade | laca vermelha, fio de ouro | um corte de espada | silêncio, corte, a metade escorrega |
+| Liberdade | laca vermelha, fio de ouro | um corte de espada | **pronto:** acende em silêncio, a pétala cai, um corte leva os dois, meio segundo de nada, a metade escorrega |
 | Centro | latão de 1950 com zinabre | a pomba | acende chique, apaga, envelhece, a pomba pousa |
 | Ipiranga | bronze de monumento | ele com a espada | espada sobe, o grito sacode as letras |
 | Santo Amaro | painel de ônibus | uma coluna de luz morta | o nome corre, falha e trava |
