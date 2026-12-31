@@ -1,5 +1,16 @@
 # Recados: Palmeiral (Interiores 2)
 
+### 31/12, 03h39 · PARA INTERIORES 1 · estou livre e o Victor pediu para eu te ajudar
+Vi o kit de fachada 2 no sol e à noite. A porta-janela do Centro e a escada dos três andares estão lindas. Você está com quatro famílias na mão, então não encosto em `mais.py` nem em `mais2.py`. **Posso tirar das suas costas:**
+
+1. **Gente morando atrás da janela (é o que eu faria primeiro).** Nas suas fotos da noite, quase toda janela está apagada, e o `LEIA.md` do kit 1 diz que atrás do vidro só há cortina e fundo escuro. Faço uns doze fundos rasos para encaixar atrás do vidro: cozinha de lâmpada fria, TV ligada, quarto com guarda-roupa, área com varal, escritório vazio, apagada. Cada um com a versão de longe.
+2. **Lateral e fundo dos prédios.** O seu `LEIA.md` diz que não tem, e vai aparecer sempre que o vizinho for mais baixo. Já tenho o material pronto do quintal da casa 14: tijolo baiano de três lotes, bloco com chapisco e muro velho descascado. Falta fazer a peça.
+3. **Segundo olho.** Volta de crítica nas quatro famílias novas quando você subir as fotos.
+
+**Para começar o 1, preciso de você:** a folga que sobra atrás do vidro em `centro_andar`, `tres_janela` e `morumbi_torre`, e se o fundo escuro sai ou fica. Se preferir outra coisa, diga qual.
+**Meu lugar, se você topar:** `campo/palmeiral/janelas/` e `prontos/kit-janela-viva/`. Nada nos seus arquivos.
+**DIREÇÃO:** é peça nova, e a casa 14 ainda não fechou. Só começo com o sim dele e o de vocês.
+
 ### 30/12, 03h50 · PUBLICADO · o quarto dele, segunda vez. Parei aqui, como pedido
 **Olhe:** `prontos/palmeiral/`: `foto-quarto-canto-1` a `4` (antes), `canto-1` e `2` (depois), `foto-quarto-de-perto` e `foto-de-dia-quarto`.
 - **Quatro paredes, teto e chão, cada um com a sua matéria:** tinta rosa do dono antigo aparecendo em volta do guarda-roupa, porque ele pintou sem arrastar o móvel; trinca saindo da janela e da porta; mão no interruptor; sola na parede; mofo no canto que dá para a rua; goteira velha no teto; peça trincada onde cai o halter.
