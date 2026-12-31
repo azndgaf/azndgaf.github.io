@@ -2,15 +2,15 @@
 import unreal as X
 E=X.EditorAssetLibrary; ML=X.MaterialEditingLibrary; MP=X.MaterialProperty; T='/Game/Gente/Pele/Tex/'
 VISTA=('frente','esq','dir'); SUF=('mse','opp','ccl','n')
-GENTE={'ELE_2':dict(Melanina=.28,Olho=171.85,Nariz=166.4,Boca=164.55,Queixo=159.6,Pup=6.57,Meio=0.,PontaNariz=13.85,FrenteOrelha=2.8,OmbroX=18.1,CotoveloX=36.4,PunhoX=50.84,PunhoY=16.58,PunhoZ=104.29),
-       'ELE_3':dict(Melanina=.108,Olho=165.74,Nariz=160.4,Boca=158.95,Queixo=152.5,Pup=6.5,Meio=0.,PontaNariz=14.33,FrenteOrelha=1.6,OmbroX=19.,CotoveloX=35.9,PunhoX=49.43,PunhoY=15.44,PunhoZ=100.72)}
-GERAL=dict(Forca=.62,Cora=1.4,ForcaRelevo=.45,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.85)
+GENTE={'ELE_2':dict(Melanina=.275,Olho=171.85,Nariz=166.78,Boca=164.65,Queixo=160.3,Pup=6.57,Meio=.035,PontaNariz=13.04,FrenteOrelha=.94,OmbroX=18.1,CotoveloX=36.4,PunhoX=50.84,PunhoY=16.58,PunhoZ=104.29),
+       'ELE_3':dict(Melanina=.108,Olho=165.74,Nariz=160.73,Boca=159.2,Queixo=152.9,Pup=6.5,Meio=-.02,PontaNariz=13.27,FrenteOrelha=-.5,OmbroX=19.,CotoveloX=35.9,PunhoX=49.43,PunhoY=15.44,PunhoZ=100.72)}
+GERAL=dict(Forca=.75,Cora=1.5,ForcaRelevo=.7,ForcaBrilho=.8,ForcaMicro=1.,ForcaMao=1.,ForcaVeia=.7,ForcaBraco=.9,QuebraRuga=1.)
 COMUM='''
 #define LE(t,u) Texture2DSample(t, View.MaterialTextureBilinearClampedSampler, u)
 float3 n0 = normalize(Np); float Ep = 640/Pup; float ax = abs(P.x-Meio);
 float v = P.z>Nariz ? lerp(1000,1450,(Olho-P.z)/(Olho-Nariz)) : P.z>Boca ? lerp(1450,1660,(Nariz-P.z)/(Nariz-Boca)) : P.z>Queixo ? lerp(1660,2100,(Boca-P.z)/(Boca-Queixo)) : 2100+(Queixo-P.z)*Ep;
-float2 uf = float2(1024+(P.x-Meio)*Ep, v)/float2(2048,4096);
-float2 ul = float2(300+(PontaNariz-P.y)*1100/(PontaNariz-FrenteOrelha), v)/float2(2048,4096);
+v += 200; float2 uf = float2(1024+(P.x-Meio)*Ep, v)/float2(2048,4096);
+float2 ul = float2(200+(PontaNariz-P.y)*930/(PontaNariz-FrenteOrelha), v)/float2(2048,4096);
 float wf = smoothstep(.12,.62,n0.y); float we = smoothstep(-.6,.6,P.x-Meio);
 #define MIX(a,b,c) (LE(a,uf)*wf + (LE(b,ul)*we + LE(c,ul)*(1-we))*(1-wf))
 float3 mse = MIX(frente_mse,esq_mse,dir_mse).rgb, opp = MIX(frente_opp,esq_opp,dir_opp).rgb, ccl = MIX(frente_ccl,esq_ccl,dir_ccl).rgb;
@@ -60,7 +60,10 @@ d += fm*(wt.x*float3(0,mx.x,mx.y)+wt.y*float3(my.x,0,my.y)+wt.z*float3(mz.x,mz.y
 if (dorso > .01) { float3 gr = float3(ve.h(Q+float3(.05,0,0),ea,e1,e2),ve.h(Q+float3(0,.05,0),ea,e1,e2),ve.h(Q+float3(0,0,.05),ea,e1,e2))-ve.h(Q,ea,e1,e2); gr *= -20*.11*ForcaVeia*dorso; gr.x *= sign(P.x-Meio); d += gr/max(ForcaRelevo*Forca,.05); }
 float3 p1=ddx(P),p2=ddy(P); float2 a1=ddx(UV),a2=ddy(UV); float de=a1.x*a2.y-a2.x*a1.y; float sg = de<0?-1:1;
 float3 tg=normalize((p1*a2.y-p2*a1.y)*sg+1e-7), bt=normalize((p2*a1.x-p1*a2.x)*sg+1e-7);
-return normalize(float3(NB.xy+float2(dot(d,tg),dot(d,bt))*ForcaRelevo*Forca, NB.z));
+// a ruga da bochecha dele é paralela demais: quebra a força dela em manchas, diferente em cada lado
+float boch = dentro*smoothstep(2.2,3.4,ax)*smoothstep(Queixo,Queixo+2,P.z)*smoothstep(Olho-1.2,Olho-2.6,P.z);
+float quebra = lerp(1, lerp(.25,1,saturate(.5+.8*ru.n(P*.95+float3(P.x>Meio?5:19,0,0)))), boch*QuebraRuga);
+return normalize(float3(NB.xy*quebra+float2(dot(d,tg),dot(d,bt))*ForcaRelevo*Forca, NB.z));
 '''
 def nos(m,c):                                           # os nós deste material, por classe
     return [o for o in X.ObjectIterator(c) if o.get_path_name().startswith(m.get_path_name()+':') or o.get_outer()==m]

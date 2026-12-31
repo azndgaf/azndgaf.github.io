@@ -83,6 +83,6 @@ def arma(a,destino,q):                                   # grava no mapa quem to
         peca(a,n).set_animation_mode(X.AnimationMode.ANIMATION_SINGLE_NODE); d=X.SingleAnimationPlayData(); d.set_editor_property('anim_to_play',E.load_asset('%s/AS_%s_%s'%(destino,q,s))); d.set_editor_property('saved_looping',True); d.set_editor_property('saved_playing',True); peca(a,n).set_editor_property('animation_data',d)
 def toca(a,roupa,destino,q,pos=0.):                      # para no instante pedido, para foto
     b,f=peca(a,'Body'),peca(a,'Face'); f.set_leader_pose_component(None)
-    for c,s in ((b,'corpo'),(f,'rosto')): c.set_update_animation_in_editor(True); c.play_animation(E.load_asset('%s/AS_%s_%s'%(destino,q,s)),True); c.set_position(float(pos),False); c.set_play_rate(0.)
+    for c,s in ((b,'corpo'),(f,'rosto')): c.set_update_animation_in_editor(True); c.play_animation(E.load_asset('%s/AS_%s_%s'%(destino,q,s)),True); c.set_position(float(pos),False); c.set_play_rate(.001)
     roupa.detach_from_actor(X.DetachmentRule.KEEP_WORLD,X.DetachmentRule.KEEP_WORLD,X.DetachmentRule.KEEP_WORLD); roupa.set_actor_transform(b.get_world_transform(),False,True)
     c=roupa.skeletal_mesh_component; c.set_leader_pose_component(None); c.set_leader_pose_component(b); c.set_update_animation_in_editor(True); return b,f

@@ -2,7 +2,17 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-### 30/12, 20h56: pele viva entrou no ELE 2, no ELE 3 e na mão da primeira pessoa
+### 30/12, 21h39: "Teste de pancada" abre por atalho, com ELE 2 e ELE 3 vivos
+**Pronto:** atalho **"Teste de pancada"** na área de trabalho. Sala fechada, os dois vestidos, respirando, olhando e piscando. Anda a pé, não se atravessa ninguém, Esc fecha. Fotos do jogo, não do editor: `pancada-no-jogo.jpg`, `pancada-piscada.jpg`, `pancada-3-minutos.jpg`.
+**Pele:** folhas novas do Designer no lugar, com a `RECEITA.md`: melanina 0,275 e 0,108, ruga da bochecha quebrada em manchas, contorno escuro da barba do ELE 2 quase sumido. Uso 75% da folha e 25% da cor de origem, com `Cora` 1,5: com 90% o ELE 3 ficava de cera.
+**Quadros:** 54 a 65 (de perto é o pior). **Memória da placa: 4.682 MB**; no passeio de 3 minutos chegou a 4.955.
+**O que gastava:** 14 dos 40 ms eram fio de cabelo calculado para reflexo que não aparece. Desligado, foi de 27 para 50 quadros, com a imagem igual. Na rua testei a mesma chave e não mudou nada: o atalho da rua ficou como estava.
+**Só apareceu jogando 3 minutos:** com 1 minuto a camiseta soltava do corpo, porque a faxina de memória troca a peça. Corrigido e jogado de novo. **Quem vestir gente na rua vai ter o mesmo defeito:** a conta está em `jogar_pancada.py`, função `cuida`.
+**Ainda ruim:** ombro da camiseta inflado e pano liso; sombra listrada na axila do ELE 3; têmpora reta; dedos passam pela barra da camiseta; unha fraca. A folha dos 3 minutos foi tirada antes do último acerto de luz da sala.
+**Falta:** linha d'água e vasinho do olho, prova de noite e contra o sol, foto ao lado da `loja-de-perto.jpg`. **O soco espera a Direção aprovar o rosto.**
+**Próximo:** camiseta (ombro, dobra, sombra), que hoje é o que mais entrega.
+
+## 30/12, 20h56: pele viva entrou no ELE 2, no ELE 3 e na mão da primeira pessoa
 **Pronto:** a conta da pele do Designer roda dentro do material do MetaHuman (`fatia1/pele_viva.py`): rosto, pescoço, braço e mão leem a mesma `Melanina`. Posição antes do osso, então não escorrega.
 **Mão e braço:** junta avermelhada, unha, veia do antebraço e relevo fino, presos nos ossos da mão. A mesma tabela serve para os três (diferença de até 2 mm). Fotos: `mao-dele-pele-viva.jpg`, `mao-ele2-ele3.jpg`. **ELE 2:** `ele2-pele-viva.jpg`; o pescoço agora casa com o rosto nessa luz.
 **Jogo da rua, pelo atalho, de dia:** 55 a 64 quadros, igual a antes da pele. A primeira abertura depois da troca deu 48 a 56; da segunda em diante voltou.
