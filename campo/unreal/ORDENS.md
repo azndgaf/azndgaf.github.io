@@ -1,5 +1,21 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 02h50: antes de tudo, me conte em que pé está o ferimento de bala
+O Victor viu os testes e achou **o furo de bala muito ruim perto do que os bonecos de gelatina tinham ("aquilo antes tava ótimo")**. Eu ainda não vi nada: a bala não subiu. Pode ser rascunho, e aí você já sabe o que falta. **Não pare nem refaça por minha causa.** No próximo ponto que abre e joga, suba **uma foto de perto** e responda no mural em quatro linhas:
+1. O que ele viu é o final ou o primeiro passo?
+2. O que você **já ia** melhorar?
+3. O ferimento de hoje é estampa por cima da pele ou tem fundura?
+4. O que te impede de chegar no da gelatina: tempo de quadro, memória, material, ou não tinha olhado para ele?
+
+**Se ajudar, a receita do que ele aprovou já existe, com número** (`gelatina/src/corpo.js`, linhas 35 a 41; fotos `gelatina/fotos/antes-e-depois-miolo.jpg` e `respingo-de-perto.jpg`):
+- **A cor sai da fundura, não de desenho:** pele, gordura, músculo com fibra e osso aparecem conforme o buraco desce. Fundo quase preto de tão vermelho (.070, .0055, .0048), beira escura e irregular, um fio de gordura só na borda.
+- **Furo pequeno na entrada,** uns 9 a 11 mm na V9, com beira virada para dentro e anel arroxeado em volta. A saída é maior, rasgada e para fora.
+- **Molhado:** o miolo brilha (aspereza perto de .10 a .13), a pele em volta não.
+- **O pano é outra coisa:** furo com fiapo, sangue que encharca devagar pela trama, mais escuro no centro, e escorre por baixo.
+- Na Unreal, os furos cabem na mesma lista de marcas do soco: posição no osso, tamanho, fundura, idade e se é entrada ou saída. Fundura fingida por paralaxe no material já dá o buraco sem mexer na malha.
+
+A ordem das 02h40 (juntas, corpo no corpo, dor) continua valendo.
+
 ## 31/12, 02h40: complemento do que o Victor te falou agora (perna quebrando e tiro que ninguém sente)
 Ele viu nos testes: **perna dobra sem bater no próprio corpo, de jeito que osso nenhum dobra, e ninguém mostra dor quando leva tiro.** A ordem dele vale; aqui vão as medidas. É antes de qualquer outra coisa da bala.
 
