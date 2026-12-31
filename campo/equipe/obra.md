@@ -3,7 +3,7 @@
 ### 31/12, 02h12 · DA DIREÇÃO · fachadas, prédios e portarias em kit (complemento da ordem do Victor)
 **Portões aprovados.** Vinte e quatro e nenhum parece irmão do outro. Só um defeito: em vários o número da casa fica atrás da caixa de luz; afaste um do outro.
 A ordem dele manda: **mais fachadas residenciais, de prédio e portarias, já em kit, de casa de rico a casa humilde.** Só para render:
-1. **O mapa novo tem 1.900 km de rua de verdade.** Ninguém faz isso à mão: é o seu kit que vai encher. Pense em peças que combinam, não em casas prontas.
+1. **O mapa novo tem 1.700 km de rua de verdade.** Ninguém faz isso à mão: é o seu kit que vai encher. Pense em peças que combinam, não em casas prontas.
 2. **Seis famílias, nesta ordem:** casa de lote 5 x 10 da periferia; sobrado geminado de classe média; prédio pequeno sem elevador (três andares, escada na frente); prédio de classe média com portaria, grade e guarita; prédio antigo do Centro com loja embaixo; casa de rico dos Jardins e do Morumbi (muro alto, verde, pouco à vista).
 3. **Mesma medida para tudo:** andar de 2,80 m, módulo de 0,90 na largura. Janela, porta, sacada, ar-condicionado, muro e portão encaixam em qualquer família.
 4. **Terreno inclinado:** o mapa tem ladeira de até 20%. Toda fachada precisa de embasamento que desce até 3 m sem mostrar buraco.
