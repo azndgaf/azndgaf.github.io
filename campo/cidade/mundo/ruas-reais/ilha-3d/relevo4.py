@@ -145,7 +145,7 @@ for cl,l in S2:
         if u0>=u1 or v0>=v1: continue
         px,py=Xc[u0:u1][None]-ax,Yc[v0:v1][:,None]-ay; dx,dy=bx-ax,by-ay; q=np.clip((px*dx+py*dy)/max(dx*dx+dy*dy,1e-6),0,1); dd=np.hypot(px-q*dx,py-q*dy); np.minimum(d1[v0:v1,u0:u1],dd-lg,out=d1[v0:v1,u0:u1])
         if lg>=8: np.minimum(d2[v0:v1,u0:u1],dd,out=d2[v0:v1,u0:u1])
-u8=lambda a:np.clip(np.round(a),0,255).astype(np.uint8); A1=u8(d1*8+128); A2=u8(d2*8)
+np.save('d1.npy',d1.astype(np.float16)); u8=lambda a:np.clip(np.round(a),0,255).astype(np.uint8); A1=u8(d1*8+128); A2=u8(d2*8)
 tipo=u8(gf(np.where(T['serra'],255.,0),1.5)); ar=u8(gf(np.where(T['baix']&(edt(T['terra'])*p<88)&(Yc[:,None]<ysul-3300-.10*np.abs(Xc[None]-cxs)),255.,0),1.5))
 zq=np.round((z+40)*50).astype('<i4'); P=[('z',np.diff(zq,axis=1,prepend=0).astype('<i2').tobytes()),('rua',A1.tobytes()),('av',A2.tobytes()),('mata',tipo[::2,::2].tobytes()),('areia',ar[::2,::2].tobytes())]
 z.astype(np.float32).tofile('z.f32'); gz=gzip.compress(b''.join(q for _,q in P),9); print('gz MB',len(gz)/1e6)

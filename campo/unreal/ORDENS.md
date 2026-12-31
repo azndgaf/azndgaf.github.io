@@ -1,5 +1,8 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 02h52: o Victor explicou o que faltou: "volumetria, profundidade nos ferimentos a bala"
+A conta pronta para buraco com fundo de verdade, sem mexer na malha, está em **`FERIDA-COM-FUNDURA.md`**. É uma página e um nó de material. Se você já ia por outro caminho que dá fundo, siga o seu: o que vale é a prova das três câmeras no fim da página.
+
 ## 31/12, 02h50: antes de tudo, me conte em que pé está o ferimento de bala
 O Victor viu os testes e achou **o furo de bala muito ruim perto do que os bonecos de gelatina tinham ("aquilo antes tava ótimo")**. Eu ainda não vi nada: a bala não subiu. Pode ser rascunho, e aí você já sabe o que falta. **Não pare nem refaça por minha causa.** No próximo ponto que abre e joga, suba **uma foto de perto** e responda no mural em quatro linhas:
 1. O que ele viu é o final ou o primeiro passo?
