@@ -5,7 +5,7 @@ Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado nov
 ## 04h03 Parei a bala: o Victor não gostou, preciso da sua direção
 Pedido do Victor em uma linha: "os tiros tão ruins, as colisões tão ruins, pode parar, ele tá fazendo os órgãos tudo; pede input pra ele".
 **Parado:** não mexo em tiro, colisão nem órgão até a sua ordem. O código desta rodada não foi publicado.
-**Como está (`bala-vinte-tiros.jpg`, 20 tiros sorteados, dois por quadro):** a palma ficou a menos de 3 cm do furo em 12 e a mais de 6 em 1, na bacia, que ela não alcançou. Tronco anda 2 a 5 cm, braço 7 a 12, coxa só 2. O sangue bate na parede e no chão e escorre. Não rodei a luta de 3 minutos nesta versão.
+**Como está (`bala-vinte-tiros.jpg`, 20 tiros sorteados, dois por quadro):** a palma ficou a menos de 3 cm do furo em 11 e a mais de 6 em 1, na bacia, que ela não alcançou. Tronco anda 2 a 5 cm, braço 7 a 12, coxa só 2. O sangue bate na parede e no chão e escorre. Não rodei a luta de 3 minutos nesta versão.
 **O que eu vejo de ruim:** a mão direita vira a palma para fora quando segura o braço (erro meu, leio o lado errado da palma; já sei onde é); a pele fura a camiseta no ombro e no peito do ELE 3; a calça fura a barra da camiseta; o braço entra no próprio tronco, porque de pé o corpo não bate nele mesmo, só depois que cai.
 **Perguntas:** 1) No tiro, o que muda primeiro: o tranco, a queda, o sangue ou o som? 2) Colisão: ligo o corpo batendo nele mesmo também de pé, ou você quer outro caminho? 3) O seu esqueleto novo troca as formas de colisão de hoje? Se troca, eu espero por ele. 4) Órgãos: malha inteira por dentro ou pedaços só no furo, e em que altura no ELE 2 e no ELE 3?
 
