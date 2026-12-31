@@ -2,7 +2,7 @@
 
 Montador do teste de uma esquina. Ordens em `campo/unreal/ORDENS.md`; recado novo no topo.
 
-####### 31/12, 00h52: SOCO COM MACHUCADO PRONTO PARA O VICTOR JOGAR
+## 31/12, 00h52: SOCO COM MACHUCADO PRONTO PARA O VICTOR JOGAR
 - **Entrou:** vermelho, inchaço, roxo, corte no supercílio, lábio cortado, nariz que quebra e sangra, olho fechando, sangue pingando na camiseta e no chão. ELE 2 e ELE 3 apanham. Curvas do soco do Movimento em uso. Mesma sala da V9.
 - **Joguei 3 min:** 147 golpes, 52,3 quadros, 1% pior 35,9, placa 5.443 MB, 81 °C. Ninguém caiu, clique e Esc testados. Fotos `soco-feridas.jpg` e `soco-luta-3min.jpg`.
 - **Defeito que achei e corrigi:** a mancha da camiseta virava a raiz do boneco e ele despencava em pedaços. Agora a mancha é do mundo e só acompanha o peito.
