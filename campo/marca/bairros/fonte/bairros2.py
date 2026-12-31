@@ -121,6 +121,9 @@ D['santana']=('Santana',R6.santana()); D['farialima']=('Faria Lima',R6.farialima
 D['mooca']=('Mooca',R6.mooca())
 D['santo_amaro']=('Santo Amaro',R6.santoamaro(NC))
 import rua7 as R7
+D['liberdade_antes']=D['liberdade']; D['liberdade']=('Liberdade',R7.liberdade(D['liberdade'][1]))
+D['centro']=('Centro',R7.centro(D['centro'][1]))
+D['ipiranga_teste']=('Ipiranga',R7.ipiranga())
 D['grajau_antes']=D['grajau']; D['grajau']=('Grajaú',R7.grajau())
 ORD=['grajau','jardins','bras','capao','paulista','farialima','augusta','centro','liberdade','perdizes','pinheiros','ibirapuera','morumbi','paraisopolis','heliopolis','ipiranga','mooca','santo_amaro','interlagos','santana','diadema','baixada']
 DEFS=L1.DEFS.replace('</defs></svg>',pixo.FIL+'''<filter id="pincel" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05 .11" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><filter id="halo2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="a"/><feMerge><feMergeNode in="a"/><feMergeNode in="a"/></feMerge></filter>

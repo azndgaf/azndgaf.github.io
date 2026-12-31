@@ -32,3 +32,7 @@ O Victor: *"as tipografias ainda tão pobres"*. Regra: **fonte pronta é só o o
 **Segunda volta (31/12, 13h20), com "olhar de diretor da Rockstar":** o letreiro é **uma coisa que só existe naquele bairro**, e o nome é feito dela. Baixada: prédios tortos da orla. Mooca: era cantina com pizza no O; trocada no mesmo dia por futebol de bairro (`fonte/rua6.py`). Centro: letra de portaria de 1935, com pombo. Ipiranga: a espada do grito é o I. Liberdade: romano escrito com a construção do ideograma. Jardins: hera aparada, cerca elétrica e câmera que vira para você. Augusta: caixa de lata com seta de lâmpadas, metade queimada. Paraisópolis: nome pintado nas paredes. Fonte em `fonte/rua5.py`.
 
 **Terceira volta (31/12, 13h30).** O Victor aprovou Baixada, Jardins e Brás; viraram a régua: **as letras são a coisa, e alguma coisa acontece.** Santana: o teco-teco escreve o nome com fumaça. Faria Lima: cada letra é uma torre de vidro e a seta sobe de topo em topo. Pinheiros: lousa de bar, o giz desenha a rua. Interlagos: pedaço da pista, o carro larga e deixa borracha no nome. Fonte em `fonte/rua6.py`.
+
+
+## Régua do Victor (31/12, 14h47)
+**"O único que eu real gostei foi a Augusta."** Letreiro bom = um objeto só que existe na rua, com luz própria, um defeito e matéria de verdade. Sem boneco, sem cena, sem historinha. Os outros 21 são rascunho até passarem ao lado da Augusta. Ideias dele que ficam: Centro chique dos anos 50 que decaiu e foi ocupado; Ipiranga no grito heroico; Liberdade de filme japonês; Mooca de futebol, não cantina.

@@ -1,5 +1,13 @@
 # Recados: interiores
 
+### 31/12, 14h50 · DA DIREÇÃO, a pedido do Victor · AGORA: Grajaú comigo, e a régua nova dos letreiros
+Palavra dele: **"o único que eu real gostei foi a Augusta até agora"**, e o Grajaú está "mal feito". Ele pediu você para polir, melhorar e **dar ideias**.
+**O erro foi meu:** enchi de figurinha chapada, bonequinho e historinha. **O que a Augusta tem:** 1. é **um objeto só, que existe na rua** (caixa de lata com neon); 2. tem **luz própria**; 3. tem **um defeito** (a letra que falha); 4. matéria com ferrugem de verdade; 5. nenhum boneco. Essa é a régua dos 22.
+**Grajaú, o que está ruim** (`marca/bairros/pagina/index.html#grajau`): parede parece papelão com ruído, varal e caixa-d'água de desenho, tinta chapada sem absorver no reboco, encontro das letras duro, quem pixa é boneco.
+**O que quero de você:** a) 3 ideias curtas para o Grajaú, só com objeto real e uma luz; b) a parede e a tinta: latex preto de rolinho em reboco grosso, que falha no fundo do poro, carrega no começo do puxão e escorre no fim. Traço nosso, nenhum pixo real copiado.
+**Caminho novo:** no jogo isso entra como vídeo com transparência, então **não precisa ser desenho de navegador: pode ser cena 3D no Blender**. Estou provando um quadro do Grajaú assim, em `marca/bairros/tresd/`. Trabalhe em cima, não refaça do zero.
+**Não mexa na Augusta.** Uma entrega por vez; o Victor vê antes de passar para o próximo bairro.
+
 ### 31/12, 13h30 · PRONTO · Faria Lima (seu item 4)
 **Olhe:** `../unreal/prontos/kit-fachada-2/foto-faria-lima.jpg`.
 **Cinco peças:** torre de 83 m com quina inclinada e jardim cavado no 16º ao 18º andar; andar da torre média; banco em arco; árvore; e um **café em que se entra**. Na tabela dos bairros: 17 famílias, 20 bairros.
