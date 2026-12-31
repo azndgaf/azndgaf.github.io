@@ -1,0 +1,74 @@
+from motor import *
+import re
+def grajau():   # latex branco de rolinho, traco reto da quebrada. So a tinta: falha, carrega, escorre
+    t=Tela(); a=Image.open('/home/claude/tresd/tinta.png').convert('L'); k=580*S/a.width; a=a.resize((int(a.width*k),int(a.height*k)),Image.LANCZOS); m=np.zeros((H,W),'f4'); q=np.asarray(a,'f4')/255; h=min(H-10,q.shape[0]); m[4:4+h,20*S:20*S+q.shape[1]]=q[:h]; m[int(H*.955):]*=np.linspace(1,0,H-int(H*.955))[:,None]
+    ch=suave(m,3*S); sombra(t,m,1.5,3,6,.55); t.poe(cor(12,11,13)*np.ones((3,1,1)),mov(m,1.6,2.2)*.92)
+    v=rui(4,(9,1),(3,1),ax=1.2); esc=forca(m*.6+ch*.5,.35,1.0); n=relevo(m,.9,extra=rui(8,(1.4,1),(3,.6))*1.1,forte=.38); df,sp=luz(n,esp=14); c=lerp(cor(188,182,168),cor(252,249,240),esc*.85+v*.25); t.poe(np.clip(c*(.50+.60*df),0,1),m); return t
+def bola(t,cx,cy,R,rot=(.5,-.35,.22)):   # capotao de 18 gomos, por conta: face dominante e tres tiras
+    x=(X/S-cx)/R; y=(Y/S-cy)/R; r2=x*x+y*y; al=np.clip((1-np.sqrt(r2))*R*S+.5,0,1); z=np.sqrt(np.clip(1-r2,0,1)); a,b,c=rot; v=np.stack([x,y,z]); rx=lambda a:np.array([[1,0,0],[0,math.cos(a),-math.sin(a)],[0,math.sin(a),math.cos(a)]]); ry=lambda a:np.array([[math.cos(a),0,math.sin(a)],[0,1,0],[-math.sin(a),0,math.cos(a)]]); rz=lambda a:np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1]])
+    u=np.tensordot(rz(c)@ry(b)@rx(a),v,1); ab=np.abs(u); f=ab.argmax(0); mx=ab.max(0); s2=np.sort(ab,0); g=np.full(x.shape,9.,'f4'); g=np.minimum(g,(mx-s2[1])/math.sqrt(2)); tira=np.choose(f,[u[1]/np.maximum(ab[0],1e-3),u[2]/np.maximum(ab[1],1e-3),u[0]/np.maximum(ab[2],1e-3)])*np.pi/4; tira=np.arctan(np.tan(tira*1.0))
+    for e in(-.27,.27): g=np.minimum(g,np.abs(tira-e))
+    vin=np.exp(-(g/.020)**2); fof=1-np.exp(-g/.05); gr=rui(12,(2.2,1),(5,1)); man=rui(13,(60,1),(22,.7),(9,.4)); hz=(fof*.05+gr*.007)*R*S; gy,gx=np.gradient(hz); n=np.stack([x-gx*.9,y-gy*.9,z]); n/=np.linalg.norm(n,axis=0)+1e-6; df,sp=luz(n,esp=20)
+    c=lerp(cor(120,66,28),cor(196,124,62),forca(man,.32,.66)); c=lerp(c,cor(228,186,128),forca(gr*man,.36,.52)*.45); c=c*(1-.78*vin); bor=.35+.65*np.clip(z*1.35,0,1); t.poe(np.clip(c*(.30+.95*df)*bor+sp*.20,0,1),al)
+CAM={}
+def mooca(so=None,com_bola=True):   # feltro grena de camisa velha, costurado a mao, e o capotao no lugar do O
+    t=Tela(); r=random.Random(2); L=[]; x=0; R=43
+    for i,ch in enumerate('MOOCA'):
+        if i==1: bx=x+R+1; x+=2*R+5; continue
+        g=AF.scale(M.palavra('Alfa',ch,112,0,0)[0],.98,1.0,origin=(0,0)); b=g.bounds; L.append(AF.translate(g,x-b[0],0)); x+=b[2]-b[0]+4
+    tot=x-4; ox=310-tot/2; by=176; arc=lambda X_,Y_:(X_,by+(Y_)*(1+.30*(1-((X_-310)/(tot/2))**2))-0)
+    L=[R5.dobra(AF.translate(g,ox,0),arc) for g in L]; bc=ox+bx; hy=by-46; CAM.update(bc=bc,hy=hy,R=R,cx=[g.centroid.x for g in L],by=by); nada=so=='aro'; L=L if so is None else ([] if nada else [L[so]]); T=unary_union(L); m=ras(T) if L else np.zeros((H,W),'f4'); fel=dil(m,5.2) if L else m; fb=ras(Point(bc,hy).buffer(R+5.4)); fel=np.maximum(fel,fb) if so is None or nada else fel; fel=suave(fel,2); fel=np.clip((fel+(rui(3,(1.6,1),(3,.6))-.5)*.5-.5)*6+.5,0,1)
+    sombra(t,fel,2,5,6,.6); t.poe(cor(58,14,24)*np.ones((3,1,1)),corpo(fel,1.6,3.4)); fio=rui(21,(2,1),(1.2,1),ax=2.2,ay=.8); fi2=rui(22,(2,1),(1.2,1),ax=.8,ay=2.4); pel=(fio+fi2)/2
+    n=relevo(fel,2.2,extra=pel*5); df,sp=luz(n); t.poe(lerp(cor(206,192,160),cor(246,236,210),forca(pel,.3,.7))*(.50+.60*df),fel)
+    m2=np.clip((suave(m,1.6)+(rui(5,(1.6,1))-.5)*.4-.5)*6+.5,0,1); t.poe(cor(40,8,16)*np.ones((3,1,1)),suave(mov(m2,.8,1.5),3)*.65); n=relevo(m2,3.2,extra=pel*6.5); df,sp=luz(n); des=forca(rui(31,(60,1),(20,.8),(6,.5)),.50,.72); c=lerp(cor(112,20,38),cor(152,38,56),forca(pel,.32,.68)); c=lerp(c,cor(176,92,92),des*.42); t.poe(c*(.42+.72*df),m2)
+    # ponto a mao: cada um torto do seu jeito
+    im=Image.new('L',(W,H)); dr=ImageDraw.Draw(im)
+    for g in L:
+        for p in ([g] if g.geom_type=='Polygon' else g.geoms):
+            q=p.buffer(-3.1)
+            for a in ([q] if q.geom_type=='Polygon' else q.geoms):
+                for ri in [a.exterior,*a.interiors]:
+                    s=0
+                    while s<ri.length-2: l=r.uniform(4.2,5.6); A,B=ri.interpolate(s),ri.interpolate(s+l); j=lambda:r.uniform(-.35,.35); dr.line([((A.x+j())*S,(A.y+j())*S),((B.x+j())*S,(B.y+j())*S)],fill=255,width=int(1.25*S)); s+=l+r.uniform(2.4,3.2)
+    pt=np.asarray(im,'f4')/255*(m2>.5); t.poe(cor(40,6,14)*np.ones((3,1,1)),suave(mov(pt,.3,.7),1.5)*.8); n=relevo(pt,.7); df,sp=luz(n); t.poe(cor(244,232,204)*(.5+.6*df),pt)
+    if com_bola: bola(t,bc,hy,R)
+    return t
+def tresfios():
+    t,v=4.3,2.0; h3=3*t+2*v; H_=61; ln=lambda *p:LineString(p).buffer(t/2,cap_style=2,join_style=2,mitre_limit=9); st=lambda x:unary_union([box(x+k*(t+v),-H_,x+k*(t+v)+t,0) for k in range(3)]); R=H_/2; arc=lambda cx,rr,a0,a1:LineString([(cx+rr*math.cos(math.radians(a)),-R+rr*math.sin(math.radians(a))) for a in range(a0,a1+1,4)]).buffer(t/2,cap_style=2)
+    C=unary_union([arc(R,R-t/2,42,318),arc(R,R-t/2-t-v,128,232),arc(R,R-t/2-2*t-2*v,140,220)]); O=unary_union([arc(R,R-t/2,0,360),arc(R,R-t/2-t-v,128,232),arc(R,R-t/2-2*t-2*v,140,220)]); E=unary_union([st(0)]+[box(h3-.5,y,h3+w,y+t) for y,w in((-H_,21),(-H_*.64,16),(-t,23))]); N=unary_union([st(0),ln((h3-1,-H_+1),(h3+27,-1)),box(h3+25,-H_,h3+25+t,0)]); T=unary_union([box(0,-H_,46,-H_+t),st(23-h3/2)]); Rr=unary_union([st(0),box(h3-.5,-H_,h3+10,-H_+t),box(h3-.5,-H_*.46-t,h3+10,-H_*.46),LineString([(h3+10+9.6*math.cos(math.radians(a)),-H_*.73+(H_*.27-t/2)*math.sin(math.radians(a))) for a in range(-90,91,6)]).buffer(t/2,cap_style=2),ln((h3+4,-H_*.47),(h3+20,0))])
+    x=0; L=[]
+    for g,k in((C,6),(E,8),(N,8),(T,8),(Rr,5),(O,0)): b=g.bounds; L.append(AF.translate(g,x-b[0],0)); x+=b[2]-b[0]+k
+    return L,x
+def centro():   # letra de portaria: latao de 1950 virando zinabre, escorrido de chuva, e a pomba dona do pedaco
+    t=Tela(); L,x=tresfios(); k=520/x; L=[AF.translate(AF.scale(g,k,k*1.02,origin=(0,0)),310-260,196) for g in L]; r=random.Random(9); L[4]=AF.rotate(L[4],3.2,origin=(L[4].bounds[0],L[4].bounds[1])); L[4]=AF.translate(L[4],0,2.4); T=unary_union(L); m=ras(T)
+    sombra(t,m,2.5,6,5,.6); t.poe(cor(38,24,8)*np.ones((3,1,1)),dil(corpo(m,2.0,4.4),1.0)); esc=rui(6,(3,1),(1.5,.8),ax=.7,ay=5); n=relevo(m,2.6,extra=esc*.8); df,sp=luz(n,esp=30); gr=(Y/S-120)/76
+    c=lerp(cor(255,222,132),cor(168,112,34),np.clip(gr,0,1)); c=c*(.80+.28*esc); z=forca(rui(41,(70,1),(26,.8),(9,.5),(3,.3))+np.clip((Y/S-168)/60,-.12,.10),.53,.63); esco=forca(rui(42,(10,1),(5,.7),ax=1,ay=16)*1.0+z*.18,.63,.80); zi=np.clip(z*.85+esco*.75,0,1); cz=lerp(cor(62,122,108),cor(142,196,176),rui(43,(6,1),(2,1))); esc2=forca(rui(44,(30,1),(8,.8),(3,.5)),.62,.72); c=lerp(c,cz,zi*.88); c=lerp(c,cor(70,44,22),esc2*.55); t.poe(np.clip(c*(.46+.86*df)+sp[None]*cor(255,240,190)*(1-zi*.8)*.85,0,1),m)
+    b=L[3].bounds; px,py=(b[0]+b[2])/2+8,b[1]
+    po=cairo(f'<g transform="translate({px} {py}) scale(1.55)"><path d="M-4 0V-6M2 0V-6M-7 0h5M-1 0h5" stroke="#a8433a" stroke-width="1.4" fill="none"/><path d="M-30 -5C-24 -8 -19 -10 -15 -14C-10 -21 0 -23 7 -22C9 -27 11 -32 16 -33C21 -33.500 24 -30 24 -27L29 -25L24 -23.500C24 -17 21 -11 14 -7C8 -4 -2 -4 -10 -6C-16 -4 -24 -3 -30 -5Z" fill="#7f8b97"/></g>'); pm=po[...,3]; n=relevo(pm,5.5,extra=rui(61,(5,1),(2,1),ax=2.4,ay=.9)*3.2); df,sp=luz(n); yy=(Y/S-py)/1.55; xx=(X/S-px)/1.55; cab=forca(xx-(yy+22)*-.2,8,12); irid=forca(cab*(1-np.abs(yy+20)/8),0,.7); c=po[...,:3].transpose(2,0,1); corp=yy<-5.6; c=np.where(corp,lerp(cor(150,158,168),cor(78,88,102),cab),c); c=np.where(corp,lerp(c,lerp(cor(60,120,96),cor(122,74,130),rui(62,(9,1))),irid*.85),c); fx=corp&(np.abs((xx+9)*.9-(yy+13)*.55-0)<1.5)&(yy>-18)&(yy<-8)|corp&(np.abs((xx+3)*.9-(yy+13)*.55)<1.5)&(yy>-19)&(yy<-8); c=np.where(fx,cor(38,42,50),c); olho=((xx-17.5)**2+(yy+28.5)**2)<1.7; c=np.where(olho,cor(226,120,30),c); c=np.where(((xx-17.7)**2+(yy+28.4)**2)<.55,cor(14,12,12),c); bic=corp&(xx>24)&(yy>-27.5); c=np.where(bic,cor(48,46,48),c); sombra(t,pm*(yy>-22),1,2,3,.35); t.poe(np.clip(c*(.42+.72*df),0,1),pm)
+    # a assinatura dela
+    co=ras(unary_union([Polygon([(px-41+a,py+b_) for a,b_ in((-3,-1),(5,-2),(8,2),(6,7),(5.4,19),(6.4,25),(4,28),(2.4,24),(2.8,12),(-1,8),(-2.6,15),(-4,14),(-4,5))]).buffer(1.4).buffer(-.4)])); n=relevo(co,1.8); df,sp=luz(n); t.poe(cor(240,240,230)*(.6+.45*df)+sp*.2,co*.97); return t
+def liberdade():   # laca vermelha com fio de ouro, e UM corte
+    t=Tela(); L=[]; x=0
+    for ch,k in zip('LIBERDADE',(3,5,4,4,3,2,2,4,0)): g=R5.mincho(ch); b=g.bounds; L.append(AF.translate(g,x-b[0],0)); x+=b[2]-b[0]+k
+    k=540/x; T=unary_union([AF.translate(AF.scale(g,k,k*1.10,origin=(0,0)),40,178) for g in L]); b=T.bounds; ang=-.235; cy=(b[1]+b[3])/2; f=lambda x_:cy+(x_-310)*ang; ci=Polygon([(-50,-200),(700,-200),(700,f(700)),(-50,f(-50))]); bx_=Polygon([(-50,f(-50)),(700,f(700)),(700,500),(-50,500)]); u=(1,ang); nn=math.hypot(*u); cima=AF.translate(T.intersection(ci),-15*u[0]/nn-.4,-15*u[1]/nn-2.2); baixo=AF.translate(T.intersection(bx_),6,6*ang+1.4)
+    for g in(baixo,cima):
+        m=ras(g); sombra(t,m,2,5,4,.55); t.poe(cor(34,4,6)*np.ones((3,1,1)),dil(corpo(m,1.6,3.8),1.0)); n=relevo(dil(m,1.3),1.3); df,sp=luz(n,esp=18); t.poe(np.clip(lerp(cor(150,96,30),cor(248,212,126),df)+sp*.35,0,1),dil(m,1.3)); mi=ras(g.buffer(-.7)); n=relevo(mi,6.5,.9,extra=rui(71,(26,1),(12,.5))*3); df,sp=luz(n,esp=60); fis=np.abs(rui(72,(34,1),(12,.6),(5,.3))-.5); cr=np.exp(-(fis/.0045)**2)*forca(rui(73,(80,1)),.52,.62); c=lerp(cor(196,18,24),cor(112,4,12),np.clip((Y/S-b[1])/(b[3]-b[1]),0,1)); c=lerp(c,cor(236,196,110),cr*.85); jan=forca(np.sin((Y/S-b[1])/(b[3]-b[1])*3.0+X/S*.012),.90,.99)*.16; t.poe(np.clip(c*(.45+.75*df)+sp*.72+jan,0,1),mi)
+    fi=np.exp(-(((Y/S)-(f(X/S)-.4))/.55)**2)*np.exp(-((X/S-310)/215)**6); t.poe(cor(255,250,236)*np.ones((3,1,1)),fi*.95); return t
+def ipiranga():   # bronze de monumento, letra em arco, e ele la em cima com a espada
+    t=Tela(); L=M.palavra('Yeseva','IPIRANGA',92,310,0,2); T=unary_union(L); b=T.bounds; k=548/(b[2]-b[0]); T=AF.scale(T,k,k*1.0,origin=(310,0)); T=R5.dobra(T,lambda x_,y_:(x_,226+y_*(1.0+.0*0)-26*(1-((x_-310)/274)**2)*1.0)); m=ras(T)
+    s=R7.ipiranga(); i=s.index('<g class="rab">'); j=s.index('<g class="glt"'); g=s[i:j]; pen=re.search(r'<path d="M-3 -113[^>]*/>',g)[0]; s=s.replace(pen,''); g=g.replace(pen,''); ch=re.search(r'<path d="M-10 -106Q[^>]*/>',g)[0]; nv='<path d="M-12 -104Q-9 -113 1 -112.500Q11 -113 14 -104Q8 -108 1 -107.500Q-6 -108 -12 -104Z" fill="#1a1613"/>'; s=s.replace(ch,nv); g=g.replace(ch,nv); j=s.index('<g class="glt"'); g=re.sub(r'fill="url\([^)]*\)"','fill="#000"',g); g=re.sub(r'(fill|stroke)="#[0-9a-fA-F]+"',r'\1="#000"',g); top=226-26-T.bounds[3]*0-(-1)*0; yt=min(p[1] for p in np.array(unary_union([q for q in ([T] if T.geom_type=='Polygon' else T.geoms)]).intersection(box(250,0,370,400)).envelope.exterior.coords)); est=cairo(f'<g transform="translate(306 {yt-3:.1f}) scale(.80)">{g}</g>')[...,3]; ba=ras(Polygon([(262,yt+1),(268,yt-5),(352,yt-5),(358,yt+1)])); est=np.maximum(est,ba); sem=np.maximum(m,est)
+    sombra(t,sem,2.5,6,5,.6); t.poe(cor(26,16,8)*np.ones((3,1,1)),dil(corpo(sem,1.8,4.2),1.2))
+    def bronze(m,l,e): n=relevo(m,l,extra=rui(81,(5,1),(2,1))*.45+e); df,sp=luz(n,esp=22); p=forca(rui(82,(48,1),(18,.8),(6,.5)),.52,.66); esc=forca(rui(83,(9,1),(4,.8),ay=14),.60,.76); c=lerp(cor(255,208,122),cor(158,92,38),np.clip((Y/S-60)/170,0,1)); c=lerp(c,cor(96,144,122),np.clip(p*.30+esc*.35,0,.55)); t.poe(np.clip(c*(.36+.92*df)+sp[None]*cor(255,232,180)*.80,0,1),m)
+    bronze(m,5.2,0); co=cairo(f'<g transform="translate(306 {yt-3:.1f}) scale(.80)">'+re.sub(r'fill="url\(#ip_h\)"','fill="#777"',re.sub(r'fill="url\(#ip_e\)"','fill="#fff"',s[i:j]))+'</g>'); lu=co[...,:3].mean(-1)*co[...,3]; bronze(est,2.6,suave(lu,2.6)*4.5); return t
+def santoamaro():   # o letreiro do onibus: caixa preta, ponto de ambar, uma coluna morta
+    import bairros_f57 as B; t=Tela(); cols=B.cols; nc=len(cols)+4; p=8.35; x0=310-nc*p/2; y0=92; bx=box(x0-9,y0-15,x0+nc*p+9,y0+7*p+15).buffer(5); m=ras(bx); sombra(t,m,2,6,6,.6); t.poe(cor(20,21,23)*np.ones((3,1,1)),corpo(m,1.2,4)); n=relevo(m,3.2,extra=rui(91,(2,1))*1.2); df,sp=luz(n); t.poe(cor(58,60,64)*(.4+.8*df)+sp*.12,m); vi=ras(bx.buffer(-6)); t.poe(cor(8,8,9)*np.ones((3,1,1)),vi)
+    ac=np.zeros((H,W),'f4'); ap=np.zeros((H,W),'f4'); r=random.Random(5)
+    for i in range(nc):
+        for j in range(7):
+            cx,cy=x0+(i+.5)*p,y0+(j+.5)*p; on=2<=i<nc-2 and cols[i-2][j] and i!=nc-12; a,b_=int((cx-5)*S),int((cy-5)*S); sl=(slice(b_,b_+10*S),slice(a,a+10*S)); d=np.hypot(X[sl]/S-cx,Y[sl]/S-cy); v=np.clip((3.15-d)*S/1.5,0,1)*(r.uniform(.72,1) if on else 1); (ac if on else ap)[sl]=np.maximum((ac if on else ap)[sl],v)
+    t.poe(cor(40,34,26)*np.ones((3,1,1)),ap); gl=suave(ac,9*S/4)*1.0+suave(ac,26*S/4)*.9; t.poe(cor(255,120,10)*np.ones((3,1,1)),np.clip(gl,0,1)*.55); t.poe(lerp(cor(255,146,18),cor(255,232,150),suave(ac,2.4)**2),ac); re_=ras(Polygon([(x0-9,y0-15),(x0+190,y0-15),(x0+120,y0+7*p+15),(x0-9,y0+7*p+15)])); t.poe(cor(255,255,255)*np.ones((3,1,1)),re_*vi*.05); ris=forca(rui(95,(3,1),(1.4,1),ax=26,ay=.8),.70,.82); t.poe(cor(200,200,200)*np.ones((3,1,1)),ris*vi*.10); return t
+if __name__=='__main__':
+    N=sys.argv[1:] or ['grajau','mooca','centro','liberdade','ipiranga','santoamaro']; w,h=930,390; f=Image.new('RGB',(2*w,-(-len(N)//2)*h)); px=f.load()
+    g=np.linspace(0,1,f.height)[:,None,None]; g=np.array([34,42,58])*(1-g)+np.array([176,120,92])*g; f=Image.fromarray(np.broadcast_to(g,(f.height,f.width,3)).astype('u1').copy())
+    for i,k in enumerate(N): im=globals()[k]().img(); im.save(k+'.png'); im=im.resize((w,h),Image.LANCZOS); f.paste(im,(i%2*w,i//2*h),im); print(k,flush=True)
+    f.save('folha.jpg',quality=92)

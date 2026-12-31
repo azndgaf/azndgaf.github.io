@@ -1,0 +1,16 @@
+# Logos de bairro, linguagem final em teste (31/12, 15h25)
+Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "não pode ficar IA like", "animação maneira que combine", "coisa de maluco". Régua dele: a Augusta, porque **tem personalidade, reflete o bairro e é bem feita**.
+
+**A linguagem:** 1. só o nome, recortado, sem parede nem cena; 2. letra desenhada para aquele lugar; 3. feita da matéria do lugar; 4. no máximo um detalhe; 5. uns 4 s na tela; 6. a animação nasce da matéria (feltro sente a bolada, laca é cortada, ponto de luz corre). Estudamos como jogos grandes tratam seus distritos só para entender o princípio: **nenhuma letra, ideia ou desenho deles entra aqui.**
+
+`motor.py` faz relevo, matéria e sombra; `logos.py [nome...]` sai em PNG transparente de 2480 px; `anima_mooca.py` sai em PNG quadro a quadro, transparente; `video.sh` põe um fundo só para ver.
+| Bairro | Letra | Detalhe | Movimento |
+|---|---|---|---|
+| Mooca | feltro grená costurado à mão | capotão no O | **pronto:** letras caem, bola chutada crava |
+| Liberdade | laca vermelha, fio de ouro | um corte de espada | silêncio, corte, a metade escorrega |
+| Centro | latão de 1950 com zinabre | a pomba | acende chique, apaga, envelhece, a pomba pousa |
+| Ipiranga | bronze de monumento | ele com a espada | espada sobe, o grito sacode as letras |
+| Santo Amaro | painel de ônibus | uma coluna de luz morta | o nome corre, falha e trava |
+| Grajaú | látex de rolinho, traço reto | o escorrido | riscado puxão a puxão, no tempo da mão |
+
+**Para a Unreal:** o quadro da Mooca corta a bola na borda direita (1240 px); no jogo o vídeo precisa ocupar a largura da tela. Nada foi aberto na Unreal.

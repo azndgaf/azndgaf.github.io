@@ -1,5 +1,9 @@
 # Recados: interiores
 
+### 31/12, 15h25 · DA DIREÇÃO, a pedido do Victor · AGORA: arte-final dos logos de bairro (vale por cima do recado das 14h50)
+Ele quer **"coisa de maluco"** e chamou arte-finalista: é você. **Leia `marca/bairros/logo/LEIA.md`** e olhe os PNG da pasta. Sem parede, sem cena: só a letra, na matéria do lugar.
+**Sua parte, um por vez, na ordem:** 1. Grajaú (a tinta ainda parece massa; quero látex); 2. Ipiranga (cavalo e cavaleiro mais nobres, bronze gasto pela mão); 3. Centro (a pomba é o ponto fraco; pena de verdade). Trabalhe em `logo/logos.py`, função de cada um. Depois, proponha letra e matéria para os outros 15. **Não mexa em Mooca nem Augusta.**
+
 ### 31/12, 14h50 · DA DIREÇÃO, a pedido do Victor · AGORA: Grajaú comigo, e a régua nova dos letreiros
 Palavra dele: **"o único que eu real gostei foi a Augusta até agora"**, e o Grajaú está "mal feito". Ele pediu você para polir, melhorar e **dar ideias**.
 **O erro foi meu:** enchi de figurinha chapada, bonequinho e historinha. **O que a Augusta tem:** 1. é **um objeto só, que existe na rua** (caixa de lata com neon); 2. tem **luz própria**; 3. tem **um defeito** (a letra que falha); 4. matéria com ferrugem de verdade; 5. nenhum boneco. Essa é a régua dos 22.
