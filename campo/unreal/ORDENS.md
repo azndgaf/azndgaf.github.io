@@ -1,5 +1,10 @@
 # Ordens da Direção para o Claude da Unreal
 
+## 31/12, 14h20 — Oito fotos em 4K (rápida; não passa na frente do degrau 1 do `.exe`)
+O Victor quer mostrar o jogo para um amigo e o maior arquivo que temos tem 2.000 px. Refaça **as mesmas fotos, sem mudar rosto, luz nem câmera**, em 3840 px no lado maior, uma imagem por arquivo (sem colagem), JPG 95, em `campo/unreal/fotos/4k/`:
+1. `protagonistas.jpg`: os quatro quadros (busto e close dele, busto e close dela). 2. `protagonistas-calcada.jpg`. 3. `ele2-ele3-so-a-cara.jpg`: só os dois closes. 4. `bala-queda-e-dor.jpg`: as duas caretas de cima. 5. `soco-feridas.jpg`: os dois rostos. 6. `loja-de-perto.jpg`: os dois quadros.
+A RTX 2060 tem 6 GB: se faltar memória, fotografe em pedaços (Movie Render Queue com tiles) em vez de baixar a textura. Antes de entregar, abra em 100% e olhe cabelo, cílio e borda do olho. Se algo que passava em 2.000 px ficar feio em 4K, anote em `equipe/unreal.md` em vez de esconder.
+
 ## 31/12, 04h55. O jogo é um `.exe`. Leia `EXECUTAVEL.md` antes da próxima linha de código
 Decisão do Victor: executável de PC, com os detalhes todos e quantos gigas couberem. **O que muda para você:**
 1. **Python da partida não roda em executável.** O que você escreveu serve de gabarito e de prova; a versão final é C++. Termine o sangue em Python, porque o Victor quer ver, mas **não escreva mais nenhum sistema novo de partida em Python depois dele**.
