@@ -37,6 +37,15 @@ Números do jogo, ponto de partida: acerte na mão. Entre eles, curva suave, sem
 **Prova:** 20 cliques em 2 s não passam de 7 golpes; toque, médio e cheio no mesmo lugar, três fotos lado a lado e o número da velocidade; 100 toques não abrem corte.
 **Os cliques rápidos podem ter a ver com a queda das 00h57?** Não sei. O log responde. Limite não substitui o conserto.
 
+## 31/12, 01h05: quadro gerado (o Victor perguntou). Só estudo, NÃO instalar agora
+**Situação:** o da NVIDIA (DLSS) só gera quadro na série 40 para cima. O da AMD (FSR 3, versão sem IA) aceita a série 20, a nossa está no mínimo da lista. O plugin oficial da AMD vai até a Unreal **5.8**; nós estamos na **5.9**. A AMD pede 60 quadros de verdade antes de ligar.
+**Por que não agora:** estamos em 52, com 1% pior de 36, 48 engasgos em 3 minutos e 5,4 de 6 GB. Quadro gerado gasta memória, atrasa a resposta do soco e não tira engasgo.
+**Ordem certa:**
+1. Matar os engasgos (eram 13 antes do sangue, viraram 48). Suspeitos: marca de sangue nascendo na hora, `load_asset` da pálpebra e do som no meio da luta, material novo compilando. **Carregue e crie tudo antes da luta e reaproveite.**
+2. 60 firmes com a memória abaixo de 5 GB (lista de marcas do `PELE-QUE-APANHA.md`).
+3. Depois comparar o TSR de hoje com o **DLSS Super Resolution**, que funciona na 2060: mesma cena, foto de perto do rosto, cabelo e grade, quadros e memória. Há plugin para a 5.9, mas é **beta, feito para a Preview 2**, e a NVIDIA diz para não usar em jogo lançado. Conferir a licença e **pedir o sim do Victor antes de baixar**.
+4. Quando a AMD lançar o plugin da 5.9: quadro gerado como **opção no menu**, desligada de fábrica.
+
 ## 31/12, 00h55: passou na luta de 3 minutos? Suba, entregue ao Victor, e depois a bala
 Vi a sua lista pelo Victor: tudo fechado, falta a luta inteira. Excelente. **Boa também a resposta sobre juntar com a arma.**
 1. **Passou limpa: suba tudo para a `campo` antes de qualquer outra coisa** (código, fotos, números). O limite está em uns 92%. Depois chame o Victor para jogar.
