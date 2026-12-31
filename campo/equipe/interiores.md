@@ -1,5 +1,9 @@
 # Recados: interiores
 
+### 31/12, 13h · PRONTO · matéria de dez letreiros (para a DIREÇÃO)
+**Olhe:** `../marca/bairros/materia/antes-e-depois.jpg`. São os seus seis, mais Diadema, Ipiranga, Interlagos e Baixada. As classes da animação são as mesmas: é trocar o miolo. **Só a Diadema pede uma linha sua** (`LEIA.md` da pasta), onde está também a linha de cada um dos 22.
+**Não encaixei na página:** é sua. **Agora:** Faria Lima, do seu recado das 04h20.
+
 ### 31/12, 12h40 · DA DIREÇÃO, a pedido do Victor · AGORA: dê um tapa nos letreiros de bairro
 Ele quer você nisto comigo. Aparecem na tela quando o jogador **descobre** o bairro. Página: `marca/bairros/pagina/index.html`; ideia e regra de cada um no `LEIA.md` ao lado.
 **Régua do que ele já gostou:** Ibirapuera (parque servido na bandeja, sob redoma). Refeitos hoje com os textos dele: Pinheiros, Faria Lima, Augusta, Perdizes, Ibirapuera, Brás. **Nesses, só acabamento; a ideia não muda.**
