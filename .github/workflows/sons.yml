@@ -14,19 +14,21 @@ jobs:
       - run: |
           sudo apt-get install -y -q ffmpeg >/dev/null
           cd campo/som/fonte; mkdir -p t
-          for n in $(cat LISTA); do
-            [ -f $n.flac ] && continue; mkdir -p t
-            for e in wav flac mp3; do for d in UPLOAD/$e UPLOAD/bwf-en UPLOAD/bwf-fr; do
-              curl -sfL -A 'Mozilla/5.0' -o t/$n.$e https://bigsoundbank.com/$d/$n.$e && [ $(stat -c%s t/$n.$e) -gt 8000 ] && ffprobe -v error t/$n.$e && break 2; rm -f t/$n.$e; done; done
-            f=$(ls t/$n.* 2>/dev/null | head -1); [ -n "$f" ] && ffmpeg -v error -y -i $f -t 40 $n.flac && echo "$n $f"
-          done
-          : > FREESOUND.txt
+          touch FREESOUND.txt SEM-ARQUIVO.txt
           for n in $(cat LISTA-FS); do
-            curl -sL -A 'Mozilla/5.0' "https://freesound.org/s/$n/" -o t/p.html || continue
+            grep -q "^$n |" FREESOUND.txt && continue
+            curl -sL -m 30 --connect-timeout 10 -A 'Mozilla/5.0' "https://freesound.org/s/$n/" -o t/p.html || continue
             lic=$(grep -o 'creativecommons.org/[a-z/]*[0-9.]*' t/p.html | sort | uniq -c | sort -rn | head -2 | tr '\n' ' ')
             u=$(grep -oE 'https://cdn.freesound.org/previews/[0-9]+/'$n'_[0-9]+-lq.mp3' t/p.html | head -1 | sed 's/-lq/-hq/'); tit=$(grep -o '<title>[^<]*' t/p.html | head -1)
             echo "$n | $tit | $lic | $u" >> FREESOUND.txt
-            [ -n "$u" ] && curl -sfL -A 'Mozilla/5.0' -o t/$n.mp3 "$u" && ffmpeg -v error -y -i t/$n.mp3 -t 110 fs$n.flac; sleep 1
-          done; cat FREESOUND.txt; rm -rf t; ls -la
+            [ -n "$u" ] && curl -sfL -m 60 --connect-timeout 10 -A 'Mozilla/5.0' -o t/$n.mp3 "$u" && ffmpeg -v error -y -i t/$n.mp3 -t 110 fs$n.flac; sleep 1
+          done
+          for n in $(cat LISTA); do
+            [ -f $n.flac ] && continue; grep -qx "$n" SEM-ARQUIVO.txt && continue; mkdir -p t
+            for e in wav flac mp3; do for d in UPLOAD/$e UPLOAD/bwf-en UPLOAD/bwf-fr; do
+              curl -sfL -m 60 --connect-timeout 10 -A 'Mozilla/5.0' -o t/$n.$e https://bigsoundbank.com/$d/$n.$e && [ $(stat -c%s t/$n.$e) -gt 8000 ] && ffprobe -v error t/$n.$e && break 2; rm -f t/$n.$e; done; done
+            f=$(ls t/$n.* 2>/dev/null | head -1); [ -n "$f" ] && ffmpeg -v error -y -i $f -t 40 $n.flac && echo "$n $f"; [ -f $n.flac ] || echo $n >> SEM-ARQUIVO.txt
+          done
+          cat FREESOUND.txt; rm -rf t; ls -la
           cd "$GITHUB_WORKSPACE"; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add campo/som/fonte && git commit -qm "sons: gravações CC0" && git pull -q --rebase origin campo && git push -q origin HEAD:campo
