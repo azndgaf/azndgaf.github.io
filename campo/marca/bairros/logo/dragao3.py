@@ -70,8 +70,22 @@ def chifre(P,w,ramo=None,cor=AZ):
     o+=f'<path d="M{j(sil)}Z" fill="{cor}"/>'
     for k,v in enumerate((-.62,-.30,.02,.34,.66)): i0=2+k%2*3; i1=54-abs(k-2)*7; o+=pincel((c+n*W_*(v+.10*np.sin(u*13+k)[:,None]))[i0:i1],w*.17,.6,.15,pico=.25,cru=True)
     return o+pincel(c+n*W_,2.3,.7,.3,cru=True)+pincel(c-n*W_,2.0,.7,.3,cru=True)
+def espinho(x,y,l,an,w):
+    c,s_=math.cos(an),math.sin(an); p=lambda u,v:(x+c*u-s_*v,y+s_*u+c*v); A,B,T=p(-2,-w/2),p(-2,w/2),p(l,-l*.18); m1,m2=p(l*.45,-w*.55),p(l*.5,w*.30); return chapa(f'M{A[0]:.1f} {A[1]:.1f}Q{m1[0]:.1f} {m1[1]:.1f} {T[0]:.1f} {T[1]:.1f}Q{m2[0]:.1f} {m2[1]:.1f} {B[0]:.1f} {B[1]:.1f}Z',CR,1.3)
 def dente(x,y,w,h,inc=0,az=True):
     d=f'M{x-w/2} {y}C{x-w*.55+inc*.3} {y+h*.5} {x-w*.1+inc*.8} {y+h*.85} {x+inc} {y+h}C{x+w*.35+inc*.7} {y+h*.7} {x+w*.55+inc*.2} {y+h*.4} {x+w/2} {y}Z'; return chapa(d,CR,1.25)+(pincel(np.array([(x+w*.18,y+h*.08),(x+w*.26+inc*.35,y+h*.4),(x+w*.10+inc*.8,y+h*.75)]),w*.20,.4,.2,cor='#7d9aa0',cru=True) if az else '')
+def olho(x,y,r,pis=0,longe=False):   # os dois saem daqui: mesma bola, mesma direcao de olhar. so muda o tamanho
+    q=lambda a,b:(x+a*r,y+b*r); S=lambda d:' '.join(z if z.isalpha() else '{:.2f} {:.2f}'.format(*q(*map(float,z.split(',')))) for z in d.split()); c=lambda rr,cor,tr=0,dx=0,dy=0:f'<circle cx="{x+dx*r:.2f}" cy="{y+dy*r:.2f}" r="{rr*r:.2f}" fill="{cor}"'+(f' stroke="{NA}" stroke-width="{tr}"' if tr else '')+'/>'
+    o=chapa(S('M -1.55,.35 C -1.60,-.70 -.90,-1.50 .05,-1.50 C 1.05,-1.50 1.55,-.80 1.95,.10 C 1.45,.85 .85,1.28 0,1.28 C -.85,1.28 -1.40,.95 -1.55,.35 Z'),PE2)       # cova escura
+    o+=chapa(S('M .55,-.95 C 1.15,-.60 1.45,-.15 1.90,.12 C 1.45,.40 1.05,.75 .60,1.02 Z'),VE,1.3)+c(1.24,VE,1.7)                                                          # canto e aro vermelho
+    for i in range(11): a=math.radians(22+i*13.6); o+=pincel(np.array([(x+math.cos(a)*r*1.20,y+math.sin(a)*r*1.20),(x+math.cos(a)*r*1.06,y+math.sin(a)*r*1.06)]),r*.085,.9,.3,cru=True)
+    if pis>.5: return o+c(1.02,SA,1.5)+pincel([q(-1.15,.25),q(-.2,.62),q(1.1,.10)],r*.34,.3,.3)+chapa(S('M -1.75,.10 C -1.10,-.35 .10,-.95 1.55,-1.35 C 1.35,-1.95 .30,-2.10 -.60,-1.75 C -1.35,-1.45 -1.80,-.75 -1.75,.10 Z'),PE)
+    o+=c(1.0,'#f4cf4d',1.7)+chapa(S('M -.86,.40 C -.40,.95 .45,.98 .88,.35 C .62,.62 .20,.72 -.10,.70 C -.45,.68 -.70,.55 -.86,.40 Z'),'#dd8f2c')      # bola amarela, sombra laranja embaixo
+    o+=f'<circle cx="{x-.34*r:.2f}" cy="{y+.06*r:.2f}" r="{.47*r:.2f}" fill="none" stroke="{OC2}" stroke-width="{.085*r:.2f}"/>'+c(.30,NA,0,-.36,.06)+c(.085,CR,0,-.46,-.06)
+    o+=chapa(S('M -1.72,.02 C -1.05,-.30 .05,-.62 1.60,-1.12 C 1.45,-1.85 .35,-2.05 -.55,-1.72 C -1.30,-1.42 -1.78,-.80 -1.72,.02 Z'),PE)+pincel([q(-1.82,.16),q(-1.0,-.30),q(.1,-.60),q(1.72,-1.16)],r*.46,.55,.2,pico=.30)     # osso da sobrancelha
+    if longe: o+=pincel([q(-1.72,.02),q(-1.35,-1.15),q(-.45,-1.82),q(.6,-1.86),q(1.6,-1.12)],r*.30,.5,.4)
+    if not longe: o+=pincel([q(-1.30,-.55),q(-.5,-1.05),q(.6,-1.40)],r*.20,.2,.2)+pincel([q(-1.35,1.05),q(-.5,1.72),q(.7,1.66)],r*.20,.2,.2)+pincel([q(-1.0,1.55),q(-.2,2.05),q(.7,2.0)],r*.14,.2,.2)
+    return o
 def cabeca(t=0,ab=0,mj=0,vj=0,pis=0):
     X=lambda P,f,k=1:mexe(P,t,mj*k,f,vj*k); o=''
     # juba de tras: massas grandes, ponta de chama
@@ -82,45 +96,52 @@ def cabeca(t=0,ab=0,mj=0,vj=0,pis=0):
        ([(-14,-18),(26,-22),(66,-14),(98,-2),(134,8)],[(-10,14),(28,12),(60,16),(94,22),(134,8)],16)]
     for k,(A,B,n) in enumerate(T): o+=mecha(X(A,k*.8),X(B,k*.8),n,seed=k)
     o+=chifre([(-46,-46),(-24,-70),(6,-86),(34,-112)],9.0,[(-12,-77),(-4,-98),(-8,-118)],AZ2)
+    o+=f'<path d="M0 -30C-10 -48 -34 -56 -54 -49C-62 -46 -68 -47 -74 -43C-82 -50 -96 -50 -101 -40C-105 -32 -112 -29 -120 -31C-134 -36 -149 -30 -152 -16C-154 -5 -148 5 -139 5C-133 1 -127 1 -121 5C-111 11 -101 8 -94 2C-87 -7 -76 -9 -66 -4C-54 3 -46 14 -34 20C-26 22 -20 16 -14 8C-6 -4 4 -16 0 -30Z" fill="none" stroke="{CR}" stroke-width="5.4" opacity=".28"/>'
     # queixo solto: gira na dobradica
     R=lambda x,y:(-30+(x+30)*math.cos(ab)-(y-8)*math.sin(ab),8+(x+30)*math.sin(ab)+(y-8)*math.cos(ab)); k1,k2,k3=R(-122,36),R(-84,38),R(-46,28)
-    o+=f'<path d="M-26 2C-50 4 -90 0 -138 4L{k1[0]:.1f} {k1[1]:.1f}C{k2[0]:.1f} {k2[1]:.1f} {k3[0]:.1f} {k3[1]:.1f} -26 14Z" fill="#3b0f0f"/><g transform="rotate({math.degrees(ab):.2f} -30 8)">'
-    Y=lambda P,f:mexe(P,t,mj*.55,f,vj*.35)
+    o+=f'<path d="M-24 16C-42 -6 -64 -20 -96 -10L-138 1L{k1[0]:.1f} {k1[1]:.1f}C{k2[0]:.1f} {k2[1]:.1f} {k3[0]:.1f} {k3[1]:.1f} -26 14Z" fill="#3b0f0f"/><g transform="rotate({math.degrees(ab):.2f} -30 8)">'
+    g0=random.Random(6); Y=lambda P,f:mexe(P,t,mj*.55,f,vj*.35)
     o+=mecha(Y([(-126,44),(-134,60),(-128,78),(-142,96)],0),Y([(-104,50),(-108,66),(-116,82),(-142,96)],0),10,cont=1.8,fio=.75,raiz=VE,seed=11)+mecha(Y([(-108,48),(-112,68),(-100,86),(-108,106)],1),Y([(-82,54),(-86,70),(-90,88),(-108,106)],1),11,cont=1.8,fio=.75,raiz=VE,seed=12)+mecha(Y([(-88,50),(-88,68),(-74,82),(-76,100)],2),Y([(-58,48),(-60,64),(-62,82),(-76,100)],2),11,cont=1.8,fio=.75,raiz=VE,seed=13)
-    q='M-22 4C-22 24 -34 42 -56 50C-80 58 -108 56 -124 48C-136 42 -142 30 -136 24C-130 22 -126 28 -120 32C-104 40 -80 40 -64 32C-50 26 -42 16 -40 4Z'; o+=chapa(q,PE,2.6)
+    q='M-16 6C-20 22 -34 36 -54 43C-76 51 -102 52 -120 47C-134 44 -146 34 -143 21C-136 18 -130 26 -122 31C-106 39 -82 38 -66 31C-52 25 -42 18 -36 6Z'; o+=chapa(q,PE,2.6)
     o+=chapa('M-134 25C-128 30 -120 35 -108 37C-88 40 -68 36 -56 27C-48 21 -43 13 -41 6L-46 5C-50 14 -58 22 -70 26C-88 32 -110 31 -121 26C-126 23 -131 21 -134 25Z',SA,1.5)   # gengiva
     o+=mecha([(-46,22),(-70,30),(-92,22),(-112,22),(-124,12)],[(-40,12),(-66,14),(-90,12),(-110,14),(-124,12)],4,cor=VE,raiz='#7c1d18',cont=1.6,fio=.8,seed=21)   # lingua
     for x,y,w,h,i in((-125,27,8,-19,-3),(-112,31,6,-9,0),(-102,33,6,-9,0),(-92,33,6,-9,0),(-82,32,6,-8,0),(-72,29,6,-8,1)): o+=dente(x,y,w,h,i)
-    for i in range(16): x=-122+i*4.6; o+=pincel(np.array([(x,50+2*math.sin(i*.4)),(x+2,54+2*math.sin(i*.4)),(x+3,58)]),1.0,.8,.2,cor=NA,cru=True)
+    for x,y,l,an in((-136,40,9,2.5),(-128,45,10,2.1),(-56,42,12,1.75),(-45,37,13,1.5),(-35,30,13,1.25)): o+=espinho(x,y,l,an,4)
+    for P in([(-118,38),(-100,44),(-78,43),(-60,37)],[(-108,44),(-92,47),(-76,46)]): o+=pincel(P,1.8,.2,.2)
+    for i in range(46): u=g0.random(); x=-132+u*96; y=47-9*u*u+g0.uniform(-7,1)*g0.random(); o+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{g0.uniform(.5,1.1):.2f}" fill="{NA}"/>'
     o+='</g>'
     # dente de cima
-    for x,y,w,h,i in((-134,2,9,24,5),(-118,4,6,10,1),(-108,6,6,10,0),(-98,3,6,9,0),(-88,-1,6,9,0),(-68,2,8,17,3)): o+=dente(x,y,w,h,i)
+    for x,y,w,h,i in((-134,2,9,24,5),(-118,4,6,10,1),(-108,6,6,10,0),(-98,-1,6,10,0),(-88,-7,6,10,0),(-69,-10,8.5,20,3),(-54,-1,6,10,2)): o+=dente(x,y,w,h,i)
     # massa da bochecha na frente da juba
     o+=mecha(X([(-30,10),(-26,32),(-10,48),(-14,72)],3,.5),X([(0,-6),(8,16),(6,42),(-14,72)],3,.5),12,seed=31)+mecha(X([(-16,-6),(4,12),(24,22),(42,42)],4,.5),X([(-6,-24),(18,-10),(36,8),(42,42)],4,.5),12,seed=32)
     # cranio e focinho
-    q='M0 -30C-10 -48 -34 -56 -54 -49C-62 -46 -68 -47 -74 -43C-82 -50 -96 -50 -101 -40C-105 -32 -112 -29 -120 -31C-134 -36 -149 -30 -152 -16C-154 -5 -148 5 -139 5C-133 1 -127 1 -121 5C-111 11 -101 8 -94 2C-85 -5 -75 -3 -67 4C-58 12 -44 15 -32 10C-22 5 -22 -6 -14 -10C-4 -14 4 -20 0 -30Z'; o+=f'<path d="{q}" fill="none" stroke="{CR}" stroke-width="5.4" opacity=".28"/>'+chapa(q,PE,3.0)
-    g=random.Random(8); o+=f'<clipPath id="cc"><path d="{q}"/></clipPath><g clip-path="url(#cc)">'+chapa('M-152 6L-121 5C-111 11 -101 8 -94 2C-85 -5 -75 -3 -67 4C-58 12 -44 15 -32 10L-30 4C-44 8 -56 5 -64 -2C-74 -10 -86 -11 -96 -4C-103 1 -110 3 -119 -1C-127 -5 -134 -4 -140 -1L-152 -4Z',SA)
-    o+=pincel([(-141,-1),(-130,-5),(-119,-1),(-108,2),(-96,-4),(-84,-11),(-72,-9),(-60,0),(-44,6),(-30,3)],2.2,.4,.4)+'<path d="M-20 -52C-30 -40 -28 -20 -40 -8L10 -8L10 -60Z" fill="#26352f" opacity=".75"/>'
-    for i in range(120): a=g.uniform(-150,0); b=g.uniform(-52,8); o+=f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{g.uniform(.45,1.05):.2f}" fill="{NA}" opacity=".85"/>'
+    q='M0 -30C-10 -48 -34 -56 -54 -49C-62 -46 -68 -47 -74 -43C-82 -50 -96 -50 -101 -40C-105 -32 -112 -29 -120 -31C-134 -36 -149 -30 -152 -16C-154 -5 -148 5 -139 5C-133 1 -127 1 -121 5C-111 11 -101 8 -94 2C-87 -7 -76 -9 -66 -4C-54 3 -46 14 -34 20C-26 22 -20 16 -14 8C-6 -4 4 -16 0 -30Z'; o+=chapa(q,PE,3.0)
+    g=random.Random(8); o+=f'<clipPath id="cc"><path d="{q}"/></clipPath><g clip-path="url(#cc)">'+chapa('M-152 6L-121 5C-111 11 -101 8 -94 2C-87 -7 -76 -9 -66 -4C-54 3 -46 14 -34 20L-27 21C-35 11 -46 2 -56 -6C-67 -14 -84 -16 -96 -6C-103 0 -110 3 -119 -1C-127 -5 -134 -4 -140 -1L-152 -4Z',SA)
+    o+=pincel([(-141,-1),(-130,-5),(-119,-1),(-108,1),(-96,-6),(-83,-14),(-69,-13),(-56,-6),(-44,4),(-33,14),(-27,21)],2.4,.4,.3)+'<path d="M-20 -52C-30 -40 -28 -20 -40 -8L10 -8L10 -60Z" fill="#26352f" opacity=".75"/>'
+    for i in range(330):
+        a=g.uniform(-150,0); b=-52+abs(g.gauss(0,15)) if i%3 else g.uniform(-20,18)
+        if (a+58)**2+(b+24)**2<330: continue
+        o+=f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{g.uniform(.45,1.05):.2f}" fill="{NA}" opacity=".85"/>'
     o+='</g>'
     # olho de la (so um pedaco) e sobrancelha dele
     o+=mecha(X([(-90,-42),(-98,-54),(-98,-66),(-108,-78)],5,.4),X([(-76,-44),(-82,-56),(-90,-70),(-108,-78)],5,.4),7,cont=1.5,fio=.65,seed=41)
-    o+=chapa('M-104 -33C-104 -44 -92 -47 -85 -40C-82 -35 -84 -29 -88 -27C-95 -26 -102 -28 -104 -33Z',VE,1.6)+chapa('M-102 -33.500C-101 -41 -92 -43 -87 -38C-85 -34 -87 -31 -90 -30C-95 -29 -100 -30 -102 -33.500Z','#f0c53c',1.1)+f'<ellipse cx="-97.500" cy="-35" rx="2.300" ry="3" fill="{NA}"/>'+chapa('M-108 -34C-102 -44 -92 -48 -82 -42L-84 -34C-90 -40 -99 -40 -108 -34Z',PE)+pincel([(-82,-31),(-90,-38),(-98,-40),(-107,-35)],4.4,.5,.25,pico=.3)
+    o+=olho(-95,-39.5,7.6,pis,longe=True)
     # focinho: narina vermelha em voluta, rugas de pincel
     o+=chapa('M-151 -15C-150 -27 -138 -32 -128 -28C-119 -24 -117 -14 -124 -9C-132 -4 -144 -5 -151 -15Z',SA,2.2)+chapa('M-137 -11C-141 -18 -133 -24 -127 -20C-122 -16 -126 -10 -131 -12C-128 -14 -129 -17 -132 -16C-134 -15 -135 -13 -137 -11Z',NA)+pincel([(-149,-19),(-143,-26),(-134,-28)],2.0,.2,.2,cor=CR)
     for P,w in(([(-120,-28),(-113,-22),(-112,-13),(-117,-6)],2.6),([(-111,-28),(-104,-20),(-104,-11),(-109,-4)],2.3),([(-103,-24),(-96,-17),(-95,-10)],2.0),([(-80,-13),(-70,-10),(-60,-6),(-48,-6)],2.4),([(-76,-8),(-66,-4),(-56,0)],1.7)): o+=pincel(P,w,.15,.15)
-    o+=pincel([(-138,-1),(-128,-4),(-118,1),(-106,4),(-95,-2),(-84,-8),(-73,-6)],1.3,.2,.2,cor=CR)
-    # olho de ca: palpebra salmao riscada, aro vermelho, iris amarela, pupila que encara
-    o+=chapa('M-80 -24C-78 -40 -58 -46 -44 -38C-34 -32 -32 -22 -36 -16C-46 -8 -72 -10 -80 -24Z',SA,2.0)
-    for i in range(9): x=-74+i*4.6; y=-32-6.5*math.sin((i+1)/10*math.pi); o+=pincel(np.array([(x,y-2),(x+1.5,y+2),(x+2.2,y+6)]),1.0,.7,.2,cru=True)
-    if pis>.5: o+=chapa('M-77 -23C-70 -34 -50 -36 -40 -26C-46 -14 -68 -12 -77 -23Z',SA2,2.0)+pincel([(-77,-22),(-62,-15),(-40,-23)],3.4,.3,.3)
-    else: o+=chapa('M-78 -22C-70 -34 -50 -36 -39 -25C-46 -12 -68 -11 -78 -22Z',VE,1.4)+chapa('M-75 -22.500C-68 -31 -52 -33 -43 -25C-49 -15 -67 -14 -75 -22.500Z','#f2ca44',1.5)+f'<path d="M-64 -30C-52 -32 -46 -28 -44 -25C-48 -18 -56 -16 -62 -16Z" fill="#e39a2e" opacity=".6"/><ellipse cx="-64" cy="-21" rx="3.600" ry="4.400" fill="{NA}"/><circle cx="-65.300" cy="-22.400" r="1.100" fill="{CR}"/>'+chapa('M-86 -20C-76 -25 -58 -33 -36 -38C-34 -46 -50 -50 -64 -46C-78 -42 -86 -32 -86 -20Z',PE)+pincel([(-88,-17),(-74,-24),(-56,-31),(-35,-37)],6.4,.5,.25,pico=.3)+pincel([(-84,-27),(-70,-34),(-52,-40)],2.4,.2,.2)+pincel([(-76,-14),(-60,-9),(-42,-14)],2.2,.2,.2)
+    o+=pincel([(-138,-1),(-128,-4),(-118,1),(-106,4),(-95,-3),(-84,-10),(-72,-10),(-60,-4)],1.3,.2,.2,cor=CR)
+    # olho de ca: bola saltada, aro vermelho, pupila pequena para a frente, osso da sobrancelha por cima
+    o+=olho(-58,-24.5,11.2,pis)
     o+=mecha(X([(-70,-40),(-72,-56),(-60,-66),(-62,-82)],6,.4),X([(-54,-44),(-54,-56),(-52,-68),(-62,-82)],6,.4),8,cont=1.8,fio=.7,raiz=VE,seed=42)+mecha(X([(-58,-42),(-54,-58),(-38,-64),(-34,-80)],7,.4),X([(-38,-42),(-34,-52),(-28,-64),(-34,-80)],7,.4),9,cont=1.8,fio=.7,raiz=VE,seed=43)
+    for i in range(13): x=-71+i*2.7; y=-40.5-1.6*math.sin(i*.8)-i*.12; o+=pincel(np.array([(x,y+3.2),(x+.5,y-1),(x+1.4,y-6)]),1.9,.35,.15,cor=PE,cru=True)
+    o+=pincel([(-90,-22),(-85,-28),(-84,-36)],2.0,.2,.2)+pincel([(-84,-18),(-79,-25),(-78,-34)],1.7,.2,.2)
     # orelha, chifre de ca
     o+=chapa('M-24 -26C-16 -42 6 -48 24 -44C14 -38 12 -28 0 -22C-8 -18 -18 -18 -24 -26Z',SA,2.4)+pincel([(-18,-27),(-6,-35),(12,-41)],2.6,.2,.2)+pincel([(-14,-23),(-2,-29),(8,-34)],1.5,.2,.2,cor=CR)
     o+=chifre([(-32,-44),(-4,-62),(38,-70),(84,-98)],11.5,[(18,-67),(42,-88),(46,-114)])
+    for i in range(11): u=i/10; x=-41+u*17; y=-51.5+u*21; o+=pincel(np.array([(x-5,y+3),(x+1,y-1),(x+8+2*math.sin(i*2.1),y-5+1.5*math.cos(i*1.7))]),3.6,.9,.1,cor=PE,cru=True)+pincel(np.array([(x-3,y+3),(x+2,y-.2),(x+8+2*math.sin(i*2.1),y-4+1.5*math.cos(i*1.7))]),.9,.5,.1,cru=True)
     # voluta no canto da boca e dente de javali
-    o+=chapa('M-36 8C-26 12 -16 4 -18 -6C-20 -14 -32 -14 -34 -6C-34 0 -28 2 -25 -2',VE,0)+pincel([(-40,8),(-26,12),(-15,2),(-18,-9),(-29,-12),(-34,-4),(-28,1)],3.0,.3,.2)
+    o+=pincel([(-50,-4),(-36,6),(-24,13),(-12,8)],2.6,.2,.15)+pincel([(-44,-8),(-30,0),(-18,4),(-8,-2)],1.9,.2,.15)
+    for x,y,l,an,w in((-30,18,13,1.9,4.2),(-24,16,17,1.45,4.6),(-18,11,19,1.0,4.8),(-12,4,18,.62,4.4),(-8,-5,15,.28,4.0)): o+=espinho(x,y,l,an,w)
     # tufo do beico e bigodes compridos
     o+=mecha(X([(-150,-8),(-162,-10),(-168,-22),(-180,-24)],8,.5),X([(-144,2),(-158,4),(-170,-8),(-180,-24)],8,.5),7,cont=1.6,fio=.65,seed=51)
     for P,f in(([(-122,-12),(-134,-40),(-160,-56),(-190,-50),(-208,-28),(-202,-6),(-186,-4),(-184,-16)],.5),([(-118,-2),(-138,20),(-164,30),(-190,22),(-206,36),(-226,40)],2)): c=curva(X(P,f,1.1),70); o+=pincel(c,6.0,.9,.12,pico=.06,cru=True)+pincel(c,3.3,.9,.10,cor=VE,pico=.06,cru=True)
@@ -142,8 +163,8 @@ def ombro(t=0,vj=0,mj=0):   # tufo e fita de fogo saindo da junta
     for P,w,f in(([(256,104),(282,92),(300,104),(322,96),(344,106)],5.2,.4),([(250,110),(274,112),(292,126),(312,124)],4.0,1.6)): c=curva(X(P,f),50); o+=pincel(c,w+2.6,.8,.05,pico=.12,cru=True)+pincel(c,w,.8,.03,cor=SA,pico=.12,cru=True)+pincel(c[4:40],w*.22,.4,.1,cor=CR,pico=.2,cru=True)
     return o+mecha(X([(244,92),(262,80),(280,82),(296,70)],2),X([(248,112),(266,102),(282,96),(296,70)],2),10,cont=1.8,fio=.7,seed=61)
 def ras(svg): return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W*E}" height="{H*E}">{svg}</svg>'.encode()))).convert('RGBA')
-CAB=(508,104,3,.76)
-def tras(): return ras(cauda()+corpo()+ombro()+braco(BR1,11,8)+f'<g transform="translate({CAB[0]} {CAB[1]}) rotate({CAB[2]}) scale({CAB[3]})">{cabeca()}</g>')
+CAB=(508,102,3,.76); AB0=-.10
+def tras(): return ras(corpo()+cauda()+ombro()+braco(BR1,11,8)+f'<g transform="translate({CAB[0]} {CAB[1]}) rotate({CAB[2]}) scale({CAB[3]})">{cabeca(ab=AB0)}</g>')
 def maos(): return ras('<g transform="translate(262 147) scale(.78) translate(-262 -150)">'+garra(262,150)+'</g>')
 def papel_(h,w,sem=3):   # tinta em papel washi: fibra deitada e em pe, e tinta que pega mais num lugar que no outro
     g=np.random.default_rng(sem); r=lambda a,b:np.asarray(Image.fromarray(g.random((max(3,int(h/a)),max(3,int(w/b)))).astype('f4')).resize((w,h),Image.BICUBIC)); f=(r(1.3,9)+r(9,1.3))/2; m=r(70,70)*.6+r(24,24)*.4; pt_=r(1.6,1.6); return 1+.17*(f-.5)+.26*(m-.5),pt_
