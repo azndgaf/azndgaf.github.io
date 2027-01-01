@@ -33,6 +33,7 @@ def corpo(LTV=None):
             for i in range(nf+1):
                 w=(1-VB)/nf*.56; v=VB+(i+(.5 if k%2 else 0))*((1-VB)/nf)
                 if v>1.08: continue
+                g=random.Random(k*97+i*13+5)
                 a,b,m=pt(s-p*.2,v-w),pt(s-p*.2,v+w),pt(s+p*1.02,v); c1,c2=pt(s+p*.86,v-w*1.02),pt(s+p*.86,v+w*1.02); perto=v<VB+.36; verm=g.random()<(.62 if perto else .035); cor=VE if verm else (PE if g.random()<.72 else '#3d4a3a'); d=f'M{a[0]:.1f} {a[1]:.1f}C{c1[0]:.1f} {c1[1]:.1f} {c1[0]:.1f} {c1[1]:.1f} {m[0]:.1f} {m[1]:.1f}C{c2[0]:.1f} {c2[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {b[0]:.1f} {b[1]:.1f}Z'; o+=chapa(d,cor)
                 if h>5:   # fio de pincel na borda solta da escama: grosso na barriga dela, fino no encosto
                     t_=np.linspace(0,1,9)[:,None]; q1=(1-t_)**3*a+3*(1-t_)**2*t_*c1+3*(1-t_)*t_**2*c1+t_**3*m; q2=(1-t_)**3*m+3*(1-t_)**2*t_*c2+3*(1-t_)*t_**2*c2+t_**3*b; o+=pincel(np.concatenate([q1,q2[1:]]),h*.092*g.uniform(.85,1.25),.25,.2,pico=g.uniform(.42,.62),cru=True)
@@ -50,12 +51,16 @@ def corpo(LTV=None):
     while s>-6:   # placa da barriga: borda clara e risco que engrossa
         h=meia(s); p=max(3,h*.40)
         if s<=LTV:
+            g=random.Random(int(s*10))
             u=np.linspace(0,1,14); arc=lambda ds,k_:np.array([pt(s+ds+h*.24*math.sin(math.pi*x)*k_+g.uniform(-.2,.2),VB-.0-(1.08+VB-.0)*x*1.0) for x in u]); A,B=arc(0,1),arc(-p*.40,1); o+=chapa('M'+j(np.concatenate([A,B[::-1]]))+'Z',CR if h>7 else SA2,op=.88)+pincel(A,max(.7,h*.085)*g.uniform(.8,1.2),.35,.55,pico=.5,cru=True)
         s-=p
     o+=pincel(np.array([pt(x,VB+.02+.02*math.sin(x/5)) for x in S]),2.1,.8,.4,cru=True)
-    for _ in range(int(LTV/2.6)):   # grao de sombra (bokashi) no lado de baixo das costas
-        s=g.uniform(0,LTV); h=meia(s); v=1-abs(g.gauss(0,.13)); q=pt(s,v); o+=f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="{g.uniform(.35,.8)*min(1,h/16):.2f}" fill="{NA}"/>'
-    o+='</g>'; r=np.random.default_rng(2); W_=2.3+1.5*np.interp(np.linspace(0,1,300),np.linspace(0,1,26),r.random(26))
+    g=random.Random(9)
+    for _ in range(int(LT/2.6)):   # grao de sombra (bokashi) no lado de baixo das costas
+        s=g.uniform(0,LT); h=meia(s); v=1-abs(g.gauss(0,.13)); r_=g.uniform(.35,.8)
+        if s>LTV: continue
+        q=pt(s,v); o+=f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="{r_*min(1,h/16):.2f}" fill="{NA}"/>'
+    o+='</g>'; r=np.random.default_rng(2); W_=2.3+1.5*np.interp(S,np.linspace(0,LT,26),r.random(26))
     for P,k_ in((aa,1.12),(bb,.86)): _,n=norma(P); q=(W_*k_/2*np.clip([meia(s)/13 for s in S],.42,1.1))[:,None]; o+=f'<path d="M{j(np.concatenate([P+n*q,(P-n*q)[::-1]]))}Z" fill="{NA}"/>'
     return o
 def cauda():

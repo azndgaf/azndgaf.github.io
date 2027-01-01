@@ -59,3 +59,5 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n√
 **Fila depois:** Centro, Ipiranga, Santo Amaro, Grajau; e mapear rua por rua (`cidade/PLANO-BAIRROS.md`).
 
 **Dragao, 31/12 21h25:** olhos refeitos ("os olhos do dragao tao estranhos"): bola saltada, aro vermelho, os dois olhando para o mesmo lado (`olho()` faz os dois). Boca em rosnado, sem a bolinha vermelha, queixo fino com espinho claro. Esperando o ok; depois animar (pose parada usa `ab=-.10`).
+
+**Liberdade animada com o dragao novo, 31/12 21h40** (`anima_lib_e.py` + `dragao3.py`; "pode animar"). Mesmo som e mesmo tempo. `liberdade-animada.mp4` para ver, `liberdade-transparente.webm` + `liberdade-som-final.wav` para a Unreal. Esperando o ok final.
