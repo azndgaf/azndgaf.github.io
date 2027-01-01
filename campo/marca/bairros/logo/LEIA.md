@@ -61,3 +61,6 @@ Pedido do Victor: "tem que ficar coisa linda, e que remeta mesmo ao bairro", "n√
 **Dragao, 31/12 21h25:** olhos refeitos ("os olhos do dragao tao estranhos"): bola saltada, aro vermelho, os dois olhando para o mesmo lado (`olho()` faz os dois). Boca em rosnado, sem a bolinha vermelha, queixo fino com espinho claro. Esperando o ok; depois animar (pose parada usa `ab=-.10`).
 
 **Liberdade animada com o dragao novo, 31/12 21h40** (`anima_lib_e.py` + `dragao3.py`; "pode animar"). Mesmo som e mesmo tempo. `liberdade-animada.mp4` para ver, `liberdade-transparente.webm` + `liberdade-som-final.wav` para a Unreal. Esperando o ok final.
+
+**Ibirapuera, 31/12 22h20, parado em prova:** ele recusou a cerca viva ("eu tinha gostado do parquinhno todo la dentro, laguinho, patinho, baquinho... talvez o brilho do domo pudesse escrever ibirapuera"). Agora e **maquete 3D de verdade** (`ibira3d/cena.py`, Blender/Cycles, tudo modelado por nos): lago, cisne negro, pato, barco, ponte, chafariz, ipe, obelisco, marquise, base de concreto com as janelas redondas da Oca. O nome e **o reflexo do vidro** (`ibira3d/nome.py`, por cima da foto, com a mesma camera). Sem etiqueta. Esperando o ok; depois som; depois anima.
+Retoque anotado: fresta escura entre a grama e a base na frente.
